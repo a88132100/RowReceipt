@@ -4,6 +4,8 @@
 
 [Open the English demo](https://a88132100.github.io/RowReceipt/#en) · [打開繁中示範](https://a88132100.github.io/RowReceipt/) · [Watch the 30-second walkthrough in Mandarin](https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/RowReceipt-zh.mp4) · [SRT](media/RowReceipt-zh.srt)
 
+[English subtitles](media/RowReceipt-en.srt) · [How two 12-cue subtitle tracks can still hide a missing line](media/subtitle-review/)
+
 ### Reproduce the count
 
 Open [the HTML file](docs/index.html) locally after downloading it or use the demo link above. Select **Try 5,000 sample rows**. No account, installation, or real contact list is needed. The input is generated locally.

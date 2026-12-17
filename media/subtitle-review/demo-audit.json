@@ -1,0 +1,154 @@
+{
+  "schema": "cueproof-1",
+  "policy": {
+    "tol": 90,
+    "cps": 16,
+    "width": 36,
+    "lines": 2,
+    "min": 700
+  },
+  "totals": {
+    "source": 12,
+    "translation": 12,
+    "matched": 11,
+    "unmatched_source": 1,
+    "unmatched_translation": 1,
+    "flagged_pairs_or_gaps": 7
+  },
+  "checks": [
+    {
+      "source_position": 1,
+      "translation_position": 1,
+      "start_delta_ms": 0,
+      "end_delta_ms": 0,
+      "chars_per_second": 17.43,
+      "max_line_chars": 25,
+      "flags": [
+        "fast"
+      ]
+    },
+    {
+      "source_position": 2,
+      "translation_position": 2,
+      "start_delta_ms": 260,
+      "end_delta_ms": 0,
+      "chars_per_second": 12.18,
+      "max_line_chars": 22,
+      "flags": [
+        "timing"
+      ]
+    },
+    {
+      "source_position": 3,
+      "translation_position": 3,
+      "start_delta_ms": 0,
+      "end_delta_ms": 0,
+      "chars_per_second": 12.35,
+      "max_line_chars": 21,
+      "flags": []
+    },
+    {
+      "source_position": 4,
+      "translation_position": 4,
+      "start_delta_ms": 0,
+      "end_delta_ms": 0,
+      "chars_per_second": 10,
+      "max_line_chars": 28,
+      "flags": []
+    },
+    {
+      "source_position": 5,
+      "translation_position": 5,
+      "start_delta_ms": 0,
+      "end_delta_ms": 0,
+      "chars_per_second": 10,
+      "max_line_chars": 18,
+      "flags": []
+    },
+    {
+      "source_position": 6,
+      "translation_position": null,
+      "start_delta_ms": null,
+      "end_delta_ms": null,
+      "chars_per_second": null,
+      "max_line_chars": null,
+      "flags": [
+        "missing"
+      ]
+    },
+    {
+      "source_position": 7,
+      "translation_position": 6,
+      "start_delta_ms": 0,
+      "end_delta_ms": 0,
+      "chars_per_second": 11.08,
+      "max_line_chars": 24,
+      "flags": []
+    },
+    {
+      "source_position": 8,
+      "translation_position": 7,
+      "start_delta_ms": 0,
+      "end_delta_ms": 0,
+      "chars_per_second": 13.52,
+      "max_line_chars": 41,
+      "flags": [
+        "wide"
+      ]
+    },
+    {
+      "source_position": 9,
+      "translation_position": 8,
+      "start_delta_ms": 0,
+      "end_delta_ms": 0,
+      "chars_per_second": 6.54,
+      "max_line_chars": 22,
+      "flags": []
+    },
+    {
+      "source_position": 10,
+      "translation_position": 9,
+      "start_delta_ms": 0,
+      "end_delta_ms": 0,
+      "chars_per_second": 9.62,
+      "max_line_chars": 17,
+      "flags": []
+    },
+    {
+      "source_position": 11,
+      "translation_position": 10,
+      "start_delta_ms": 0,
+      "end_delta_ms": -1207,
+      "chars_per_second": 33.93,
+      "max_line_chars": 19,
+      "flags": [
+        "timing",
+        "short",
+        "fast"
+      ]
+    },
+    {
+      "source_position": 12,
+      "translation_position": 11,
+      "start_delta_ms": 0,
+      "end_delta_ms": 0,
+      "chars_per_second": 10.36,
+      "max_line_chars": 38,
+      "flags": [
+        "wide"
+      ]
+    },
+    {
+      "source_position": null,
+      "translation_position": 12,
+      "start_delta_ms": null,
+      "end_delta_ms": null,
+      "chars_per_second": 11.67,
+      "max_line_chars": 7,
+      "flags": [
+        "extra",
+        "short"
+      ]
+    }
+  ]
+}
