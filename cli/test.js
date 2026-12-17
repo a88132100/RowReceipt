@@ -95,3 +95,39 @@ t('200 random tables round trip through escaped CSV',()=>{
   assert.deepEqual(rr.read(csv).records.map(x=>x.row),rows);
  }
 });
+
+// Exercise both dense and sparse prefixes. The independent oracle uses the
+// first missing depth. A prefix cannot propagate past an unoccupied key.
+t('2,046 sparse apostrophe chains re-import safely in both row orders',()=>{
+ const required=['name','email','phone'];
+ let cases=0,contacts=0;
+ for(let mask=1;mask<1024;mask++){
+  const included=d=>(mask&(1<<d))!==0;
+  const ids=Array.from({length:10},(_,d)=>d).filter(included);
+  let hole=0;
+  while(included(hole))hole++;
+  for(const order of [ids,ids.slice().reverse()]){
+   const header=d=>"'".repeat(d)+(d%2?'＋META':'＋meta');
+   const address=d=>"'".repeat(d)+(d%2?'+Desk@EXAMPLE.invalid':'+desk@example.invalid');
+   const protectedValue=(d,value)=>(d<hole?"'":'')+value;
+   const heads=[...required,...order.map(header)];
+   const rows=order.map(d=>['Item '+d,address(d),'00'+d,...order.map(k=>'列 '+k+', "'+d+'"\nend')]);
+   const csv=rr.csv(heads,rows);
+   const parsed=run(csv), spreadsheet=rr.output(parsed);
+   const back=run(spreadsheet);
+   assert.equal(rr.output(parsed,false),csv);
+   assert.equal(back.valid.length,rows.length);
+   assert.equal(back.invalid.length+back.dupes.length,0);
+   assert.equal(new Set(back.valid.map(v=>v.row[1].toLowerCase())).size,rows.length);
+   assert.deepEqual(back.headers,[...required,...order.map(d=>protectedValue(d,header(d)))]);
+   assert.deepEqual(back.valid.map(v=>v.row),rows.map((row,i)=>{
+    const copy=row.slice();
+    copy[1]=protectedValue(order[i],copy[1]);
+    return copy;
+   }));
+   assert.equal(rr.output(back),spreadsheet);
+   cases++;contacts+=rows.length;
+  }
+ }
+ assert.deepEqual([cases,contacts],[2046,10240]);
+});

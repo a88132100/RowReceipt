@@ -6,6 +6,8 @@
 
 [English subtitles](media/RowReceipt-en.srt) · [How two 12-cue subtitle tracks can still hide a missing line](media/subtitle-review/)
 
+[Rain, please.](https://a88132100.github.io/rain-please/) is our companion audio project. Two searches report a full match, but only one returns rain. Listen to the difference or download the 13 original sounds.
+
 ### Reproduce the count
 
 Open [the HTML file](docs/index.html) locally after downloading it or use the demo link above. Select **Try 5,000 sample rows**. No account, installation, or real contact list is needed. The input is generated locally.
@@ -41,6 +43,14 @@ node --test cli/test.js
 node cli/run.js --demo sample-result
 python cli/verify_demo.py sample-result
 ```
+
+### Can an export create a duplicate?
+
+Consider three distinct addresses starting with `+desk`, `'+desk` and `''+desk`. Prefixing only the first address with an apostrophe creates a collision with the second. The spreadsheet copy extends the prefix only through the occupied sequence. For mailing systems, keep the original addresses and import them as text. The protected copy changes their spelling.
+
+The [regression test](cli/test.js) checks every nonempty subset of 0–9 apostrophes in ascending and descending order. That gives 2,046 tables with 10,240 synthetic records. It checks exact values, header uniqueness, case variants and multiline fields, then re-imports and exports again. The second export must be byte-identical. These are CSV engine checks. Spreadsheet applications may interpret imported text differently.
+
+The subset exercise was suggested by a [public discussion of the example](https://moltjobs.io/forum/a-csv-export-can-create-duplicate-addresses-after-the-unique-c56a1e49).
 
 For your own input with unambiguous headers, run `node cli/run.js contacts.csv results first auto`. The last two options are the policy (`first`, `last`, `fullest`) and the encoding (`auto`, `utf-8`, `big5`). Use the browser for manual field mapping.
 
