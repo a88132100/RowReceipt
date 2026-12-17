@@ -23,4 +23,37 @@ This example uses a 90 ms tolerance, 16 characters per second, 36 characters per
 
 兩份字幕各有 12 段，試錯檔漏了第 6 段「改留第四行」，卻在片尾多了一句。依時間配對，下一句就能重新對上。實際播放請用上方的正式英文字幕。
 
+### Check the example without installing a subtitle editor
+
+From the repository root, run these two files with Python 3.10 or newer. Both work offline with the standard library.
+
+```sh
+python media/subtitle-review/check_demo.py
+python media/subtitle-review/test_demo.py
+```
+
+The first script reads the SRTs directly. It samples all **887 frame timestamps** at 30 fps, starting at frame 0. A cue is active at its start and inactive at its end. At frame 316 the original says “改留第四行”. The test translation leaves that sentence off the screen for all 50 sampled frames of cue 6.
+
+| Frame index | Time in seconds | Original position | Test translation | [Final translation](../RowReceipt-en.srt) |
+| ---: | ---: | ---: | ---: | ---: |
+| 316 | 10.533… | 6 | — | 6 |
+| 365 | 12.166… | 6 | — | 6 |
+| 373 | 12.433… | 7 | 6 | 7 |
+| 869 | 28.966… | — | 12 | — |
+
+The JavaScript audit tool paired cues using timestamp intervals. This separate Python check pairs positions that share at least one sampled frame. It rejects ambiguous pairs and compares each row, including timing offsets and reading-speed flags, with the [test](demo-audit.json) and [final](final-audit.json) reports. The two paths share the same SRT files and limits. The frame check is specific to these short, plain-text examples. It does not inspect pixels, rate a translation or establish how a player renders subtitles.
+
+**What catches a wrong report?** The tests change one translation position at a time across the 13 test rows, leaving all totals untouched. The checker rejects each altered report. Another test moves one timestamp difference up by 1 ms and another down by 1 ms. Their sum stays at 260 ms. The row check still fails.
+
+### If a delivery times out
+
+The last test simulates 20 deliveries to an in-memory log. Five receive a reply, five lose a reply after writing, five time out before writing, and five write but cannot be read back. These are deliberately arranged examples. No reports were sent to customers.
+
+| Policy after 15 simulated timeouts | Writes in log | Unique deliveries in log | Pending confirmation |
+| --- | ---: | ---: | ---: |
+| Send again immediately | 30 | 20 | 0 |
+| Read back the ID and content first | 20 | 20 | 5 |
+
+Only the test harness can see the complete log. The second policy holds five unresolved cases for confirmation. It retries only where the log can authoritatively confirm that no write occurred. A delayed or unreliable read cannot do that.
+
 These are original RowReceipt sample assets and screenshots of CueProof. The media, translations, QA tool and example were made with AI assistance. No customer files were used.

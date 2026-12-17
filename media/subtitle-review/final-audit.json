@@ -1,0 +1,128 @@
+{
+  "schema": "cueproof-1",
+  "policy": {
+    "tol": 90,
+    "cps": 16,
+    "width": 36,
+    "lines": 2,
+    "min": 700
+  },
+  "totals": {
+    "source": 12,
+    "translation": 12,
+    "matched": 12,
+    "unmatched_source": 0,
+    "unmatched_translation": 0,
+    "flagged_pairs_or_gaps": 0
+  },
+  "checks": [
+    {
+      "source_position": 1,
+      "translation_position": 1,
+      "start_delta_ms": 0,
+      "end_delta_ms": 0,
+      "chars_per_second": 10.46,
+      "max_line_chars": 15,
+      "flags": []
+    },
+    {
+      "source_position": 2,
+      "translation_position": 2,
+      "start_delta_ms": 0,
+      "end_delta_ms": 0,
+      "chars_per_second": 8.23,
+      "max_line_chars": 17,
+      "flags": []
+    },
+    {
+      "source_position": 3,
+      "translation_position": 3,
+      "start_delta_ms": 0,
+      "end_delta_ms": 0,
+      "chars_per_second": 10.59,
+      "max_line_chars": 18,
+      "flags": []
+    },
+    {
+      "source_position": 4,
+      "translation_position": 4,
+      "start_delta_ms": 0,
+      "end_delta_ms": 0,
+      "chars_per_second": 10.36,
+      "max_line_chars": 29,
+      "flags": []
+    },
+    {
+      "source_position": 5,
+      "translation_position": 5,
+      "start_delta_ms": 0,
+      "end_delta_ms": 0,
+      "chars_per_second": 10,
+      "max_line_chars": 18,
+      "flags": []
+    },
+    {
+      "source_position": 6,
+      "translation_position": 6,
+      "start_delta_ms": 0,
+      "end_delta_ms": 0,
+      "chars_per_second": 8.4,
+      "max_line_chars": 14,
+      "flags": []
+    },
+    {
+      "source_position": 7,
+      "translation_position": 7,
+      "start_delta_ms": 0,
+      "end_delta_ms": 0,
+      "chars_per_second": 9.23,
+      "max_line_chars": 20,
+      "flags": []
+    },
+    {
+      "source_position": 8,
+      "translation_position": 8,
+      "start_delta_ms": 0,
+      "end_delta_ms": 0,
+      "chars_per_second": 9.56,
+      "max_line_chars": 29,
+      "flags": []
+    },
+    {
+      "source_position": 9,
+      "translation_position": 9,
+      "start_delta_ms": 0,
+      "end_delta_ms": 0,
+      "chars_per_second": 6.54,
+      "max_line_chars": 22,
+      "flags": []
+    },
+    {
+      "source_position": 10,
+      "translation_position": 10,
+      "start_delta_ms": 0,
+      "end_delta_ms": 0,
+      "chars_per_second": 9.62,
+      "max_line_chars": 17,
+      "flags": []
+    },
+    {
+      "source_position": 11,
+      "translation_position": 11,
+      "start_delta_ms": 0,
+      "end_delta_ms": 0,
+      "chars_per_second": 8.49,
+      "max_line_chars": 15,
+      "flags": []
+    },
+    {
+      "source_position": 12,
+      "translation_position": 12,
+      "start_delta_ms": 0,
+      "end_delta_ms": 0,
+      "chars_per_second": 7.64,
+      "max_line_chars": 28,
+      "flags": []
+    }
+  ]
+}
