@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>两张订单，只差一位 · RowReceipt</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f6f5ee;--ink:#172d2a;--muted:#55655f;--edge:#d0d7cc;--mint:#d8f5e0;--green:#005c4a;--red:#a73712;--mono:ui-monospace,'Cascadia Mono',Consolas,monospace}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+header,main,footer{width:min(920px,92%);margin:auto}
+header,footer,.line,.brand,.mode,.meta,.hero{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:22px 0;border-bottom:1px solid var(--edge)}
+.brand{font-size:19px;font-weight:800;letter-spacing:-.6px;gap:10px}
+.brand svg{width:32px}
+button,select{cursor:pointer;color:inherit;font:inherit;background:none;border:none;padding:0}
+button,select,a,summary{touch-action:manipulation}
+:focus-visible{outline:3px solid #356cca;outline-offset:4px}
+select{padding:7px 26px 7px 10px;border:1px solid var(--edge);border-radius:8px;font-size:14px}
+.hero{margin:29px auto 24px;align-items:flex-end;flex-wrap:wrap}
+h1{font-size:clamp(27px,4vw,42px);font-weight:780;letter-spacing:-.038em;line-height:1.22;margin:5px 0 10px}
+p{margin:0} .muted,footer{color:var(--muted);font-size:14px}
+.eyebrow{color:var(--green);font:700 12px var(--mono);letter-spacing:.12em}
+.mode{background:#e7e9e0;border-radius:12px;gap:0;padding:4px}
+.mode button{padding:9px 18px;font-weight:650;font-size:15px;border-radius:9px;min-height:42px}
+.mode [aria-pressed=true]{color:#fff;background:var(--ink)}
+main .panes{display:grid;grid-template-columns:1fr 1.06fr;gap:20px}
+.orders{display:grid;gap:12px;align-content:start}
+h2,.cap{font-weight:720;font-size:16px;letter-spacing:.01em;margin:0}
+.cap{color:var(--muted);font-size:13px}
+.ticket{position:relative;display:flex;align-items:center;padding:17px 44px 17px 16px;gap:18px;background:#fffefa;border:1px solid var(--edge);border-radius:16px;width:100%;text-align:left;min-width:0}
+.ticket:hover{border-color:var(--green)}
+.ticket[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--green);border-color:var(--green);background:#fcfff9}
+.ticket::after{content:"";position:absolute;right:17px;top:calc(50% - 10px);width:16px;height:16px;border-radius:50%;border:2px solid var(--edge)}
+.ticket[aria-pressed=true]::after{border-color:var(--green);box-shadow:inset 0 0 0 3px #fff;background:var(--green)}
+.ticket svg{width:66px;flex:none}
+.ticket b{font-size:19px}
+.ticket code,.datum{display:block;font:600 16px/1.4 var(--mono);letter-spacing:.02em;overflow-wrap:anywhere}
+.ticket code{margin-top:5px;color:#3e514c}
+mark{background:#fce7a5;color:var(--ink);border-radius:3px;padding:1px}
+.result{border-radius:18px;background:#fffefa;padding:21px 24px 22px;border:1px solid var(--edge)}
+.verdict{color:var(--red);background:#fff0e4;border-radius:10px;display:flex;align-items:center;gap:10px;padding:14px 16px;margin:16px 0}
+.verdict.good{color:var(--green);background:var(--mint)}
+.symbol{display:grid;place-items:center;flex:none;font:bold 24px/1 var(--mono);width:36px;height:36px;border-radius:50%;border:2px solid currentColor}
+.verdict strong{font-size:20px;line-height:1.24;display:block}
+.verdict p{font-size:14px;margin-top:3px}
+.result .line{padding:7px 0;flex-wrap:wrap;gap:2px 10px}
+.result .line+.line{border-top:1px dashed var(--edge)}
+.next{width:100%;padding:12px 18px;background:var(--green);color:white;border-radius:10px;font-weight:680;line-height:1.5}
+.next:hover{background:#093d32}
+.trace{padding:20px 0 0;margin-top:24px;border-top:1px solid var(--edge)}
+.trace p{margin:6px 0 12px;font-size:15px}
+details{background:#e9ece3;border-radius:11px;padding:10px 16px}
+summary{cursor:pointer;font-size:14px;font-weight:630}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#172d2a;color:#e7f7ec;border-radius:8px;padding:13px 15px;font:14px/1.65 var(--mono);margin:12px 0}
+footer{padding:21px 0 30px;font-size:13px;flex-wrap:wrap}
+a{color:var(--green);text-underline-offset:3px;font-weight:630}
+@media(max-width:850px){.ticket{gap:10px;padding-left:10px}.ticket svg{width:49px}.mode button{padding:9px 14px}.datum,.ticket code{font-size:15px}.result{padding:18px 16px}}
+@media(max-width:720px){header{padding:10px 0}.hero{margin:16px 0 14px;gap:10px}h1{margin:4px 0 5px}main .panes{grid-template-columns:1fr;gap:12px}.mode{width:100%}.mode button{flex:1;font-size:14px;padding:7px}.ticket{padding:8px 36px 8px 12px}.ticket svg{width:49px}.ticket b{font-size:16px}.ticket code{margin-top:0}.orders{gap:7px}.result{padding:13px 16px}.result .line{padding:5px 0}.verdict{margin:8px 0;padding:10px 12px}.verdict strong{font-size:18px}.trace{margin-top:16px;padding-top:16px}.ticket::after{right:12px}.brand{font-size:17px}}
+@media(max-width:365px){.ticket svg{width:40px}.datum,.ticket code{font-size:14px}.result .line{font-size:13px}.result{padding:12px}.line .cap{font-size:12px}.verdict strong{font-size:16px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#005c4a"/><path d="M9 7h16v21l-4-3-4 3-4-3-4 3z" fill="#ebffe4"/><path d="M13 12h8m-8 5h6" stroke="#005c4a" stroke-width="2.2"/></svg>RowReceipt</div>
+<select id="lang" aria-label="语言 / 語言 / Language"><option value="zh-Hans">简体中文</option><option value="zh-Hant">繁體中文</option><option value="en">English</option></select>
+</header>
+<main>
+<div class="hero"><div><span class="eyebrow">JAVA 17 &nbsp; → &nbsp; JSON &nbsp; → &nbsp; JS</span><h1 data-i="title"></h1><p class="muted" data-i="lead"></p></div>
+<div class="mode"><button id="number" data-i="num"></button><button id="string" data-i="str"></button></div></div>
+<div class="panes">
+<section class="orders"><h2 data-i="pick"></h2>
+<button type="button" class="ticket" id="tea">
+<svg viewBox="0 0 80 80" aria-hidden="true">
+<rect width="80" height="80" rx="14" fill="#e0ecdd"/><ellipse cx="41" cy="65" rx="23" ry="5" fill="#b5c8ad"/>
+<path d="M21 22v38c0 10 38 10 38 0V22" fill="#33715d"/><path d="M21 32q19 9 38 0v19q-19 9-38 0" fill="#f1edd5"/>
+<ellipse cx="40" cy="21" rx="19" ry="7" fill="#76a588"/><path d="M28 20q12-5 24 0" stroke="#c5ddc4" stroke-width="2" fill="none"/>
+<path d="M40 51v-8q-4-7-9-4 0 6 9 6m0 2q4-10 10-7-3 8-10 7" fill="#33715d" stroke="#33715d" stroke-width="1.5"/>
+</svg>
+<span><b id="row0"></b><code id="id0"></code></span></button>
+<button type="button" class="ticket" id="cup">
+<svg viewBox="0 0 80 80" aria-hidden="true">
+<rect width="80" height="80" rx="14" fill="#ffe6cb"/><ellipse cx="40" cy="62" rx="24" ry="5" fill="#ecc6a6"/>
+<path d="M49 29h9c15 0 10 23-3 23h-8" fill="none" stroke="#b4512b" stroke-width="6"/>
+<path d="M16 26h39l-3 28c-1 12-31 12-33 0z" fill="#cf6437"/><ellipse cx="35.5" cy="26" rx="19.5" ry="7" fill="#fff8e5"/><ellipse cx="35.5" cy="27" rx="16" ry="4" fill="#954324"/><path d="M25 35l1 16" stroke="#ec8d5a" stroke-width="4" stroke-linecap="round"/><path d="M18 45q16 6 36 0" stroke="#fae5b2" stroke-width="2" fill="none"/>
+</svg>
+<span><b id="row1"></b><code id="id1"></code></span></button>
+<p class="muted" data-i="note"></p>
+</section>
+<section class="result" aria-live="polite" aria-atomic="true"><div class="meta"><h2 data-i="see"></h2><span class="cap" id="format"></span></div>
+<div class="verdict" id="verdict"><div class="symbol" aria-hidden="true" id="symbol"></div><div><strong id="answer"></strong><p id="compare"></p></div></div>
+<div class="line"><span class="cap" data-i="orig"></span><code class="datum" id="source"></code></div>
+<div class="line"><span class="cap" data-i="ask"></span><code class="datum" id="received"></code></div>
+<div class="line"><span class="cap" data-i="distinct"></span><code class="datum" id="unique"></code></div>
+<button class="next" id="toggle"></button>
+</section>
+</div>
+<section class="trace">
+<h2 data-i="why"></h2><p id="reason"></p>
+<details><summary data-i="more"></summary><pre id="raw"></pre><p data-i="tip"></p>
+<pre>record Order(
+  @JsonFormat(shape = JsonFormat.Shape.STRING)
+  long id, String item, int count
+) {}</pre>
+<p data-i="prec"></p></details>
+</section>
+<noscript>This local demonstration requires JavaScript.</noscript>
+</main>
+<footer><span data-i="footer"></span><a href="https://github.com/a88132100/RowReceipt/tree/main/docs/order-check" target="_blank" rel="noreferrer" data-i="code"></a></footer>
+<script type="application/json" id="numbers">[{"id":9007199254740992,"item":"TEA","count":2},{"id":9007199254740993,"item":"CUP","count":1}]</script>
+<script type="application/json" id="strings">[{"id":"9007199254740992","item":"TEA","count":2},{"id":"9007199254740993","item":"CUP","count":1}]</script>
+<script id="logic">
+"use strict"
+function lookup(payload, canonical, index) {
+  const source = JSON.parse(canonical)
+  const list = JSON.parse(payload)
+  const key = String(list[index].id)
+  const returned = source.find(row => row.id === key)
+  return {
+    selected:source[index],
+    returned,
+    key,
+    distinct:new Set(list.map(row => String(row.id))).size,
+    match:returned?.id === source[index].id
+  }
+}
+</script>
+<script>
+"use strict"
+const labels = {
+  "zh-Hans":{
+    title:"两张订单，只差一位",lead:"选中茶杯，看看详情页拿到的是什么。",num:"数字 ID",str:"字符串 ID",
+    pick:"01　选择订单",see:"02　查看详情",note:"两笔虚构订单。颜色标记了单号的最后一位。",TEA:"高山茶",CUP:"陶瓷杯",
+    bad:"查到了另一单",ok:"找到了所选订单",choose:"选中",got:"返回",orig:"Java 原始 ID",ask:"前端查询 ID",distinct:"可区分的订单",fix:"改用字符串再查一次",reset:"换回数字再试",why:"为什么末位会变？",
+    reason:"这两个编号都超出了 JavaScript 的安全整数范围。按数字解析时，末尾为 93 的编号会舍入成 92。即使第一单碰巧查对了，第二单也只能查到第一单。",
+    solved:"Java 把订单编号写成字符串，前端直接用原文查询。两张订单各自返回正确商品，数量仍是数字。",
+    tip:"只改 ID 的传输类型。下面用 Jackson 的字段注解演示，改动已有接口前请确认其他调用方能接受字符串。",
+    prec:"前端收到 ID 后保持字符串。先读成数字再转成字符串，丢失的末位不会回来。",
+    more:"展开原始响应与 Java 示例",footer:"AI 辅助制作 · 本地模拟查询 · 无真实交易",code:"查看代码与测试 ↗"
+  },
+  "zh-Hant":{
+    title:"兩張訂單，只差一位",lead:"選取茶杯，看看明細頁拿到什麼。",num:"數字 ID",str:"字串 ID",
+    pick:"01　選擇訂單",see:"02　查看明細",note:"兩筆虛構訂單。顏色標出了單號的最後一位。",TEA:"高山茶",CUP:"陶瓷杯",
+    bad:"查到了另一筆訂單",ok:"找到選取的訂單",choose:"選取",got:"回傳",orig:"Java 原始 ID",ask:"前端查詢 ID",distinct:"可區分的訂單",fix:"改用字串再查一次",reset:"換回數字再試",why:"為什麼末位會變？",
+    reason:"兩個編號都超出 JavaScript 的安全整數範圍。以數字解析時，末尾為 93 的編號會捨入成 92。即使第一筆剛好查對，選第二筆時也只會拿到第一筆。",
+    solved:"Java 把訂單編號寫成字串，前端直接用原文查詢。兩筆訂單各自回傳正確商品，數量仍是數字。",
+    tip:"只改 ID 的傳輸型別。下方以 Jackson 的欄位註解示範，修改現有介面前請確認其他使用者能接收字串。",
+    prec:"前端收到 ID 後維持字串。先讀成數字再轉成字串，遺失的末位不會回來。",
+    more:"展開原始回應和 Java 範例",footer:"AI 輔助製作 · 本機模擬查詢 · 無真實交易",code:"查看程式碼和測試 ↗"
+  },
+  en:{
+    title:"Two orders, one digit apart",lead:"Select the cup and check which item comes back.",num:"Number ID",str:"String ID",
+    pick:"01　Select an order",see:"02　Order details",note:"Synthetic orders. The last digit is highlighted.",TEA:"Tea",CUP:"Ceramic cup",
+    bad:"Wrong order",ok:"Order matched",choose:"Picked",got:"Got",orig:"Java ID",ask:"Query ID",distinct:"Distinct IDs",fix:"Retry with string IDs",reset:"Try numeric IDs again",why:"Where did the last digit go?",
+    reason:"Both IDs exceed JavaScript’s safe integer range. The default numeric parser rounds the ID ending in 93 down to the one ending in 92. The first lookup still works, but both selections open the same order.",
+    solved:"Java sends the ID as a string. The client keeps it intact so each selection returns its own item. Quantities stay numeric.",
+    tip:"Only the ID changes type here. This example uses a Jackson annotation. Check existing clients before changing an API contract.",
+    prec:"Keep the ID as a string throughout the client. Converting it to a string after parsing it as a number cannot restore the lost digit.",
+    more:"Show the response and Java example",footer:"AI-assisted · Local simulation · No real transactions",code:"Code and tests ↗"
+  }
+}
+const el = id => document.getElementById(id)
+const canonical = el("strings").textContent
+const catalog = JSON.parse(canonical)
+let asString = false, picked = 1
+const requested = location.hash.slice(1)
+el("lang").value = ({en:"en",tw:"zh-Hant",cn:"zh-Hans"})[requested] || "zh-Hans"
+
+function digits(id,s) {
+  const mark = document.createElement("mark")
+  mark.textContent = s.slice(-1)
+  el(id).replaceChildren(document.createTextNode(s.slice(0,-1)),mark)
+}
+function setPressed(id,on) {
+  el(id).setAttribute("aria-pressed",String(on))
+}
+function render() {
+  const lang = el("lang").value, t = labels[lang]
+  document.documentElement.lang = lang
+  document.title = t.title + " · RowReceipt"
+  document.querySelectorAll("[data-i]").forEach(n => n.textContent = t[n.dataset.i])
+  const raw = asString ? canonical : el("numbers").textContent
+  const info = lookup(raw,canonical,picked)
+  const name = order => t[order.item] + " × " + order.count
+  catalog.forEach((row,i) => {
+    el("row"+i).textContent = name(row)
+    digits("id"+i,row.id)
+    setPressed(row.item.toLowerCase(),i===picked)
+  })
+  setPressed("number",!asString)
+  setPressed("string",asString)
+  el("format").textContent = asString ? t.str : t.num
+  el("verdict").classList.toggle("good",info.match)
+  el("symbol").textContent = info.match ? "✓" : "!"
+  el("answer").textContent = info.match ? t.ok : t.bad
+  el("compare").textContent = t.choose+" "+name(info.selected)+" → "+t.got+" "+name(info.returned)
+  digits("source",info.selected.id)
+  digits("received",info.key)
+  el("unique").textContent = info.distinct+" / "+catalog.length
+  el("toggle").textContent = asString ? t.reset : t.fix
+  el("reason").textContent = asString ? t.solved : t.reason
+  el("raw").textContent = raw.replace("},{","},\n {")
+}
+for (const [i,row] of catalog.entries()) {
+  el(row.item.toLowerCase()).onclick = () => {picked=i;render()}
+}
+el("lang").onchange=render
+el("toggle").onclick=()=>{asString=!asString;render()}
+el("number").onclick=()=>{asString=false;render()}
+el("string").onclick=()=>{asString=true;render()}
+render()
+</script>
+</body>
+</html>
