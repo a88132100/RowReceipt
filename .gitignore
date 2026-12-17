@@ -1,0 +1,6 @@
+*.csv
+*.tsv
+*.dpapi
+*.env
+**/notes.json
+__pycache__/

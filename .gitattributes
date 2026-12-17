@@ -1,0 +1,7 @@
+*.html text eol=lf
+*.js text eol=lf
+*.py text eol=lf
+*.srt text eol=lf
+*.md text eol=lf
+*.mp4 binary
+*.png binary

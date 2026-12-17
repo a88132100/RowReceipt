@@ -1,0 +1,57 @@
+# RowReceipt
+
+**5,000 contacts went in. Why did only 4,250 come out?** RowReceipt checks a CSV on your device, lets you choose which complete row to keep, and gives you a line number and reason for each exclusion.
+
+[Open the English demo](https://a88132100.github.io/RowReceipt/#en) · [打開繁中示範](https://a88132100.github.io/RowReceipt/) · [Watch the 30-second walkthrough in Mandarin](https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/RowReceipt-zh.mp4) · [SRT](media/RowReceipt-zh.srt)
+
+### Reproduce the count
+
+Open [the HTML file](docs/index.html) locally after downloading it or use the demo link above. Select **Try 5,000 sample rows**. No account, installation, or real contact list is needed. The input is generated locally.
+
+| Check | Synthetic result |
+|---|---:|
+| Input data records | 5,000 |
+| Retained rows with a unique email | 4,250 |
+| Duplicate rows removed | 500 |
+| Invalid rows set aside for review | 250 |
+| Email groups with a difference outside the email field | 100 |
+
+The last line is a review flag. It does not add 100 rows to the total.
+
+<img src="media/compare.png" alt="Synthetic example showing two different phone numbers under the same email" width="350">
+
+Line 2 has no phone. Lines 3 and 4 share a mailbox but have different numbers. With the sample loaded, turn off **Mask contacts** and select **Only differences**. Keep line 4 instead of 3. The count stays the same and the review file now points from line 3 to 4.
+
+### Three exports
+
+- `output.csv` retains whole records in source order. The mapped headers become `name`, `email`, and `phone`. The other columns stay in place.
+- `review.csv` gives each excluded record’s starting line, reason, retained line for duplicates, and differing column numbers or validation issues.
+- `notes.json` includes `duplicates_removed`, `validation_errors`, counts by category and decision details. The review files contain no contact values. The cleaned file does.
+
+First we reject wrong-width records, missing required values and malformed email shapes. We then match trimmed email strings using JavaScript lowercase. Plus tags and dots stay distinct. A valid shape is not proof that an address can receive mail. Numbers are not verified. Choose the first valid, last valid or most complete row per email, or override that choice in the browser.
+
+### Run the same engine from a terminal
+
+No package installation. Use a current Node.js release. Use a different, new output directory for each run. The independent demo checker requires Python 3.
+
+```sh
+node --test cli/test.js
+node cli/run.js --demo sample-result
+python cli/verify_demo.py sample-result
+```
+
+For your own input with unambiguous headers, run `node cli/run.js contacts.csv results first auto`. The last two options are the policy (`first`, `last`, `fullest`) and the encoding (`auto`, `utf-8`, `big5`). Use the browser for manual field mapping.
+
+### Limits and privacy
+
+Up to 50,000 data rows, 12 MiB, 200 columns and 1.2 million fields. UTF-8 and BOM-marked UTF-16 are detected, with Big5 available by selection. Comma, semicolon and tab delimiters are supported. Empty physical lines outside quoted records are skipped. A multiline field is reported at its record's starting line.
+
+No file upload, embedded analytics, third-party scripts or browser storage for contacts. For sensitive data, download the HTML first, inspect it and open it offline. Keep the source file. Spreadsheet-like formulas receive a leading apostrophe on export. Import phone numbers as text to preserve leading zeros. Please use fictitious data only in GitHub issues.
+
+### 繁體中文
+
+下載單一 HTML 後就能離線使用。先排除缺少必填欄位的資料，再依信箱去除重複。遇到同一信箱有不同電話時，可以比較整列再決定保留哪筆。下載行號對帳表就能回到原檔查看原因。請勿將真實聯絡資料貼到公開討論區。
+
+本工具及教學影片使用 AI 協助製作。資料均為虛構。影片旁白使用 [Kokoro Mandarin](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh)，畫面取自本工具，搭配原創動態圖形與合成音效。
+
+Built with AI assistance. All examples are synthetic. The video combines the actual interface with original motion graphics, synthesized sound and Mandarin narration.

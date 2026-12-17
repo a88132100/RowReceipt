@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="description" content="在瀏覽器內按 Email 清理重複名單、核對每一筆差異，匯出 CSV 與去識別對帳報告。免費使用，檔案不離開裝置。">
+<title>RowReceipt · Offline CSV cleanup | 離線名單去重</title>
+<style>:root{--paper:#f9f8f3;--ink:#152f2a;--sub:#50615e;--pine:#075844;--deep:#063e34;--line:#c8d1ca;--mint:#dcebe2;--white:#fff;--orange:#ce6b2e;--terra:#933815;--blue:#496bae;--rule:#9dacaa;--mono:"Cascadia Mono",Consolas,"SF Mono",monospace;--font:Inter,"Segoe UI","PingFang TC","Microsoft JhengHei",Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:16px/1.65 var(--font);color:var(--ink);-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+svg{display:block}.icon{width:21px;height:21px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:min(1144px,90%);margin:auto}
+#main:focus,h1:focus{outline:none}
+.skip{position:fixed;top:-90px;left:10px;background:var(--ink);color:white;padding:12px;z-index:10}
+.skip:focus{top:4px}
+button,select,textarea{font:inherit;line-height:1.4;color:inherit}
+button,select,summary,label.check,a{cursor:pointer;touch-action:manipulation}
+button,a{color:var(--ink);text-decoration:none;font-weight:650}
+button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;border-radius:9px;padding:11px 19px;transition:background .16s,color .16s;line-height:1.5;border:1px solid transparent;background:transparent}
+button:disabled{cursor:default;opacity:.5}button:active:not(:disabled){transform:translateY(1px)}
+:focus-visible{outline:3px solid #4f66bc;outline-offset:3px}
+.outline{border:1px solid var(--rule);background:var(--white)}
+.outline:hover:not(:disabled){border-color:var(--pine);background:#edf8f1}
+.primary{background:var(--pine);color:white}.primary:hover:not(:disabled){background:var(--deep)}
+.plain{color:var(--pine);padding-inline:12px}
+.plain:hover:not(:disabled),a:hover{text-decoration:underline;text-underline-offset:5px}
+.bar,.brand,nav,.kicker,.actions,.flex,.grand,dt,.tear,.stamp,.inspectTitle,.filters,.outputs,.pager,footer,footer>span,.check,.footnotes{display:flex;align-items:center;gap:12px}
+.bar,.grand,.tear,footer,.inspectTitle,.footnotes{justify-content:space-between}
+.bar{min-height:86px;border-bottom:1px solid var(--line)}
+.brand{font-size:23px;letter-spacing:-1.2px;font-weight:760;gap:10px}.brand svg{width:37px;height:37px}
+nav{font-size:15px;gap:26px}nav a{padding-block:12px}nav button{padding:8px 16px;min-height:44px;border-radius:30px}
+.hero{display:grid;grid-template-columns:1.09fr 1fr;align-items:center;gap:6%;padding:54px 0}
+.kicker{font-size:14px;font-weight:700;color:var(--pine);letter-spacing:.6px;gap:10px}
+.kicker i,dt i{display:block;width:10px;height:10px;border-radius:50%;background:var(--pine)}.kicker i{outline:5px solid var(--mint);margin-left:5px}
+h1,h2,p,dl,dd{margin:0}
+h1{font-weight:760;letter-spacing:-.045em;font-size:clamp(44px,5.2vw,70px);line-height:1.21;margin:22px 0;font-feature-settings:'palt' 1;text-wrap:balance}
+em{font-style:normal;color:var(--pine)}
+:lang(en) h1{font-size:clamp(46px,5.1vw,72px);line-height:1.07;letter-spacing:-.058em}
+.lede,.service p,.points p{color:var(--sub);text-wrap:pretty}
+.lede{font-size:18px;max-width:470px;line-height:1.8}
+.actions{margin-top:28px;flex-wrap:wrap}
+.pitch .primary{min-height:54px;padding:14px 24px}
+.hint,summary,.tip,.footnotes{font-size:14px;color:var(--sub)}
+.hint{margin-top:13px}
+details{width:100%;margin-top:3px}summary{width:fit-content;padding-block:10px;color:var(--pine)}summary:hover{text-decoration:underline;text-underline-offset:3px}
+.flex{flex-wrap:wrap}.flex label{min-width:135px}
+.illustration{position:relative;display:grid;place-items:center;padding:40px 12% 53px;background:radial-gradient(#45836b36 1px,transparent 1.3px) 0 0/18px 18px,#dcece2;border:1px solid #c5ddce;border-radius:26px;min-height:462px;isolation:isolate}
+.illustration.drag{outline:4px dashed var(--pine);outline-offset:-10px;background-color:#c7e4d7}
+.illustration:before{content:"";position:absolute;inset:13% 17% 14% 18%;background:var(--pine);transform:rotate(-9deg);border-radius:8px;z-index:-1}
+.receipt{width:min(100%,336px);padding:26px 28px 23px;background:white;transform:rotate(3.25deg);filter:drop-shadow(9px 11px 9px #062c181c);position:relative;color:var(--ink)}
+.receipt:after,.receipt:before{content:"";left:0;right:0;height:8px;position:absolute;background:linear-gradient(135deg,white 5px,transparent 0) 0 0/14px 14px,linear-gradient(225deg,white 5px,transparent 0) 0 0/14px 14px}.receipt:before{transform:rotate(180deg);top:-7px}.receipt:after{bottom:-7px}
+.receiptTitle{border-bottom:1px dashed var(--rule);padding-bottom:15px;letter-spacing:.2px;font-size:13px;gap:7px}.receiptTitle svg{stroke:none;width:24px;height:24px}.receiptTitle span:last-child{margin-left:auto;font:13px var(--mono)}
+.grand{margin:11px 0 6px;font-size:16px;font-weight:600}
+.grand b{font:bold 36px/1.45 var(--mono);letter-spacing:-2px}
+.strip{display:flex;height:9px;gap:3px;margin:0 0 18px}.strip span{width:85%;background:var(--pine);border-radius:2px}.strip span:nth-child(2),dl>div:nth-child(2) i{background:var(--blue);width:10%}.strip span:last-child,dl>div:nth-child(3) i{background:var(--orange);width:5%}
+dl>div{display:flex;justify-content:space-between;align-items:center;padding-bottom:7px;font-size:15px}
+dl>div dt i,dl>div:nth-child(n) dt i{width:9px;height:9px;border-radius:2px}
+dd{font:600 17px/1.5 var(--mono)}
+.equation{border-block:1px dashed var(--rule);padding:12px 0;margin:8px 0 16px;font:15px var(--mono);text-align:center;white-space:nowrap;color:var(--sub)}
+.barcode{width:44%;height:33px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 9px,transparent 9px 11px,var(--ink) 11px 12px,transparent 12px 15px,var(--ink) 15px 18px,transparent 18px 24px,var(--ink) 24px 25px,transparent 25px 27px)}
+.stamp{border:2px solid var(--pine);border-radius:6px;font:700 14px/1.6 var(--font);color:var(--pine);padding:4px 10px;transform:rotate(-8deg);gap:5px}
+.dragLabel{position:absolute;bottom:10px;color:#335d4e;font-size:14px;font-weight:600}
+.points{border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);gap:5%;padding:34px 0 52px}
+small{font:600 14px var(--mono);color:var(--pine)}
+h2{font-size:21px;letter-spacing:-.025em;line-height:1.45;margin:8px 0}
+.service{display:grid;grid-template-columns:1fr auto;column-gap:10%;padding:40px 4%;border:1px solid var(--line);border-radius:20px;background:#fffefa}
+.service h2{font-size:clamp(24px,2.5vw,34px);margin:3px 0 9px}.service p{max-width:685px}
+.price{align-self:center;display:flex;flex-direction:column;color:var(--pine);gap:2px;min-width:188px}
+.price b{font-size:30px;letter-spacing:-1px;margin-bottom:6px}.price span{font-weight:650;font-size:15px}
+#offer{grid-column:1/-1;margin-top:20px;border-top:1px dashed var(--line);padding-top:16px}
+#offer .actions{margin-top:8px}textarea{resize:vertical;line-height:1.6!important;font-weight:400}
+footer{font-size:14px;padding:26px 0 34px;flex-wrap:wrap;color:var(--sub)}
+footer>span{gap:6px}footer .icon{width:18px;height:18px}
+#inspect{padding:24px 0 48px}
+#source{max-width:68%;overflow-wrap:anywhere;color:var(--sub);font-size:14px}.inspectTitle button{padding-left:0}
+h1.sm,:lang(en) h1.sm{font-size:clamp(28px,3vw,40px);letter-spacing:-.035em;line-height:1.2;margin:16px 0 24px}
+.map,.numbers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+label{display:block;font-size:14px;font-weight:600}
+select,textarea{display:block;width:100%;border:1px solid var(--rule);background:white;border-radius:8px;padding:10px 12px;min-height:46px;font-size:16px;margin-top:4px}
+#notice,.problem{padding:14px 18px;border-left:4px solid var(--orange);color:#802d0e;background:#fff0de;margin-top:18px;border-radius:7px}
+.numbers{padding:24px 22px;background:var(--deep);color:white;margin:22px 0 16px;border-radius:15px}
+.numbers div{font-size:14px;padding-left:18px;border-left:1px solid #ffffff47}.numbers div:first-child{border:0;padding:0}
+.numbers b{font:600 clamp(26px,3vw,38px)/1.3 var(--mono);display:block;margin-top:3px;letter-spacing:-.04em}
+.numbers div:nth-child(2) b{color:#a7f4c0}.numbers div:last-child b{color:#ffca93}
+.outputs,.filters{flex-wrap:wrap;gap:10px}
+.filters{margin-top:30px;border-bottom:1px solid var(--line);gap:4px}
+.filters button{border-bottom:3px solid transparent;border-radius:0;padding-inline:14px}
+.filters button[aria-pressed=true]{color:var(--pine);border-color:var(--pine);background:var(--mint)}
+.filters button:hover{color:var(--pine);background:#e7f2e8}
+.check{gap:8px;padding:10px 0;margin-left:auto;min-height:46px}.check+.check{margin-left:16px}#onlyWrap[hidden]+.check{margin-left:auto}
+input[type=checkbox]{width:19px;height:19px;margin:0;accent-color:var(--pine)}
+.tip{padding:12px 0}
+.scroller{overflow:auto;border:1px solid var(--line);border-radius:12px;background:white}
+table{border-collapse:collapse;text-align:left;width:100%;line-height:1.55;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:11px 14px;border-bottom:1px solid #dde4df;max-width:310px;overflow-wrap:anywhere;vertical-align:middle}
+th{color:var(--sub);background:#f0f5f1;white-space:nowrap}td:first-child{font:14px var(--mono);color:var(--sub)}
+tbody tr:last-child td{border:0}
+td.action{white-space:nowrap}
+td .pick{font-size:14px;color:var(--pine);padding:5px 9px;background:var(--mint);min-height:44px}
+td .pick:hover{background:#c5e8d4}
+td.bad{color:var(--terra);font-weight:600}td ins,td del{display:block;text-decoration:none}td del{color:var(--sub)}
+td.changed del{color:var(--terra);font-weight:600}td.changed ins{font-weight:650;color:var(--pine)}
+.pager{justify-content:flex-end;margin-top:14px}.pager button{font-size:14px;padding:9px 14px}
+.footnotes{margin:14px 0;flex-wrap:wrap}
+@media(max-width:960px){
+ .hero{gap:4%;padding:46px 0}.illustration{padding-inline:8%;min-height:438px}
+ .receipt{padding:20px}.pitch .actions{gap:4px}button{padding-inline:15px}
+ .points{gap:3%}.price{min-width:164px}
+ .map{grid-template-columns:1fr 1fr}.filters .check{margin-left:4px}
+}
+@media(max-width:760px){
+ .wrap{width:min(92%,585px)}.bar{min-height:70px}.brand{font-size:20px;gap:7px}.brand svg{width:32px;height:32px}
+ nav{font-size:14px;gap:14px}nav button{padding:7px 12px}
+ .hero,.points,.service{grid-template-columns:1fr;gap:22px}.hero{padding:32px 0}
+ .illustration{min-height:410px;padding:33px 10% 50px}.receipt{width:min(99%,300px)}
+ .illustration:before{inset:13% max(15%,calc(50% - 145px)) 14%}.kicker{font-size:13px}
+ h1,:lang(en) h1{font-size:clamp(39px,9.8vw,56px);margin:16px 0}
+ .lede{font-size:17px}.actions{margin-top:20px}.points{padding:26px 0}
+ .points article{display:grid;grid-template-columns:32px 1fr;gap:5px 10px}.points small{margin-top:6px}
+ .points p{grid-column:2}.points h2{margin:0;font-size:19px}
+ .service{padding:24px 6%}.price{display:grid;grid-template-columns:1fr auto;gap:0}
+ .price button{grid-area:1/2/3/3;align-self:center}.price b{font-size:24px;margin:0}
+ footer{justify-content:flex-start;gap:7px 14px}
+ .numbers{grid-template-columns:1fr 1fr;gap:13px 10px;padding:18px}
+ .numbers div:nth-child(3){border:0;padding:0}.numbers div{padding-left:12px}
+ .filters button{font-size:14px;padding-inline:10px}.outputs button{font-size:14px;padding:10px}
+ .outputs{gap:8px}.map{gap:12px}.pager{justify-content:space-between;font-size:14px}
+ table{min-width:620px}.pitch .primary{padding:12px 17px;min-height:50px}
+ .pitch .plain{padding-inline:8px}.pitch button{font-size:15px;gap:6px}.pitch .hint{margin-top:10px}
+ .inspectTitle{gap:4px}.inspectTitle .plain{font-size:14px;padding-right:3px}.check{margin-left:0}
+}
+@media(max-width:430px){
+ .hero{padding:28px 0}.receipt{padding:18px 16px}.grand b{font-size:32px}
+ nav{gap:8px}nav a{font-size:13px}.equation{font-size:13px}.dragLabel{font-size:13px}
+ .illustration{min-height:396px}.price{display:flex}
+ .filters .check{margin:0;padding:7px 4px}.filters .check+.check{margin:0}.brand{font-size:18px}.pitch .actions{flex-wrap:wrap}
+ .pitch button{padding-inline:10px}.filters button{padding:7px}
+ :lang(en) .filters button{font-size:13px;padding-inline:6px}
+}
+@media(max-width:370px){nav a{display:none}.pitch .actions button{width:100%}.barcode{width:36%}.stamp{font-size:13px;padding:3px 6px}.receiptTitle{font-size:12px}.equation{font-size:12px}.illustration{padding-inline:8%}}
+@media(max-width:760px){
+ .filters .check{font-size:13px}.filters{gap:3px 6px}
+ .scroller{border:0;overflow:visible;background:transparent}
+ table,tbody,tr,td{display:block;width:100%;min-width:0;max-width:none}
+ thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ tbody{display:grid;gap:16px}
+ tr{border:1px solid var(--line);border-radius:13px;background:white;overflow:hidden}
+ td,tbody tr:last-child td{display:grid;grid-template-columns:76px minmax(0,1fr);border:0;gap:0 8px;padding:8px 14px;align-items:center}
+ td+td,tbody tr:last-child td+td{border-top:1px solid #e3eae5}
+ td[data-field]::before{content:attr(data-field);font:600 13px/1.5 var(--font);color:var(--sub);grid-row:1/3}
+ td:not([data-field]){display:block}
+ td:first-child{background:#edf5ef;color:var(--pine);font-size:15px}
+ .pairs td:first-child{display:flex;gap:15px;align-items:center;justify-content:space-between;padding:13px 14px}
+ .pairs td:first-child::before{display:none}
+ .pairs td:first-child :is(ins,del)::after{content:attr(data-status);font:650 13px/1.5 var(--font);margin-left:6px}
+ .pairs td:first-child ins{font-weight:700}
+ td.changed{background:#fffaf1}
+ td.changed ins,td.changed del{font:600 16px/1.55 var(--mono)}
+ td.action{padding:11px 14px!important}td.action .pick{color:white;background:var(--pine);font-size:15px}
+ td.action .pick:hover{background:var(--deep)}
+ td details{margin:0}td summary{padding:8px 0}
+ :lang(en) td{grid-template-columns:83px minmax(0,1fr)}
+}
+@media(max-width:370px){td,tbody tr:last-child td{padding-inline:10px;grid-template-columns:63px minmax(0,1fr);gap:0 5px}td[data-field]::before{font-size:12px}.pairs td:first-child{gap:4px}:lang(en) td{grid-template-columns:76px minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;transform:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="mark" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#074f42"/><path d="M10 8h20v23l-3.4-2.4-3.2 2.4-3.4-2.4-3.4 2.4-3.2-2.4L10 31Z" fill="#fbf9ef"/><path d="M14 14h12M14 19h6M19.5 22l2.7 3 5.7-7" stroke="#074f42" stroke-width="2.25" fill="none"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m5-5-5 5-5-5M4 15v5h16v-5"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v5h5M8 13h8M8 17h5"/></symbol>
+<symbol id="secure" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3 8 8 11 5-3 8-6 8-11V5zM8.5 11l2.5 2.5 5-5"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M4 12h16M11 5l-7 7 7 7"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><path d="M9 8h11v13H9zM15 4V3H4v13h1"/></symbol>
+</defs></svg>
+<a class="skip" href="#main" data-k="skip"></a>
+<header class="wrap bar">
+<div class="brand"><svg aria-hidden="true"><use href="#mark"/></svg>RowReceipt</div>
+<nav><a href="https://github.com/a88132100/RowReceipt" rel="noreferrer">GitHub</a><button id="lang" class="outline" type="button">English</button></nav>
+</header>
+<noscript>請啟用瀏覽器 JavaScript，或下載單檔 HTML 後再開啟。This local tool needs JavaScript.</noscript>
+<main id="main" class="wrap" tabindex="-1">
+<div id="notice" role="alert" hidden></div>
+<section id="start">
+ <div class="hero">
+  <div class="pitch">
+   <div class="kicker"><i></i><span data-k="local"></span></div>
+   <h1><span data-k="head1"></span><br><em data-k="head2"></em></h1>
+   <p class="lede" data-k="lede"></p>
+   <div class="actions"><button id="open" class="primary"><svg class="icon"><use href="#file"/></svg><span data-k="choose"></span></button>
+   <button class="plain" id="demo"><span data-k="demo"></span><svg class="icon"><use href="#arrow"/></svg></button></div>
+   <p class="hint" data-k="limits"></p>
+   <details id="encodingPane"><summary data-k="encodingOpts"></summary><div class="flex">
+    <label><span data-k="encoding"></span><select id="encoding"><option value="auto" data-k="autoenc"></option><option value="big5">Big5</option><option>UTF-8</option><option>UTF-16LE</option><option>UTF-16BE</option></select></label>
+    <label><span data-k="sep"></span><select id="sep"><option value="auto" data-k="auto"></option><option value="," data-k="comma"></option><option value="tab">Tab</option><option value=";" data-k="semi"></option></select></label>
+   </div></details>
+   <input type="file" hidden id="upload" accept=".csv,.tsv,.txt,text/csv">
+  </div>
+  <div class="illustration" id="dropzone">
+   <div class="receipt">
+    <div class="kicker receiptTitle"><svg class="icon"><use href="#mark"/></svg><span data-k="mock"></span><span aria-hidden="true">№ 01</span></div>
+    <div class="grand"><span data-k="scanned"></span><b>5,000</b></div>
+    <div class="strip" aria-hidden="true"><span></span><span></span><span></span></div>
+    <dl>
+     <div><dt><i></i><span data-k="clean"></span></dt><dd>4,250</dd></div>
+     <div><dt><i></i><span data-k="copies"></span></dt><dd>500</dd></div>
+     <div><dt><i></i><span data-k="invalid"></span></dt><dd>250</dd></div>
+    </dl>
+    <div class="equation">4,250 + 500 + 250 = 5,000</div>
+    <div class="tear"><span class="barcode"></span><span class="stamp"><svg class="icon"><use href="#tick"/></svg><span data-k="balanced"></span></span></div>
+   </div>
+   <div class="dragLabel" data-k="drag"></div>
+  </div>
+ </div>
+ <div class="points">
+  <article><small>01</small><h2 data-k="how1"></h2><p data-k="desc1"></p></article>
+  <article><small>02</small><h2 data-k="how2"></h2><p data-k="desc2"></p></article>
+  <article><small>03</small><h2 data-k="how3"></h2><p data-k="desc3"></p></article>
+ </div>
+</section>
+<section id="inspect" hidden>
+ <div class="inspectTitle"><button id="clear" class="plain"><svg class="icon"><use href="#back"/></svg><span data-k="reset"></span></button><span id="source"></span></div>
+ <h1 class="sm" tabindex="-1" id="resultTitle" data-k="result"></h1>
+ <div class="map">
+  <label><span data-k="name"></span><select id="name"></select></label>
+  <label>Email<select id="email"></select></label>
+  <label><span data-k="phone"></span><select id="phone"></select></label>
+  <label><span data-k="keep"></span><select id="policy"><option value="first" data-k="first"></option><option value="last" data-k="last"></option><option value="fullest" data-k="fullest"></option></select></label>
+ </div>
+ <p class="hint" id="rules" data-k="rules"></p>
+ <p class="problem" id="mappingWarning" role="alert" hidden></p>
+ <div id="report" hidden>
+  <div class="numbers" id="numbers" aria-live="polite"></div>
+  <div class="outputs">
+   <button class="primary" id="download"><svg class="icon"><use href="#down"/></svg><span data-k="csv"></span></button>
+   <button id="audit" class="outline"><svg class="icon"><use href="#down"/></svg><span data-k="audit"></span></button>
+   <button id="notes" class="outline"><svg class="icon"><use href="#down"/></svg><span data-k="notes"></span></button>
+   <button id="example" class="plain" data-k="example"></button>
+  </div>
+  <p class="hint" id="exportHint" data-k="exportHint"></p>
+  <p id="warnings" class="problem" hidden></p>
+  <div class="filters" role="group" aria-label="Review">
+    <button data-tab="dupes" data-k="check"></button><button data-tab="invalid" data-k="invalid"></button><button data-tab="valid" data-k="clean"></button>
+    <label class="check" id="onlyWrap"><input type="checkbox" id="only"><span data-k="only"></span></label>
+    <label class="check"><input type="checkbox" id="mask" checked><span data-k="mask"></span></label>
+  </div>
+  <div id="tip" class="tip"></div>
+  <div class="scroller" tabindex="0"><table><thead id="cols"></thead><tbody id="rows"></tbody></table></div>
+  <div class="pager"><button class="outline" id="prev" data-k="prev"></button><span id="page"></span><button class="outline" id="next" data-k="next"></button></div>
+  <div class="footnotes"><span data-k="details"></span><button id="undo" class="plain" hidden></button></div>
+ </div>
+</section>
+
+<footer><span>RowReceipt <span aria-hidden="true">/</span> 1.0</span><span><svg class="icon"><use href="#secure"/></svg><span data-k="privacy"></span></span><span data-k="ai"></span></footer>
+</main>
+<script>/* RowReceipt. One engine for browser files and repeatable CLI runs.
+   No network, system command, spreadsheet formula evaluation or telemetry. */
+const RowReceipt = (() => {
+  'use strict';
+  const labels = ['name','email','phone'];
+  const aliases = [
+    ['name','fullname','customer','姓名','全名','客戶','客戶名稱','聯絡人','名稱','客戶姓名','名字','收件人'],
+    ['email','emailaddress','mail','電子郵件','電子信箱','電子郵箱','信箱','郵箱','電郵','電子郵件地址','電子郵件信箱'],
+    ['phone','phoneNumber','mobile','mobilephone','tel','telephone','cell','cellphone','手機','聯絡電話','電話','手機號碼','電話號碼','行動電話','聯絡手機']
+  ];
+  const fault = (code, at) => { const e=new Error(code+(at?' #'+at:''));e.code=code;e.at=at;throw e; };
+  const clean = s => String(s??'').replace(/^[\s\u200b\u200c\u200d\u2060\ufeff]+|[\s\u200b\u200c\u200d\u2060\ufeff]+$/gu,'');
+  const canon = s => clean(s).normalize('NFKC').toLowerCase().replace(/[\s_.-]/g,'');
+  const suggest = heads => aliases.map(names=>{
+    const matches = heads.map((h,i)=> names.some(n=>canon(n)===canon(h))?i:-1).filter(i=>i>=0);
+    return matches.length===1 ? matches[0] : -1;
+  });
+  function decode(buffer, enc='auto') {
+    const b = new Uint8Array(buffer);
+    if(b.length>12*1024*1024) fault('size');
+    if(b[0]===0x50&&b[1]===0x4b&&b[2]===3&&b[3]===4)fault('binary');
+    if(enc==='auto') enc=b[0]===0xff&&b[1]===0xfe?'utf-16le':b[0]===0xfe&&b[1]===0xff?'utf-16be':'utf-8';
+    try { return new TextDecoder(enc,{fatal:true}).decode(b); } catch {fault('encoding');}
+  }
+  function delimiter(s){
+    let q=false;
+    const score=new Map([[',',0],['\t',0],[';',0]]);
+    for(let i=0;i<s.length;i++){
+      const c=s[i];
+      if(c==='"')q=!q;
+      if(!q&&/[\r\n]/.test(c)) break;
+      if(!q&&score.has(c))score.set(c,score.get(c)+1);
+    }
+    return Array.from(score).sort((a,b)=>b[1]-a[1])[0][0];
+  }
+  function read(s,sep='auto'){
+    if(s.includes('\0'))fault('binary');
+    s=s.replace(/^\ufeff/,'');
+    if(!s.trim())fault('empty');
+    if(sep==='auto')sep=delimiter(s.replace(/^(?:[ \t]*(?:\r\n|\n|\r))+/,''));
+    const all=[];let row=[],v='',q=false,closed=false,start=1,line=1,quoted=false,blank=0,fields=0;
+    const push=()=>{
+      if(row.length>=200 || ++fields>1200000)fault('wide',line);
+      row.push(v);v='';closed=false;
+    };
+    const finish=()=>{
+      push();
+      if(row.length===1&&!quoted&&!clean(row[0]))blank++;
+      else all.push({row,line:start});
+      row=[];quoted=false;
+      if(all.length>50001)fault('count');
+    };
+    for(let i=0;i<s.length;i++){
+      const c=s[i];
+      if(q){
+        if(c==='"'){
+          if(s[i+1]==='"'){v+='"';i++;}
+          else {q=false;closed=true;}
+        } else {
+          if(c==='\n'||c==='\r'&&s[i+1]!=='\n')line++;
+          v+=c;
+        }
+      } else if(c===sep)push();
+      else if(c==='\n'||c==='\r'){
+        if(c==='\r'&&s[i+1]==='\n')i++;
+        finish();start=++line;
+      } else if(closed){
+        if(c!==' '&&c!=='\t')fault('quote',line);
+      } else if(c==='"'){
+        if(clean(v))fault('quote',line);
+        q=quoted=true;v='';
+      } else v+=c;
+    }
+    if(q)fault('quote',start);
+    if(row.length||v.length||closed)finish();
+    if(!all.length)fault('empty');
+    const headers=all.shift().row.map(clean);
+    if(headers.length<3)fault('few');
+    if(headers.some(h=>!h)||new Set(headers.map(h=>h.toLowerCase())).size!==headers.length)fault('header');
+    if(!all.length)fault('empty');
+    return {headers,records:all,sep,blank};
+  }
+  const risk = v => /^(?:[=+@\-\t\r\n＝＋＠－])/u.test(clean(v)) && !/^\+[\d ().-]{3,30}$/.test(clean(v));
+  // A literal apostrophe can coincide with the spreadsheet prefix. Extend
+  // only colliding sequences so that unique column names and emails stay unique.
+  function prefixCollisions(values){
+    const keys=new Map(values.map((s,i)=>[s.toLowerCase(),i]));
+    const extra=[];
+    for(let s of keys.keys()){
+      if(!risk(s))continue;
+      while(keys.has(s="'"+s))extra.push(keys.get(s));
+    }
+    return new Set(extra);
+  }
+  function processTable(table,indices=suggest(table.headers),options={}){
+    if(!Array.isArray(indices)||indices.length!==3||new Set(indices).size!==3||
+       indices.some(i=>!Number.isInteger(i)||i<0||i>=table.headers.length))fault('mapping');
+    const headers=table.headers.slice();
+    indices.forEach((n,i)=>headers[n]=labels[i]);
+    if(new Set(headers.map(h=>h.toLowerCase())).size!==headers.length)fault('collision');
+    const [name,email,phone]=indices;
+    const valid=[],invalid=[],dupes=[],decisions=[],groups=new Map(),conflicts=[];
+    for(const item of table.records){
+      const row=item.row.slice(), errors=[];
+      if(row.length!==headers.length)errors.push('width');
+      else {
+        for(const i of indices)row[i]=clean(row[i]);
+        indices.forEach((n,i)=>{if(!row[n])errors.push(labels[i])});
+        if(row[email]&&!/^[^\s@\u0000-\u001f\u007f\u200b\ufeff]+@[^\s@\u0000-\u001f\u007f\u200b\ufeff]+$/u.test(row[email]))errors.push('format');
+      }
+      const r={row,line:item.line,errors};
+      if(errors.length){invalid.push(r);continue;}
+      const key=row[email].toLowerCase();
+      if(!groups.has(key))groups.set(key,[]);
+      groups.get(key).push(r);
+    }
+    const fullness=r=>r.row.reduce((n,cell)=>n+(clean(cell)?1:0),0);
+    for(const group of groups.values()){
+      let keep=group[0];
+      if(group.length>1){
+        if(options.policy==='last')keep=group[group.length-1];
+        if(options.policy==='fullest')keep=group.reduce((a,b)=>fullness(b)>fullness(a)?b:a);
+        const selected=options.choices?.get(group[0].line);
+        keep=group.find(r=>r.line===selected)||keep;
+        const diff=headers.map((_,i)=>i).filter(i=>i!==email&&group.some(other=>other.row[i]!==keep.row[i]));
+        if(diff.length)conflicts.push({anchor:group[0].line,lines:group.map(r=>r.line),fields:diff.map(i=>i+1),kept:keep.line});
+        for(const r of group)if(r!==keep){
+          r.kept=keep.line; r.diff=diff.filter(i=>r.row[i]!==keep.row[i]);r.anchor=group[0].line;dupes.push(r);
+          decisions.push({line:r.line,kept:keep.line});
+        }
+      }
+      valid.push(keep);
+    }
+    const order=(a,b)=>a.line-b.line;
+    valid.sort(order);dupes.sort(order);decisions.sort(order);
+    const extraIds=prefixCollisions(valid.map(r=>r.row[email])),extraHeads=prefixCollisions(headers);
+    const riskLines=valid.filter((r,i)=>extraIds.has(i)||r.row.some(risk)).map(r=>r.line);
+    const summary={
+      input_rows:table.records.length,output_rows:valid.length,duplicates_removed:dupes.length,
+      validation_errors:invalid.length,blank_lines_skipped:table.blank,
+      duplicate_groups_with_differences:conflicts.length,
+      validation_details:invalid.map(r=>({line:r.line,errors:r.errors})),
+      duplicate_decisions:decisions,differences:conflicts,formula_like_lines:riskLines,
+      protected_header_columns:headers.flatMap((v,i)=>risk(v)||extraHeads.has(i)?[i+1]:[]),
+      prefix_collision_lines:[...extraIds].map(i=>valid[i].line),
+      column_numbers:Object.fromEntries(labels.map((k,i)=>[k,indices[i]+1])),
+      policy:options.policy||'first',manual_choices:options.choices?.size||0,
+      rules:['Line references are one-based starting lines of CSV records. Blank physical lines outside records are skipped.',
+       'Reject width mismatches, missing required values or invalid simple mailbox shape before counting duplicates.',
+       'Compare trimmed emails case-insensitively, retaining the chosen spelling. No guessed data or cross-row merges.',
+       'Dotted aliases and plus tags remain distinct. No mailbox existence or phone validation.',
+       'Input rows = output rows + duplicates removed + validation errors.']
+    };
+    if(summary.input_rows!==valid.length+dupes.length+invalid.length)fault('invariant');
+    return {headers,indices,valid,invalid,dupes,conflicts,summary,extraIds,extraHeads};
+  }
+  const csvField = (value,protect=false) => {
+    let s=String(value??'');
+    if(protect&&risk(s))s="'"+s;
+    return '"'+s.replace(/"/g,'""')+'"';
+  };
+  const csv=(headers,rows,protect=false)=>[headers,...rows].map(row=>row.map(v=>csvField(v,protect)).join(',')).join('\r\n')+'\r\n';
+  function output(r,protect=true){
+    if(!r.valid.length)fault('no_valid');
+    if(!protect||(!r.extraHeads.size&&!r.extraIds.size))return csv(r.headers,r.valid.map(x=>x.row),protect);
+    const heads=r.headers.map((h,i)=>r.extraHeads.has(i)?"'"+h:h);
+    return csv(heads,r.valid.map((x,i)=>{
+      if(!r.extraIds.has(i))return x.row;
+      const row=x.row.slice(),email=r.indices[1];row[email]="'"+row[email];return row;
+    }),true);
+  }
+  function notes(r,protect=true){
+    return JSON.stringify({...r.summary,formula_like_cells_prefixed:protect},null,2)+'\n';
+  }
+  function audit(r){
+    const rows=r.dupes.map(x=>[x.line,'duplicate',x.kept,x.diff.map(n=>n+1).join('|')]);
+    rows.push(...r.invalid.map(x=>[x.line,'invalid','',x.errors.join('|')]));
+    return csv(['source_start_line','reason','kept_line','different_columns_or_errors'],rows.sort((a,b)=>a[0]-b[0]));
+  }
+  function sample(){
+    const data=[],p=n=>String(n).padStart(4,'0');
+    for(let i=0;i<4250;i++){
+      const row=['Demo '+p(i+1),'demo'+p(i+1)+'@example.invalid','0200-'+p(i+1),['West','North','East','South'][i%4],i===7?'two\nlines':i===3?'A, "B"':''];
+      if(i%17===0)data.push([row[0],row[1],'',row[3],'Incomplete']);
+      data.push(row);
+      if(i%8===0&&i<4000)data.push([row[0],' '+row[1].toUpperCase()+' ',i%40===0?'0201-'+p(i+1):row[2],row[3],row[4]]);
+    }
+    return csv(['name','email','phone','region','note'],data);
+  }
+  return {decode,read,processTable,output,notes,audit,csv,suggest,sample,risk};
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=RowReceipt;
+</script>
+<script>const words={
+skip:['跳到主要內容','Skip to content'],
+title:['RowReceipt · 離線名單去重與對帳','RowReceipt · Clean a contact CSV offline'],
+local:['免費工具　·　全程在本機處理','FREE TOOL   /   RUNS ON YOUR DEVICE'],
+head1:['名單去重，','Clean the list.'],head2:['每筆都有去向。','Trace every row.'],
+lede:['用 Email 找出重複聯絡人，保留完整資料。下載整理後的 CSV，還能查到每一列為什麼被移除。','Find duplicate contacts by email. Export the cleaned CSV and a record of every row left out, including why it was removed.'],
+choose:['選擇 CSV 檔案','Choose a CSV'],demo:['試用 5,000 筆範例','Try 5,000 sample rows'],
+limits:['支援 CSV、TSV，最多 50,000 筆、12 MB。','CSV or TSV, up to 50,000 rows and 12 MB.'],
+encodingOpts:['檔案編碼與分隔符號','Encoding & delimiter'],encoding:['檔案編碼','Encoding'],sep:['分隔符號','Delimiter'],
+autoenc:['自動（UTF-8 / 16）','Auto (UTF-8 / 16)'],auto:['自動偵測','Auto'],comma:['逗號','Comma'],semi:['分號','Semicolon'],
+mock:['範例對帳單','SAMPLE REPORT'],scanned:['原始筆數','Input rows'],clean:['保留','Kept'],copies:['重複','Duplicates'],invalid:['需補正','Invalid'],
+balanced:['核對相符','Balanced'],drag:['也可以把 CSV 拖到這裡','Or drop your CSV here'],
+how1:['先檢查，再去重','Validate first'],desc1:['先排除缺姓名、Email、電話或欄數不符的列。相同信箱有完整資料時，就能保留完整的那筆。','Rows missing a name, email or phone go to review first. An incomplete entry can’t displace a complete one.'],
+how2:['看清楚兩筆差在哪','Inspect differences'],desc2:['忽略 Email 大小寫與頭尾空白。遇到同信箱、不同電話，可比較後指定要留哪一筆。','We trim spaces and ignore email case. When two phones differ, compare the rows and pick which one to keep.'],
+how3:['留一份對帳紀錄','Keep an audit trail'],desc3:['下載原始行號與排除原因，對回原檔。對帳表與統計報告都不含姓名、電話或信箱內容。','Reconcile exclusions back to the original lines. Contact values stay out of both the audit CSV and JSON report.'],
+reset:['清除並返回','Clear & return'],result:['核對名單','Review your list'],name:['姓名','Name'],phone:['電話','Phone'],
+keep:['同一信箱保留哪筆','Keep per email'],first:['第一筆有效資料','First valid row'],last:['最後一筆有效資料','Last valid row'],
+fullest:['非空欄位最多的有效資料','Most fields filled'],
+rules:['選擇對應欄位。三欄都必填，Email 必須有一個 @ 且前後有文字，不驗證是否可收信。變更欄位或保留規則會重設手動選擇。','Map three required fields. Emails need one @ with text on either side. No inbox checks. Changing the mapping or rule resets manual choices.'],
+csv:['下載整理後 CSV','Cleaned CSV'],audit:['行號對帳表','Review CSV'],notes:['統計報告 JSON','Notes JSON'],example:['下載範例原檔','Original sample'],
+exportHint:['三個對應欄位改名為 name、email、phone，去除頭尾空白，其餘欄位保留。請用試算表的匯入功能，將電話欄指定為文字以保留前導零。','Mapped headers become name, email and phone. We trim these fields, keep the other columns and preserve email case. Import phone numbers as text to keep leading zeros.'],
+check:['重複比對','Duplicates'],mask:['遮蔽聯絡資料','Mask contacts'],only:['只看有差異的列','Only differences'],prev:['上一頁','Previous'],next:['下一頁','Next'],
+details:['行號從原檔第一行算起。空白行略過，跨行欄位以該筆資料開始行為準。','Line numbers start at 1 in the source file. Blank lines are skipped. Multiline records refer to their first line.'],
+privacy:['檔案不會上傳，頁面不保存名單。','No uploads or stored contacts.'],ai:['使用 AI 協助開發','Built with AI assistance'],
+map:['請選欄位','Select column'],mapping:['請為姓名、Email 和電話各指定一個不同的欄位。','Select three different columns for name, email and phone.'],collision:['改名後會有重複欄名。請優先使用已有的 name、email、phone 或調整原檔欄名。','Mapping would duplicate a header. Use the existing name, email and phone fields or rename the originals.'],
+size:['超過 12 MB，請分成較小檔案。','File exceeds 12 MB. Split it first.'],binary:['請先把試算表另存為 CSV 再選取。','Export the spreadsheet as a CSV first.'],
+encodingError:['無法解碼。請改用 Big5，或另存成 UTF-8 CSV。','Cannot decode. Try Big5 or save as UTF-8 CSV.'],wide:['最多 200 欄、共 120 萬個儲存格。請縮小檔案。','Limit of 200 columns and 1.2 million cells. Reduce the file size.'],
+count:['最多接受 50,000 筆，請縮小檔案。','Reduce the file to 50,000 rows.'],empty:['找不到資料。第一列要有欄名，下方至少一筆。','Add a header row and at least one record.'],
+few:['需要至少三欄。請檢查分隔符號與第一列。','Need at least three columns. Check the delimiter and headers.'],
+header:['有空白或重複欄名，請先修正第一列。','Blank or duplicate headers. Correct the header row.'],
+quote:['引號格式有誤，請修正原檔後再試。','Check the quotation marks and reopen the file.'],
+no_valid:['沒有通過檢查的列。請檢查欄位對應或下載對帳表查看原因。','No valid rows. Check your mapping or download the review CSV.'],
+generic:['無法讀取檔案，請確認格式或重新選擇。','Could not read the file. Check the format or choose again.'],
+one:['請一次選擇一個檔案。','Choose one file at a time.'],
+working:['讀取中…','Reading…'],fake:['虛構範例資料','Synthetic sample'],info:['沒有符合的列。','No matching rows.'],
+sheet:['原檔行號','Source line'],why:['原因','Reason'],action:['保留選擇','Decision'],retain:['已保留','Kept'],replace:['改留第 {n} 行','Keep line {n}'],difference:['欄位差異','Changed fields'],identical:['內容相符','Same values'],width:['欄數不符','Column count'],format:['信箱格式','Email shape'],missed:['缺少','Missing'],
+tipD:['其中 {n} 組有其他欄位差異。每筆上方為目前保留列，下方為重複列。可改留整列，不混合欄位。','{n} groups differ beyond email. The current choice is above each duplicate. Switch whole rows without combining data.'],
+tipI:['這些列未列入整理結果。可用對帳表回原檔補正。','These rows are excluded. Use the review CSV to correct the original.'],tipV:['依原始行號排序，顯示三個指定欄位。','Showing the three mapped fields in source order.'],
+risk:['有 {n} 列或表頭含類似公式的內容。下載時會在可疑欄位前加單引號，建議以純文字匯入。','{n} rows or headers look like formulas. Those cells are prefixed with an apostrophe. Import as text.'],
+undo:['重設 {n} 筆手動選擇','Reset {n} manual picks'],compare:['比較第 {n} 行','Compare line {n}'],close:['關閉','Close'],field:['欄名','Field'],alt:['候選','Candidate'],lesson:['遮蔽聯絡資料時只顯示欄名與行號。取消遮蔽可比較內容。','Only fields and line numbers show while masked. Unmask to see values.'],
+};
+
+'use strict';
+const $=id=>document.getElementById(id);
+const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
+const names=['name','email','phone'];
+let lang=location.hash==='#en'?1:0;
+const w=(k,n)=>String((words[k]||words.generic)[lang]).replace('{n}',String(n??''));
+const fmt=n=>n.toLocaleString('en-US');
+const rr=RowReceipt;
+let source=null,table=null,r=null,tab='dupes',page=0,choices=new Map(),kept=new Map(),notice=null,revision=0;
+const perPage=8;
+function translation(){
+  document.documentElement.lang=lang?'en':'zh-Hant';document.title=w('title');$('lang').textContent=lang?'繁中':'English';
+  document.querySelectorAll('[data-k]').forEach(n=>n.textContent=w(n.dataset.k));
+
+  if(notice)warn(notice,false);
+  if(table){
+    for(const fld of names)$(fld).options[0].textContent=w('map');
+    recompute(false);
+  }
+}
+function warn(e,move=true){
+  notice=e;$('notice').hidden=!e;
+  $('notice').textContent=e?(e.at?'#'+e.at+' · ':'')+w(e.code==='encoding'?'encodingError':e.code):'';
+  if(e&&move)$('notice').scrollIntoView({block:'center'});
+}
+function makeOptions(){
+  const guess=rr.suggest(table.headers);
+  names.forEach((field,i)=>{
+    const s=$(field);s.replaceChildren(new Option(w('map'),'-1'));
+    table.headers.forEach((h,k)=>s.add(new Option((k+1)+' · '+h.slice(0,120),String(k))));
+    s.value=String(guess[i]);
+  });
+}
+function reset(){
+  revision++;source=null;table=null;r=null;notice=null;choices.clear();kept.clear();warn(null);
+  $('rows').replaceChildren();$('source').textContent='';$('upload').value='';$('policy').value='first';$('mask').checked=true;
+  $('only').checked=false;
+  for(const f of names)$(f).replaceChildren();
+  $('start').hidden=false;$('inspect').hidden=true;$('open').disabled=false;$('demo').disabled=false;
+  $('open').querySelector('span').textContent=w('choose');$('report').hidden=true;$('mappingWarning').hidden=true;
+  $('open').focus({preventScroll:true});window.scrollTo(0,0);
+}
+async function start(file){
+  const ticket=++revision;warn(null);$('open').disabled=$('demo').disabled=true;
+  $('open').querySelector('span').textContent=w('working');
+  try{
+    if(file&&file.size>12*1024*1024)throw {code:'size'};
+    const content=file?rr.decode(await file.arrayBuffer(),$('encoding').value):rr.sample();
+    if(ticket!==revision)return;
+    const sep=file?$('sep').value:'auto';
+    table=rr.read(content,sep==='tab'?'\t':sep);
+    source=file?file.name:null;
+    makeOptions();$('start').hidden=true;$('inspect').hidden=false;$('example').hidden=!!source;
+    tab='dupes';page=0;recompute(true);
+    if(r&&!r.dupes.length){tab=r.invalid.length?'invalid':'valid';renderRows();}
+    $('resultTitle').focus({preventScroll:true});window.scrollTo(0,0);
+  }catch(e){
+    if(ticket!==revision)return;
+    reset();warn(e);
+  }finally{
+    if(ticket===revision){$('open').disabled=$('demo').disabled=false;$('open').querySelector('span').textContent=w('choose');}
+  }
+}
+function recompute(clearChoices){
+  if(clearChoices){choices.clear();page=0;$('only').checked=false;}
+  const policy=$('policy').value,ids=names.map(id=>Number($(id).value));
+  $('source').textContent=source||w('fake');
+  try{r=rr.processTable(table,ids,{policy,choices});}
+  catch(e){
+    r=null;kept.clear();$('rows').replaceChildren();$('report').hidden=true;$('mappingWarning').hidden=false;
+    $('mappingWarning').textContent=w(e.code);return;
+  }
+  kept=new Map(r.valid.map(item=>[item.line,item]));
+  $('mappingWarning').hidden=true;$('report').hidden=false;
+  const summary=r.summary,metrics={scanned:summary.input_rows,clean:summary.output_rows,copies:summary.duplicates_removed,invalid:summary.validation_errors};
+  $('numbers').replaceChildren();
+  for(const [label,n] of Object.entries(metrics)){
+    const m=el('div',w(label));m.append(el('b',fmt(n)));$('numbers').append(m);
+  }
+  const alerts=[],danger=summary.formula_like_lines.length+Number(!!summary.protected_header_columns.length);
+  if(!r.valid.length)alerts.push(w('no_valid'));if(danger)alerts.push(w('risk',danger));
+  $('warnings').textContent=alerts.join(' ');$('warnings').hidden=!alerts.length;$('download').disabled=!r.valid.length;
+  $('undo').hidden=!choices.size;$('undo').textContent=w('undo',choices.size);
+  renderRows();
+}
+function renderRows(){
+  if(!r)return;
+  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===tab)));
+  $('onlyWrap').hidden=tab!=='dupes';
+  const items=tab==='dupes'&&$('only').checked?r.dupes.filter(x=>x.diff.length):r[tab];
+  const masked=$('mask').checked,last=Math.max(0,Math.ceil(items.length/perPage)-1);
+  page=Math.max(0,Math.min(last,page));
+  $('page').textContent=items.length?(fmt(page*perPage+1)+'–'+fmt(Math.min(items.length,(page+1)*perPage))+' / '+fmt(items.length)):'0 / 0';
+  $('prev').disabled=!page;$('next').disabled=page>=last;
+  const dup=tab==='dupes',invalid=tab==='invalid';
+  $('tip').textContent=w(dup?'tipD':invalid?'tipI':'tipV',fmt(r.conflicts.length))+(masked&&dup?' '+w('lesson'):'');
+  const cols=[w('sheet'),w('name'),'Email',w('phone')];
+  if(dup)cols.push(w('difference'),w('action'));
+  if(invalid)cols.push(w('why'));
+  const head=el('tr');
+  for(const c of cols){const th=el('th',c);th.scope='col';head.append(th)}
+  $('cols').replaceChildren(head);
+  const body=$('rows');body.replaceChildren();body.classList.toggle('pairs',dup);
+  const view=(s)=>s===undefined||!String(s).trim()?'—':masked?'••••':s;
+  if(!items.length){const tr=el('tr'),td=el('td',w('info'));td.colSpan=cols.length;tr.append(td);body.append(tr);}
+  for(const item of items.slice(page*perPage,(page+1)*perPage)){
+    const tr=el('tr');
+    const a=dup?kept.get(item.kept):null;
+    for(const idx of [-1,...r.indices]){
+      const td=el('td');
+      const content=d=>idx===-1?'#'+d.line:view(d.row[idx]);
+      if(dup){
+        const before=el('ins',content(a)),after=el('del',content(item));
+        if(idx===-1){before.dataset.status=w('retain');after.dataset.status=w('alt');}
+        if(item.diff.includes(idx))td.className='changed';
+        td.append(before,after);
+      }
+      else td.textContent=content(item);
+      tr.append(td);
+    }
+    if(invalid){
+      const causes=item.errors.map(k=>names.includes(k)?w('missed')+' '+(k==='email'?'Email':w(k)):w(k));
+      tr.append(el('td',causes.join(' · '),'bad'));
+    }
+    if(dup){
+      const differences=item.diff.filter(i=>item.row[i]!==a.row[i]);
+      const td=el('td');
+      if(!differences.length)td.textContent=w('identical');
+      else {
+        const dt=el('details'),sum=el('summary',differences.map(i=>table.headers[i].slice(0,30)).join(' · '));
+        dt.append(sum);
+        for(const i of differences){
+          dt.append(el('strong',table.headers[i].slice(0,120)),el('div','#'+a.line+' · '+view(a.row[i])),el('div','#'+item.line+' · '+view(item.row[i])));
+        }
+        td.append(dt);
+      }
+      const action=el('td',undefined,'action'),pick=el('button',w('replace',item.line),'pick');
+      pick.onclick=()=>{
+        const top=pick.getBoundingClientRect().top;
+        choices.set(item.anchor,item.line);recompute(false);
+        const anchor=Array.from($('rows').querySelectorAll('tr')).find(row=>row.dataset.anchor===String(item.anchor));
+        const target=anchor?.querySelector('.pick')||$('rows').querySelectorAll('.pick')[items.indexOf(item)%perPage];
+        if(target){target.focus({preventScroll:true});window.scrollBy(0,target.getBoundingClientRect().top-top);}
+      };
+      action.append(pick);tr.append(td,action);
+    }
+    if(dup)tr.dataset.anchor=String(item.anchor);
+    Array.from(tr.children).forEach((cell,i)=>cell.dataset.field=cols[i]);
+    body.append(tr);
+  }
+}
+function download(name,content){
+  const csv=name.endsWith('.csv');
+  const blob=new Blob(csv?['\ufeff',content]:[content],{type:csv?'text/csv;charset=utf-8':'application/json;charset=utf-8'});
+  const a=el('a');const url=URL.createObjectURL(blob);a.href=url;a.download=name;
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+$('open').onclick=()=>$('upload').click();
+$('upload').onchange=e=>{if(e.target.files.length)start(e.target.files[0]);};
+$('demo').onclick=()=>start(null);$('clear').onclick=reset;
+$('lang').onclick=()=>{lang=1-lang;translation();};
+for(const f of [...names,'policy'])$(f).onchange=()=>recompute(true);
+$('mask').onchange=renderRows;
+$('only').onchange=()=>{page=0;renderRows();};
+$('undo').onclick=()=>recompute(true);
+$('prev').onclick=()=>{page--;renderRows();};
+$('next').onclick=()=>{page++;renderRows();};
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;page=0;renderRows();});
+$('download').onclick=()=>{if(r?.valid.length)download('output.csv',rr.output(r));};
+$('audit').onclick=()=>{if(r)download('review.csv',rr.audit(r));};
+$('notes').onclick=()=>{if(r)download('notes.json',rr.notes(r));};
+$('example').onclick=()=>download('synthetic.csv',rr.sample());
+document.addEventListener('dragover',e=>{if(e.dataTransfer.types.includes('Files')){e.preventDefault();e.dataTransfer.dropEffect=$('start').hidden?'none':'copy';}});
+$('dropzone').ondragover=()=>$('dropzone').classList.add('drag');
+$('dropzone').ondragleave=()=>$('dropzone').classList.remove('drag');
+document.addEventListener('drop',e=>{
+ if(!e.dataTransfer.types.includes('Files'))return;
+ e.preventDefault();$('dropzone').classList.remove('drag');if($('start').hidden)return;
+ const files=e.dataTransfer.files;
+ if(files.length!==1){warn({code:'one'});return;}
+ start(files[0]);
+});
+translation();
+</script>
+</body></html>
