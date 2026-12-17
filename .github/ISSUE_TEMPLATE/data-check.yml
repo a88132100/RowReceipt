@@ -1,0 +1,60 @@
+name: "Data checks · 資料核對需求"
+description: "Ask about a mapping or request a custom estimate using general options only. 僅用選項描述需求。"
+title: "[RowReceipt] Data check · 資料核對"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Public thread.** Your GitHub account, issue title and selections are visible to everyone. Leave out files, real records, contact details and credentials. Choosing an estimate creates no order. Replies may use AI assistance.
+
+        **這是公開討論。** 所有人都看得到帳號、標題及選項。請勿貼檔案、個資、聯絡方式、原始名單或憑證。詢價不會成立訂單。回覆可能使用 AI 協助。
+  - type: dropdown
+    id: goal
+    attributes:
+      label: "What do you need? · 你想做什麼？"
+      options:
+        - "Ask how the example works · 詢問範例用法"
+        - "Suggest a feature · 提出功能需求"
+        - "Request an estimate for custom work · 詢問客製費用"
+    validations:
+      required: true
+  - type: dropdown
+    id: task
+    attributes:
+      label: "Which check? · 想核對哪個環節？"
+      options:
+        - "Clean one contact CSV · 清理單一名單"
+        - "Combine two export layouts · 合併兩種匯出格式"
+        - "Check long IDs between Java and JavaScript · 核對長編號"
+        - "Compare subtitle timing across two SRT files · 核對兩份字幕的時間"
+        - "Other RowReceipt use · 其他相關用途"
+    validations:
+      required: true
+  - type: dropdown
+    id: scale
+    attributes:
+      label: "Approximate size per run · 每次大約幾筆或幾段？"
+      options:
+        - "1–60"
+        - "61–1,000"
+        - "1,001–5,000"
+        - "5,001–50,000"
+        - "Over 50,000 · 超過五萬"
+        - "Unknown or not applicable · 尚未確定或不適用"
+  - type: dropdown
+    id: output
+    attributes:
+      label: "Desired result · 希望取得的結果"
+      options:
+        - "Explanation or steps · 說明或操作步驟"
+        - "Reusable offline file · 可重複使用的離線工具"
+        - "Report with differences · 差異報告"
+        - "Code and regression tests · 程式和回歸測試"
+        - "Help choosing · 需要建議"
+  - type: checkboxes
+    id: public
+    attributes:
+      label: "Before posting · 發布前確認"
+      options:
+        - label: "I understand this is public and have included no private information. 我知道這是公開討論，且未附私人資料。"
+          required: true

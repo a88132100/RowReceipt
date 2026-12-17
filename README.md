@@ -6,6 +6,8 @@
 
 [English subtitles](media/RowReceipt-en.srt) · [How two 12-cue subtitle tracks can still hide a missing line](media/subtitle-review/)
 
+[Two orders, one digit apart](https://a88132100.github.io/RowReceipt/order-check/#en) · [點杯子卻查到茶葉？](https://a88132100.github.io/RowReceipt/order-check/#tw) Try numeric and string IDs. The [Java and Node checks](docs/order-check/) show why one successful lookup can hide a lost digit.
+
 [Rain, please.](https://a88132100.github.io/rain-please/) is our companion audio project. Two searches report a full match, but only one returns rain. Listen to the difference or download the 13 original sounds.
 
 ### Reproduce the count
@@ -65,5 +67,13 @@ No file upload, embedded analytics, third-party scripts or browser storage for c
 下載單一 HTML 後就能離線使用。先排除缺少必填欄位的資料，再依信箱去除重複。遇到同一信箱有不同電話時，可以比較整列再決定保留哪筆。下載行號對帳表就能回到原檔查看原因。請勿將真實聯絡資料貼到公開討論區。
 
 本工具及教學影片使用 AI 協助製作。資料均為虛構。影片旁白使用 [Kokoro Mandarin](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh)，畫面取自本工具，搭配原創動態圖形與合成音效。
+
+### Questions and custom checks · 詢問用法與客製需求
+
+[Open the public form · 開啟公開表單](https://github.com/a88132100/RowReceipt/issues/new?template=data-check.yml)
+
+Choose a check, approximate size and desired result. The same form accepts questions, suggestions and requests for a custom estimate. **Your account and answers will be public.** Please leave out files, real data and contact details. An inquiry creates no order.
+
+選擇核對方式、大致筆數與想要的結果，即可提問、建議功能或詢問客製費用。**帳號和內容會公開。** 請勿附上檔案、真實資料或聯絡方式。送出詢問不會成立訂單。
 
 Built with AI assistance. All examples are synthetic. The video combines the actual interface with original motion graphics, synthesized sound and Mandarin narration.
