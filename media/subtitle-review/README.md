@@ -2,6 +2,8 @@
 
 [Mandarin video](../RowReceipt-zh.mp4) · [Source SRT](../RowReceipt-zh.srt) · [Final English captions](../RowReceipt-en.srt)
 
+**What if every frame has subtitles?** [Check a merged cue that drops an instruction](merge/). A second example shows how even the right row numbers can lead to the wrong deletion.
+
 Both tracks in the test pair have 12 cues. At 00:10.533 the Chinese speaker says to keep row four. The [deliberately flawed translation](test-only-en.srt) has no matching cue there. It adds “Thanks!” at the end. A count check passes and a line-by-line comparison puts every later cue beside the wrong sentence.
 
 ![English desktop view of the two cue tracks and time deltas](desktop.png)
