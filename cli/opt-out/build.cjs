@@ -1,0 +1,10 @@
+const fs=require('node:fs'),path=require('node:path'),{createHash}=require('node:crypto');
+const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8').replace(/\r\n/g,'\n');
+const script=['engine.js','labels.js','ui.js'].map(read).join('\n');
+if(/<\/script\s*>/i.test(script))throw Error('unsafe script end');
+const digest=createHash('sha256').update(script).digest('base64');
+const html=read('shell.html').replace('__DIGEST__',digest).replace('__STYLE__',()=>read('style.css')).replace('__SCRIPT__',()=>script);
+const target=path.join(__dirname,'..','..','docs','opt-out');
+fs.mkdirSync(target,{recursive:true});
+fs.writeFileSync(path.join(target,"index.html"),html);
+console.log('RowReceipt built',Buffer.byteLength(html),'bytes');

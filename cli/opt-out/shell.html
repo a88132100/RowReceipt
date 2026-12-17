@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-__DIGEST__'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="description" content="交叉核對寄送名單與退訂名單的 CSV，用兩邊的原始行號找出重疊紀錄。單檔、免費、資料留在本機。">
+<title>退訂核對 · RowReceipt</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" class="defs"><defs><symbol id="mark" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#074f42"/><path d="M10 8h20v23l-3.4-2.4-3.2 2.4-3.4-2.4-3.4 2.4-3.2-2.4L10 31Z" fill="#fbf9ef"/><path d="M14 14h12M14 19h6M19.5 22l2.7 3 5.7-7" stroke="#074f42" stroke-width="2.25" fill="none"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M3 5v6h6m-6-1a9 9 0 1 1 1 7"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zm9 0v6h5M8 12h8m-8 4h8m-5-4v4"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 1 1 10 0v3m-5 5v2"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></symbol>
+</defs></svg>
+<header><div class="wrap bar"><div class="brand"><svg width="33" height="33" aria-hidden="true"><use href="#mark"/></svg>RowReceipt<span data-t="name"></span></div>
+<nav aria-label="Language"><button data-lang="tw" lang="zh-Hant">繁</button><button data-lang="cn" lang="zh-Hans">简</button><button data-lang="en" lang="en">EN</button></nav></div></header>
+<main class="wrap">
+<section class="intro">
+<div><h1 data-t="headline"></h1><p data-t="lead"></p></div>
+<button id="mode" class="primary"></button>
+</section>
+<div class="grid">
+<section class="inputs">
+<div class="line"><h2 data-t="files"></h2><span class="status" id="modeNote"></span></div>
+<div id="pair"></div>
+<p id="private"><svg class="ico" aria-hidden="true"><use href="#lock"/></svg><span data-t="private"></span></p>
+<button id="clear" class="textbutton" hidden data-t="clear"></button>
+</section>
+<section class="receipt" aria-labelledby="title">
+<div class="results">
+<div class="line"><h2 id="title" data-t="title"></h2><span id="volume" aria-live="polite"></span></div>
+<div id="live" aria-live="polite" role="status"></div>
+<div id="summary"></div>
+</div>
+<div class="detail" id="details">
+<div class="line"><h3 id="detailTitle"></h3><button type="button" id="reveal" hidden class="textbutton"></button></div>
+<div id="reason"></div><div id="rows"></div>
+<div id="pager"></div>
+<div class="exportline"><p data-t="safe"></p><button class="save" id="save"><svg class="ico" aria-hidden="true"><use href="#down"/></svg><span data-t="export"></span></button></div>
+</div>
+<div id="idle" hidden></div>
+</section>
+</div>
+<div class="notes">
+<details><summary data-t="how"></summary><div id="explain"></div></details>
+<details><summary data-t="report"></summary><div id="explain2"></div></details>
+</div>
+</main>
+<footer class="wrap"><span data-t="footer"></span><a href="https://github.com/a88132100/RowReceipt/issues/new?template=data-check.yml" rel="noreferrer noopener" target="_blank" data-t="inquiry"></a></footer>
+<input id="pickA" type="file" accept=".csv,.tsv,.txt,text/plain,text/csv" hidden><input id="pickB" type="file" accept=".csv,.tsv,.txt,text/plain,text/csv" hidden>
+<script>__SCRIPT__</script></body></html>

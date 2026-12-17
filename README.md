@@ -6,6 +6,8 @@
 
 [English subtitles](media/RowReceipt-en.srt) · [How two 12-cue subtitle tracks can still hide a missing line](media/subtitle-review/)
 
+[退訂核對](https://a88132100.github.io/RowReceipt/opt-out/#tw) · [退订核对](https://a88132100.github.io/RowReceipt/opt-out/#cn) · [Opt-out check](https://a88132100.github.io/RowReceipt/opt-out/#en) Use two exports to find three rows to exclude for just two overlapping addresses. [Test the example offline](cli/opt-out/).
+
 [Two orders, one digit apart](https://a88132100.github.io/RowReceipt/order-check/#en) · [點杯子卻查到茶葉？](https://a88132100.github.io/RowReceipt/order-check/#tw) Try numeric and string IDs. The [Java and Node checks](docs/order-check/) show why one successful lookup can hide a lost digit.
 
 [Rain, please.](https://a88132100.github.io/rain-please/) is our companion audio project. Two searches report a full match, but only one returns rain. Listen to the difference or download the 13 original sounds.
@@ -69,6 +71,8 @@ No file upload, embedded analytics, third-party scripts or browser storage for c
 本工具及教學影片使用 AI 協助製作。資料均為虛構。影片旁白使用 [Kokoro Mandarin](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh)，畫面取自本工具，搭配原創動態圖形與合成音效。
 
 ### Questions and custom checks · 詢問用法與客製需求
+
+退訂核對範例和原始碼可直接試用。若兩套匯出格式不同，可用虛構資料做專用欄位對照，交付一份離線 HTML 與測試案例。兩種固定格式、一次修改的參考費用為 NT$1,200。先確認範圍再報價。
 
 [Open the public form · 開啟公開表單](https://github.com/a88132100/RowReceipt/issues/new?template=data-check.yml)
 

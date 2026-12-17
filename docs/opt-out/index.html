@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-OliYcdKRxc0f37OpoeyN8OKfSH4ixTuRaS3hXQRfx7g='; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="description" content="交叉核對寄送名單與退訂名單的 CSV，用兩邊的原始行號找出重疊紀錄。單檔、免費、資料留在本機。">
+<title>退訂核對 · RowReceipt</title>
+<style>:root{color-scheme:light;--pine:#075342;--ink:#16362f;--paper:#f8f7f1;--muted:#536860;--thin:#cdd7cd;--orange:#a74320;--soft:#eff1e9;--tab:#ffd2b0;--type:Inter,"Segoe UI","PingFang TC","PingFang SC","Microsoft JhengHei","Microsoft Yahei",Arial,sans-serif;--mono:"Cascadia Mono",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--type);-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+.defs{position:absolute;inset:0;pointer-events:none}
+button,select{font:inherit;cursor:pointer;color:inherit}
+button{border:none;background:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0}
+button:disabled{opacity:.4;cursor:default}
+button:not(:disabled):hover,a:hover{filter:brightness(.90)}
+:focus-visible{outline:3px solid #d88938;outline-offset:3px}
+a{color:var(--pine);text-underline-offset:4px}
+h1,h2,h3,p{margin:0}
+h2,h3{font-size:17px;font-weight:680;line-height:1.42}
+svg{display:block;flex-shrink:0}
+.ico{width:19px;height:19px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+header{border-bottom:1px solid #d9dfd6}
+.wrap{width:min(1112px,90%);margin:0 auto}
+.bar,.brand,.line,.filehead,.fileline,.intro,.exportline,footer,.fields{display:flex;align-items:center}
+.line,.bar,.intro,.exportline,footer{justify-content:space-between;gap:14px}
+.bar{height:74px}
+.brand{gap:10px;font-size:21px;letter-spacing:-.7px;font-weight:730}
+.brand span{border-left:1px solid #bac6bc;padding-left:15px;margin-left:5px;font-size:15px;font-weight:590;letter-spacing:.04em;color:var(--muted)}
+nav{display:flex;gap:2px;padding:3px;background:#e8ece4;border-radius:10px}
+nav button{height:30px;width:40px;border-radius:7px;font-size:14px;font-weight:600}
+nav [aria-pressed=true]{background:white;box-shadow:0 1px 4px #233f3424;color:var(--pine)}
+.intro{margin:42px 0 31px;align-items:center}
+h1{font-size:clamp(32px,3.15vw,44px);line-height:1.22;letter-spacing:-.042em;font-weight:740;text-wrap:balance}
+.intro p{font-size:16px;max-width:750px;color:var(--muted);margin-top:11px;text-wrap:pretty}
+.primary,.save{background:var(--pine);color:white;border-radius:10px;padding:13px 22px;font-size:15px;font-weight:640;flex:none;min-height:47px;box-shadow:0 2px 2px #16362f19}
+.primary .ico{width:21px;height:21px}
+.grid{display:grid;grid-template-columns: minmax(300px, .83fr) minmax(0,1.54fr);gap:32px;align-items:start}
+.inputs{min-width:0}
+.inputs>.line{margin:3px 0 15px}
+.status{display:flex;align-items:center;gap:7px;background:#eee9d9;padding:4px 11px;border-radius:99px;font-weight:620;font-size:13px;color:#6b5837}
+.status:before{content:"";background:#b28d59;width:7px;height:7px;border-radius:50%}
+#pair{display:grid;gap:16px;grid-template-columns:100%;position:relative}
+#pair:after{content:"";position:absolute;left:34px;top:calc(50% - 9px);height:18px;border-left:1.5px dashed #829e90;pointer-events:none}
+#pair:has(select):after,#pair:has(.drop):after{display:none}
+.input{background:#fffefa;border:1px solid var(--thin);border-radius:16px;padding:19px 20px}
+.input.over{background:#e5f1e9;border-color:var(--pine)}
+.input.invalid{border-color:#c36d45}
+.filehead,.fileline{gap:11px;min-width:0}
+.tag{display:flex;align-items:center;justify-content:center;font:700 15px/1 var(--mono);flex:none;width:30px;height:30px;border-radius:8px}
+.tagA{background:#dbece1;color:#07543f}
+.tagB{background:#fbe5d7;color:#9a401c}
+.size{margin-left:auto;white-space:nowrap;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.fileline{margin-top:15px;background:#f2f3ed;border-radius:9px;padding:7px 10px 7px 13px;font:14px/1.5 var(--mono);min-height:45px}
+.fileline>.ico{color:#6b8278}
+.filename{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.mini{min-width:31px;min-height:31px;border:1px solid #d1dcd3;border-radius:7px;background:#fff;color:var(--pine)}
+.mini .ico{width:16px;height:16px}
+.fileline .mini{margin-left:auto;flex:none}
+#private{font-size:13px;color:var(--muted);margin-top:18px;display:flex;gap:8px;align-items:flex-start}
+#private .ico{width:16px;height:16px;margin-top:2px}
+.textbutton{color:var(--pine);font-weight:630;font-size:13px;flex:none;gap:5px}
+.textbutton:hover{text-decoration:underline}
+#clear{margin-top:14px}
+.drop{flex-wrap:wrap;font-size:15px;font-weight:650;border:1px dashed #98ac9f;border-radius:10px;margin-top:14px;width:100%;color:var(--pine);padding:15px 8px}
+.drop span{font-size:13px;font-weight:400;color:var(--muted)}
+.fields{gap:10px;margin-top:13px}
+.fields label{flex:1;min-width:0;font-size:13px;color:var(--muted)}
+.fields label+label{flex:0 0 31%}
+.fields select{border:1px solid var(--thin);width:100%;height:37px;color:var(--ink);background:white;border-radius:7px;padding:3px 5px;margin-top:5px;font-size:14px}
+.info,.error{font-size:13px;margin-top:10px;color:var(--muted)}
+.error{color:var(--orange)}
+.receipt{min-width:0;background:white;border-radius:19px;border:1px solid #d0dad0;box-shadow:0 7px 22px #0c362609}
+.results{padding:20px 25px 0;border-radius:18px 18px 0 0;color:#fffdf5;background:#0a493e}
+#volume{font-size:14px;color:#d7e9de}
+#summary{display:flex;margin-top:20px;gap:7px}
+.stat{flex:1;min-width:0;display:flex;justify-content:flex-start;gap:13px;padding:13px 15px;flex-wrap:wrap;align-items:center;background:#205b50;color:#f2f8f4;border-radius:11px 11px 0 0;font-size:14px;font-weight:580;position:relative}
+.stat[aria-pressed=true]{background:white;color:#18443b}
+.stat.s0[aria-pressed=true]{color:var(--orange)}
+.statname{display:flex;align-items:center;gap:7px}
+.statname:before{content:"";width:9px;height:9px;border-radius:50%;background:#8bbf9f;flex-shrink:0}
+.s0 .statname:before{background:#eb8654}
+.s1 .statname:before{background:#d9af52}
+.stat strong{font-size:30px;font-weight:650;line-height:1.1;letter-spacing:-.7px;font-variant-numeric:tabular-nums}
+.plus{font-size:12px}
+.warn{font-size:13px;color:#ffe9c3;margin-top:9px;line-height:1.55}
+.detail{padding:22px 25px 21px}
+.detail h3{font-size:19px}
+#reason{font-size:14px;line-height:1.56;color:var(--muted);margin:5px 0 16px}
+table{table-layout:fixed;width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--muted);font-weight:560;background:#f3f5f1;font-size:13px;padding:9px 12px}
+th:first-child{width:46%;border-radius:7px 0 0 7px}
+th:last-child{border-radius:0 7px 7px 0}
+td{padding:11px 12px;border-bottom:1px solid #e9eee7;overflow-wrap:anywhere}
+.identifier{font-family:var(--mono),var(--type);font-size:14px;line-height:1.45}
+.nums .chip,.more{display:inline-block;min-width:26px;line-height:23px;text-align:center;font:600 13px/23px var(--mono);padding:0 6px;border-radius:6px;margin:2px 4px 2px 0}
+.leftcol .chip{background:#ddede3;color:#144f3d}
+.rightcol .chip{background:#fce9dc;color:#9e461c}
+.more,.empty{font-size:14px;color:var(--muted)}
+.empty{text-align:center;background:#f7f8f4;padding:24px;border-radius:10px}
+#pager{display:flex;justify-content:center;gap:12px;align-items:center;font-size:13px;margin-top:10px}
+#pager button{padding:2px 9px}
+.exportline{margin-top:19px}
+.exportline p{font-size:13px;color:var(--muted);line-height:1.5}
+.save{padding:10px 14px;font-size:14px;min-height:41px}
+#idle{display:grid;justify-items:center;text-align:center;min-height:308px;align-content:center;padding:28px 17px;gap:6px;color:var(--muted);font-size:14px}
+#idle .ico{width:34px;height:34px;color:#44816a;margin-bottom:8px}
+#idle h3{color:var(--ink);font-size:20px;margin-bottom:5px}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:29px}
+details{min-width:0;border-top:1px solid var(--thin)}
+summary{padding:15px 0;list-style:none;cursor:pointer;font-weight:620;font-size:15px;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:19px var(--mono);color:var(--pine)}
+details[open] summary:after{content:"−"}
+details p{font-size:14px;line-height:1.7;color:var(--muted);margin:0 0 12px;overflow-wrap:anywhere}
+footer.wrap{font-size:13px;color:var(--muted);margin:13px auto 0;padding:16px 0 27px;border-top:1px solid var(--thin);align-items:flex-start}
+@media(max-width:1050px){
+.grid{gap:22px;grid-template-columns:minmax(281px,.73fr) minmax(0,1.3fr)}
+.stat{padding:12px 9px;gap:7px}.stat strong{font-size:26px}
+.results,.detail{padding-left:18px;padding-right:18px}
+.intro{margin:32px 0 27px}.intro p{font-size:15px}
+}
+@media(max-width:860px){
+.grid{grid-template-columns:minmax(0,1fr);gap:18px}#pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}#pair:after{display:none}
+#private{margin-top:10px}.inputs>.line{margin-bottom:9px}.input{padding:14px}.intro{gap:18px;align-items:flex-start}
+.intro .primary{padding:11px 15px}.intro h1{font-size:31px}
+.stat{padding:13px 14px;gap:12px}.fields{flex-wrap:wrap}.fields label{flex-basis:55%}
+}
+@media(max-width:620px){
+.wrap{width:92%}.bar{height:60px}.brand{font-size:18px;gap:7px}.brand>svg{width:29px;height:29px}.brand span{display:none}
+nav button{width:33px;height:27px;font-size:13px}.intro{display:block;margin:24px 0 19px}
+.intro h1{font-size:clamp(24px,6.6vw,32px);line-height:1.3;letter-spacing:-.04em}
+.intro p{font-size:14px;line-height:1.6;margin-top:6px}.intro .primary{margin-top:14px;padding:10px 17px;font-size:14px;min-height:42px}
+h2,h3{font-size:15px}.size{font-size:12px;width:100%;margin-left:0}
+.input{padding:11px 10px;border-radius:12px}.fileline{gap:4px;margin-top:9px;padding:5px 6px;font-size:12px;min-height:38px}
+.fileline>.ico{display:none}.mini{min-width:29px;min-height:29px}.filehead{flex-wrap:wrap;gap:4px 7px}.tag{width:24px;height:24px;font-size:13px}
+#pair{gap:8px}.filehead h3{font-size:14px;max-width:calc(100% - 32px)}
+#private{font-size:12px;line-height:1.5}.grid{gap:15px}.results{padding:15px 12px 0}#volume{font-size:12px}
+#summary{margin-top:14px;gap:5px}.stat{display:grid;justify-items:start;justify-content:stretch;gap:6px;font-size:12.5px;border-radius:8px 8px 0 0;padding:9px 8px 8px}.stat strong{font-size:23px}.statname:before{width:7px;height:7px}.statname{gap:5px}
+.detail{padding:16px 12px}.detail h3{font-size:16px}.detail>.line{flex-wrap:wrap;gap:8px}
+#reason{font-size:13px;margin:5px 0 12px}
+th,td{padding:8px 5px;font-size:12px}th:first-child{width:43%}.nums .chip,.more{margin:2px 2px 2px 0;font:600 12px/22px var(--mono);padding:0 4px;min-width:23px}.identifier{font-size:12px}
+.exportline{align-items:stretch;flex-direction:column;margin-top:13px;gap:10px}.exportline p{font-size:12px}
+.drop{padding:10px 4px;gap:5px;font-size:13px}.drop span{display:none}
+.fields{display:block}.fields label{display:block;margin-top:7px}.fields select{font-size:13px}
+.notes{grid-template-columns:1fr;gap:0;margin-top:22px}footer.wrap{flex-direction:column;gap:7px;font-size:12px;margin-top:0}
+#idle{min-height:210px;font-size:13px}.textbutton{font-size:12px}
+}
+@media(max-width:360px){
+.brand{font-size:17px}.brand>svg{width:25px}nav button{width:29px}.statname{gap:3px;font-size:12px}.stat{padding:8px 5px}.tag{width:20px;height:20px}
+.filehead h3{font-size:13px;max-width:calc(100% - 27px)}.input{padding:10px 8px}.intro h1{font-size:23px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" class="defs"><defs><symbol id="mark" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#074f42"/><path d="M10 8h20v23l-3.4-2.4-3.2 2.4-3.4-2.4-3.4 2.4-3.2-2.4L10 31Z" fill="#fbf9ef"/><path d="M14 14h12M14 19h6M19.5 22l2.7 3 5.7-7" stroke="#074f42" stroke-width="2.25" fill="none"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M3 5v6h6m-6-1a9 9 0 1 1 1 7"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zm9 0v6h5M8 12h8m-8 4h8m-5-4v4"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 1 1 10 0v3m-5 5v2"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></symbol>
+</defs></svg>
+<header><div class="wrap bar"><div class="brand"><svg width="33" height="33" aria-hidden="true"><use href="#mark"/></svg>RowReceipt<span data-t="name"></span></div>
+<nav aria-label="Language"><button data-lang="tw" lang="zh-Hant">繁</button><button data-lang="cn" lang="zh-Hans">简</button><button data-lang="en" lang="en">EN</button></nav></div></header>
+<main class="wrap">
+<section class="intro">
+<div><h1 data-t="headline"></h1><p data-t="lead"></p></div>
+<button id="mode" class="primary"></button>
+</section>
+<div class="grid">
+<section class="inputs">
+<div class="line"><h2 data-t="files"></h2><span class="status" id="modeNote"></span></div>
+<div id="pair"></div>
+<p id="private"><svg class="ico" aria-hidden="true"><use href="#lock"/></svg><span data-t="private"></span></p>
+<button id="clear" class="textbutton" hidden data-t="clear"></button>
+</section>
+<section class="receipt" aria-labelledby="title">
+<div class="results">
+<div class="line"><h2 id="title" data-t="title"></h2><span id="volume" aria-live="polite"></span></div>
+<div id="live" aria-live="polite" role="status"></div>
+<div id="summary"></div>
+</div>
+<div class="detail" id="details">
+<div class="line"><h3 id="detailTitle"></h3><button type="button" id="reveal" hidden class="textbutton"></button></div>
+<div id="reason"></div><div id="rows"></div>
+<div id="pager"></div>
+<div class="exportline"><p data-t="safe"></p><button class="save" id="save"><svg class="ico" aria-hidden="true"><use href="#down"/></svg><span data-t="export"></span></button></div>
+</div>
+<div id="idle" hidden></div>
+</section>
+</div>
+<div class="notes">
+<details><summary data-t="how"></summary><div id="explain"></div></details>
+<details><summary data-t="report"></summary><div id="explain2"></div></details>
+</div>
+</main>
+<footer class="wrap"><span data-t="footer"></span><a href="https://github.com/a88132100/RowReceipt/issues/new?template=data-check.yml" rel="noreferrer noopener" target="_blank" data-t="inquiry"></a></footer>
+<input id="pickA" type="file" accept=".csv,.tsv,.txt,text/plain,text/csv" hidden><input id="pickB" type="file" accept=".csv,.tsv,.txt,text/plain,text/csv" hidden>
+<script>/* Local CSV reader shared with RowReceipt, with single-column support. */
+const LocalCSV = (() => {
+  'use strict';
+  const fault = (code, at) => { const e=new Error(code+(at?' #'+at:''));e.code=code;e.at=at;throw e; };
+  const clean = s => String(s??'').replace(/^[\s\u200b\u200c\u200d\u2060\ufeff]+|[\s\u200b\u200c\u200d\u2060\ufeff]+$/gu,'');
+  function decode(buffer, enc='auto') {
+    const b = new Uint8Array(buffer);
+    if(b.length>12*1024*1024) fault('size');
+    if(b[0]===0x50&&b[1]===0x4b&&b[2]===3&&b[3]===4)fault('binary');
+    if(enc==='auto') enc=b[0]===0xff&&b[1]===0xfe?'utf-16le':b[0]===0xfe&&b[1]===0xff?'utf-16be':'utf-8';
+    try { return new TextDecoder(enc,{fatal:true}).decode(b); } catch {fault('encoding');}
+  }
+  function delimiter(s){
+    let q=false;
+    const score=new Map([[',',0],['\t',0],[';',0]]);
+    for(let i=0;i<s.length;i++){
+      const c=s[i];
+      if(c==='"')q=!q;
+      if(!q&&/[\r\n]/.test(c)) break;
+      if(!q&&score.has(c))score.set(c,score.get(c)+1);
+    }
+    return Array.from(score).sort((a,b)=>b[1]-a[1])[0][0];
+  }
+  function read(s,sep='auto'){
+    if(s.includes('\0'))fault('binary');
+    s=s.replace(/^\ufeff/,'');
+    if(!s.trim())fault('empty');
+    if(sep==='auto')sep=delimiter(s.replace(/^(?:[ \t]*(?:\r\n|\n|\r))+/,''));
+    const all=[];let row=[],v='',q=false,closed=false,start=1,line=1,quoted=false,blank=0,fields=0;
+    const push=()=>{
+      if(row.length>=200 || ++fields>1200000)fault('wide',line);
+      row.push(v);v='';closed=false;
+    };
+    const finish=()=>{
+      push();
+      if(row.length===1&&!quoted&&!clean(row[0]))blank++;
+      else all.push({row,line:start});
+      row=[];quoted=false;
+      if(all.length>50001)fault('count');
+    };
+    for(let i=0;i<s.length;i++){
+      const c=s[i];
+      if(q){
+        if(c==='"'){
+          if(s[i+1]==='"'){v+='"';i++;}
+          else {q=false;closed=true;}
+        } else {
+          if(c==='\n'||c==='\r'&&s[i+1]!=='\n')line++;
+          v+=c;
+        }
+      } else if(c===sep)push();
+      else if(c==='\n'||c==='\r'){
+        if(c==='\r'&&s[i+1]==='\n')i++;
+        finish();start=++line;
+      } else if(closed){
+        if(c!==' '&&c!=='\t')fault('quote',line);
+      } else if(c==='"'){
+        if(clean(v))fault('quote',line);
+        q=quoted=true;v='';
+      } else v+=c;
+    }
+    if(q)fault('quote',start);
+    if(row.length||v.length||closed)finish();
+    if(!all.length)fault('empty');
+    const headers=all.shift().row.map(clean);
+    if(headers.some(h=>!h)||new Set(headers.map(h=>h.toLowerCase())).size!==headers.length)fault('header');
+    if(!all.length)fault('empty');
+    return {headers,records:all,sep,blank};
+  }
+  return {read,decode,clean};
+})();
+
+const StopCheck = (() => {
+  "use strict";
+  const trim = LocalCSV.clean;
+  const aliases = new Set(["email","emailaddress","address","mail","電子郵件","电子邮件","郵箱","邮箱","電子信箱","信箱","電子郵件地址","邮件地址","email地址","電郵","电邮"]);
+  function key(value) {
+    const address = trim(value);
+    if(address.length>254 || address.indexOf("@")<1 || address.indexOf("@")!==address.lastIndexOf("@")) return null;
+    const [name,domain] = address.split("@");
+    if(!name || name.length>64 || /(^\.|\.\.|\.$)/.test(name) ||
+       !/^[a-z0-9.!#$%&'*+/=?^_\x60{|}~-]+$/i.test(name)) return null;
+    const labels=domain.split(".");
+    if(labels.length<2 || !labels.every(label=>/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(label))) return null;
+    return address.toLowerCase();
+  }
+  function table(text) {
+    const {headers,records,blank}=LocalCSV.read(text);
+    if(headers.some(h=>h.includes("@"))) throw Object.assign(new Error('noheader'),{code:'noheader'});
+    const possible=headers.flatMap((h,i)=>aliases.has(h.toLowerCase().replace(/[\s_\-.]/g,''))?[i]:[]);
+    return {headers,records,blank,email:possible.length===1?possible[0]:-1};
+  }
+  function index(source) {
+    const {records,headers,email}=source;
+    if(!Number.isInteger(email) || email<0 || email>=headers.length) throw Object.assign(new Error("mapping"),{code:"mapping"});
+    const seen=new Map(),bad=[];
+    for(const {row,line} of records) {
+      const label=trim(row[email]);
+      const addr=key(label);
+      const err=row.length!==headers.length?"width":!addr?"format":"";
+      if(err) { bad.push({line,err});continue; }
+      if(!seen.has(addr)) seen.set(addr,{label,lines:[]});
+      seen.get(addr).lines.push(line);
+    }
+    return {seen,bad};
+  }
+  function check(a,b) {
+    const A=index(a), B=index(b);
+    const hits=[],open=[],review=A.bad.map(({line,err})=>({a:[line],b:[],reason:err,label:""}));
+    let total=0,id=0;
+    for(const [addr, {label,lines}] of A.seen){
+      const found=B.seen.get(addr);
+      const group={label,a:lines,b:found?.lines||[],reason:'',group:"G"+(++id)};
+      if(found){
+        group.reason='hit';hits.push(group);total+=lines.length;
+      } else if(B.bad.length){
+        group.reason='incomplete';review.push(group);
+      } else {
+        group.reason='unknown';open.push(group);
+      }
+    }
+    for(const {line,err} of B.bad) review.push({a:[],b:[line],reason:err,label:""});
+    const countOpen=open.reduce((x,g)=>x+g.a.length,0);
+    return {hits,review,open,badB:B.bad.length,badA:A.bad.length,
+      counts:[total,a.records.length-total-countOpen,countOpen],
+      lines:[a.records.length,b.records.length],distinct:A.seen.size,blocked:B.seen.size};
+  }
+  function receipt(result) {
+    // Fixed labels, row numbers and anonymous group references only. No imported text.
+    const rows=['source,line,local_group,decision'];
+    for(const g of [...result.hits,...result.review,...result.open]){
+      const id=g.group||"";
+      const action={hit:"exclude",width:"review_width",format:"review_format",
+                    incomplete:"review_incomplete_list",unknown:"no_match_check_permission"}[g.reason];
+      for(const n of g.a) rows.push(["candidate",n,id,action].join(","));
+      for(const n of g.b) rows.push(["optout",n,id,g.reason==="hit"?"matched_optout":action].join(","));
+    }
+    return rows.join("\r\n")+"\r\n";
+  }
+  function examples(){
+    const proposed = [
+      'email,source','mina@example.org,shop','juno@example.org,studio',
+      'alex+work@example.org,workshop','MINA@example.org,studio','no-address,web',
+      'kai@example.org,shop','sol@example.org,web','lin@example.org,market'
+    ];
+    const past=['email','kai@example.org','mina@example.org','alex@example.org','rui@example.org'];
+    return [proposed,past].map(arr=>arr.join('\r\n')+'\r\n');
+  }
+  return {table,check,key,receipt,examples,decode:LocalCSV.decode};
+})();
+if(typeof module!=="undefined"&&module.exports)module.exports=StopCheck;
+
+const labels={
+  name:["退訂核對","退订核对","Opt-out check"],
+  headline:["已經退訂，怎麼又在名單裡？","已经退订，怎么又在名单里？","Back on the list after opting out?"],
+  lead:["比對兩份 CSV，找出重疊的信箱。即使同一個人出現多次，每一列都能回查。","比对两份 CSV，找出重叠的邮箱。即使同一个人出现多次，每一行都能回查。","Compare a proposed mailing list with prior opt-outs. Trace every match to the original lines, including duplicates."],
+  mine:["使用自己的 CSV","使用自己的 CSV","Use my CSV files"],
+  demo:["回到範例","回到示例","Load example"],
+  demoNote:["虛構範例","虚构示例","Example data"],
+  localNote:["本機處理","本地处理","On device"],
+  files:["兩份名單","两份名单","Source lists"],
+  filesA:["預計寄送","计划发送","Proposed list"],
+  filesB:["已退訂","已退订","Opt-outs"],
+  private:["檔案只在這個分頁處理。關閉或清除即可重來。","文件只在这个页面处理。关闭或清除即可重来。","Files stay in this tab. Close the tab or clear it to start over."],
+  title:["核對結果","核对结果","Comparison"],
+  volume:["A 共 {0} 列","A 共 {0} 行","{0} rows in A"],
+  review:["待檢查","待检查","Review"],
+  hit:["需排除","需排除","Exclude"],
+  unknown:["未命中","未命中","No match"],
+  clear:["清除兩份檔案","清除两份文件","Clear files"],
+  export:["匯出行號報告","导出行号报告","Export line report"],
+  safe:["報告只含來源、行號、組別與結果，不含信箱。","报告只含来源、行号、组别和结果，不含邮箱。","Report includes sources, lines, groups and decisions. No emails."],
+  how:["比對規則與限制","比对规则和限制","Matching rules and limits"],
+  report:["如何讀取行號報告","如何读行号报告","Reading the CSV report"],
+  footer:["RowReceipt · 使用 AI 協助開發。工具不會寄信。","RowReceipt · 使用 AI 辅助开发。工具不会发信。","RowReceipt · Built with AI assistance. Sends no email."],
+  inquiry:["欄位問題與客製詢問（公開，請勿貼資料）","字段问题与定制咨询（公开，请勿贴数据）","Ask about custom checks · Public, no private data"],
+  count:["{0} 列資料","{0} 行数据","{0} records"],
+  download:["下載範例 {0}","下载示例 {0}","Save example {0}"],
+  upload:["選取 CSV","选择 CSV","Choose CSV"],
+  replace:["更換檔案","更换文件","Replace file"],
+  drag:["或拖曳到這裡","或拖到这里","or drop here"],
+  choose:["選擇信箱欄位","选择邮箱列","Choose email column"],
+  fe:["信箱欄位","邮箱列","Email column"],
+  mapnote:["請確認兩份表的信箱欄位。","请确认两张表的邮箱列。","Check both email columns."],
+  hintA:["選擇預計寄送的名單與退訂名單。","选择计划发送的名单与退订名单。","Select the proposed list and the opt-out list."],
+  hintB:["退訂表只放要排除的地址。第一列需有欄名。","退订表只放要排除的地址。第一行要有列名。","Include only suppressed addresses in B. Both CSVs need headers."],
+  waiting:["準備比對","准备比对","Ready to compare"],
+  loading:["讀取中…","读取中…","Reading…"],
+  charset:["文字編碼","文本编码","Encoding"],
+  auto:["自動","自动","Auto"],
+  badB:["退訂表有 {0} 列無法辨識。請先修正 B 表，其他未命中列已列為待檢查。","退订表有 {0} 行无法识别。请先修正 B 表，其他未命中行已列为待检查。","{0} opt-out row(s) need repair. Unmatched entries are on hold until B is fixed."],
+  headerTitle:["{0} 個信箱重疊，需排除 {1} 列","{0} 个邮箱重叠，需排除 {1} 行","{0} matching addresses · {1} rows to exclude"],
+  reviewTitle:["待人工檢查","待人工检查","Check these entries"],
+  restTitle:["退訂表中未找到","退订表中未找到","Absent from the opt-out list"],
+  subhit:["行號從標題列算起。同一信箱在 A 表出現的每一列都要排除。","行号从标题行算起。同一邮箱在 A 表出现的每一行都要排除。","Line numbers include the header. Exclude every listed line in A."],
+  subreview:["先修正欄位或信箱格式，再重新核對。","先修正字段或邮箱格式，再重新核对。","Correct malformed records and compare again."],
+  subopen:["比對保留加號與句點，可能漏掉別名。未命中仍須核對訂閱狀態。","比对时保留加号和句点，可能漏掉别名。未命中仍须核对订阅状态。","Dots and plus tags stay distinct. Aliases can be missed. Check subscription status before use."],
+  col0:["信箱","邮箱","Email"],
+  colReason:["原因","原因","Reason"],
+  colA:["A 名單行號","A 名单行号","Lines in A"],
+  colB:["B 退訂行號","B 退订行号","Lines in B"],
+  line:["第 {0} 行","第 {0} 行","Line {0}"],
+  format:["信箱格式待確認","邮箱格式待确认","Check email"],
+  width:["欄數不符","列数不符","Column mismatch"],
+  incomplete:["退訂表不完整","退订表不完整","B incomplete"],
+  nothing:["此區沒有紀錄","此处没有记录","No entries in this view"],
+  show:["顯示信箱","显示邮箱","Show emails"],
+  hide:["隱藏信箱","隐藏邮箱","Hide emails"],
+  masked:["已隱藏","已隐藏","Hidden"],
+  next:["下一頁","下一页","Next"],
+  prev:["上一頁","上一页","Previous"],
+  blank:["略過 {0} 個空白行","略过 {0} 个空白行","{0} blank lines skipped"],
+  caps:["每份最多 50,000 列、12 MiB。","每份最多 50,000 行、12 MiB。","50,000 rows and 12 MiB per file."],
+  expl1:[
+    "A 是準備核對的名單，B 的每筆地址都視為已退訂。請先用原始系統匯出退訂紀錄，混合訂閱狀態的檔案不適合作為 B。",
+    "A 是准备核对的名单，B 中每个地址都视为已退订。请先从原系统导出退订记录，混合订阅状态的文件不适合作为 B。",
+    "A is your proposed export. Every entry in B counts as an opt-out. Export opt-outs separately before importing B. Mixed subscription states are unsuitable."
+  ],
+  expl2:[
+    "去除前後空白，整個信箱忽略英文大小寫。保留加號標籤和句點，不猜測別名。只核對常見英文信箱格式，國際化或特殊格式會留待檢查。沒有比對到的地址仍須核對訂閱同意。",
+    "去掉首尾空白，整个邮箱忽略英文大小写。保留加号标签和句点，不猜测别名。只核对常见英文邮箱格式，国际化或特殊格式留待检查。未匹配的地址仍需核对订阅同意。",
+    "Outer whitespace and case are ignored across the address. Dots and plus tags are kept. Only common ASCII patterns are matched. Unusual formats need review and aliases can be missed. A missing match cannot establish consent or deliverability."
+  ],
+  expl3:[
+    "每份上限 12 MiB、50,000 筆資料、200 欄、120 萬個欄位值。支援逗號、分號、Tab 分隔，UTF-8、帶 BOM 的 UTF-16，或手動選 Big5。空白行會略過。第一行需有不重複的欄名。",
+    "每份上限 12 MiB、50,000 条数据、200 列、120 万个字段值。支持逗号、分号或 Tab 分隔，UTF-8、带 BOM 的 UTF-16，或手动选择 Big5。跳过空行。首行需要不重复的列名。",
+    "Each file may contain up to 12 MiB, 50,000 data records, 200 columns and 1.2 million cells. Use comma, semicolon or tab separators with UTF-8, BOM-marked UTF-16 or manual Big5. Blank lines are skipped. Supply unique headers."
+  ],
+  expl4:[
+    "line 是 CSV 文字檔內的起始行號。標題列與引號內換行也會計入，試算表顯示的列號可能不同。local_group 只方便在本次報告中比對，不能跨批次使用。",
+    "line 是 CSV 文本中记录的起始行号。标题行和引号内换行也会计入，表格软件显示的行号可能不同。local_group 仅供本次报告比对，不能跨批次使用。",
+    "line means the physical start line in the CSV, including headers and quoted newlines. Spreadsheet row numbers may differ. A local_group joins evidence within one report only."
+  ],
+  expl5:[
+    "candidate 每筆列一次。exclude 需排除，review 開頭的項目需人工檢查，no_match_check_permission 需另查同意狀態。optout 僅列命中或有問題的行。行號仍能與原檔對照，請妥善保管。",
+    "candidate 每条记录列一次。exclude 需排除，review 开头的项目需人工检查，no_match_check_permission 需另查同意状态。optout 只列命中或有问题的行。行号可与原文件对应，请妥善保管。",
+    "Each candidate appears once. Remove exclude lines. Inspect review entries. Check consent for no_match_check_permission. Only matched or malformed optout lines appear. Keep the report private since lines link to your originals."
+  ]
+};
+const failures={
+  size:["超過 12 MiB。","超过 12 MiB。","Over 12 MiB."],
+  binary:["請另存為 CSV 後再試。","请另存为 CSV 后再试。","Export to CSV first."],
+  encoding:["無法解碼。可試 Big5 或另存為 UTF-8。","无法解码。可尝试 Big5 或另存为 UTF-8。","Try Big5 or save as UTF-8."],
+  empty:["請提供欄名與至少一筆資料。","请提供列名与至少一条数据。","Add a header and at least one record."],
+  header:["第一行有空白或重複欄名。","首行有空白或重复列名。","Headers must be filled and unique."],
+  noheader:["第一行像信箱，請先加上欄名。","首行像邮箱，请先添加列名。","First row contains an address. Add headers first."],
+  count:["超過 50,000 筆資料。","超过 50,000 条记录。","Over 50,000 records."],
+  wide:["超過 200 欄或 120 萬格。","超过 200 列或 120 万格。","Over 200 columns or 1.2M cells."],
+  quote:["CSV 引號不成對。","CSV 引号不配对。","Check CSV quoting."],
+  file:["讀取失敗，請重新選擇一份 CSV。","读取失败，请重新选择一个 CSV。","Choose a single readable CSV."]
+};
+
+(() => {
+  'use strict';
+  const langs=['tw','cn','en'], htmlLangs=['zh-Hant','zh-Hans','en'];
+  const $=key=>document.getElementById(key);
+  const opts={max:12*1024*1024};
+  const samples=StopCheck.examples();
+  const symbols=['A','B'];
+  const ROWS=6;
+  let lang=0, demo=false, sources=[], report=null, tab=0, page=0, reveal=false, turn=0;
+  const local=n=>n.toLocaleString(htmlLangs[lang]);
+  const t=(k,...v)=>labels[k][lang].replace(/\{(\d+)\}/g,(_,i)=>v[Number(i)]??"");
+  function node(type,cl,text){
+    const el=document.createElement(type);
+    if(cl)el.className=cl;
+    if(text!=null)el.textContent=text;
+    return el;
+  }
+  function icon(id){
+    const root='http://www.w3.org/2000/svg';
+    const el=document.createElementNS(root,'svg');
+    el.setAttribute('aria-hidden','true');el.setAttribute('class','ico');
+    const use=document.createElementNS(root,'use');
+    use.setAttribute('href','#'+id);el.append(use);
+    return el;
+  }
+  function btn(text,cl,fn,pic){
+    const b=node('button',cl); b.type='button';
+    if(pic)b.append(icon(pic));
+    b.append(document.createTextNode(text));
+    b.onclick=fn;return b;
+  }
+  function save(text,name){
+    const u=URL.createObjectURL(new Blob(['\ufeff'+text],{type:'text/csv;charset=utf-8;'}));
+    const a=node('a');a.href=u;a.download=name;document.body.append(a);
+    a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);
+  }
+  const clearOne=()=>({file:null,encoding:'auto',table:null,error:null,loading:false,id:0});
+  function reset(example){
+    turn++;demo=example;reveal=false;tab=page=0;
+    sources=example?samples.map(s=>({...clearOne(),table:StopCheck.table(s)})):[clearOne(),clearOne()];
+    for(const letter of symbols)$('pick'+letter).value='';
+    compute();draw();
+  }
+  function parseLang(){
+    const match=langs.indexOf(location.hash.slice(1));
+    lang=match>=0?match:/^zh(-CN|-Hans|-SG)/i.test(navigator.language)?1:/^zh/i.test(navigator.language)?0:2;
+  }
+  function compute(){
+    report=null;tab=page=0;reveal=false;
+    if(sources.every(x=>x.table&&x.table.email>=0)){
+      report=StopCheck.check(sources[0].table,sources[1].table);
+      if(report.badB||!report.hits.length)tab=report.review.length?1:2;
+    }
+  }
+  async function load(i,file,encoding='auto'){
+    if(!file)return;
+    if(demo)reset(false);
+    const slot=sources[i],serial=++slot.id,epoch=turn;
+    Object.assign(slot,{file,encoding,table:null,error:null,loading:true});
+    compute();draw();
+    try{
+      if(file.size>opts.max)throw {code:'size'};
+      const buf=await file.arrayBuffer();
+      if(serial!==slot.id || epoch!==turn)return;
+      slot.table=StopCheck.table(StopCheck.decode(buf,encoding));
+    } catch(e){ if(serial===slot.id && epoch===turn)slot.error={code:e.code,at:e.at}; }
+    finally{ if(serial===slot.id && epoch===turn){slot.loading=false;compute();draw();} }
+  }
+  function renderInput(s,i){
+    const letter=symbols[i],pick=$('pick'+letter);
+    const box=node('article','input'+(s.error?' invalid':''));
+    const head=node('div','filehead'); head.append(node('b','tag tag'+letter,letter),node('h3','',t('files'+letter)));
+    if(s.table)head.append(node('span','size',t('count',local(s.table.records.length))));
+    box.append(head);
+    const open=()=>pick.click();
+    if(demo||s.file){
+      const f=node('div','fileline');const n=demo?['mailing.csv','opt-outs.csv'][i]:s.file.name;
+      f.append(icon('file'),node('bdi','filename',n));
+      const act=demo?btn('','mini',()=>save(samples[i],n),'down'):btn('','mini',open,'reset');
+      act.setAttribute('aria-label',demo?t('download',letter):t('replace')+' '+letter);act.title=act.getAttribute('aria-label');
+      f.append(act);box.append(f);
+    }
+    if(!demo){
+      if(!s.file){
+        const area=btn(t('upload'),'drop',open,'up');
+        area.append(node('span','',t('drag')));area.setAttribute('aria-label',t('files'+letter)+' '+t('upload'));box.append(area);
+      }
+      box.ondragover=e=>{e.preventDefault();box.classList.add('over')};
+      box.ondragleave=()=>box.classList.remove('over');
+      box.ondrop=e=>{
+        e.preventDefault();box.classList.remove('over');
+        const files=e.dataTransfer.files;
+        if(files.length===1)load(i,files[0]);
+        else { sources[i]={...clearOne(),error:{code:'file'}};turn++; for(const s of sources) if(s.loading){s.loading=false;s.error={code:'file'}}compute();draw(); }
+      };
+      if(s.file&&!s.loading){
+        const row=node('div','fields');
+        if(s.table){
+          const col=node('label','',t('fe')), select=node('select');
+          select.append(new Option(t("choose"),'-1'));
+          s.table.headers.forEach((h,idx)=>select.append(new Option((idx+1)+' · '+h,idx)));
+          select.value=String(s.table.email);
+          select.onchange=()=>{ s.table.email=Number(select.value);compute();showReport();};
+          col.append(select);row.append(col);
+        }
+        const enc=node('label','',t('charset')), choice=node('select');
+        for(const [key,value] of [['auto',t('auto')],['big5','Big5']])choice.append(new Option(value,key));
+        choice.value=s.encoding;choice.onchange=()=>load(i,s.file,choice.value);enc.append(choice);row.append(enc);
+        box.append(row);
+      }
+      if(s.table?.blank)box.append(node('p','info',t('blank',s.table.blank)));
+      if(s.loading)box.append(node('p','info',t('loading')));
+      if(s.error){
+        const bad=node('p','error',(failures[s.error.code]||failures.file)[lang]+(s.error.at?' '+t('line',s.error.at):''));
+        bad.setAttribute('role','alert');box.append(bad);
+      }
+    }
+    return box;
+  }
+  function draw(){
+    document.documentElement.lang=htmlLangs[lang];document.title=t('name')+' · RowReceipt';
+    document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+    document.querySelectorAll('[data-lang]').forEach(e=>e.setAttribute('aria-pressed',String(e.dataset.lang===langs[lang])));
+    $('mode').replaceChildren(icon(demo?'up':'reset'),document.createTextNode(t(demo?'mine':'demo')));
+    $('modeNote').textContent=t(demo?'demoNote':'localNote');
+    $('clear').hidden=demo||!sources.some(s=>s.file||s.error);
+    $('pair').replaceChildren(...sources.map(renderInput));
+    $('explain').replaceChildren(...[1,2,3].map(i=>node('p','',t('expl'+i))));
+    $('explain2').replaceChildren(...[4,5].map(i=>node('p','',t('expl'+i))));
+    showReport();
+  }
+  function showReport(){
+    $('summary').replaceChildren();$('details').hidden=!report;$('idle').hidden=Boolean(report);
+    $('volume').textContent=report?t('volume',local(report.lines[0])):'';
+    $('live').replaceChildren();
+    if(!report){
+      $('idle').replaceChildren(icon('file'),node('h3','',t('waiting')),
+         node('p','',t(sources.every(x=>x.table)?'mapnote':'hintA')),node('p','',t('hintB')),node('p','',t('caps')));
+      for(const name of ['rows','pager','detailTitle','reason'])$(name).replaceChildren();
+      return;
+    }
+    if(report.badB)$('live').append(node('p','warn',t('badB',local(report.badB))));
+    const actions=['hit','review','unknown'];
+    report.counts.forEach((count,i)=>{
+      const b=node('button','stat s'+i);b.type="button";b.setAttribute('aria-pressed',String(tab===i));
+      const top=node('span','statname',t(actions[i])); const number=node('strong','',local(count));
+      b.append(top,number);
+      if(i===1&&report.badB)b.append(node('span','plus','+ B '+local(report.badB)));
+      b.onclick=()=>{tab=i;page=0;showReport();$('summary').children[i].focus({preventScroll:true})};
+      $('summary').append(b);
+    });
+    showPage();
+  }
+  function lines(arr,type){
+    const c=node('td','nums '+type);
+    for(const n of arr.slice(0,4))c.append(node('span','chip',String(n)));
+    if(arr.length>4)c.append(node('span','more','+'+local(arr.length-4)));
+    if(!arr.length)c.append('—');
+    return c;
+  }
+  function showPage(){
+    const groups=[report.hits,report.review,report.open][tab];
+    const title=tab===0?t('headerTitle',local(groups.length),local(report.counts[0])):t(tab===1?'reviewTitle':'restTitle');
+    $('detailTitle').textContent=title;$('reason').textContent=t(['subhit','subreview','subopen'][tab]);
+    $('reveal').hidden=demo||!groups.length||tab===1;
+    $('reveal').replaceChildren(icon('eye'),document.createTextNode(t(reveal?'hide':'show')));
+    const grid=node('table');grid.setAttribute('aria-label',title);
+    const head=node('thead'),row=node('tr');
+    for(const k of [tab===1?'colReason':'col0','colA','colB'])row.append(node('th','',t(k)));
+    head.append(row);grid.append(head);
+    const body=node('tbody');
+    groups.slice(page*ROWS,page*ROWS+ROWS).forEach(g=>{
+      const r=node('tr'); const label=tab===1?t(g.reason):(demo||reveal?g.label:(g.group+' · '+t('masked')));
+      r.append(node('td','identifier',label),lines(g.a,'leftcol'),lines(g.b,'rightcol'));body.append(r);
+    });
+    grid.append(body);$('rows').replaceChildren(groups.length?grid:node('p','empty',t('nothing')));
+    const p=$('pager');p.replaceChildren(); const pages=Math.ceil(groups.length/ROWS);
+    if(pages>1){
+      const prev=btn(t('prev'),'mini',()=>{page--;showPage()});prev.disabled=page===0;
+      const next=btn(t('next'),'mini',()=>{page++;showPage()});next.disabled=page===pages-1;
+      p.append(prev,node('span','',(page+1)+' / '+pages),next);
+    }
+    p.hidden=pages<2;
+  }
+  symbols.forEach((letter,i)=>{
+    const field=$('pick'+letter);
+    field.onchange=()=>{const file=field.files[0];field.value='';if(file)load(i,file);};
+  });
+  for(const name of ['drop','dragover'])window.addEventListener(name,e=>e.preventDefault());
+  $('mode').onclick=()=>reset(!demo);$('clear').onclick=()=>reset(false);
+  $('reveal').onclick=()=>{reveal=!reveal;showPage()};
+  $('save').onclick=()=>{if(report)save(StopCheck.receipt(report),demo?'opt-out-example.csv':'opt-out-lines.csv')};
+  document.querySelectorAll('[data-lang]').forEach(e=>e.onclick=()=>{location.hash=e.dataset.lang});
+  window.addEventListener("hashchange",()=>{parseLang();draw()});
+  window.addEventListener('pagehide',()=>{if(!demo)reset(false)});
+  parseLang();reset(true);
+})();
+</script></body></html>

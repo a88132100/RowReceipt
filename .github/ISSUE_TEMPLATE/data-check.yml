@@ -24,6 +24,7 @@ body:
       label: "Which check? · 想核對哪個環節？"
       options:
         - "Clean one contact CSV · 清理單一名單"
+        - "Compare a proposed list with opt-outs · 核對預計寄送與退訂名單"
         - "Combine two export layouts · 合併兩種匯出格式"
         - "Check long IDs between Java and JavaScript · 核對長編號"
         - "Compare subtitle timing across two SRT files · 核對兩份字幕的時間"
