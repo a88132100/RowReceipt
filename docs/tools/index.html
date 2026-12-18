@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-r0k6ZOJcMc1STOhnFeIzvtqdXSk2EJc6FPBBIIXEIGA='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23074f42'/%3E%3Cpath d='M10 8h20v23l-4-3-3 3-3-3-3 3-3-3-4 3Z' fill='white'/%3E%3Cpath d='M14 17l5 5 7-8' stroke='%23074f42' fill='none' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://a88132100.github.io/RowReceipt/tools/">
+<meta name="description" content="用 12 盒混裝餅乾試算各口味備貨量。比對退訂名單、整理重複聯絡人和核對訂單，免登入、檔案在本機處理。Try local CSV and gift box checks.">
+<meta property="og:title" content="RowReceipt 核對工具箱｜禮盒備貨、名單去重與退訂核對">
+<meta property="og:description" content="12 盒要裝 72 顆餅乾，每種多備 5%，還得烤幾顆？三款免費工具，打開就能試算。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://a88132100.github.io/RowReceipt/tools/">
+<meta property="og:image" content="https://a88132100.github.io/RowReceipt/tools/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="裝盒日的 12 盒試算單，按口味預留 5% 後還要烤 32 顆">
+<title>核對工具箱｜禮盒備貨、名單去重、退訂比對 · RowReceipt</title>
+<style>:root{--paper:#f8f7f0;--ink:#152f2a;--sub:#4e625b;--line:#d2d9d1;--pine:#075844;--mint:#e1f1e8;--dark:#053f33;--fire:#a1401d;--mono:"Cascadia Mono",Consolas,monospace;--font:"Segoe UI","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--font);font-variant-numeric:tabular-nums}
+a,button{font:inherit;color:inherit;font-weight:650;touch-action:manipulation;cursor:pointer;text-decoration-thickness:1px;text-underline-offset:4px}
+button{background:none;border:none;padding:0}
+:focus-visible{outline:3px solid #1a6ab3;outline-offset:3px}
+.skip{position:fixed;top:-100px;background:white;padding:8px 16px;z-index:1}
+.skip:focus{top:6px;left:6px}
+[hidden]{display:none!important}
+svg{display:block;flex:none}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+.ico{width:24px;height:24px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.frame{width:min(1100px,90%);margin-inline:auto}
+header.frame,nav,.brand,.serial,.controls,.picks,.action,.go,.shelf a,.end,.guard,.menu button,th span.v{display:flex;align-items:center}
+header.frame,.serial,.controls,.shelf a,.note{justify-content:space-between}
+header.frame{padding:20px 0;border-bottom:1px solid var(--line);gap:8px}
+.brand{gap:10px;font-size:21px;font-weight:740;letter-spacing:-.65px}
+.brand svg{width:36px;height:36px}
+.brand span{font-size:14px;letter-spacing:.05em;border-left:1px solid #b3c6bc;padding-left:14px;margin-left:4px;color:var(--sub)}
+nav{font-size:14px;gap:3px}
+nav button{min-height:44px;min-width:45px;padding-inline:10px;border-radius:10px}
+nav button[aria-pressed=true]{background:var(--mint);color:var(--pine)}
+.desk{display:grid;grid-template-columns: minmax(0,.84fr) minmax(0,1.16fr);gap:clamp(36px,6vw,88px);margin:48px 0 68px;align-items:start}
+.panel{padding-top:18px}
+h1,h2,p,dl,dd{margin:0}
+h1{font-size:clamp(31px,3.45vw,44px);line-height:1.25;letter-spacing:-.045em;text-wrap:balance}
+p,small{color:var(--sub)}
+.panel>p{margin-top:15px;max-width:24em;line-height:1.85}
+.menu{margin-top:28px;display:grid;gap:10px}
+.menu button{gap:15px;width:100%;padding:14px 18px;border:1px solid var(--line);border-radius:15px;line-height:1.4;text-align:left;background:#fffef9}
+.menu small,.shelf small{display:block;font-weight:450;font-size:14px;margin-top:3px}
+.menu b{font-size:18px}
+.menu button>.ico:first-child{color:var(--pine);width:28px;height:28px}
+.menu button::after{content:"";border:solid #718982;border-width:2px 2px 0 0;width:8px;height:8px;transform:rotate(45deg);margin-left:auto}
+.menu [aria-pressed=true],.picks [aria-pressed=true],.go{background:var(--pine);color:white;border-color:var(--pine)}
+.menu [aria-pressed=true] small,.menu [aria-pressed=true]>.ico:first-child{color:#e4f6e8}
+.menu [aria-pressed=true]::after{border-color:white}
+.guard{margin-top:22px;align-items:flex-start;gap:7px;line-height:1.65;font-size:14px}
+.guard svg{width:18px;height:18px;margin-top:2px}
+.ticket{position:relative;border:1px solid #d7dcd5;border-top:5px solid var(--pine);border-bottom:0;border-radius:12px 12px 0 0;background:white;padding:21px clamp(22px,3vw,38px) 29px;filter:drop-shadow(0 14px 13px rgba(39,58,48,.08)) drop-shadow(0 1px 1px rgba(39,58,48,.06));scroll-margin-top:12px;min-width:0}
+.ticket::after{content:"";position:absolute;top:calc(100% - 1px);left:0;width:100%;height:10px;background:linear-gradient(135deg,#fff 50%,transparent 51%) left top/18px 10px repeat-x,linear-gradient(-135deg,#fff 50%,transparent 51%) left top/18px 10px repeat-x}
+.serial{border-bottom:1px dashed #b9c7c0;padding-bottom:13px;color:var(--sub);font:650 13px/1.4 var(--mono);letter-spacing:.08em}
+.barcode{background:repeating-linear-gradient(to right,#375348 0 1px,transparent 1px 3px,#375348 3px 6px,transparent 6px 9px,#375348 9px 11px,transparent 11px 13px,#375348 13px 14px,transparent 14px 16px,#375348 16px 20px,transparent 20px 22px);width:86px;height:19px}
+h2{font-size:clamp(20px,2vw,25px);line-height:1.4;letter-spacing:-.02em;text-wrap:balance}
+.calc h2{margin:18px 0 6px}
+.calc>p{font-size:15px}
+.controls{gap:8px;margin:18px 0 12px;flex-wrap:wrap}
+.controls strong{font-size:15px}
+.picks{gap:5px}
+.picks button{min-height:44px;min-width:47px;border:1px solid #cbd6ce;border-radius:9px;padding:4px 11px;color:#38534c;font-size:15px}
+table{width:100%;border-collapse:collapse;text-align:right}
+th,td{padding:6px 7px;border-bottom:1px solid #e0e7e0;font-weight:500;font-size:16px}
+th:first-child{text-align:left;padding-left:0}
+thead th{font-size:14px;color:var(--sub);text-align:right}
+th span.v{gap:9px}
+.cookie{width:26px;height:26px}
+td:last-child,td[id=matches]{font-weight:700;color:var(--pine)}
+.stock tbody td:nth-child(3){color:var(--fire)}
+tfoot th,tfoot td{border:0;font-weight:700;padding-block:7px}
+tfoot td:last-child{font-size:21px}
+.matches td:nth-child(2){overflow-wrap:anywhere}
+.matches tr th:first-child{padding-left:2px}
+.matches tbody td{height:51px}
+.tip{margin-top:10px;padding:10px 14px;font-size:14px;line-height:1.65;border-radius:8px;background:#f5f4ec;color:#4d5043;text-wrap:balance}
+.action{margin-top:20px;gap:12px;flex-wrap:wrap}
+.action small{font-size:13px;line-height:1.5;flex:1 1 135px}
+.go{min-height:47px;padding:11px 17px;gap:9px;text-decoration:none;border-radius:10px;line-height:1.5}
+.go .ico,.shelf .ico{width:20px;height:20px}
+.meter{display:flex;flex-wrap:nowrap;width:100%;overflow:hidden;border-radius:7px;margin:23px 0 17px}
+.meter i{display:block;height:21px;background:var(--pine);width:85%}
+.meter i:nth-child(2){background:#dfae69;width:5%}.meter i:nth-child(3){background:#9e4a2f;width:10%}
+dl div{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e0e7e0;padding:7px 0}
+dt::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px;background:var(--pine)}
+dl div:nth-child(2) dt::before{background:#dfae69}dl div:last-child dt::before{background:#9e4a2f}
+dd{font:700 19px/1.55 var(--mono)}
+.practice{border-top:1px solid var(--line);padding:30px 0 32px}
+.practice h2{font-size:21px}
+.shelf{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:12px}
+.shelf a{color:var(--pine);font-size:17px;gap:12px;text-decoration:none;padding:6px 0}
+footer{border-top:1px solid var(--line);padding:23px 0 38px}
+.end{gap:6px 22px;flex-wrap:wrap}
+.end a{font-size:14px;color:var(--pine);padding:8px 0}
+.note{margin-top:15px}
+@media(hover:hover){.menu button[aria-pressed=false]:hover,.picks button[aria-pressed=false]:hover,nav button:hover{background:#edf3ec;border-color:var(--pine)}.go:hover{background:var(--dark)}.shelf a:hover b{text-decoration:underline;text-underline-offset:4px}}
+@media(max-width:980px){.desk{gap:28px;grid-template-columns: .77fr 1.23fr}.panel{padding-top:4px}.menu button{gap:11px;padding:14px}.panel>p{line-height:1.65}.menu button::after{display:none}.guard{font-size:13px}.menu small{font-size:13px}.picks button{padding-inline:9px}.shelf{gap:25px}}
+@media(max-width:830px){.frame{width:min(92%,620px)}header.frame{padding:11px 0}.desk{grid-template-columns:minmax(0,1fr);margin:22px 0 33px;gap:16px}.panel{display:contents}h1{font-size:29px}.panel>p{margin:-9px 0 0;max-width:none;font-size:15px}.menu{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0}.menu button{justify-content:center;gap:7px;padding:12px 2px;border-radius:10px;min-height:48px}.menu b{font-size:15px}.menu small{display:none}.menu button>.ico:first-child{width:20px;height:20px}.guard{grid-row:5;margin:7px 0 0}.ticket{padding:17px 5% 22px}.practice{padding:22px 0}.shelf{grid-template-columns:1fr;gap:9px}.shelf a{padding:12px 0}.shelf a + a{border-top:1px dashed #cdd8cd}footer{padding-top:17px}.brand span{display:none}.practice h2{font-size:19px}.shelf b{font-size:16px}.shelf small{margin-top:3px}.matches tbody td{height:44px}}
+@media(max-width:480px){.brand{font-size:18px;gap:7px}.brand svg{width:30px;height:30px}nav{gap:0;font-size:13px}nav button{padding-inline:6px;min-width:41px}.desk{gap:14px}.panel>p{margin-top:-6px;font-size:14px}.menu button{gap:5px}.menu b{font-size:14px}.menu .ico{display:none}.controls{margin:15px 0 8px}.controls strong{font-size:14px}.picks button{padding:5px 8px;font-size:14px;min-width:42px}.picks{gap:4px}.calc h2{font-size:19px;margin-top:13px}.calc>p{font-size:14px}.serial{font-size:12px;padding-bottom:11px}.barcode{height:16px;width:67px}.steps{row-gap:5px}th,td{padding:6px 3px;font-size:14px}.cookie{width:22px;height:22px}th span.v{gap:6px}thead th{font-size:13px}.tip{font-size:13.5px;padding:10px 11px}.action{margin-top:16px;gap:7px}.action .go{width:100%;justify-content:center}.action small{text-align:center}.matches td:nth-child(2){font-size:13px}.matches td:last-child{font-size:14px}.end{gap:7px 17px}}
+@media(max-width:365px){.ticket{padding-inline:13px}h1{font-size:25px}th,td{font-size:13px;padding:6px 2px}.menu b{font-size:13px}.picks button{min-width:41px;padding-inline:7px}.picks{gap:3px}.controls strong{font-size:13px}.calc h2{font-size:18px}.brand{font-size:17px}nav button{min-width:38px}.cookie{width:18px;height:18px}.matches td:nth-child(2){font-size:12px}}
+@media(forced-colors:active){button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-5px}.ticket{border:1px solid CanvasText}}
+@media print{body{background:white}.panel,.practice,nav,.action,footer,.skip,.ticket::after,.brand span,.picks button[aria-pressed=false]{display:none}.desk{display:block}.ticket{border:0;filter:none;padding:0}.picks button[aria-pressed=true]{color:black;background:white}}</style>
+</head>
+<body>
+<a class="skip" href="#sheet" data-t="skip">跳至試算</a>
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+<symbol id="mark" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#074f42"/><path d="M10 8h20v23l-3.4-2.4-3.2 2.4-3.4-2.4-3.4 2.4-3.2-2.4L10 31Z" fill="#fbf9ef"/><path d="M14 14h12M14 19h6M19.5 22l2.7 3 5.7-7" stroke="#074f42" stroke-width="2.25" fill="none"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+<symbol id="gift" viewBox="0 0 24 24"><path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8c-3 0-7 0-7-3 0-4 6-3 7 3Zm0 0c3 0 7 0 7-3 0-4-6-3-7 3Z"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><path d="M12 19H4a2 2 0 0 1-2-2V7c0-1 1-2 2-2h15a2 2 0 0 1 2 2v5M3 6l8.5 6L20 6m-5 12h7"/></symbol>
+<symbol id="stack" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7Zm-9 10 9 5 9-5M3 17l9 5 9-5"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></symbol>
+<symbol viewBox="0 0 32 32" id="cookie0"><g fill="#693d29"><circle cx="27.00" cy="16.00" r="4.5"/><circle cx="24.90" cy="22.47" r="4.5"/><circle cx="19.40" cy="26.46" r="4.5"/><circle cx="12.60" cy="26.46" r="4.5"/><circle cx="7.10" cy="22.47" r="4.5"/><circle cx="5.00" cy="16.00" r="4.5"/><circle cx="7.10" cy="9.53" r="4.5"/><circle cx="12.60" cy="5.54" r="4.5"/><circle cx="19.40" cy="5.54" r="4.5"/><circle cx="24.90" cy="9.53" r="4.5"/><circle cx="16" cy="16" r="13"/></g><circle cx="16" cy="15" r="13" fill="#b16c48"/><circle cx="16" cy="15" r="10" fill="#985332"/><g fill="#4f2b21"><circle cx="9" cy="12" r="1.8"/><circle cx="20" cy="10" r="1.6"/><circle cx="21" cy="20" r="2"/><circle cx="12" cy="22" r="1.4"/><circle cx="15" cy="16" r="2.5"/></g></symbol><symbol viewBox="0 0 32 32" id="cookie1"><g fill="#b17a35"><circle cx="27.00" cy="16.00" r="4.5"/><circle cx="24.90" cy="22.47" r="4.5"/><circle cx="19.40" cy="26.46" r="4.5"/><circle cx="12.60" cy="26.46" r="4.5"/><circle cx="7.10" cy="22.47" r="4.5"/><circle cx="5.00" cy="16.00" r="4.5"/><circle cx="7.10" cy="9.53" r="4.5"/><circle cx="12.60" cy="5.54" r="4.5"/><circle cx="19.40" cy="5.54" r="4.5"/><circle cx="24.90" cy="9.53" r="4.5"/><circle cx="16" cy="16" r="13"/></g><circle cx="16" cy="15" r="13" fill="#f2c67f"/><circle cx="16" cy="15" r="10" fill="#f8dca9"/><g fill="#b47632"><circle cx="9" cy="12" r="1.8"/><circle cx="20" cy="10" r="1.6"/><circle cx="21" cy="20" r="2"/><circle cx="12" cy="22" r="1.4"/><circle cx="15" cy="16" r="2.5"/></g></symbol><symbol viewBox="0 0 32 32" id="cookie2"><g fill="#a75145"><circle cx="27.00" cy="16.00" r="4.5"/><circle cx="24.90" cy="22.47" r="4.5"/><circle cx="19.40" cy="26.46" r="4.5"/><circle cx="12.60" cy="26.46" r="4.5"/><circle cx="7.10" cy="22.47" r="4.5"/><circle cx="5.00" cy="16.00" r="4.5"/><circle cx="7.10" cy="9.53" r="4.5"/><circle cx="12.60" cy="5.54" r="4.5"/><circle cx="19.40" cy="5.54" r="4.5"/><circle cx="24.90" cy="9.53" r="4.5"/><circle cx="16" cy="16" r="13"/></g><circle cx="16" cy="15" r="13" fill="#eeb58a"/><circle cx="16" cy="15" r="10" fill="#f8c69e"/><g fill="#9a3641"><circle cx="9" cy="12" r="1.8"/><circle cx="20" cy="10" r="1.6"/><circle cx="21" cy="20" r="2"/><circle cx="12" cy="22" r="1.4"/><circle cx="15" cy="16" r="2.5"/></g></symbol><symbol viewBox="0 0 32 32" id="cookie3"><g fill="#6e823b"><circle cx="27.00" cy="16.00" r="4.5"/><circle cx="24.90" cy="22.47" r="4.5"/><circle cx="19.40" cy="26.46" r="4.5"/><circle cx="12.60" cy="26.46" r="4.5"/><circle cx="7.10" cy="22.47" r="4.5"/><circle cx="5.00" cy="16.00" r="4.5"/><circle cx="7.10" cy="9.53" r="4.5"/><circle cx="12.60" cy="5.54" r="4.5"/><circle cx="19.40" cy="5.54" r="4.5"/><circle cx="24.90" cy="9.53" r="4.5"/><circle cx="16" cy="16" r="13"/></g><circle cx="16" cy="15" r="13" fill="#b9c776"/><circle cx="16" cy="15" r="10" fill="#9eb05e"/><g fill="#4f642b"><circle cx="9" cy="12" r="1.8"/><circle cx="20" cy="10" r="1.6"/><circle cx="21" cy="20" r="2"/><circle cx="12" cy="22" r="1.4"/><circle cx="15" cy="16" r="2.5"/></g></symbol>
+</svg>
+<header class="frame">
+<div class="brand"><svg aria-hidden="true"><use href="#mark"/></svg>RowReceipt<span data-t="library">核對工具箱</span></div>
+<nav id="languages" aria-label="語言"><button type="button" data-lang="tw" lang="zh-Hant" aria-pressed="true">繁中</button><button type="button" data-lang="cn" lang="zh-Hans" aria-pressed="false">简中</button><button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button></nav>
+</header>
+<main class="frame">
+<div class="desk">
+<div class="panel">
+<h1 data-t="heading">今天要核對什麼？</h1>
+<p data-t="sub">三款免費工具，免登入就能用範例試算。</p>
+<div class="menu" role="group" id="menu" aria-label="選擇工作">
+<button aria-pressed="true" aria-controls="box" data-view="box"><svg aria-hidden="true" class="ico"><use href="#gift"/></svg><span><b data-t="b">禮盒備貨</b><small data-t="b2">按口味算出還得烤幾顆</small></span></button><button aria-pressed="false" aria-controls="opt" data-view="opt"><svg aria-hidden="true" class="ico"><use href="#mail"/></svg><span><b data-t="o">退訂核對</b><small data-t="o2">用退訂表找出要排除的行</small></span></button><button aria-pressed="false" aria-controls="csv" data-view="csv"><svg aria-hidden="true" class="ico"><use href="#stack"/></svg><span><b data-t="c">名單去重</b><small data-t="c2">依 Email 整理一張聯絡表</small></span></button>
+</div>
+<small class="guard"><svg aria-hidden="true" class="ico"><use href="#lock"/></svg><span data-t="proof">本頁只用虛構資料。開啟工具後，檔案由你的裝置處理。</span></small>
+</div>
+<div class="ticket" id="sheet" tabindex="-1">
+<div class="serial"><span><span data-t="demo">試算單</span> <span id="serial">01</span> / 03</span><span class="barcode"></span></div>
+<section class="calc" id="box" aria-labelledby="bh">
+<h2 data-t="boxHead" id="bh">12 盒餅乾，今天還要烤幾顆？</h2>
+<p data-t="boxSub">5 張訂單共需 72 顆，已經烤好 46 顆。</p>
+<div class="controls" role="group" aria-labelledby="rate"><strong id="rate" data-t="rate">各口味預留</strong><div class="picks" id="rates"><button data-rate="0" aria-pressed="false">0%</button><button data-rate="3" aria-pressed="false">3%</button><button data-rate="5" aria-pressed="true">5%</button><button data-rate="10" aria-pressed="false">10%</button></div></div>
+<div aria-live="polite" aria-atomic="true">
+<table class="stock" aria-labelledby="bh">
+<thead><tr><th scope="col" data-t="flavor">口味</th><th scope="col" data-t="base">裝盒</th><th scope="col" data-t="extra">多備</th><th scope="col" data-t="made">已備</th><th scope="col" data-t="left">還缺</th></tr></thead>
+<tbody><tr><th scope="row"><span class="v"><svg aria-hidden="true" class="cookie"><use href="#cookie0"/></svg><span data-t="choc">厚焙可可</span></span></th><td>24</td><td id="plus0">+2</td><td>12</td><td id="left0">14</td></tr><tr><th scope="row"><span class="v"><svg aria-hidden="true" class="cookie"><use href="#cookie1"/></svg><span data-t="butter">鹽花奶油</span></span></th><td>21</td><td id="plus1">+2</td><td>16</td><td id="left1">7</td></tr><tr><th scope="row"><span class="v"><svg aria-hidden="true" class="cookie"><use href="#cookie2"/></svg><span data-t="tea">莓果紅茶</span></span></th><td>15</td><td id="plus2">+1</td><td>6</td><td id="left2">10</td></tr><tr><th scope="row"><span class="v"><svg aria-hidden="true" class="cookie"><use href="#cookie3"/></svg><span data-t="matcha">小山抹茶</span></span></th><td>12</td><td id="plus3">+1</td><td>12</td><td id="left3">1</td></tr></tbody>
+<tfoot><tr><th scope="row" data-t="sum">合計</th><td>72</td><td id="add">+6</td><td>46</td><td id="bake">32</td></tr></tfoot>
+</table>
+<p class="tip" id="math">分口味進位需備 78 顆，合計後才進位只會算出 76 顆。</p>
+</div>
+<div class="action"><a class="go" id="box-link" href="https://a88132100.github.io/RowReceipt/boxday/" target="_blank" rel="noreferrer noopener"><span data-t="bgo">用裝盒日排備貨單</span><svg aria-hidden="true" class="ico"><use href="#arrow"/></svg></a><small data-t="bnote">繁中版 · 可試填 8 筆訂單、3 種盒款</small></div>
+</section>
+<section class="calc" id="opt" aria-labelledby="oh" hidden>
+<h2 data-t="optHead" id="oh">兩個信箱退訂，為何要排除三行？</h2><p data-t="optSub">點選退訂表 B 的信箱，看看寄送表 A 哪幾行會命中。</p>
+<div class="controls" role="group" aria-labelledby="who"><strong id="who" data-t="who">退訂表 B</strong><div class="picks" id="people"><button aria-pressed="true" data-who="all" data-t="both">全部</button><button aria-pressed="false" data-who="mina">Mina</button><button aria-pressed="false" data-who="kai">Kai</button></div></div>
+<div aria-live="polite" aria-atomic="true">
+<table class="matches" aria-labelledby="oh"><thead><tr><th scope="col" data-t="line">A 行號</th><th scope="col" data-t="mail">寄送表 A</th><th scope="col" data-t="from">原始來源</th></tr></thead>
+<tbody><tr data-match="mina"><th scope="row">2</th><td>mina@example.org</td><td data-t="shop">商店</td></tr><tr data-match="mina"><th scope="row">5</th><td>MINA@example.org</td><td data-t="studio">工作室</td></tr><tr data-match="kai"><th scope="row">7</th><td>kai@example.org</td><td data-t="shop">商店</td></tr></tbody>
+<tfoot><tr><th scope="row" data-t="hit">需排除</th><td colspan="2" id="matches">命中 3 行</td></tr></tfoot></table>
+<p class="tip" data-t="otip">範例忽略大小寫，兩家店都留下了 Mina 的信箱。未命中退訂表也要確認原本的訂閱紀錄。</p>
+</div>
+<div class="action"><a class="go" id="opt-link" href="https://a88132100.github.io/RowReceipt/opt-out/#tw" target="_blank" rel="noreferrer noopener"><span data-t="ogo">核對兩份 CSV</span><svg aria-hidden="true" class="ico"><use href="#arrow"/></svg></a><small data-t="onote">可匯出不含信箱的行號報告</small></div>
+</section>
+<section class="calc" id="csv" aria-labelledby="ch" hidden>
+<h2 data-t="cleanHead" id="ch">5,000 行名單，為何只剩 4,250 行？</h2><p data-t="cleanSub">先挑出有缺漏的資料，再檢查重複的信箱。選一種處理方式看看。</p>
+<div class="controls steps" role="group" aria-labelledby="step"><strong id="step" data-t="step">處理進度</strong><div class="picks" id="stages"><button data-stage="0" aria-pressed="false" data-t="s0">匯入</button><button data-stage="1" aria-pressed="false" data-t="s1">檢查缺漏</button><button data-stage="2" aria-pressed="true" data-t="s2">再去重</button></div></div>
+<div aria-live="polite" aria-atomic="true">
+<div class="meter" aria-hidden="true"><i></i><i></i><i></i></div>
+<dl><div><dt data-t="remain">保留</dt><dd id="cnt0">4,250</dd></div><div><dt data-t="invalid">缺漏或無效</dt><dd id="cnt1">250</dd></div><div><dt data-t="dupe">重複</dt><dd id="cnt2">500</dd></div></dl><p class="tip" id="review" data-t="ctip2">另有 100 組同信箱的其他欄位不同，可以逐組挑選保留哪行。這些已計入結果。</p>
+</div>
+<div class="action"><a class="go" id="csv-link" href="https://a88132100.github.io/RowReceipt/#tw" target="_blank" rel="noreferrer noopener"><span data-t="cgo">開啟名單去重</span><svg aria-hidden="true" class="ico"><use href="#arrow"/></svg></a><small data-t="cnote">繁中、英文 · 可匯出清理結果和行號對帳表</small></div>
+</section>
+</div>
+<noscript><p>請啟用 JavaScript 試算，或直接開啟 <a href="https://a88132100.github.io/RowReceipt/boxday/">裝盒日</a>　<a href="https://a88132100.github.io/RowReceipt/opt-out/">退訂核對</a>　<a href="https://a88132100.github.io/RowReceipt/">名單去重</a></p></noscript>
+</div>
+<section class="practice" aria-labelledby="extra">
+<h2 id="extra" data-t="practice">再試兩個訂單小練習</h2>
+<div class="shelf">
+<a id="order" href="https://a88132100.github.io/RowReceipt/order-check/#tw" target="_blank" rel="noreferrer noopener"><span><b data-t="p1">點了杯子，為什麼查到茶葉？</b><small data-t="p1s">切換數字和文字，找出長單號消失的末位。</small></span><svg aria-hidden="true" class="ico"><use href="#arrow"/></svg></a>
+<a id="print" href="https://a88132100.github.io/RowReceipt/same-price/#tw" target="_blank" rel="noreferrer noopener"><span><b data-t="p2">同樣收 60 元，工單用對紙了嗎？</b><small data-t="p2s">改紙張與張數，試出報價相同時漏掉的改單。</small></span><svg aria-hidden="true" class="ico"><use href="#arrow"/></svg></a>
+</div>
+</section>
+</main>
+<footer class="frame">
+<div class="end"><a href="https://github.com/a88132100/RowReceipt" rel="noopener noreferrer" target="_blank" data-t="source">程式碼與操作影片</a>
+<a href="https://github.com/a88132100/RowReceipt/issues/new?template=data-check.yml" rel="noopener noreferrer" target="_blank" data-t="ask">公開提問</a>
+<small data-t="noData">GitHub 的提問公開可見，請勿附上真實名單。</small></div>
+<div class="end note"><small>RowReceipt　·　<span data-t="ai">AI 協作開發</span></small><small data-t="notice">工具與 GitHub 連結會另開分頁，需連線。</small></div>
+</footer>
+<script>'use strict';
+(() => {
+  const text = {
+ "title": [
+  "核對工具箱｜禮盒備貨、名單去重、退訂比對 · RowReceipt",
+  "核对工具箱｜礼盒备货、名单去重、退订比对 · RowReceipt",
+  "RowReceipt · Gift boxes, contact lists and opt-outs"
+ ],
+ "skip": [
+  "跳至試算",
+  "跳到试算",
+  "Skip to example"
+ ],
+ "library": [
+  "核對工具箱",
+  "核对工具箱",
+  "Checking tools"
+ ],
+ "lang": [
+  "語言",
+  "语言",
+  "Language"
+ ],
+ "heading": [
+  "今天要核對什麼？",
+  "今天要核对什么？",
+  "What needs checking?"
+ ],
+ "sub": [
+  "三款免費工具，免登入就能用範例試算。",
+  "三款免费工具，无需登录就能用示例试算。",
+  "Try a worked example. All three free tools run in your browser without an account."
+ ],
+ "choose": [
+  "選擇工作",
+  "选择任务",
+  "Choose a task"
+ ],
+ "b": [
+  "禮盒備貨",
+  "礼盒备货",
+  "Gift boxes"
+ ],
+ "b2": [
+  "按口味算出還得烤幾顆",
+  "按口味算出还要烤几块",
+  "Count what’s left to bake"
+ ],
+ "o": [
+  "退訂核對",
+  "退订核对",
+  "Opt-outs"
+ ],
+ "o2": [
+  "用退訂表找出要排除的行",
+  "用退订表找出要排除的行",
+  "Cross-check two CSV files"
+ ],
+ "c": [
+  "名單去重",
+  "名单去重",
+  "Duplicates"
+ ],
+ "c2": [
+  "依 Email 整理一張聯絡表",
+  "按邮箱整理一张联系表",
+  "Choose which row to keep"
+ ],
+ "proof": [
+  "本頁只用虛構資料。開啟工具後，檔案由你的裝置處理。",
+  "本页只用虚构数据。打开工具后，文件由你的设备处理。",
+  "The examples use fictional data. The tools process your files on your own device."
+ ],
+ "demo": [
+  "試算單",
+  "试算单",
+  "Example"
+ ],
+ "boxHead": [
+  "12 盒餅乾，今天還要烤幾顆？",
+  "12 盒饼干，今天还要烤几块？",
+  "12 gift boxes. How many cookies are left to bake?"
+ ],
+ "boxSub": [
+  "5 張訂單共需 72 顆，已經烤好 46 顆。",
+  "5 张订单共需 72 块，已经烤好 46 块。",
+  "Five orders call for 72 cookies. You’ve already baked 46."
+ ],
+ "rate": [
+  "各口味預留",
+  "各口味预留",
+  "Spare per flavor"
+ ],
+ "flavor": [
+  "口味",
+  "口味",
+  "Flavor"
+ ],
+ "base": [
+  "裝盒",
+  "装盒",
+  "In boxes"
+ ],
+ "extra": [
+  "多備",
+  "多备",
+  "Spare"
+ ],
+ "made": [
+  "已備",
+  "已备",
+  "Ready"
+ ],
+ "left": [
+  "還缺",
+  "还差",
+  "Left"
+ ],
+ "choc": [
+  "厚焙可可",
+  "厚焙可可",
+  "Cocoa"
+ ],
+ "butter": [
+  "鹽花奶油",
+  "海盐黄油",
+  "Butter"
+ ],
+ "tea": [
+  "莓果紅茶",
+  "莓果红茶",
+  "Berry tea"
+ ],
+ "matcha": [
+  "小山抹茶",
+  "小山抹茶",
+  "Matcha"
+ ],
+ "sum": [
+  "合計",
+  "合计",
+  "Total"
+ ],
+ "tip0": [
+  "先各自扣除同口味的已備數量。試試看多留 5%。",
+  "先分别扣除同口味的已备数量。试试看多留 5%。",
+  "Subtract each flavor separately. Now try adding 5% extra."
+ ],
+ "tip": [
+  "分口味進位需備 {0} 顆，合計後才進位只會算出 {1} 顆。",
+  "按口味取整需备 {0} 块，合计后才取整只会算出 {1} 块。",
+  "Round up by flavor and you need {0} cookies. Rounding just once gives {1}."
+ ],
+ "tipEq": [
+  "每種口味分別進位，這次合計需要 {0} 顆。",
+  "每种口味分别向上取整，这次共需 {0} 块。",
+  "After rounding each flavor up, the total comes to {0} cookies."
+ ],
+ "bgo": [
+  "用裝盒日排備貨單",
+  "用裝盒日排备货单",
+  "Open Boxday"
+ ],
+ "bnote": [
+  "繁中版 · 可試填 8 筆訂單、3 種盒款",
+  "繁体中文版 · 可试填 8 笔订单、3 种盒型",
+  "Traditional Chinese · 8 orders and 3 box types"
+ ],
+ "optHead": [
+  "兩個信箱退訂，為何要排除三行？",
+  "两个邮箱退订，为什么要排除三行？",
+  "Two addresses opted out. Why exclude three rows?"
+ ],
+ "optSub": [
+  "點選退訂表 B 的信箱，看看寄送表 A 哪幾行會命中。",
+  "点选退订表 B 的邮箱，看看发送表 A 哪几行会命中。",
+  "Choose an address from opt-out list B to see every match in mailing list A."
+ ],
+ "who": [
+  "退訂表 B",
+  "退订表 B",
+  "List B"
+ ],
+ "both": [
+  "全部",
+  "全部",
+  "Both"
+ ],
+ "line": [
+  "A 行號",
+  "A 行号",
+  "Line in A"
+ ],
+ "mail": [
+  "寄送表 A",
+  "发送表 A",
+  "List A"
+ ],
+ "from": [
+  "原始來源",
+  "原始来源",
+  "Source"
+ ],
+ "shop": [
+  "商店",
+  "商店",
+  "Shop"
+ ],
+ "studio": [
+  "工作室",
+  "工作室",
+  "Studio"
+ ],
+ "hit": [
+  "需排除",
+  "需排除",
+  "Exclude"
+ ],
+ "rows": [
+  "命中 {0} 行",
+  "命中 {0} 行",
+  "{0} matching rows"
+ ],
+ "oneRow": [
+  "命中 1 行",
+  "命中 1 行",
+  "1 matching row"
+ ],
+ "otip": [
+  "範例忽略大小寫，兩家店都留下了 Mina 的信箱。未命中退訂表也要確認原本的訂閱紀錄。",
+  "示例忽略大小写，两家店都留下了 Mina 的邮箱。未命中退订表也要确认原本的订阅记录。",
+  "This example ignores case. Mina appears twice. A missing match doesn’t prove consent to receive email."
+ ],
+ "ogo": [
+  "核對兩份 CSV",
+  "核对两份 CSV",
+  "Compare two CSVs"
+ ],
+ "onote": [
+  "可匯出不含信箱的行號報告",
+  "可导出不含邮箱的行号报告",
+  "Export line numbers without email addresses"
+ ],
+ "cleanHead": [
+  "5,000 行名單，為何只剩 4,250 行？",
+  "5,000 行名单，为什么只剩 4,250 行？",
+  "Why did 5,000 rows become 4,250?"
+ ],
+ "cleanSub": [
+  "先挑出有缺漏的資料，再檢查重複的信箱。選一種處理方式看看。",
+  "先挑出有缺漏的数据，再检查重复的邮箱。选一种处理方式看看。",
+  "Set aside incomplete records first. See how removing duplicates changes the count."
+ ],
+ "step": [
+  "處理進度",
+  "处理进度",
+  "Step"
+ ],
+ "s0": [
+  "匯入",
+  "导入",
+  "Import"
+ ],
+ "s1": [
+  "檢查缺漏",
+  "检查缺漏",
+  "Validate"
+ ],
+ "s2": [
+  "再去重",
+  "再去重",
+  "Deduplicate"
+ ],
+ "remain": [
+  "保留",
+  "保留",
+  "Remaining"
+ ],
+ "invalid": [
+  "缺漏或無效",
+  "缺失或无效",
+  "Invalid"
+ ],
+ "dupe": [
+  "重複",
+  "重复",
+  "Duplicates"
+ ],
+ "ctip0": [
+  "原始檔有 5,000 行資料，欄名另計。",
+  "原始文件有 5,000 行数据，不含表头。",
+  "The file has 5,000 records plus the header row."
+ ],
+ "ctip1": [
+  "250 行資料待修正，剩餘 4,750 行進入比對。",
+  "250 行数据待修正，剩下 4,750 行进入比对。",
+  "Set 250 incomplete or invalid rows aside. That leaves 4,750 to compare."
+ ],
+ "ctip2": [
+  "另有 100 組同信箱的其他欄位不同，可以逐組挑選保留哪行。這些已計入結果。",
+  "另有 100 组同邮箱的其他字段不同，可以逐组选择保留哪一行。这些已计入结果。",
+  "In 100 groups the email matches but other fields differ. Choose one row per group. These are already counted."
+ ],
+ "cgo": [
+  "開啟名單去重",
+  "打开名单去重",
+  "Clean a CSV"
+ ],
+ "cnote": [
+  "繁中、英文 · 可匯出清理結果和行號對帳表",
+  "繁中、英文 · 可导出清理结果和行号对照表",
+  "Traditional Chinese and English · Export results and line reports"
+ ],
+ "practice": [
+  "再試兩個訂單小練習",
+  "再试两个订单小练习",
+  "Two order checks to try"
+ ],
+ "p1": [
+  "點了杯子，為什麼查到茶葉？",
+  "点了杯子，为什么查到茶叶？",
+  "You picked the cup. Why did tea appear?"
+ ],
+ "p1s": [
+  "切換數字和文字，找出長單號消失的末位。",
+  "切换数字和文本，找出长单号消失的末位。",
+  "Switch a long order ID from a number to text and find the missing digit."
+ ],
+ "p2": [
+  "同樣收 60 元，工單用對紙了嗎？",
+  "同样收 60 元，工单用对纸了吗？",
+  "Same price. Did the paper change?"
+ ],
+ "p2s": [
+  "改紙張與張數，試出報價相同時漏掉的改單。",
+  "改纸张和张数，试出报价相同时漏掉的改单。",
+  "Test an order edit hidden by a minimum charge. Available in Chinese."
+ ],
+ "source": [
+  "程式碼與操作影片",
+  "源代码与操作视频",
+  "Source and videos"
+ ],
+ "ask": [
+  "公開提問",
+  "公开提问",
+  "Ask a question"
+ ],
+ "noData": [
+  "GitHub 的提問公開可見，請勿附上真實名單。",
+  "GitHub 的提问公开可见，请勿附上真实名单。",
+  "GitHub questions are public. Leave out real records."
+ ],
+ "ai": [
+  "AI 協作開發",
+  "AI 辅助开发",
+  "Built with AI assistance"
+ ],
+ "notice": [
+  "工具與 GitHub 連結會另開分頁，需連線。",
+  "链接在新标签页中打开，需要联网。",
+  "Links open in a new tab and require a connection."
+ ]
+};
+  const langs = ['tw','cn','en'], tabs = ['box','opt','csv'];
+  const $ = id => document.getElementById(id);
+  const group = (id, key, value) => {
+    for (const el of $(id).querySelectorAll('button')) {
+      el.setAttribute('aria-pressed',String(el.dataset[key] === String(value)));
+    }
+  };
+  const base = 'https://a88132100.github.io/RowReceipt/';
+  const need = [24,21,15,12], ready = [12,16,6,12];
+  let lang=0, tab=0, rate=5, who='all', step=2;
+  const t = (k, ...v) => text[k][lang].replace(/\{(\d)\}/g,(_,n)=>String(v[+n]));
+  function bake() {
+    group('rates','rate',rate);
+    const extras=need.map(n=>Math.ceil(n*rate/100));
+    const remaining=need.map((n,i)=>n+extras[i]-ready[i]);
+    const sum=a=>a.reduce((x,y)=>x+y,0);
+    for(let i=0;i<need.length;i++){
+      $('plus'+i).textContent='+'+extras[i];
+      $('left'+i).textContent=remaining[i];
+    }
+    $('add').textContent='+'+sum(extras);
+    $('bake').textContent=sum(remaining);
+    $('box-link').href=base+'boxday/#sample-'+rate;
+    const total=sum(need)+sum(extras), pooled=Math.ceil(sum(need)*(100+rate)/100);
+    $('math').textContent=t(!rate?'tip0':total===pooled?'tipEq':'tip',total,pooled);
+  }
+  function opt() {
+    group('people','who',who);
+    let hits=0;
+    for(const tr of document.querySelectorAll('[data-match]')){
+      tr.hidden=who!=='all' && tr.dataset.match!==who;
+      if(!tr.hidden) hits++;
+    }
+    $('matches').textContent=t(hits===1?'oneRow':'rows',hits);
+  }
+  function clean(){
+    group('stages','stage',step);
+    const excluded=step>0?250:0, duplicate=step===2?500:0;
+    const count=[5000-excluded-duplicate,excluded,duplicate];
+    const parts=document.querySelectorAll('.meter i');
+    count.forEach((n,i)=>{
+      $('cnt'+i).textContent=n.toLocaleString('en-US');
+      parts[i].style.width=n/50+'%';
+    });
+    $('review').textContent=t('ctip'+step);
+  }
+  function activate(){
+    group('menu','view',tabs[tab]);
+    tabs.forEach((id,i)=>$(id).hidden=tab!==i);
+    $('serial').textContent='0'+(tab+1);
+    const hash='#'+langs[lang]+'/'+tabs[tab];
+    // A downloaded copy may have an opaque URL.
+    if (location.hash!==hash) {
+      try { history.replaceState(null,'',hash); } catch {}
+    }
+  }
+  function draw(){
+    const cur=langs[lang], two=lang===2?'en':'tw';
+    document.documentElement.lang=['zh-Hant','zh-Hans','en'][lang];
+    document.title=t('title');
+    $('languages').setAttribute('aria-label',t('lang'));
+    $('menu').setAttribute('aria-label',t('choose'));
+    group('languages','lang',cur);
+    for(const e of document.querySelectorAll('[data-t]')) e.textContent=t(e.dataset.t);
+    $('csv-link').href=base+'#'+two;
+    $('opt-link').href=base+'opt-out/#'+cur;
+    $('order').href=base+'order-check/#'+cur;
+    $('print').href=base+'same-price/#'+(lang===1?'cn':'tw');
+    bake();opt();clean();activate();
+  }
+  function listen(id,key,fn){
+    $(id).addEventListener('click',ev=>{
+      const el=ev.target.closest('button');
+      if(el) fn(el.dataset[key]);
+    });
+  }
+  function route(){
+    const [code,pane]=location.hash.slice(1).split('/');
+    if(code==='sheet'){draw();return;}
+    lang=langs.includes(code)?langs.indexOf(code):0;
+    tab=tabs.includes(pane)?tabs.indexOf(pane):0;
+    draw();
+  }
+  listen('languages','lang',v=>{lang=langs.indexOf(v);draw()});
+  listen('menu','view',v=>{tab=tabs.indexOf(v);activate()});
+  listen('rates','rate',v=>{rate=Number(v);bake()});
+  listen('people','who',v=>{who=v;opt()});
+  listen('stages','stage',v=>{step=Number(v);clean()});
+  window.addEventListener('hashchange',route);
+  route();
+})();</script>
+</body>
+</html>

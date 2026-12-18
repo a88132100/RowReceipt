@@ -119,6 +119,7 @@
   }
   function draw(){
     document.documentElement.lang=htmlLangs[lang];document.title=t('name')+' · RowReceipt';
+    $('more-tools').href='https://a88132100.github.io/RowReceipt/tools/#'+langs[lang]+'/csv';
     document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
     document.querySelectorAll('[data-lang]').forEach(e=>e.setAttribute('aria-pressed',String(e.dataset.lang===langs[lang])));
     $('mode').replaceChildren(icon(demo?'up':'reset'),document.createTextNode(t(demo?'mine':'demo')));

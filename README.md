@@ -1,5 +1,9 @@
 # RowReceipt
 
+[核對工具箱](https://a88132100.github.io/RowReceipt/tools/) · [简体中文](https://a88132100.github.io/RowReceipt/tools/#cn/box) · [Try the three interactive examples](https://a88132100.github.io/RowReceipt/tools/#en/box)
+
+試算 12 盒餅乾的備貨量，或切換到退訂核對、名單去重。工具箱只用虛構資料。從備貨試算開啟裝盒日，選好的預留比例會套用在範例上。
+
 **5,000 contacts went in. Why did only 4,250 come out?** RowReceipt checks a CSV on your device, lets you choose which complete row to keep, and gives you a line number and reason for each exclusion.
 
 [Open the English demo](https://a88132100.github.io/RowReceipt/#en) · [打開繁中示範](https://a88132100.github.io/RowReceipt/) · [Watch the 30-second walkthrough in Mandarin](https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/RowReceipt-zh.mp4) · [SRT](media/RowReceipt-zh.srt)

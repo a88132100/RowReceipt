@@ -22,6 +22,7 @@ const labels={
   report:["如何讀取行號報告","如何读行号报告","Reading the CSV report"],
   footer:["RowReceipt · 使用 AI 協助開發。工具不會寄信。","RowReceipt · 使用 AI 辅助开发。工具不会发信。","RowReceipt · Built with AI assistance. Sends no email."],
   inquiry:["欄位問題與客製詢問（公開，請勿貼資料）","字段问题与定制咨询（公开，请勿贴数据）","Ask about custom checks · Public, no private data"],
+  moreTools:["名單去重與備貨試算 ↗","名单去重与备货试算 ↗","Duplicates & packing lists ↗"],
   count:["{0} 列資料","{0} 行数据","{0} records"],
   download:["下載範例 {0}","下载示例 {0}","Save example {0}"],
   upload:["選取 CSV","选择 CSV","Choose CSV"],

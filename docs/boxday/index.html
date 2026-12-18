@@ -309,7 +309,7 @@ table{width:100%;border-collapse:collapse}
 </div></header>
 <div class="wrap" id="banner"></div>
 <main class="wrap" id="main"><noscript>請用桌面版 Chrome 或 Edge 開啟此檔案，並啟用 JavaScript。</noscript></main>
-<footer class="wrap"><span id="saveStatus"></span><span id="offline"></span><a class="about" href="https://github.com/a88132100/RowReceipt/tree/main/docs/boxday" target="_blank" rel="noreferrer noopener">範例、操作說明與版本差異 ↗</a><span>裝盒日 1.0　·　RowReceipt　·　AI 協作開發</span></footer>
+<footer class="wrap"><span id="saveStatus"></span><span id="offline"></span><a class="about" href="https://github.com/a88132100/RowReceipt/tree/main/docs/boxday" target="_blank" rel="noreferrer noopener">範例、操作說明與版本差異 ↗</a><a class="about" href="https://a88132100.github.io/RowReceipt/tools/" target="_blank" rel="noreferrer noopener">核對工具箱 ↗</a><span>裝盒日 1.0　·　RowReceipt　·　AI 協作開發</span></footer>
 <div id="paper"></div>
 <dialog id="modal" aria-labelledby="dialogTitle"></dialog>
 <div role="status" aria-live="polite" id="snack"></div>
@@ -620,6 +620,9 @@ if(typeof module!=='undefined')module.exports=Sheet;
  let s,day=B.today(),view='board',demo=true,unsaved=false,previous=null,
    query='',stage='all',pending=null,cursor=0,toastID,confirmFn,orderTmp,boxTmp;
  if(!s)s=B.state(demo?B.example(day):B.blank(day),L);
+ // Only the initial fictional worksheet can receive a preset. Loaded backups never use it.
+ const preset=/^#sample-(0|3|5|10)$/.exec(location.hash);
+ if(demo && preset) s.prep[0].buffer=Number(preset[1]);
  const note=msg=>{const box=$('#snack');box.textContent=msg;box.classList.add('show');clearTimeout(toastID);toastID=setTimeout(()=>box.classList.remove('show'),3900)};
  function mutate(edit,msg,cfg={}){
    const draft=structuredClone(s);

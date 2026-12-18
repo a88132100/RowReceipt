@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-OliYcdKRxc0f37OpoeyN8OKfSH4ixTuRaS3hXQRfx7g='; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-PADGeI5i+tWIAz3IxCvHVxGFypwJj+NY+mQBySaWnpM='; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="description" content="交叉核對寄送名單與退訂名單的 CSV，用兩邊的原始行號找出重疊紀錄。單檔、免費、資料留在本機。">
 <title>退訂核對 · RowReceipt</title>
 <style>:root{color-scheme:light;--pine:#075342;--ink:#16362f;--paper:#f8f7f1;--muted:#536860;--thin:#cdd7cd;--orange:#a74320;--soft:#eff1e9;--tab:#ffd2b0;--type:Inter,"Segoe UI","PingFang TC","PingFang SC","Microsoft JhengHei","Microsoft Yahei",Arial,sans-serif;--mono:"Cascadia Mono",Consolas,monospace}
@@ -198,7 +198,7 @@ th,td{padding:8px 5px;font-size:12px}th:first-child{width:43%}.nums .chip,.more{
 <details><summary data-t="report"></summary><div id="explain2"></div></details>
 </div>
 </main>
-<footer class="wrap"><span data-t="footer"></span><a href="https://github.com/a88132100/RowReceipt/issues/new?template=data-check.yml" rel="noreferrer noopener" target="_blank" data-t="inquiry"></a></footer>
+<footer class="wrap"><span data-t="footer"></span><a href="https://a88132100.github.io/RowReceipt/tools/" id="more-tools" rel="noreferrer noopener" target="_blank" data-t="moreTools"></a><a href="https://github.com/a88132100/RowReceipt/issues/new?template=data-check.yml" rel="noreferrer noopener" target="_blank" data-t="inquiry"></a></footer>
 <input id="pickA" type="file" accept=".csv,.tsv,.txt,text/plain,text/csv" hidden><input id="pickB" type="file" accept=".csv,.tsv,.txt,text/plain,text/csv" hidden>
 <script>/* Local CSV reader shared with RowReceipt, with single-column support. */
 const LocalCSV = (() => {
@@ -376,6 +376,7 @@ const labels={
   report:["如何讀取行號報告","如何读行号报告","Reading the CSV report"],
   footer:["RowReceipt · 使用 AI 協助開發。工具不會寄信。","RowReceipt · 使用 AI 辅助开发。工具不会发信。","RowReceipt · Built with AI assistance. Sends no email."],
   inquiry:["欄位問題與客製詢問（公開，請勿貼資料）","字段问题与定制咨询（公开，请勿贴数据）","Ask about custom checks · Public, no private data"],
+  moreTools:["名單去重與備貨試算 ↗","名单去重与备货试算 ↗","Duplicates & packing lists ↗"],
   count:["{0} 列資料","{0} 行数据","{0} records"],
   download:["下載範例 {0}","下载示例 {0}","Save example {0}"],
   upload:["選取 CSV","选择 CSV","Choose CSV"],
@@ -573,6 +574,7 @@ const failures={
   }
   function draw(){
     document.documentElement.lang=htmlLangs[lang];document.title=t('name')+' · RowReceipt';
+    $('more-tools').href='https://a88132100.github.io/RowReceipt/tools/#'+langs[lang]+'/csv';
     document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
     document.querySelectorAll('[data-lang]').forEach(e=>e.setAttribute('aria-pressed',String(e.dataset.lang===langs[lang])));
     $('mode').replaceChildren(icon(demo?'up':'reset'),document.createTextNode(t(demo?'mine':'demo')));
