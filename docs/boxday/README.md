@@ -2,9 +2,25 @@
 
 [用 5 張示範單試算](https://a88132100.github.io/RowReceipt/boxday/) · [免費 Excel 預購單](https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/boxday/Boxday-Orders.xlsx) · [填寫教學](#餅乾禮盒預購單-excel-範本) · [查看 CSV 範例](orders-example.csv) · [單檔原始碼](index.html)
 
-[預覽 5 頁 A4 樣張](../../media/boxday/Boxday-A4.pdf) · [下載 PDF](https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/boxday/Boxday-A4.pdf) · [用相同預留量試算](https://a88132100.github.io/RowReceipt/boxday/#sample-5)
+**今天還要烤幾顆？** [試算 5% 預留量](https://a88132100.github.io/RowReceipt/boxday/#sample-5)，看看為什麼還缺 7 顆鹽花奶油。免費版可放 8 筆訂單、3 款禮盒，能印出每日備貨工作單。
 
-第 2 頁是免費版也能印的每日工作單。第 3 至 4 頁是工作室版的裝盒核對單，第 5 頁是逐盒小卡。試著找出 A03，依取貨時間核對 3 盒經典、1 盒雙味和 NT$820 尾款，再看看客人拿到的四張小卡。稱呼、金額和備註只留在店內單據上。範例資料皆為虛構。
+**同一位客人訂了四盒，哪一盒要裝雙味？** 工作室版可按訂單印核對單，也可替每盒印一張小卡。單店一次 NT$420，[比較兩版功能](#版本差異)或到 [Portaly 看工作室版](https://portaly.cc/wunbai__0407/product/PazmAN3UqF0XXdYiLy7l)。
+
+### 一張訂單，店裡留一張，客人帶走四張
+
+下面是[五頁 A4 樣張](../../media/boxday/Boxday-A4.pdf)中的虛構訂單 A03。第 2 頁是每日工作單。第 3、4 頁按取貨時間列出每張訂單，第 5 頁是可裁切的小卡。
+
+**店裡留這張。** 13:30 取貨，經典六入 3 盒、雙味八入 1 盒，共 26 顆。分兩袋，交付時核對尾款 NT$820。
+
+[![工作室版裝盒核對單，列出 A03 的兩款禮盒、各口味顆數、分袋備註和待收金額](../../media/boxday/A03-studio.png)](../../media/boxday/Boxday-A4.pdf)
+
+**每盒放一張。** 依右下角的編號裝盒。第 4 張是雙味八入，放厚焙可可、莓果紅茶各 4 顆。小卡只留單號、盒次、店名、日期和內容，請另備食品標示。
+
+[![A03 四張小卡，前三盒是經典，最後一盒是雙味。卡上沒有客人稱呼、金額和備註](../../media/boxday/A03-cards.png)](../../media/boxday/Boxday-A4.pdf)
+
+[下載 PDF 試印](https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/boxday/Boxday-A4.pdf) · [把免費版資料帶到工作室版](#版本差異) · [提問或詢價](#提問與試算檢查)
+
+### 24 秒看懂備貨試算
 
 [![預留 5% 後還要烤幾顆奶油餅乾？點圖開啟 24 秒操作示範](../../media/boxday/preview.png)](https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/boxday/Boxday.mp4)
 

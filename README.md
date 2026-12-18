@@ -16,7 +16,7 @@
 
 [換紙之後](https://a88132100.github.io/RowReceipt/same-price/#tw) · [换纸之后](https://a88132100.github.io/RowReceipt/same-price/#cn) Both quotes say 60, but the print shop has the wrong paper. [Check all 240 orders](docs/same-price/) and download the 15 practice cases.
 
-[裝盒日](https://a88132100.github.io/RowReceipt/boxday/) · [訂單試算範例](docs/boxday/)　12 盒餅乾共 72 顆，各口味預留 5% 後為什麼要準備 78 顆？點選口味就能追到每張訂單。可直接下載單檔 HTML，離線試算。
+[裝盒日](https://a88132100.github.io/RowReceipt/boxday/#sample-5) · [免費 Excel 預購單](docs/boxday/#餅乾禮盒預購單-excel-範本) · [一單四盒的裝盒單與小卡](docs/boxday/)　12 盒餅乾共 72 顆，各口味預留 5% 後為什麼要準備 78 顆？點選口味就能追到每張訂單。可直接下載單檔 HTML，離線試算。
 
 [下載免費 Excel 禮盒預購單](https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/boxday/Boxday-Orders.xlsx)　[看範例和操作步驟](docs/boxday/#餅乾禮盒預購單-excel-範本)　一次可記 8 張混裝禮盒訂單，會算出每筆尾款並提醒單號重複。
 
