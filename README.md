@@ -18,6 +18,8 @@
 
 [裝盒日](https://a88132100.github.io/RowReceipt/boxday/) · [訂單試算範例](docs/boxday/)　12 盒餅乾共 72 顆，各口味預留 5% 後為什麼要準備 78 顆？點選口味就能追到每張訂單。可直接下載單檔 HTML，離線試算。
 
+[下載免費 Excel 禮盒預購單](https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/boxday/Boxday-Orders.xlsx)　[看範例和操作步驟](docs/boxday/#餅乾禮盒預購單-excel-範本)　一次可記 8 張混裝禮盒訂單，會算出每筆尾款並提醒單號重複。
+
 [看 24 秒操作示範 · Watch the 12-box example](https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/boxday/Boxday.mp4) · [繁中字幕](media/boxday/Boxday.zh-Hant.srt) · [English subtitles](media/boxday/Boxday.en.srt)
 
 [預覽備貨單、裝盒單與逐盒小卡 · A4 PDF](media/boxday/Boxday-A4.pdf)　沿著單號 A03 核對 4 盒禮盒，看看哪些資料留在店內，哪些跟著盒子交給客人。

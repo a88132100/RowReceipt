@@ -52,6 +52,22 @@ test('the 12-box example and per-flavour rounding',()=>{
   assert.equal(B.total(a)-a.paid,820);
   assert.equal(B.series(s,day).balance,2540);
 });
+test('workbook example with three empty rows imports without totals or prices',()=>{
+  const url='https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/boxday/Boxday-Orders.xlsx';
+  assert.equal(html.split('href="'+url+'"').length,2);
+  assert.ok(read('README.md').includes(url));
+  assert.ok(html.includes('B8:J16'));
+  const data=S.parse(read('orders-example.csv')).slice(0,6).map(row=>row.fields);
+  data.push(...Array.from({length:3},()=>Array(9).fill('')));
+  const s=B.blank(day);
+  const result=S.read(data.map(r=>r.join('\t')).join('\r\n')+'\r\n',s,limits);
+  assert.equal(result.errors.length,0);
+  assert.deepEqual([result.rows.length,result.quantity,result.amount,result.balance],[5,12,5100,2540]);
+  assert.equal(result.rows[2].time,'13:30');
+  assert.equal(B.total(result.rows[2])-result.rows[2].paid,820);
+  s.orders=result.rows;
+  assert.equal(B.series(s,day).pieces,72);
+});
 test('both CSV examples, re-import and duplicate prevention',()=>{
   const s=B.blank(day);
   const small=S.read(read('README.md').split('\x60\x60\x60csv')[1].split('\x60\x60\x60')[0].trim(),s,limits);

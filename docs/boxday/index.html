@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="混裝 12 盒，預留 5% 且已備 46 顆時，還要烤可可 14、奶油 7、莓果 10、抹茶 1，共 32 顆。">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="免費用 12 盒餅乾練習。把各盒款拆成奶油、可可、抹茶和莓果的需求，依取貨日扣掉已備，再列印 A4 工作單。可下載、無須登入，訂單留在分頁。">
+<meta name="description" content="附免費 Excel 禮盒預購單範本。用 12 盒餅乾練習，把各盒款拆成奶油、可可、抹茶和莓果的需求，依取貨日扣掉已備，再列印 A4 工作單。可下載、無須登入，訂單留在分頁。">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>裝盒日｜甜點禮盒備貨計算、口味統計、工作單列印</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='0' y='0' width='48' height='48' rx='12' fill='%23ab3b28'/%3E%3Cpath d='M8 19H40V25H8ZM11 28H37V38H11ZM24 18Q7 15 14 9T24 18Q40 13 34 9Q30 5 24 18ZM24 18V38' fill='none' stroke='%23fff6de' stroke-width='3'/%3E%3C/svg%3E">
@@ -867,6 +867,7 @@ function source(i) {
    const sample=S.sample(s,day);
    open('從試算表加入訂單',`<div class="pad"><p>複製試算表含標題的區域，或讀取 UTF-8 CSV。一列一張單，不同盒款各一欄。單號可留空。已收填整筆金額，未收可填 0。</p>
     <div class="tableRoll"><table>${sample.slice(0,2).map(row=>`<tr>${row.map(t=>`<td>${esc(t)}</td>`).join('')}</tr>`).join('')}</table></div>
+    <p><a class="about" href="https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/boxday/Boxday-Orders.xlsx" target="_blank" rel="noreferrer noopener">下載免費 Excel 預購單</a>　複製 B8:J16。金額依網頁「盒款」的單價計算，請先核對。</p>
     <p>也可以用「取貨日、稱呼、盒款、盒數」四欄格式。請使用已建立的盒款名稱。</p>
     <div class="acts">${button('template','下載範例','small')+button('sample','試填兩筆','small')+button('csvfile','讀取 CSV','small')}</div>
     <input id="upCSV" type="file" hidden accept=".csv,.tsv,.txt,text/plain,text/csv">

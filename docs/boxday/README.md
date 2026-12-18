@@ -1,6 +1,6 @@
 # 裝盒日　·　把 12 盒餅乾拆成 4 種口味
 
-[用 5 張示範單試算](https://a88132100.github.io/RowReceipt/boxday/) · [查看 CSV 範例](orders-example.csv) · [單檔原始碼](index.html)
+[用 5 張示範單試算](https://a88132100.github.io/RowReceipt/boxday/) · [免費 Excel 預購單](https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/boxday/Boxday-Orders.xlsx) · [填寫教學](#餅乾禮盒預購單-excel-範本) · [查看 CSV 範例](orders-example.csv) · [單檔原始碼](index.html)
 
 [預覽 5 頁 A4 樣張](../../media/boxday/Boxday-A4.pdf) · [下載 PDF](https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/boxday/Boxday-A4.pdf) · [用相同預留量試算](https://a88132100.github.io/RowReceipt/boxday/#sample-5)
 
@@ -32,6 +32,19 @@ Five orders, twelve boxes, four flavors. The video shows how to count the butter
 ### 已取貨，怎麼還有尾款？
 
 打開 A03。這張單共 NT$1,820，已收 NT$1,000。即使標為「已取貨」，確認保留尾款後仍有 NT$820 待收。只有更新收款記錄才改變尾款，工具無法實際扣款。
+
+### 餅乾禮盒預購單 Excel 範本
+
+[下載可填寫的 Excel 預購單](https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/boxday/Boxday-Orders.xlsx)　[看填寫範例](../../media/boxday/Boxday-Orders.png)　[比較免費版和工作室版](#版本差異)
+
+先打開「填寫範例」看 A03。三盒經典和一盒雙味共 NT$1,820，已收 NT$1,000，還要收 **NT$820**。把這筆已收改成 1,820，待收會歸零，全批待收會從 2,540 變成 1,720。
+
+1. 用「預購登記」記自己的單。第 6 列填單價，第 8 列的 F 到 H 欄填盒款名稱。每批最多 8 張單，改價會重算整批。每張單請用代號或暱稱，無須電話和地址。
+2. 核對重複單號、盒數與已收金額。清除篩選後複製 `B8:J16`，只帶標題與訂單。右邊的金額試算會留在 Excel 裡。
+3. 在[新分頁開啟裝盒日](https://a88132100.github.io/RowReceipt/boxday/)。確認是示範單後，按「換成我的訂單」和「從零開始」。如有自己的資料，請先下載 JSON 備份。
+4. 到「盒款」對好名稱、單價及每盒口味，接著到「備貨台」選「貼上訂單」。**網頁使用盒款設定的單價**。檢查預覽，確認與試算表相符再匯入。
+
+用未修改的範例練習，取貨日為 2027 年 2 月 3 日，共 5 張單、12 盒、72 顆。已收 NT$2,560，待收 NT$2,540。匯入後再填已備量和預留比例。若有備註或金額，請留作店內使用，不要公開檔案。
 
 ### 換成自己的訂單
 
