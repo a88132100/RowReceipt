@@ -1,0 +1,51 @@
+# 夜市有戲　小籠包開蓋
+
+打開蒸籠，讓答案從蓋子底下冒出來。這份 2 秒的動畫附竹蓋輕叩、蒸氣與亮音，可以直接拿去剪自己的影片或客戶的廣告。
+
+[下載小籠包 ZIP，約 19 MB](https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/night-market/Steamer.zip)　·　[試看 12 款動作和音效，26 秒](https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/night-market/Preview.mp4)
+
+<img src="Steamer.webp" alt="小籠包從竹蒸籠裡探頭，蓋子打開時有蒸氣和亮點" width="288">
+
+## 第一次試剪
+
+1. 在電腦解開 ZIP，保留資料夾結構。用瀏覽器打開 `00-PLAY.html`，試聽聲音，切換深、淺兩種底色看邊緣。無須登入。
+2. 先把一張照片放在時間軸上，再把 `01_MOV/02-Steamer.mov` 疊到上層。若有 Alpha 選項，先試 Straight（未預乘）。單獨播放時，有些播放器會把透明區顯示成黑色。
+3. 找到開蓋動作，把要公布的字排在蒸籠上方。試著在第 1.2 秒左右讓字出現，微調到和自己的畫面同步。
+4. MOV 已含音效。要單獨調整音量時，將這段影片靜音，把 `04_WAV/02-Steamer.wav` 對齊動畫起點，避免聲音重疊。
+
+### 選哪個檔案？
+
+| 情境 | 可先試用 | 留意 |
+| --- | --- | --- |
+| 能剪透明影片 | MOV · ProRes 4444 | 1024 × 1024，30 fps，含立體聲 |
+| 只方便用綠幕 | MP4 · H.264 | 含聲音。取樣綠色後調整色度去背，檢查輪廓 |
+| 做封面或菜單 | PNG · 2048 × 2048 | 單張透明圖 |
+| 只要聲音 | WAV · 48 kHz，24 位元 | 立體聲，2 秒 |
+| 想把動畫放進網頁 | WebP · 560 × 560 | 透明循環，無聲。有些軟體只顯示第一幀 |
+
+影片可疊到橫式或直式底圖。請在預計使用的軟體試一次匯出，確認聲音與透明邊緣。壓縮檔沒有 3D 模型或工程檔。
+
+## 26 秒影片索引
+
+| 秒數 | 動畫 | 秒數 | 動畫 |
+| --- | --- | --- | --- |
+| 00 | 珍奶吸一口 | 12 | 滷肉飯剖蛋 |
+| 02 | 小籠包開蓋 | 14 | 芒果冰挖一匙 |
+| 04 | 鯛魚燒躍起 | 16 | 牛肉麵拉高高 |
+| 06 | 布丁搖兩下 | 18 | 起司熱狗牽絲 |
+| 08 | 鹽酥雞飛出紙袋 | 20 | 臭豆腐流淚 |
+| 10 | 糖葫蘆比心 | 22 | 地瓜球三連跳 |
+
+## 使用範圍
+
+體驗版只授權第 02 款小籠包及配套音效。單人可不限次用於自己或客戶的商用完稿，可剪輯、改色及混音，免署名。請分享本頁連結，勿轉傳、拆售或再授權素材原檔。多人各自下載一份。完整條件見 ZIP 內的 `LICENSE.txt`。預覽影片只供試看，其他 11 款未包含在免費授權內。
+
+RowReceipt 與 OpenAI Codex 協作。以程式在 Blender 建立 3D 造型、材質、燈光與動畫，音效以數位合成製作。
+
+## English
+
+[Download the original steamer sample](https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/night-market/Steamer.zip) and extract the entire folder. Open `00-PLAY.html` offline or import the clips directly. Choose the transparent ProRes 4444 MOV or key out the green background in the H.264 MP4. Both include sound. Mute the clip if you use the included WAV. You also get a transparent still and an animated, silent WebP.
+
+One person can use this sample in unlimited finished commercial projects, including client work. No attribution required. Do not redistribute the source files or resell them as assets. The [26-second reel](https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/night-market/Preview.mp4) is for viewing only. Created with OpenAI Codex using procedural Blender models and synthesized audio.
+
+SHA-256 · `Steamer.zip` · `d6f96153a42c34a8144cef983d3fc6c776dd44ba7620a7b91a6a7d8bcd27e2c7`

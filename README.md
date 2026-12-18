@@ -10,6 +10,8 @@
 
 [English subtitles](media/RowReceipt-en.srt) · [How two 12-cue subtitle tracks can still hide a missing line](media/subtitle-review/)
 
+[夜市有戲 · 小籠包開蓋](media/night-market/)　下載 2 秒透明動畫、綠幕版、音效和靜態圖，練習在短片上疊圖與對聲。附單人商用完稿授權。[Watch the 26-second reel](https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/night-market/Preview.mp4)
+
 [退訂核對](https://a88132100.github.io/RowReceipt/opt-out/#tw) · [退订核对](https://a88132100.github.io/RowReceipt/opt-out/#cn) · [Opt-out check](https://a88132100.github.io/RowReceipt/opt-out/#en) Use two exports to find three rows to exclude for just two overlapping addresses. [Test the example offline](cli/opt-out/).
 
 [Two orders, one digit apart](https://a88132100.github.io/RowReceipt/order-check/#en) · [點杯子卻查到茶葉？](https://a88132100.github.io/RowReceipt/order-check/#tw) Try numeric and string IDs. The [Java and Node checks](docs/order-check/) show why one successful lookup can hide a lost digit.
