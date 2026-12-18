@@ -1,0 +1,34 @@
+1
+00:00:00,000 --> 00:00:02,940
+12 boxes. How many butter cookies
+are left to bake?
+
+2
+00:00:03,000 --> 00:00:06,440
+Six Classic boxes need 18.
+Three Afternoon boxes add 3.
+
+3
+00:00:06,500 --> 00:00:09,440
+We need 21 and have 16 ready.
+That leaves 5 to bake.
+
+4
+00:00:09,500 --> 00:00:13,440
+Allow 5% extra for each flavor.
+Round each one up separately.
+
+5
+00:00:13,500 --> 00:00:16,940
+That adds 2 more butter cookies.
+Now we need to bake 7.
+
+6
+00:00:17,000 --> 00:00:20,440
+Tap a flavor to see how many
+go into each order.
+
+7
+00:00:20,500 --> 00:00:23,940
+Scan to try the demo.
+Can you check the other three flavors?

@@ -14,6 +14,8 @@
 
 [裝盒日](https://a88132100.github.io/RowReceipt/boxday/) · [訂單試算範例](docs/boxday/)　12 盒餅乾共 72 顆，各口味預留 5% 後為什麼要準備 78 顆？點選口味就能追到每張訂單。可直接下載單檔 HTML，離線試算。
 
+[看 24 秒操作示範 · Watch the 12-box example](https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/boxday/Boxday.mp4) · [繁中字幕](media/boxday/Boxday.zh-Hant.srt) · [English subtitles](media/boxday/Boxday.en.srt)
+
 [Rain, please.](https://a88132100.github.io/rain-please/) is our companion audio project. Two searches report a full match, but only one returns rain. Listen to the difference or download the 13 original sounds.
 
 ### Reproduce the count
@@ -72,7 +74,7 @@ No file upload, embedded analytics, third-party scripts or browser storage for c
 
 下載單一 HTML 後就能離線使用。先排除缺少必填欄位的資料，再依信箱去除重複。遇到同一信箱有不同電話時，可以比較整列再決定保留哪筆。下載行號對帳表就能回到原檔查看原因。請勿將真實聯絡資料貼到公開討論區。
 
-本工具及教學影片使用 AI 協助製作。資料均為虛構。影片旁白使用 [Kokoro Mandarin](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh)，畫面取自本工具，搭配原創動態圖形與合成音效。
+工具及教學影片使用 AI 協助製作。資料均為虛構。CSV 教學旁白使用 [Kokoro Mandarin](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh)。「裝盒日」以畫面文字解說，搭配實際操作錄影、原創動畫和配樂，靜音也能看。
 
 ### Questions and custom checks · 詢問用法與客製需求
 
@@ -84,4 +86,4 @@ Choose a check, approximate size and desired result. The same form accepts quest
 
 選擇核對方式、大致筆數與想要的結果，即可提問、建議功能或詢問客製費用。**帳號和內容會公開。** 請勿附上檔案、真實資料或聯絡方式。送出詢問不會成立訂單。
 
-Built with AI assistance. All examples are synthetic. The video combines the actual interface with original motion graphics, synthesized sound and Mandarin narration.
+Built with AI assistance. All examples are synthetic. The CSV walkthrough has Mandarin narration. The Boxday video uses on-screen instructions, screen recordings, original animation and an instrumental score.

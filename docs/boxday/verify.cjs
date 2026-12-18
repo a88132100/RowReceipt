@@ -17,11 +17,15 @@ test('the 12-box example and per-flavour rounding',()=>{
   const r=B.series(s,day);
   assert.deepEqual([r.boxes,r.pieces,r.gross,r.paid,r.balance,r.left],[12,72,5100,2560,2540,26]);
   assert.deepEqual(Array.from(r.items,i=>i.base),[24,21,15,12]);
+  assert.deepEqual(Array.from(r.items,i=>i.made),[12,16,6,12]);
+  assert.deepEqual(Array.from(r.items,i=>i.left),[12,5,9,0]);
   assert.equal(B.series(s,'2027-02-04').pieces,14);
   s.prep[0].buffer=5;
   const more=B.series(s,day);
   assert.deepEqual([more.target,more.left,more.pieces],[78,32,72]);
   assert.deepEqual(Array.from(more.items,i=>i.extra),[2,2,1,1]);
+  assert.deepEqual(Array.from(more.items,i=>i.left),[14,7,10,1]);
+  assert.notEqual(more.target, Math.ceil(r.pieces * 1.05));
   const a=s.orders.find(o=>o.id==='A03');
   a.stage=2;
   assert.equal(B.total(a)-a.paid,820);

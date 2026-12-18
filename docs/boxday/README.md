@@ -2,6 +2,12 @@
 
 [用 5 張示範單試算](https://a88132100.github.io/RowReceipt/boxday/) · [查看 CSV 範例](orders-example.csv) · [單檔原始碼](index.html)
 
+[![預留 5% 後還要烤幾顆奶油餅乾？點圖開啟 24 秒操作示範](../../media/boxday/preview.png)](https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/boxday/Boxday.mp4)
+
+[下載示範影片 · 24 s MP4](https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/boxday/Boxday.mp4) · [繁中字幕](../../media/boxday/Boxday.zh-Hant.srt) · [English subtitles](../../media/boxday/Boxday.en.srt)
+
+Five orders, twelve boxes, four flavors. The video shows how to count the butter cookies still needed after rounding up the spare quantities for each flavor. Scan the last frame to open the free demo in Traditional Chinese.
+
 要出 6 盒經典、3 盒午後、3 盒雙味。就算知道總共 72 顆，還得知道每種口味各缺多少。打開工具，點「厚焙可可」，可以從需要的 24 顆一路查到每張單。
 
 | 範例盒款 | 盒數 | 厚焙可可 | 鹽花奶油 | 莓果紅茶 | 小山抹茶 |
@@ -13,10 +19,15 @@
 | 已經備好 | | 12 | 16 | 6 | 12 |
 | 還要做 | | 12 | 5 | 9 | 0 |
 
-### 兩個可以自己驗算的地方
+### 預留 5% 後，為什麼要準備 78 顆？
 
-1. 在「填寫已備」把預留比例改成 5%。每種口味分開進位，多備 2、2、1、1 顆。目標是 78 顆，還缺 32 顆。這些多做的餅乾不會被算進客人的盒子。
-2. 打開 A03。這張單共 NT$1,820，已收 NT$1,000。即使標為「已取貨」，確認保留尾款後仍有 NT$820 待收。只有更新收款記錄才改變尾款，工具無法實際扣款。
+在「填寫已備」把預留比例改成 5%。以鹽花奶油為例，21 顆的 5% 是 1.05 顆，進位後要多做 2 顆。扣掉已烤好的 16 顆，還缺 **7 顆**。
+
+直接把 72 顆加 5% 再進位會得到 76 顆，但奶油少一顆時，抹茶不能代替。四種口味分開進位，各多備 2、2、1、1 顆，合計 78 顆。扣掉已備的 46 顆，今天還得烤 **可可 14、奶油 7、莓果 10、抹茶 1，共 32 顆**。裝進客人盒裡的仍是 72 顆。
+
+### 已取貨，怎麼還有尾款？
+
+打開 A03。這張單共 NT$1,820，已收 NT$1,000。即使標為「已取貨」，確認保留尾款後仍有 NT$820 待收。只有更新收款記錄才改變尾款，工具無法實際扣款。
 
 ### 換成自己的訂單
 
@@ -50,6 +61,10 @@ K02,2027-02-03,12:30,小島,0,0,1,0,
 
 從免費版換到工作室版時，先下載 JSON 備份，再用電腦開啟解壓縮後的 `Boxday.html`，選「備份 → 還原備份」。先核對取貨日、總盒數和待收尾款，再開始加單。兩版都無法讓不同裝置即時共同編輯。
 
-有計算問題可[回報簡化範例](https://github.com/a88132100/RowReceipt/issues/new)。請只寫虛構盒款、數字、預期與實際結果，勿貼真實訂單、聯絡資料或備份。用 Node.js 在此目錄執行 `node --test verify.cjs` 可重跑範例核對。
+### 提問與試算檢查
+
+用法、功能建議或客製詢價可在[公開表單](https://github.com/a88132100/RowReceipt/issues/new?template=data-check.yml)選「裝盒日禮盒備貨與口味核對」。只要選選項，無須附檔。若算出的數字不符預期，也可[回報簡化範例](https://github.com/a88132100/RowReceipt/issues/new)，列出虛構盒款、數字、預期與實際結果。
+
+**帳號與內容會公開。** 請勿貼真實訂單、聯絡資料或備份。用 Node.js 在此目錄執行 `node --test verify.cjs` 可重跑範例核對。
 
 由 RowReceipt 與 OpenAI Codex 協作開發。所有示範訂單均為虛構。
