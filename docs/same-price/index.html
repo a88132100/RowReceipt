@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>換紙之後 · RowReceipt</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#163f38;--green:#125448;--sub:#526962;--red:#a3311f;--lin:#c8d3c9;--paper:#f4f2e9;--gold:#fbd970;--mono:"Cascadia Mono","SFMono-Regular",Consolas,monospace;--sans:"PingFang TC","Microsoft JhengHei","Microsoft YaHei","Noto Sans CJK TC",sans-serif}
+html{font:16px/1.55 var(--sans);color:var(--ink);background:var(--paper);-webkit-text-size-adjust:100%}
+body{margin:0;background-image:radial-gradient(#c2c8b84d .7px,transparent 1px);background-size:7px 7px}
+main{max-width:1056px;margin:auto;padding:0 32px 32px}
+button,input,textarea{font:inherit;color:inherit;min-width:0}
+button{background:none;border:none;cursor:pointer;font-weight:650;line-height:1.35;border-radius:9px;padding:10px 14px;min-height:43px;touch-action:manipulation}
+button:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #c05018;outline-offset:3px}
+button:hover{background:#e3eadf}
+header,.brand,nav,.top,.inline,.receipt-row,.qty,.price,.foot,.verdict,.set,.buttons{display:flex;align-items:center;gap:12px}
+header,.top,.receipt-row,.qty,.price,.foot{justify-content:space-between}
+header{height:70px;border-bottom:1px solid #b5c0b4;gap:3px}
+.brand{font:bold 19px var(--mono);letter-spacing:-1px;gap:9px}
+.brand svg{width:25px;height:29px}
+.brand small{font:650 13px var(--sans);letter-spacing:.1em;border-left:1px solid var(--lin);padding-left:12px;margin-left:3px}
+nav{gap:2px}
+nav button{padding:7px 10px;min-height:36px;font-size:14px}
+nav [aria-pressed=true]{background:#dae5d9}
+.hero{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:30px 0 25px}
+h1{font-size:clamp(30px,4.2vw,46px);line-height:1.24;margin:0;letter-spacing:-.05em;font-weight:900}
+h1 em{font:700 1.1em var(--mono);font-style:normal;color:#b33b20;letter-spacing:-.09em}
+p{margin:0}
+.hero p{color:var(--sub);margin-top:9px;max-width:670px}
+.eyebrow,.eyenum{font:700 12px/1.5 var(--mono);letter-spacing:.1em}
+.eyebrow{color:var(--sub);display:flex;align-items:center;gap:7px;margin-bottom:9px}
+.dot{height:8px;width:8px;border-radius:50%;background:#e7723f}
+.mode{display:flex;padding:4px;border:1px solid #b6c6b8;border-radius:13px;background:#e8eadf;flex-shrink:0}
+.mode button{min-width:83px;min-height:40px}
+.mode [aria-pressed=true],.steps [aria-pressed=true],.action{background:var(--green);color:white}
+.mode [aria-pressed=true]{box-shadow:0 2px 6px #223c2f1c}
+.steps{display:flex;align-items:center;gap:8px;margin:0 0 14px;flex-wrap:wrap}
+.steps button,.secondary{background:#fffdf6;border:1px solid #bbcbbf;font-size:14px;padding:9px 13px}
+.steps button:hover,.secondary:hover{background:#dfebd7}
+.steps [aria-pressed=true]:hover,.action:hover{background:#0c4138}
+.steps button{min-height:39px}
+.steps strong{margin-right:7px;color:#4b6058;font-size:14px}
+.workbench{display:grid;grid-template-columns:1.21fr 1fr;border-radius:20px;overflow:hidden;box-shadow:0 8px 25px #133a3012,0 1px 1px #204d3020}
+.editor{background:#fffef9;border:1px solid #d6ded1;border-radius:20px 0 0 20px;padding:24px 28px}
+h2,h3{margin:0;line-height:1.32}
+h2{font-size:20px}
+h3{font-size:17px}
+.eyenum{border:1px solid var(--lin);padding:3px 8px;border-radius:7px;color:var(--sub)}
+.startline{margin:8px 0 18px;font-size:14px;color:var(--sub)}
+.selector{display:grid;grid-template-columns:clamp(120px,15vw,153px) 1fr;gap:22px;align-items:center}
+.print{padding:8px;background:white;box-shadow:0 3px 10px #09193226;transform:rotate(-3deg);position:relative}
+.print svg{display:block;width:100%;height:auto}
+.print:after{content:"";position:absolute;inset:8px;background:linear-gradient(118deg,transparent 26%,#ffffff63 27%,#ffffff55 40%,transparent 41%);pointer-events:none}
+.print.plain:after{background:repeating-linear-gradient(25deg,#fff2 0 1px,transparent 1px 4px)}
+.types{display:grid;gap:9px}
+.types button{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--lin);padding:10px;gap:6px;font-weight:700;text-align:left;min-height:56px}
+.types button small{font-size:13px;white-space:nowrap;font-weight:500}
+.types button span{display:flex;gap:8px;align-items:center}
+.types button span:before{content:"";width:14px;height:14px;flex-shrink:0;border:1px solid #829f90;border-radius:50%;box-shadow:inset 0 0 0 3px white}
+.types [aria-pressed=true]{border-color:var(--green);background:#e8f3e6;box-shadow:0 0 0 1px var(--green)}
+.types [aria-pressed=true] span:before{background:var(--green);border-color:var(--green)}
+.qty{margin-top:21px;border-top:1px solid #d2dcce;border-bottom:1px solid #d2dcce;padding:12px 0}
+.qty label{font-weight:750}
+.qty label small,.sub{color:var(--sub);font-size:13px;font-weight:450;display:block}
+.count{display:flex;align-items:center;border:1px solid #b7c8ba;border-radius:10px}
+.count input{width:72px;border:0;background:transparent;padding:5px 1px;text-align:center;font:650 20px/1.5 var(--mono)}
+.count button{padding:5px;width:40px;font-size:22px;min-height:41px}
+.price{margin-top:14px;gap:8px}
+.price b{font-size:15px}
+.price strong,.total{font:700 31px var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-1px}
+.price strong.small{font:700 16px var(--sans);letter-spacing:0;color:var(--red)}
+.pad{display:grid;align-items:center;padding:27px 44px;background:#17473f;background-image:repeating-linear-gradient(126deg,#fff0 0 18px,#ffffff07 18px 19px)}
+.ticket{padding:21px 24px 18px;position:relative;background:#fffdf4;filter:drop-shadow(2px 5px 1px #0017103d);color:#203f38}
+.ticket:before,.ticket:after{content:"";height:8px;left:0;right:0;position:absolute;background:linear-gradient(135deg,#fffdf4 50%,transparent 51%) 0 0/12px 12px,linear-gradient(-135deg,#fffdf4 50%,transparent 51%) 0 0/12px 12px}
+.ticket:before{transform:rotate(180deg);top:-6px}
+.ticket:after{bottom:-6px}
+.ticket .top{margin-bottom:13px}
+.ticket .top small{font:700 12px var(--mono);letter-spacing:.09em}
+.ticket h2{font-size:19px}
+.stamp{display:inline-block;padding:2px 8px;border:2px solid currentColor;transform:rotate(-6deg);font-weight:800;letter-spacing:.07em;border-radius:6px;font-size:15px;color:#17634e}
+.ticket.warning .stamp{color:var(--red)}
+.rows{border-top:1px dashed #81968b;border-bottom:1px dashed #81968b;padding:9px 0}
+.receipt-row{gap:5px;font-size:15px;min-height:39px;padding:5px 9px;margin:3px -9px;border-radius:5px}
+.receipt-row.different{color:#982c19;background:#fce4d5}
+.receipt-row.different b:before{content:"!";border:1px solid currentColor;width:17px;height:17px;display:inline-block;line-height:15px;text-align:center;margin-right:6px;font:700 14px var(--mono);border-radius:50%}
+.ticket .sum{display:flex;align-items:center;justify-content:space-between;margin-top:13px;gap:5px}
+.total{font-size:29px}
+.ticket .barcode{height:17px;margin:17px auto 8px;background:repeating-linear-gradient(90deg,#19352e 0px 1px,transparent 1px 4px,#19352e 4px 6px,transparent 6px 7px,#19352e 7px 10px,transparent 10px 13px,#19352e 13px 14px,transparent 14px 19px);width:75%;opacity:.72}
+.ticket .sub{text-align:center;font-size:12px}
+.verdict{margin-top:14px;padding:14px 18px;border:1px solid #b5cebb;border-radius:13px;background:#e2f0da;align-items:flex-start;font-size:15px}
+.verdict.warning{background:#ffebdc;border-color:#e8bea8;color:#852c1c}
+.verdict p{margin:2px 0 0}
+.verdict b{font-size:16px}
+.icon{font:800 20px/30px var(--mono);flex:none;text-align:center;color:white;width:30px;height:30px;background:var(--green);border-radius:50%}
+.warning .icon{background:#aa341d}
+.learn{margin:26px 0 0;padding:22px 0 14px;border-top:1px solid #b9c6b9;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.learn p{font-size:14px;color:var(--sub);margin-top:5px}
+.buttons{flex-shrink:0;gap:9px;flex-wrap:wrap}
+.buttons button{font-size:14px;min-height:43px}
+details{background:#fffef9;border:1px solid #cdd6cb;border-radius:11px;padding:0 15px}
+summary{padding:13px 0;font-size:15px;font-weight:bold;cursor:pointer}
+textarea{resize:vertical;width:100%;padding:10px;background:#f6f6ed;border:1px solid #c8d6cc;border-radius:6px;font-size:14px;margin-bottom:12px}
+.foot{font-size:12px;color:var(--sub);margin-top:22px;flex-wrap:wrap;gap:4px}
+[hidden]{display:none!important}
+@media(max-width:860px){.selector{grid-template-columns:106px 1fr;gap:16px}.pad{padding:25px}.editor{padding:20px}.types button{flex-wrap:wrap;min-height:52px}.hero{margin:24px 0 20px}.price strong{font-size:27px}.learn{flex-wrap:wrap}}
+@media(max-width:720px){main{padding:0 16px 20px}.workbench{grid-template-columns:1fr}.hero{align-items:start;flex-direction:column;gap:14px;margin-bottom:12px}.hero p{font-size:14px}.brand small{display:none}header{height:56px}.mode{align-self:stretch}.mode button{flex:1;min-height:36px}.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.steps strong{display:none}.steps button{font-size:14px;padding:8px 3px}.selector{grid-template-columns:30% 1fr;gap:18px}.editor{padding:17px 19px;border-radius:18px 18px 0 0}.pad{padding:20px}.ticket{padding:12px 21px}.receipt-row{min-height:29px;padding:2px 9px}.ticket .barcode{display:none}.ticket .sub{margin-top:6px}.ticket .top,.ticket .sum{margin:0 0 8px}.ticket .sum{margin:7px 0 0}.ticket .total{font-size:24px}.rows{padding:3px 0}.startline{margin:6px 0 13px}.types button{min-height:43px;padding:9px 8px}.qty{margin-top:13px;padding:8px 0}.qty label small{font-size:12px}.price{margin-top:9px}.learn{margin-top:16px}.eyebrow{margin-bottom:5px}.buttons{width:100%}.buttons button{flex:1;padding:9px 4px}.verdict{padding:12px;font-size:14px;gap:10px}}
+@media(max-width:390px){main{padding:0 11px 16px}.brand{font-size:16px}.types button{font-size:14px;gap:4px}.selector{grid-template-columns:28% 1fr;gap:13px}.types button small{font-size:12px}.types button span{gap:4px}.editor{padding:15px}.count button{width:35px}.count input{width:55px}.stamp{font-size:13px}.ticket .top small{font-size:11px}.pad{padding:18px 15px}.price strong{font-size:24px}.hero h1{font-size:28px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><svg viewBox="0 0 28 31" aria-hidden="true"><path fill="#15594c" d="M2 1h24v29l-6-3-6 3-6-3-6 3z"/><path d="M7 8h14M7 13h14M7 18h7" stroke="#fff" stroke-width="2.4"/><circle fill="#ffb474" cx="20" cy="18" r="2"/></svg>RowReceipt <small data-t="表單驗收練習|表单验收练习"></small></div>
+<nav aria-label="Language"><button id="lang-tw" lang="zh-Hant">繁體</button><button id="lang-cn" lang="zh-Hans">简体</button></nav></header>
+<section class="hero">
+<div><div class="eyebrow"><span class="dot"></span>PRINT LAB &nbsp;/&nbsp; 01</div>
+<h1><span data-t="都是|都是"></span> <em>60</em> <span data-t="元，哪裡錯了？|元，哪里错了？"></span></h1>
+<p data-t="客人換了紙，店家的工單跟著改了嗎？|客人换了纸，店里的工单跟着改了吗？"></p></div>
+<div class="mode" role="group" data-label="程式版本|程序版本"><button id="bug" data-t="修正前|修复前"></button><button id="fixed" data-t="修正後|修复后"></button></div>
+</section>
+<div class="steps" role="group" data-label="改單情境|改单场景"><strong data-t="從同一筆訂單試一次|从同一笔订单试一次"></strong>
+<button data-case="0" data-t="換紙，金額相同|换纸，金额相同"></button>
+<button data-case="1" data-t="換紙，多一張|换纸，多一张"></button>
+<button data-case="2" data-t="清空張數|清空张数"></button>
+<button data-case="3" data-t="超過上限|超出上限"></button></div>
+<div class="workbench">
+<section class="editor"><div class="top"><h2 data-t="客人現在的選擇|顾客当前的选择"></h2><span class="eyenum">01 / IN</span></div>
+<p class="startline" data-t="每次從霧面紙 3 張、60 元開始。|每次从哑光纸 3 张、60 元开始。"></p>
+<div class="selector">
+<div class="print" id="print"><svg viewBox="0 0 160 136" role="img" data-label="湖畔晚霞明信片|湖边晚霞明信片">
+<defs><pattern id="waves" width="24" height="6" patternUnits="userSpaceOnUse"><path d="M2 1h11M16 4h4" stroke="#d5dfbf" stroke-width="1.2"/></pattern></defs>
+<path fill="#f0d7aa" d="M0 0h160v136H0z"/><circle cx="109" cy="41" r="25" fill="#ec693e"/>
+<path fill="#d59e7b" d="M0 49L26 31l20 13 20-10 27 24 18-8 20 17 29-20v50H0z"/>
+<path fill="#2e7e70" d="M0 55l22 8 18-13 35 22 22-6 25 8 38-26v88H0z"/>
+<path fill="#7db6a4" d="M0 81h160v55H0z"/><path fill="url(#waves)" d="M0 81h160v55H0z"/>
+<path d="M102 86h20m-29 6h26m-14 6h15m-27 6h23m-14 6h14" stroke="#f6ce8e" stroke-width="2.6"/>
+<path fill="#16463f" d="M0 67Q29 78 81 87Q44 91 0 87zM160 63q-8 13-48 17h48zM0 105q33 11 76 10l84 15v6H0z"/>
+<g fill="#16463f"><path id="pine" d="M17 88V42m0 0L6 68h6L3 82h28l-9-14h6z"/><use href="#pine" transform="translate(25 20) scale(.75)"/><use href="#pine" transform="translate(140 19) scale(.68)"/></g>
+<path stroke="#264d48" fill="none" stroke-width="1.8" d="M30 21q5-1 8 4q2-6 7-7m7 10q4-1 6 3q2-4 5-5"/>
+</svg></div>
+<div class="types" role="group" data-label="選紙|选纸">
+<button id="matte"><span data-t="霧面紙|哑光纸"></span><small data-t="12 元／張|12 元／张"></small></button>
+<button id="gloss"><span data-t="亮面紙|亮光纸"></span><small data-t="18 元／張|18 元／张"></small></button>
+</div></div>
+<div class="qty"><label for="n"><span data-t="印製張數|印刷张数"></span><small id="limits" data-t="1 至 120 張，限整數|1 到 120 张，限整数"></small></label>
+<div class="count"><button id="less" data-label="減少一張|减少一张">−</button><input id="n" value="3" type="text" inputmode="numeric" autocomplete="off" maxlength="12" aria-describedby="limits math"><button id="more" data-label="增加一張|增加一张">+</button></div></div>
+<div class="price"><div><b data-t="畫面報價|页面报价"></b><span id="math" class="sub"></span></div><strong id="live"></strong></div></section>
+<section class="pad"><div class="ticket" id="card">
+<div class="top"><div><small>SUNSET PRINT</small><h2 data-t="店家工單|店内工单"></h2></div><div id="stamp" class="stamp"></div></div>
+<div class="rows"><div class="receipt-row"><span data-t="紙張|纸张"></span><b id="paperOut"></b></div>
+<div class="receipt-row"><span data-t="張數|张数"></span><b id="qtyOut"></b></div>
+<div class="receipt-row"><span data-t="單價|单价"></span><b id="unitOut"></b></div></div>
+<div class="sum"><b data-t="工單報價|工单报价"></b><b id="totalOut" class="total"></b></div>
+<div class="barcode"></div><div class="sub" data-t="教學模擬，沒有送出訂單|教学模拟，没有提交订单"></div></div>
+</section></div>
+<section class="verdict" id="verdict" aria-live="polite" aria-atomic="true">
+<span class="icon" id="mark" aria-hidden="true"></span><div><b id="finding"></b><p id="explain"></p></div></section>
+<div class="learn"><div><h3 data-t="把這一招帶回你的表單|把这一招用在你的表单上"></h3>
+<p data-t="每筆最低 60 元。驗收時，逐欄核對目前選項和工單。|每单最低 60 元。验收时，逐项核对当前选择和工单。"></p></div>
+<div class="buttons"><button class="secondary" id="download" data-t="下載驗收表 CSV|下载验收表 CSV"></button><button class="action" id="copy" data-t="複製測試提示詞|复制测试提示词"></button></div></div>
+<details id="details"><summary data-t="查看提示詞與修正原則|查看提示词和修复原则"></summary><textarea rows="6" aria-label="Prompt" id="prompt" readonly></textarea></details>
+<div class="foot"><span data-t="RowReceipt 原創練習 · AI 協作製作|RowReceipt 原创练习 · AI 协作制作"></span><span data-t="示範數字 · 全程離線 · 不收集資料|模拟数据 · 本地运行 · 不收集信息"></span></div>
+<noscript>本示範需要啟用 JavaScript。</noscript>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+let lang=location.hash==='#cn' ? 1 : 0;
+const say=s=>s.split('|')[lang]||s.split('|')[0];
+const nameOf=p=>say(p==='m'?'霧面紙|哑光纸':'亮面紙|亮光纸');
+const currency=n=>n.toLocaleString('en-US')+' 元';
+let picked='g', fixed=false;
+const PRESETS=[['g','3'],['g','4'],['m',''],['m','121']];
+const CASES=[
+  ['m','3',60],['g','3',60],['m','4',60],['g','4',72],['m','5',60],['m','6',72],
+  ['g','1',60],['m','120',1440],['g','120',2160],['m','',null],['m','0',null],
+  ['m','121',null],['g','2.5',null],['g','abc',null],['m','03',60]
+];
+function quote(p,raw){
+  const s=raw.trim();
+  if(!/^\d+$/.test(s))return null;
+  const n=Number(s);
+  if(n<1||n>120||!Number.isInteger(n))return null;
+  const rate=p==='m'?12:18;
+  return {paper:p,n,rate,total:Math.max(n*rate,60)};
+}
+function preview(p,raw,correct){
+  const first=quote('m','3'), now=quote(p,raw);
+  const ticket=correct?now:(now && now.total!==first.total ? now : first);
+  return {now,ticket};
+}
+function pressed(id,b){$(id).setAttribute('aria-pressed', String(b))}
+function show(id,s){$(id).textContent=s}
+function render(){
+  const raw=$('n').value, {now:a,ticket:b}=preview(picked,raw,fixed);
+  const manual=/^\d+$/.test(raw.trim()) && Number(raw)>120;
+  const different=Boolean(b && (!a || b.paper!==a.paper || b.n!==a.n || b.total!==a.total || b.rate!==a.rate));
+  pressed('matte',picked==='m'); pressed('gloss',picked==='g');
+  pressed('bug',!fixed);pressed('fixed',fixed);
+  $('n').setAttribute('aria-invalid',String(!a));
+  $('print').classList.toggle('plain',picked==='m');
+  document.querySelectorAll('[data-case]').forEach(el=>{
+    const [p,x]=PRESETS[+el.dataset.case];
+    el.setAttribute('aria-pressed',String(picked===p&&raw===x));
+  });
+  $('live').classList.toggle('small',!a);
+  show('live',a?currency(a.total):say(manual?'請洽店家|联系店家':'等待輸入|等待输入'));
+  show('math',a?a.n+' × '+a.rate+' = '+a.n*a.rate+(a.n*a.rate<60?say('，按最低價|，按最低价'):' 元'):say(manual?'超過 120 張|超过 120 张':'請填有效張數|请填有效张数'));
+  $('card').classList.toggle('warning',different);
+  $('verdict').classList.toggle('warning',different);
+  show('stamp',say(!b?'已攔下|已拦截':different?'舊資料|旧数据':'已核對|已核对'));
+  for(const [key,id,display] of [['paper','paperOut',nameOf],['n','qtyOut',n=>n+say(' 張| 张')],['rate','unitOut',currency]]){
+    show(id,b?display(b[key]):'—');
+    $(id).parentElement.classList.toggle('different',!!b&&(!a||a[key]!==b[key]));
+  }
+  show('totalOut',b?currency(b.total):'—');
+  show('mark',different?'!':'✓');
+  let title,note;
+  if(!a && b){
+    title='已經不能報價，工單還留著 60 元|已经无法报价，工单却还留着 60 元';
+    note='只清掉畫面上的價格，店員還是可能照舊單印。切到「修正後」，看看哪些欄位也要清空。|只清掉页面上的价格，店员还是可能照旧单印。切到“修复后”，看看哪些字段也要清空。';
+  } else if(!a){
+    title='無效的張數已攔下|无效张数已拦截';
+    note='沒有可用報價，就清空整張工單。改回有效張數後，再從目前選項重建。|没有有效报价，就清空整张工单。改回有效张数后，再用当前选项重建。';
+  } else if(different){
+    title=a.paper!==b.paper?'金額相同，紙張卻不同|金额相同，纸张却不同':'金額相同，張數卻不同|金额相同，张数却不同';
+    note='舊版只在總價改變時更新工單。最低價把兩筆差異藏起來了。試著切到「修正後」。|旧版只在总价变化时更新工单。最低价把两笔差异藏起来了。试试切到“修复后”。';
+  } else if(fixed){
+    title='工單已跟上畫面|工单已跟上页面';
+    note='新版每次都從目前的紙張和張數重建工單。即使總價一樣，紙張、張數、單價也都能逐一對上。|新版每次都用当前的纸张和张数重建工单。哪怕总价一样，纸张、张数、单价也能一一对上。';
+  } else {
+    title=a.total===60?'這是原本那一筆|这就是起始订单':'這次總價變了，舊版也能通過|这次总价变了，旧版也能通过';
+    note='如果只測這筆，問題就溜走了。試試「換紙，金額相同」。|如果只测这一笔，问题就溜走了。试试“换纸，金额相同”。';
+  }
+  show('finding',say(title));show('explain',say(note));
+}
+const txt=[
+'請只測本機表單，使用模擬資料，禁止真正送出、寫入後台或聯絡客人。每次從霧面紙 3 張、60 元開始，在同一頁原地改單，不重新整理。霧面紙每張 12 元、亮面紙 18 元，最低 60 元，張數限 1 至 120 的整數。先換成亮面紙 3 張，再另測亮面紙 4 張、清空張數、填 121。每次列出畫面和工單預覽的紙張、張數、單價、總額，與人工驗收表逐欄比較。無效輸入須清空舊工單並停止報價。修正時用同一份最新選項產生兩邊的資料。最後在不重整頁面的情況下，從無效輸入改回 4 張亮面紙，核對工單能恢復為 72 元。回報實測結果與尚未測到的項目。',
+'只测试本地表单，使用模拟数据，禁止真的提交、写入后台或联系顾客。每次从哑光纸 3 张、60 元开始，在同一页面原地改单，不刷新页面。哑光纸每张 12 元、亮光纸 18 元，最低 60 元，张数限 1 到 120 的整数。先换成亮光纸 3 张，再单独测试亮光纸 4 张、清空张数、填 121。每次列出页面和工单预览里的纸张、张数、单价、总额，与人工验收表逐项比较。无效输入须清空旧工单并停止报价。修复时用同一份最新选择生成两边的数据。最后在不刷新页面的情况下，从无效输入改回 4 张亮光纸，核对工单能恢复为 72 元。回报实测结果和未测项目。'
+];
+function labels(){
+  document.documentElement.lang=lang?'zh-Hans':'zh-Hant';
+  document.title=say('換紙之後 · RowReceipt|换纸之后 · RowReceipt');
+  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=say(el.dataset.t));
+  document.querySelectorAll('[data-label]').forEach(el=>el.setAttribute('aria-label',say(el.dataset.label)));
+  $('prompt').value=txt[lang];
+  pressed('lang-tw',!lang);pressed('lang-cn',!!lang);
+  render();
+}
+window.addEventListener('hashchange',()=>{lang=location.hash==='#cn'?1:0;labels()});
+$('lang-tw').onclick=()=>{location.hash='tw'};
+$('lang-cn').onclick=()=>{location.hash='cn'};
+$('matte').onclick=()=>{picked='m';render()};
+$('gloss').onclick=()=>{picked='g';render()};
+$('bug').onclick=()=>{fixed=false;render()};
+$('fixed').onclick=()=>{fixed=true;render()};
+$('n').oninput=render;
+function step(n){
+  const raw=$('n').value.trim();
+  const next=/^\d+$/.test(raw)?Math.max(0,Math.min(121,Number(raw)+n)):1;
+  $('n').value=String(next);render();
+}
+$('less').onclick=()=>step(-1);$('more').onclick=()=>step(1);
+document.querySelectorAll('[data-case]').forEach(el=>el.onclick=()=>{
+  const choice=PRESETS[+el.dataset.case]; picked=choice[0];$('n').value=choice[1];render();
+});
+function csv(){
+  const csvRows=[say('初始紙張,初始張數,初始報價,改成紙張,輸入張數,工單應有紙張,工單應有張數,工單應有單價,工單應有總額,預期動作|起始纸张,起始张数,起始报价,改成纸张,输入张数,工单应有纸张,工单应有张数,工单应有单价,工单应有总额,预期动作').split(',')];
+  for(const [p,n,total] of CASES){
+    const ok=total!==null;
+    csvRows.push([nameOf('m'),3,60,nameOf(p),n==='03'?say('文字 03|文本 03'):n,
+      ok?nameOf(p):'',ok?Number(n):'',ok?(p==='m'?12:18):'',total??'',
+      ok?say('顯示工單|显示工单'):n==='121'?say('清空並洽店家|清空并联系店家'):say('清空並提示|清空并提示')]);
+  }
+  return '\uFEFF'+csvRows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n')+'\r\n';
+}
+$('download').onclick=()=>{
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([csv()],{type:'text/csv;charset=utf-8'}));
+  link.download='RowReceipt-paper-'+(lang?'cn':'tw')+'.csv';document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(link.href),2000);
+};
+let timer;
+$('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(txt[lang]);show('copy',say('已複製|已复制'))}
+  catch{ $('details').open=true;$('prompt').focus();$('prompt').select();show('copy',say('已選取，請複製|已选中，请复制')) }
+  clearTimeout(timer);timer=setTimeout(()=>show('copy',say($('copy').dataset.t)),2400);
+};
+labels();
+</script></body></html>

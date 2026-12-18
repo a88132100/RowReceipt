@@ -10,6 +10,8 @@
 
 [Two orders, one digit apart](https://a88132100.github.io/RowReceipt/order-check/#en) · [點杯子卻查到茶葉？](https://a88132100.github.io/RowReceipt/order-check/#tw) Try numeric and string IDs. The [Java and Node checks](docs/order-check/) show why one successful lookup can hide a lost digit.
 
+[換紙之後](https://a88132100.github.io/RowReceipt/same-price/#tw) · [换纸之后](https://a88132100.github.io/RowReceipt/same-price/#cn) Both quotes say 60, but the print shop has the wrong paper. [Check all 240 orders](docs/same-price/) and download the 15 practice cases.
+
 [Rain, please.](https://a88132100.github.io/rain-please/) is our companion audio project. Two searches report a full match, but only one returns rain. Listen to the difference or download the 13 original sounds.
 
 ### Reproduce the count
