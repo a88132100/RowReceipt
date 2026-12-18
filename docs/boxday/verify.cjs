@@ -12,6 +12,27 @@ const model = src.slice(0,src.lastIndexOf('(()=>{', src.indexOf('const B=Boxday,
 const {B,S} = vm.runInNewContext(model+'\n;({B:Boxday,S:Sheet})');
 const limits = {orders:8,types:3}, day='2027-02-03';
 
+test('share preview and print sample use fixed public URLs without transferring orders',()=>{
+  const home='https://a88132100.github.io/RowReceipt/boxday/';
+  assert.ok(html.includes('<link rel="canonical" href="'+home+'">'));
+  assert.ok(html.includes('<meta property="og:image" content="'+home+'share.png">'));
+  assert.match(html,/connect-src 'none'/);
+  assert.match(html,/img-src data:/);
+  assert.doesNotMatch(html,/<(?:script|img|iframe|audio|video)\s[^>]*\bsrc=\s*["']?https?:/i);
+  const links=Array.from(html.matchAll(/<a [^>]*href="(https:[^"]+)"[^>]*>/g));
+  const sample=links.filter(([,url])=>url.endsWith('/media/boxday/Boxday-A4.pdf'));
+  assert.equal(sample.length,1);
+  assert.equal(sample[0][1],'https://github.com/a88132100/RowReceipt/blob/main/media/boxday/Boxday-A4.pdf');
+  for(const [tag] of links) {
+    assert.match(tag,/rel="noreferrer noopener"/);
+    assert.match(tag,/target="_blank"/);
+  }
+  const png=fs.readFileSync(path.join(__dirname,'share.png'));
+  assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[1200,630]);
+  const doc=path.join(__dirname,'../../media/boxday/Boxday-A4.pdf');
+  if(fs.existsSync(doc)) assert.equal(fs.readFileSync(doc).subarray(0,5).toString(),'%PDF-');
+});
+
 test('the 12-box example and per-flavour rounding',()=>{
   const s=B.state(B.example(day),limits);
   const r=B.series(s,day);

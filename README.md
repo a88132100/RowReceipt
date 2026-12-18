@@ -20,6 +20,8 @@
 
 [看 24 秒操作示範 · Watch the 12-box example](https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/boxday/Boxday.mp4) · [繁中字幕](media/boxday/Boxday.zh-Hant.srt) · [English subtitles](media/boxday/Boxday.en.srt)
 
+[預覽備貨單、裝盒單與逐盒小卡 · A4 PDF](media/boxday/Boxday-A4.pdf)　沿著單號 A03 核對 4 盒禮盒，看看哪些資料留在店內，哪些跟著盒子交給客人。
+
 [Rain, please.](https://a88132100.github.io/rain-please/) is our companion audio project. Two searches report a full match, but only one returns rain. Listen to the difference or download the 13 original sounds.
 
 ### Reproduce the count

@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f7f4ed">
+<link rel="canonical" href="https://a88132100.github.io/RowReceipt/boxday/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="RowReceipt">
+<meta property="og:url" content="https://a88132100.github.io/RowReceipt/boxday/">
+<meta property="og:title" content="裝盒日｜12 盒餅乾，還要烤幾顆？">
+<meta property="og:description" content="把混裝禮盒換算成各口味的備貨量。試算 5 張訂單，調整預留比例，再列印 A4 工作單。繁中，免登入，可離線用。">
+<meta property="og:image" content="https://a88132100.github.io/RowReceipt/boxday/share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="混裝 12 盒，預留 5% 且已備 46 顆時，還要烤可可 14、奶油 7、莓果 10、抹茶 1，共 32 顆。">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="免費用 12 盒餅乾練習。把各盒款拆成奶油、可可、抹茶和莓果的需求，依取貨日扣掉已備，再列印 A4 工作單。可下載、無須登入，訂單留在分頁。">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>裝盒日｜甜點禮盒備貨計算、口味統計、工作單列印</title>
@@ -879,7 +892,8 @@ function printView(r){
      '<section class="panel"><h2>列印備貨與取貨明細</h2><p class="explain">含當天全部訂單、稱呼、備註和金額，請留作店內使用。建議直式 A4、縮放 100%，關閉頁首頁尾。</p><div class="acts">'+
      button('paper',icon('print')+'列印或存成 PDF','primary','daily',r.jobs.length?'':'disabled')+
      button('listCSV',icon('dow')+'整日對帳 CSV','','',r.jobs.length?'':'disabled')+
-     '</div></section>';
+     '</div></section>'+
+     '<p class="explain"><a class="about" href="https://github.com/a88132100/RowReceipt/blob/main/media/boxday/Boxday-A4.pdf" target="_blank" rel="noreferrer noopener">看 5 張虛構訂單的 A4 樣張 ↗</a>　PDF 第 2 頁是每日工作單，第 3 至 5 頁是工作室版的每單裝盒核對單和逐盒小卡。</p>';
  }
  function daily(r) {
    const row=(data,h='td')=>`<tr>${data.map(x=>`<${h}>${x}</${h}>`).join('')}</tr>`;
@@ -928,7 +942,7 @@ function backups(){
       ()=>mutate(()=>isDemo?B.example():B.blank(),isDemo?'載入完成':'請先把範例盒款換成你的內容',{day:B.today(),view:isDemo?'board':'types',demo:isDemo}),isDemo?'載入範例':'從零開始');
  }
  function showLimit(title='免費版'){
-   const copy='請先保存 JSON 備份，再開新工作室。免費版可同時存放 8 筆訂單和 3 款禮盒。';
+   const copy='請先保存 JSON 備份，再開新工作室。免費版可同時存放 8 筆訂單和 3 款禮盒。<p><a class="about" href="https://github.com/a88132100/RowReceipt/tree/main/docs/boxday#版本差異" target="_blank" rel="noreferrer noopener">查看容量與備份方式 ↗</a></p>';
    open(title,`<div class="pad">${copy}</div><div class="formFoot">${button('close','返回')+button('backup',icon('dow')+'下載備份','primary')}</div>`);
  }
  function help(){

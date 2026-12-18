@@ -2,6 +2,10 @@
 
 [用 5 張示範單試算](https://a88132100.github.io/RowReceipt/boxday/) · [查看 CSV 範例](orders-example.csv) · [單檔原始碼](index.html)
 
+[預覽 5 頁 A4 樣張](../../media/boxday/Boxday-A4.pdf) · [下載 PDF](https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/boxday/Boxday-A4.pdf) · [用相同預留量試算](https://a88132100.github.io/RowReceipt/boxday/#sample-5)
+
+第 2 頁是免費版也能印的每日工作單。第 3 至 4 頁是工作室版的裝盒核對單，第 5 頁是逐盒小卡。試著找出 A03，依取貨時間核對 3 盒經典、1 盒雙味和 NT$820 尾款，再看看客人拿到的四張小卡。稱呼、金額和備註只留在店內單據上。範例資料皆為虛構。
+
 [![預留 5% 後還要烤幾顆奶油餅乾？點圖開啟 24 秒操作示範](../../media/boxday/preview.png)](https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/boxday/Boxday.mp4)
 
 [下載示範影片 · 24 s MP4](https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/boxday/Boxday.mp4) · [繁中字幕](../../media/boxday/Boxday.zh-Hant.srt) · [English subtitles](../../media/boxday/Boxday.en.srt)
