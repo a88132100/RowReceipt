@@ -1,0 +1,58 @@
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const read = file => fs.readFileSync(path.join(__dirname,file),'utf8');
+const html = read('index.html');
+const src = html.split('<script>')[1].split('</script>')[0];
+new vm.Script(src);
+const model = src.slice(0,src.lastIndexOf('(()=>{', src.indexOf('const B=Boxday,S=Sheet')));
+const {B,S} = vm.runInNewContext(model+'\n;({B:Boxday,S:Sheet})');
+const limits = {orders:8,types:3}, day='2027-02-03';
+
+test('the 12-box example and per-flavour rounding',()=>{
+  const s=B.state(B.example(day),limits);
+  const r=B.series(s,day);
+  assert.deepEqual([r.boxes,r.pieces,r.gross,r.paid,r.balance,r.left],[12,72,5100,2560,2540,26]);
+  assert.deepEqual(Array.from(r.items,i=>i.base),[24,21,15,12]);
+  assert.equal(B.series(s,'2027-02-04').pieces,14);
+  s.prep[0].buffer=5;
+  const more=B.series(s,day);
+  assert.deepEqual([more.target,more.left,more.pieces],[78,32,72]);
+  assert.deepEqual(Array.from(more.items,i=>i.extra),[2,2,1,1]);
+  const a=s.orders.find(o=>o.id==='A03');
+  a.stage=2;
+  assert.equal(B.total(a)-a.paid,820);
+  assert.equal(B.series(s,day).balance,2540);
+});
+test('both CSV examples, re-import and duplicate prevention',()=>{
+  const s=B.blank(day);
+  const small=S.read(read('README.md').split('\x60\x60\x60csv')[1].split('\x60\x60\x60')[0].trim(),s,limits);
+  assert.equal(small.errors.length,0);
+  assert.deepEqual([small.quantity,small.balance,B.sum(small.rows,B.pieces)],[4,1400,24]);
+  const csv=read('orders-example.csv');
+  const v=S.read(csv,s,limits);
+  assert.equal(v.errors.length,0);
+  assert.equal(v.rows.length,6);
+  s.orders=v.rows;
+  const q=B.state(JSON.parse(JSON.stringify(s)),limits);
+  const r=B.series(q,day);
+  assert.deepEqual([r.pieces,r.boxes,r.left,r.balance],[72,12,72,2540]);
+  const row=S.serialize(S.parse(csv).slice(0,2).map(o=>o.fields));
+  assert.equal(S.read(row,q,limits).errors.length,1);
+  assert.throws(()=>S.read(csv,q,limits));
+});
+test('check dates, prices and spreadsheet-safe exports',()=>{
+  const s=B.state(B.example(day),limits);
+  s.catalog[0].price=0;
+  assert.equal(B.total(s.orders[0]),840);
+  assert.throws(()=>B.date('2027/2/29'));
+  assert.equal(B.date('２０２８／２／２９'),'2028-02-29');
+  s.orders[0].note='=1+1';
+  const rows=S.parse(S.exportList(B.series(s,day)));
+  assert.equal(rows[1].fields.at(-1),"'=1+1");
+  assert.match(html,/connect-src 'none'/);
+  assert.doesNotMatch(html,/localStorage|sessionStorage|indexedDB|<script src=/);
+});

@@ -12,6 +12,8 @@
 
 [換紙之後](https://a88132100.github.io/RowReceipt/same-price/#tw) · [换纸之后](https://a88132100.github.io/RowReceipt/same-price/#cn) Both quotes say 60, but the print shop has the wrong paper. [Check all 240 orders](docs/same-price/) and download the 15 practice cases.
 
+[裝盒日](https://a88132100.github.io/RowReceipt/boxday/) · [訂單試算範例](docs/boxday/)　12 盒餅乾共 72 顆，各口味預留 5% 後為什麼要準備 78 顆？點選口味就能追到每張訂單。可直接下載單檔 HTML，離線試算。
+
 [Rain, please.](https://a88132100.github.io/rain-please/) is our companion audio project. Two searches report a full match, but only one returns rain. Listen to the difference or download the 13 original sounds.
 
 ### Reproduce the count

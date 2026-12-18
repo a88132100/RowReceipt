@@ -1,0 +1,1060 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f7f4ed">
+<meta name="description" content="免費用 12 盒餅乾練習。把各盒款拆成奶油、可可、抹茶和莓果的需求，依取貨日扣掉已備，再列印 A4 工作單。可下載、無須登入，訂單留在分頁。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>裝盒日｜甜點禮盒備貨計算、口味統計、工作單列印</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='0' y='0' width='48' height='48' rx='12' fill='%23ab3b28'/%3E%3Cpath d='M8 19H40V25H8ZM11 28H37V38H11ZM24 18Q7 15 14 9T24 18Q40 13 34 9Q30 5 24 18ZM24 18V38' fill='none' stroke='%23fff6de' stroke-width='3'/%3E%3C/svg%3E">
+<style>:root{
+ --bg:#f7f4ec;--paper:#fffefb;--ink:#372c24;--sub:#74685d;--line:#e6ded3;
+ --rust:#a73f2a;--deep:#88321f;--herb:#39644c;--cream:#fbefce;--pale:#f0ede6;--ring:#196d7a;
+ --title:"Noto Serif TC","Songti TC","PMingLiU",serif;
+ font-family:"Segoe UI","PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;
+ color:var(--ink);font-size:15px;line-height:1.55;font-variant-numeric:tabular-nums;background:var(--bg)
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);min-height:100vh}
+[hidden],.defs,#paper{display:none!important}
+button,input,textarea,select{font:inherit;color:inherit}
+button,select,input[type=date],input[type=checkbox]{cursor:pointer}
+button,.store{border:1px solid #d9cfc0;background:var(--paper);display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:43px;padding:8px 15px;border-radius:9px;font-weight:650;white-space:nowrap;text-decoration:none;touch-action:manipulation}
+button:hover,.store:hover{background:#f2ece0;border-color:#c6b6a6}
+button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+button:disabled{opacity:.4;cursor:default;transform:none}
+button.primary,.store{background:var(--rust);border-color:var(--rust);color:white}
+button.primary:hover,.store:hover{background:var(--deep)}
+button.icon{width:40px;min-width:38px;padding:0}
+button.plain,button.link,button.icon,nav button{background:none;border-color:transparent}
+button.plain:hover,button.icon:hover,nav button:hover{background:#f5ede4}
+button.link{min-height:36px;color:var(--rust);padding:2px 0;font-size:.91rem;gap:5px}
+button.link:hover{text-decoration:underline;text-underline-offset:3px}
+button.plain{text-align:left;padding:0;white-space:normal}
+button.block{width:100%;margin-top:18px}
+button.small{padding:5px 11px;min-height:36px;font-size:14px;border-radius:8px}
+svg.ic{width:19px;height:19px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none;vertical-align:-3px}
+.wrap{max-width:1170px;width:calc(100% - 96px);margin:auto}
+.top{background:var(--paper);border-bottom:1px solid var(--line)}
+.head,.mark,nav,.shortcuts,.row,.acts,.title,.dayBar,.dnav,.choose,.formFoot,.tip,.dhead,.switcher,.search,.checkline,.ticket{display:flex;align-items:center}
+.head,.row,.tip,.formFoot,.dhead,.title{justify-content:space-between;gap:14px}
+.head{min-height:76px}
+.mark{gap:8px;font-size:24px;letter-spacing:.025em;white-space:nowrap}
+.mark svg,.alone{width:42px;height:42px;color:var(--rust)}
+.mark strong{font-weight:850}
+.mark small{font-weight:bold;letter-spacing:.01em;font-size:12px;display:inline-flex;align-items:center;background:#f5ede1;color:#74523e;border-radius:5px;padding:2px 6px}
+nav{gap:4px;margin-left:-4%}
+nav button{color:#76695c;padding:8px 20px}
+nav .here{background:#f5ece6;border-color:transparent;color:var(--rust)}
+.shortcuts{gap:2px}
+.shortcuts .files{margin-left:5px;position:relative}
+#redDot{position:absolute;right:-3px;top:-3px;height:10px;width:10px;border:1px solid white;background:#bc4d32;border-radius:50%}
+.tip{margin-top:18px;border-radius:8px;background:#f1e9da;color:#645445;font-size:14px;padding:6px 17px;flex-wrap:wrap}
+.tip b{color:#6e4a2c}
+.bad{color:#902c21!important;background:#ffebe3!important}
+#main{min-height:62vh}
+.title{margin:29px 0 14px}
+h1,h2,h3,p{margin:0;letter-spacing:.005em;overflow-wrap:anywhere}
+h1{font-size:clamp(30px,3vw,38px);line-height:1.28;font-weight:820;letter-spacing:.018em}
+h2{font-size:1.32rem;line-height:1.4}
+h3{font-size:1.12rem}
+small,.smallhint,.muted,.eyebrow,footer,p{font-size:.91rem;color:var(--sub);font-weight:450}
+.eyebrow{font-size:.86rem;letter-spacing:.05em;margin-bottom:4px}
+p{margin:5px 0;line-height:1.65}
+strong,b{font-weight:730}
+.acts{gap:10px;flex-wrap:wrap}
+.dayBar{gap:12px;margin:14px 0 21px;flex-wrap:wrap}
+.dnav{border:1px solid #dcd4c8;border-radius:10px;background:#fffefa}
+.dayBar .icon{min-height:38px}
+.choose{position:relative;gap:6px;padding:0 9px;white-space:nowrap;min-height:40px}
+.choose .ic{color:var(--rust)}
+.choose input{position:absolute;inset:0;opacity:0;z-index:1;margin:0;width:100%;height:100%;padding:0}
+.choose input::-webkit-calendar-picker-indicator{position:absolute;inset:0;padding:0;margin:0;height:100%;width:100%;cursor:pointer}
+.choose:focus-within{outline:3px solid var(--ring);border-radius:5px}
+#days{font-size:14px;max-width:192px;width:auto;padding-inline:12px;background:transparent;border-color:#dfd5c9;min-height:40px;margin:0;font-weight:600}
+.ticket{border-radius:16px;background:#493429;color:#fff8ec;overflow:hidden;margin-bottom:20px;align-items:stretch}
+.ticket>div{flex:1;min-width:0;overflow-wrap:anywhere;padding:24px 22px;display:flex;flex-direction:column;justify-content:center;position:relative}
+.ticket>div+div:before{content:"";width:1px;height:calc(100% - 50px);background:#ffffff35;position:absolute;left:0;top:25px}
+.ticket>div:nth-child(2):before{display:none}
+.ticket .lead{background:#f3daa6;color:#4a301f;flex:1.2;padding-left:28px}
+.ticket .lead:after{content:"";width:12px;height:100%;background:radial-gradient(circle at 100% 7px,#493429 6px,transparent 6.5px) right top/12px 15px repeat-y;position:absolute;top:0;right:-1px}
+.ticket>div>span:first-child{font-size:.98rem;font-weight:600}
+.ticket>div>span:last-child{font-size:.88rem;color:#e1d5c9}
+.ticket .lead>span:last-child{color:#704c30}
+.ticket>div>div{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px;font-weight:600;margin:4px 0 7px}
+.ticket strong{font-family:Georgia,"Times New Roman",serif;font-size:2.4rem;line-height:1.25;font-weight:550;letter-spacing:-.015em}
+.ticket strong.money{font-size:2.05rem;line-height:1.46;overflow-wrap:anywhere}
+.duo{display:grid;grid-template-columns:minmax(0,1.17fr) minmax(0,1fr);gap:20px;align-items:start}
+.panel{min-width:0;padding:22px 25px;border-radius:15px;background:var(--paper);border:1px solid var(--line);box-shadow:0 2px 4px #3f230706}
+section.panel+section.panel:not(.type,.out){margin-top:20px}
+.row b,.row span,.title>div,.formFoot>*{min-width:0;overflow-wrap:anywhere}
+.heading{margin-bottom:3px}
+.smallhint{padding:6px 0 12px}
+.flRow{display:grid;align-items:center;grid-template-columns:1fr .66fr .36fr .4fr;column-gap:9px;text-align:right;padding:8px 0;border-top:1px solid #ede8df;font-size:16px}
+.flRow>:first-child{text-align:left;min-width:0}
+.flRow.hdr{font-size:13px;color:var(--sub);padding:8px 0;border:0}
+.flav{display:flex;align-items:center;gap:10px!important;justify-content:start;padding-right:3px!important}
+.flav b{overflow-wrap:anywhere;font-size:15px;line-height:1.43}
+.flav .ic{width:14px;height:14px;color:#9d897b}
+.entrybar{grid-column:1/-1;margin:2px 0 5px 41px}
+.bar{height:5px;overflow:hidden;border-radius:10px;background:#f1ede6}
+.bar i{display:block;height:100%;border-radius:inherit;background:#88a28a}
+.red,.red.link{color:#aa4029}
+.green{color:var(--herb)}
+.liner,.boxtype,.job,.order,.row.total,.pager{border-top:1px solid #ebe5db}
+.row.total{font-weight:650;padding-top:13px;margin-top:6px;font-size:1.05rem}
+.taste{--f:#713f31;--a:#4e2a22;--b:#b57554;background:radial-gradient(ellipse at 33% 34%,var(--a) 0 7%,transparent 8%),radial-gradient(ellipse at 65% 65%,var(--a) 0 6%,transparent 7%),radial-gradient(ellipse at 64% 26%,var(--b) 0 6%,transparent 7%),radial-gradient(ellipse at 30% 70%,var(--b) 0 6%,transparent 7%),var(--f);display:inline-grid;place-items:center;width:30px;flex:none;aspect-ratio:1;border-radius:48% 52% 48% 50%;border:1px solid var(--a);box-shadow:inset 1px 2px 3px #ffffff35,inset -2px -2px 3px #4b271c25,0 2px 0 #53200739;transform:rotate(-9deg)}
+.taste i{border:1px dashed var(--b);opacity:.65;border-radius:50%;width:76%;height:76%}
+.taste.tiny{width:20px;margin-right:7px;vertical-align:middle}
+.taste.c1{--f:#909c4c;--a:#617937;--b:#cabb75}
+.taste.c2{--f:#d99076;--a:#a94743;--b:#ffcd92}
+.taste.c3{--f:#edb862;--a:#c78841;--b:#ffebc3}
+.taste.c4{--f:#a585a5;--a:#725c83;--b:#f2c0cb}
+.taste.c5{--f:#d1984e;--a:#8c6526;--b:#fbda8c}
+.boxtype,.lineBox{display:grid;grid-template-columns:95px 1fr auto;align-items:center;gap:14px;padding:17px 0}
+.boxtype strong{align-self:center;white-space:nowrap}
+.lineBox{grid-template-columns:96px 1fr;padding:0 0 12px}
+.pack{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:3px;background:#faedce;width:max-content;padding:5px;border-radius:4px;border:2px solid #c99866;box-shadow:0 3px 0 #b98152,0 6px 8px #5a341317}
+.pack.bign{grid-template-columns:auto;padding:12px}
+.pack .taste{width:clamp(10px,calc(68px / var(--cols)),22px);margin:0;border-radius:50%}
+.job{min-height:85px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0}
+.job .jobText{display:flex;flex-direction:column;align-items:start;gap:4px;min-width:0;overflow-wrap:anywhere;flex:1}
+.jobText span:first-child{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;max-width:100%}
+.jobText strong,.jobText small{min-width:0}
+.job time,.order time{font-size:17px;color:var(--rust);font-weight:700}
+.job2{font-size:14px;color:#706255;font-weight:500}
+.pill,.chip{border:1px solid transparent;min-height:34px;display:inline-flex;align-items:center;gap:3px;padding:5px 10px;font-size:13px;border-radius:30px;flex-shrink:0;font-weight:650;white-space:nowrap}
+.pill:hover{border-color:currentColor}
+.pill svg.ic{width:13px}
+.st0{color:#914324;background:#fbebd8}
+.st1{color:#305e46;background:#e4f1e6}
+.st2{color:#6d645b;background:#efece6}
+.empty{padding:60px 20px;text-align:center;background:#fffdf9;border:1px dashed #d2c3af;border-radius:15px}
+.alone{width:68px;height:68px;margin-bottom:14px}
+.empty p,.emptxt{margin:12px 0 24px}
+footer.wrap{padding:34px 0 55px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px}
+.explain{padding:15px 18px;border-radius:10px;background:#efe9dd;font-size:14px;margin:12px 0 22px;overflow-wrap:anywhere}
+.typegrid,.outputGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+.type .tray{display:grid;place-items:center;height:158px;border-radius:10px;background:#f7efe2;margin:-8px -10px 20px;background-image:linear-gradient(90deg,#ffffff5c 1px,transparent 1px),linear-gradient(#ffffff6a 1px,transparent 1px);background-size:20px 20px}
+.tray .pack{transform:rotate(-6deg) scale(1.6)}
+.type .row{gap:7px}
+.type .row>b,.order .num{white-space:nowrap}
+.liner,.pager{padding:11px 0}
+.outputGrid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.out{display:flex;flex-direction:column}
+.out p{flex:1}
+.stamp{font:italic 20px Georgia;color:var(--rust);margin-bottom:10px}
+.search{gap:10px;flex-wrap:wrap}
+.search input,.search select{margin:0}
+.search input{flex:1;min-width:190px}
+.search select{width:auto}
+.result{padding:21px 0 12px}
+.order{display:grid;grid-template-columns:1fr 3fr 1fr auto;gap:20px;padding:17px 0;align-items:center}
+.order>div{min-width:0;overflow-wrap:anywhere}
+.order small{display:block}
+.order .num{text-align:right}
+.memo{display:inline-block;font-size:14px;background:#fbf0d5;border-radius:6px;padding:5px 9px;white-space:pre-line;overflow-wrap:anywhere;color:#644623;max-width:100%}
+dialog{background:var(--paper);color:var(--ink);border:1px solid #dfd4c3;border-radius:18px;padding:0;width:min(490px,95vw);max-height:92dvh;max-width:95vw;overscroll-behavior:contain;box-shadow:0 20px 60px #2317092e}
+dialog.wide{width:min(660px,95vw)}
+dialog::backdrop{background:#35291ed1;opacity:.65}
+body.modal{overflow:hidden}
+.dhead,.formFoot{padding:13px 23px;position:sticky;top:0;z-index:2;background:var(--paper);border-bottom:1px solid var(--line)}
+.dhead h2{font-size:21px}
+.formFoot{top:auto;bottom:0;border-bottom:0;border-top:1px solid var(--line);padding-block:16px}
+.pad{padding:20px 24px}
+.pad>p{margin:8px 0 17px}
+.pad p,.guide small{font-size:14px}
+.pad>.acts{margin:14px 0}
+.pad .row.liner:first-child,.pad h3+.liner{margin-top:10px}
+.pad h3{margin-bottom:6px}
+label{display:block;font-size:14px;font-weight:650;min-width:0}
+input,select,textarea{min-width:0;display:block;width:100%;margin-top:6px;padding:9px 11px;border:1px solid #d4c9ba;border-radius:8px;font-size:16px;font-weight:500;min-height:44px;background:#fff}
+textarea{resize:vertical;line-height:1.5}
+input[type=checkbox]{display:inline-block;width:19px;height:19px;min-height:0;accent-color:var(--rust);margin:0}
+.checkline{gap:9px;margin:20px 0 8px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:15px}
+.grid2>div{min-width:0}
+.span{grid-column:1/-1}
+.amount,.liner label{width:95px;flex-shrink:0}
+.live{align-self:end;display:grid;text-align:right}
+.mixRow{display:grid;grid-template-columns:1fr 86px 40px;align-items:end;gap:9px;margin-bottom:12px}
+.derr{padding:10px 22px;font-size:14px;background:#fee9e3;color:#932f1c;scroll-margin-top:75px;overflow-wrap:anywhere}
+.payblock{background:var(--pale);padding:12px 16px;border-radius:10px}
+.switcher{padding:4px;border-radius:10px;background:#f0ebe2;gap:2px}
+.switcher button{flex:1;min-width:0;padding:6px;background:transparent;border:none;font-size:14px}
+.switcher .on{background:white;box-shadow:0 1px 5px #40250618;color:var(--rust)}
+.tableRoll{overflow:auto;max-width:100%;border-radius:7px;background:#f7f1e7}
+.tableRoll td{white-space:nowrap;padding:7px;border:1px solid #eae0d3;font-size:13px}
+#preview{scroll-margin-top:75px}
+#snack{position:fixed;bottom:22px;left:50%;transform:translate(-50%,15px);border-radius:10px;z-index:12;background:#332b23;color:white;padding:12px 20px;opacity:0;pointer-events:none;max-width:94vw;width:max-content;overflow-wrap:anywhere;box-shadow:0 6px 24px #3527181c}
+#snack.show{opacity:1;transform:translate(-50%,0)}
+table{width:100%;border-collapse:collapse}
+@media(max-width:970px){
+ .wrap{width:calc(100% - 42px)}
+ nav{margin-left:0;gap:0}nav button{padding:8px 13px}
+ .ticket>div{padding:19px 14px}.ticket .lead{padding-left:19px}.ticket strong{font-size:1.95rem}.ticket strong.money{font-size:1.7rem}
+ .duo{gap:12px;grid-template-columns:1.12fr 1fr}.panel{padding:17px}
+ .typegrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .jobText small{display:none}
+}
+@media(max-width:780px){
+ .head{flex-wrap:wrap;gap:6px;padding:11px 0 9px}.mark{font-size:22px}
+ nav{order:3;width:100%}nav button{flex:1;padding:6px 0;min-height:40px}
+ .duo{display:flex;flex-direction:column;gap:15px;align-items:stretch}.duo>div{display:contents}.queue{order:1}.duo>div>section:last-child{order:2}
+ section.panel+section.panel:not(.type,.out){margin-top:0}
+ .ticket{display:grid;grid-template-columns:1fr 1fr}
+ .ticket>div:nth-child(3),.ticket>div:nth-child(4){border-top:1px solid #ffffff28}
+ .ticket>div:nth-child(3):before{display:none}
+ .ticket>div{padding:16px 20px}.ticket .lead{padding-left:20px}
+ .order{grid-template-columns:1fr auto;gap:7px 15px}.order>div:nth-child(2){grid-row:2}.order .num{grid-column:2;grid-row:1}.order small{display:inline-block;margin-left:7px}.order button{justify-self:end}
+ .title{margin:22px 0 12px}
+ .flav b{font-size:16px}.result{font-size:13px}
+}
+@media(max-width:570px){
+ :root{font-size:14px}.wrap{width:calc(100% - 28px)}.head{gap:8px}
+ .mark svg{width:32px;height:32px}.mark{gap:5px}.mark small{font-size:11px;padding:2px 4px}
+ .title{flex-wrap:wrap;align-items:end;gap:10px}
+ .shortcuts .files{margin-left:0;padding:0 8px;min-height:38px}
+ .shortcuts .files span,.hideS{display:none}.shortcuts .icon{width:35px;min-width:33px}
+ .tip{padding:4px 10px;gap:5px;margin-top:12px;font-size:13px}
+ .tip .link{font-size:13px}.acts{gap:6px}.title .acts button{padding:7px 10px;font-size:14px}
+ .title .acts{flex:auto;justify-content:flex-end}
+ .dayBar{gap:6px;justify-content:space-between;margin-bottom:14px}
+ .dnav{flex:1;justify-content:space-between}.dnav .icon{width:34px;min-width:30px}
+ .choose{font-size:14px;padding:0;gap:4px}.choose .ic{width:16px}
+ #days{max-width:105px;font-size:13px;padding-inline:6px}
+ .ticket{margin-bottom:14px;border-radius:13px}
+ .ticket>div,.ticket .lead{padding:14px 13px;min-width:0}
+ .ticket>div>span:last-child{font-size:12px}.ticket>div>div{gap:2px;margin:4px 0}
+ .ticket strong{font-size:1.9rem}.ticket strong.money{font-size:1.68rem}
+ .panel{padding:15px;border-radius:13px}.heading h2{font-size:19px}
+ .flRow{grid-template-columns:1fr .66fr .35fr .4fr;column-gap:3px;font-size:14px}
+ .flRow.hdr{font-size:12px}.flav b{font-size:14px}.flav{gap:5px!important}.flav .ic{width:11px}
+ .flav .taste{width:23px}.entrybar{margin-left:29px}
+ .boxtype,.lineBox{grid-template-columns:80px 1fr auto;gap:10px}
+ .lineBox{grid-template-columns:80px 1fr}
+ .boxtype .pack,.lineBox .pack{transform:scale(.89);transform-origin:left center}
+ .typegrid,.outputGrid{grid-template-columns:1fr;gap:13px}
+ .search input{min-width:100%}
+ .search select{flex:1}
+ .order small{margin-left:0;display:block}
+ .order{grid-template-columns:1fr auto}
+ .pad{padding:16px}.grid2{gap:12px}.dhead,.formFoot{padding:11px 15px}
+ .formFoot button{padding-inline:9px}.formFoot .primary{white-space:normal}
+ .mixRow{grid-template-columns:1fr 83px 36px}
+ .liner label,.amount{width:80px}
+ .guide small{font-size:13px}footer.wrap{padding:24px 0 32px;font-size:12px}
+}
+@media(max-width:380px){
+ .title .acts{width:100%;justify-content:start}.acts button{flex:1}
+ .dnav{width:100%}.choose{font-size:13px}#days{max-width:86px}
+ .mark{font-size:19px}.mark svg{width:27px}.head button{font-size:13px}
+ .ticket>div,.ticket .lead{padding:13px 9px}.ticket strong{font-size:1.65rem}.ticket strong.money{font-size:1.42rem}
+ .tip .link{gap:1px}
+ .panel{padding:12px}.flRow.hdr{font-size:11px}
+ .formFoot{gap:6px}
+}
+@page{size:A4 portrait;margin:12mm}
+@media print{
+ :root,body{font-size:10pt;background:white;color:#1c1713}
+ body>*{display:none!important}
+ body #paper{display:block!important}
+ #paper p,#paper small,#paper span{color:#27211b;font-size:10pt}
+ #paper h1{font-size:17pt}
+ #paper h2{font-size:13pt;margin:4mm 0 2mm;break-after:avoid}
+ #paper h2 span{font-weight:450}
+ #paper table{table-layout:fixed;margin:3mm 0}
+ #paper tr{break-inside:avoid}
+ #paper thead{display:table-header-group}
+ #paper th,#paper td{border:1px solid #93877d;padding:2mm;overflow-wrap:anywhere;text-align:left;white-space:pre-wrap}
+ #paper .sheet table:last-of-type th:nth-child(3){width:35%}
+ #paper .row{gap:3mm}
+
+}a.about{color:#88321f;font-weight:640;text-underline-offset:4px}
+ footer.wrap{flex-wrap:wrap;gap:10px}
+</style></head>
+<body>
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+<symbol id="logo" viewBox="0 0 46 46">
+<path d="M4 17L22 10L42 17L24 25Z" fill="#ffe0a0"/><path d="M6 19V34L24 42V25Z" fill="#ffb873"/><path d="M24 42L40 34V19L24 25Z" fill="#ffdfad"/>
+<g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 17L22 10L42 17L24 25Z M6 18V34L24 42L40 34V18M24 25V42M14 13L32 21V37M15 37V21L32 14"/>
+<path d="M22 16C9 16 10 5 14 5C18 5 22 11 22 16C22 8 29 1 32 5C36 11 28 14 22 16Z" fill="#fff5d9"/></g>
+</symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+<symbol id="prev" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="paste" viewBox="0 0 24 24"><path d="M9 5H5v16h14V5h-4M9 2h6v5H9zM12 10v7m-3-3 3 3 3-3"/></symbol>
+<symbol id="print" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM16 11h2"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M3 6l3-3h11l4 4v14H3zM8 3v6h8V3M7 21v-8h10v8"/></symbol>
+<symbol id="dow" viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><path d="M4 5h16v16H4zM8 3v4m8-4v4M4 10h16M8 14h2m4 0h2M8 17h2"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+<symbol id="dots" viewBox="0 0 24 24"><path d="M5 12h.3m6.4 0h.3m6.6 0h.3" stroke-width="3.5"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.7 2.7 0 1 1 4.1 2.3Q12 12 12 13.5M12 16.8v.15"/></symbol>
+<symbol id="undo" viewBox="0 0 24 24"><path d="M8 4 3 9l5 5M3 9h11a6 6 0 1 1 0 12h-4"/></symbol>
+<symbol id="pen" viewBox="0 0 24 24"><path d="m4 15 12-12 5 5L9 20l-6 1ZM13 6l5 5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+</svg>
+<header class="top"><div class="wrap head">
+ <div class="mark"><svg aria-hidden="true"><use href="#logo"/></svg><strong>裝盒日</strong><small>免費版</small></div>
+ <nav aria-label="主要功能" id="nav"></nav>
+ <div class="shortcuts">
+ <button class="icon" data-go="undo" id="undoBtn" aria-label="復原上次操作" title="復原上次操作"><svg class="ic"><use href="#undo"/></svg></button>
+ <button class="icon" data-go="help" aria-label="使用說明" title="使用說明"><svg class="ic"><use href="#info"/></svg></button>
+ <button data-go="files" class="files" aria-label="工作室與備份" title="工作室與備份"><svg class="ic"><use href="#save"/></svg><span>備份</span><i id="redDot"></i></button></div>
+</div></header>
+<div class="wrap" id="banner"></div>
+<main class="wrap" id="main"><noscript>請用桌面版 Chrome 或 Edge 開啟此檔案，並啟用 JavaScript。</noscript></main>
+<footer class="wrap"><span id="saveStatus"></span><span id="offline"></span><a class="about" href="https://github.com/a88132100/RowReceipt/tree/main/docs/boxday" target="_blank" rel="noreferrer noopener">範例、操作說明與版本差異 ↗</a><span>裝盒日 1.0　·　RowReceipt　·　AI 協作開發</span></footer>
+<div id="paper"></div>
+<dialog id="modal" aria-labelledby="dialogTitle"></dialog>
+<div role="status" aria-live="polite" id="snack"></div>
+<script>
+
+'use strict';
+const Boxday = (() => {
+  const pad = n => String(n).padStart(2,'0');
+  const iso = d => [d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-');
+  const today = () => iso(new Date());
+  const addDay = (d,n) => {const x = new Date(d+'T12:00:00'); x.setDate(x.getDate()+n); return iso(x)};
+  const norm = s => String(s).normalize('NFKC').toLowerCase().trim().replace(/\s+/gu,' ');
+  const fail = msg => {throw new Error(msg)};
+  const check = (ok,msg) => {if (!ok) fail(msg)};
+  const sum = (a,fn) => a.reduce((t,x)=>t+fn(x),0);
+  const clean = (a,title,max=28,empty=false) => {
+    check(typeof a==='string',title+'格式不正確');
+    const t=a.trim().replace(/\r\n?/g,'\n');
+    check(empty||t,title+'不能留白');
+    check(!/[\u0000-\u0009\u000b-\u001f\u007f\u202a-\u202e\u2066-\u2069\ufffd]/u.test(t),title+'含不可見字元或編碼錯誤');
+    check(!t.includes('\n')||title==='備註',title+'不能分行');
+    check([...t].length<=max,title+'最多 '+max+' 字');
+    return t;
+  };
+  const uint = (v,label,lo=0,hi=9999999) => {
+    check(typeof v==='string'||typeof v==='number',label+'數字格式有誤');
+    const t=norm(v);
+    check(/^\d+$/.test(t) && Number(t)>=lo && Number(t)<=hi,label+'請填 '+lo+' 至 '+hi+' 的整數');
+    return Number(t);
+  };
+  const date = raw => {
+    const m=/^(\d{4})([-/])(\d{1,2})\2(\d{1,2})$/.exec(norm(raw));
+    check(m,'取貨日請用西元年/月/日，例如 2027/1/25');
+    const s=[m[1],pad(m[3]),pad(m[4])].join('-');
+    check(Number(m[1])>=1900 && Number(m[1])<=2199 && iso(new Date(s+'T12:00:00'))===s,'取貨日不成立，請檢查年月日');
+    return s;
+  };
+  const clock = v => {
+    if(v==='' || v===undefined)return '';
+    const t=norm(v);
+    check(/^([0-9]|[01][0-9]|2[0-3]):[0-5][0-9]$/.test(t),'時間請用 24 小時制，例如 09:30');
+    return t.padStart(5,'0');
+  };
+  function unique(list,fn,label){
+    const s=new Set();
+    for(const el of list){
+      const k=fn(el);
+      check(!s.has(k),label+'重複「'+k+'」');
+      s.add(k);
+    }
+  }
+  const list = (arr,field,min,max) => {
+    check(Array.isArray(arr) && arr.length>=min && arr.length<=max,field+'數量需介於 '+min+' 與 '+max+' 之間');
+    return arr;
+  };
+  const headers=['單號','取貨日','時間','稱呼','已收','備註','盒款','盒數','姓名','取貨時間','訂單編號','客戶','顧客','取貨日期','訂金','數量'];
+  function recipe(x) {
+    check(x&&typeof x==='object','盒款格式有誤');
+    const name=clean(x.name,'盒款',20);
+    check(!headers.includes(norm(name)),'「'+name+'」是匯入欄名，請換個盒名');
+    check(!/^[=@+\-]/.test(norm(name)),'盒名開頭請用中英文字或數字');
+    const items=list(x.items,'每盒口味',1,12).map(t=>({name:clean(t?.name,'口味',18),n:uint(t.n,'每盒入數',1,999)}));
+    unique(items,t=>norm(t.name),'同盒口味');
+    check(sum(items,i=>i.n)<=999,'一盒最多 999 顆');
+    return {name,price:uint(x.price,'單盒售價',0,999999),items};
+  }
+  const total = o => sum(o.lines,l=>l.qty*l.price);
+  const units = b => sum(b.items,t=>t.n);
+  const boxes = o => sum(o.lines,l=>l.qty);
+  const pieces = o => sum(o.lines,l=>units(l)*l.qty);
+  function order(x) {
+    check(x && typeof x==='object','訂單格式有誤');
+    const lines=list(x.lines,'每單盒款',1,24).map(l=>({...recipe(l),qty:uint(l.qty,'盒數',1,999)}));
+    unique(lines,l=>norm(l.name),'同一訂單盒款');
+    const id=clean(x.id,'單號',24);
+    check(!/^[=+\-@]/u.test(norm(id)),'單號開頭請用中英文字或數字');
+    const q={id,day:date(x.day),time:clock(x.time),who:clean(x.who,'稱呼',24),note:clean(x.note??'','備註',160,true),
+      paid:uint(x.paid??0,'已收金額',0,999999999),stage:uint(x.stage??0,'進度',0,2),lines};
+    check(boxes(q)<=999,'每張訂單最多 999 盒');
+    check(q.paid<=total(q),'已收金額高於訂單總額，請確認');
+    return q;
+  }
+  function state(s,limit) {
+    check(s&&s.v===1,'無法辨識備份版本。請使用裝盒日的 JSON 備份');
+    const shop=clean(s.shop,'店名',24),catalog=list(s.catalog,'可用盒款',0,limit.types).map(recipe);
+    unique(catalog,b=>norm(b.name),'盒款名稱');
+    const orders=list(s.orders,'訂單',0,limit.orders).map(order);
+    unique(orders,o=>norm(o.id),'單號');
+    const prep=list(s.prep,'備貨日期',0,3200).map(p=>{
+      const counts=list(p.counts,'備貨品項',0,1500).map(t=>({name:clean(t?.name,'口味',18),n:uint(t.n,'已備數量',0,3999999999)}));
+      unique(counts,t=>norm(t.name),'已備口味');
+      return {day:date(p.day),buffer:uint(p.buffer,'預留百分比',0,100),counts};
+    });
+    unique(prep,p=>p.day,'備貨日期');
+    return {v:1,shop,catalog,orders,prep};
+  }
+  function series(s,day) {
+    const jobs=s.orders.filter(o=>o.day===day).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99')||a.id.localeCompare(b.id,'zh-Hant',{numeric:true}));
+    const stock=s.prep.find(p=>p.day===day)||{day,buffer:0,counts:[]};
+    const buffer=stock.buffer;
+    const flavours=new Map(), types=new Map();
+    for(const o of jobs)for(const line of o.lines) {
+      const key=JSON.stringify([norm(line.name),line.items.map(t=>[norm(t.name),t.n]).sort((a,b)=>String(a).localeCompare(String(b)))]);
+      if(!types.has(key))types.set(key,{name:line.name,qty:0,ready:0,items:line.items});
+      const b=types.get(key);
+      b.qty+=line.qty;
+      if(o.stage>0)b.ready+=line.qty;
+      for(const item of line.items) {
+        const key=norm(item.name);
+        if(!flavours.has(key))flavours.set(key,{name:item.name,base:0,packed:0,byBox:[]});
+        const v=flavours.get(key),n=item.n*line.qty;
+        v.base+=n;
+        if(o.stage>0)v.packed+=n;
+        v.byBox.push({id:o.id,who:o.who,box:line.name,each:item.n,qty:line.qty,n});
+      }
+    }
+    const items=Array.from(flavours,([key,v])=>{
+      const made=Math.max(v.packed,stock.counts.find(c=>norm(c.name)===key)?.n||0);
+      const extra=Math.ceil(v.base*buffer/100), target=v.base+extra;
+      return {...v,key,extra,target,made,left:Math.max(0,target-made),surplus:Math.max(0,made-target)};
+    }).sort((a,b)=>b.base-a.base);
+    const ready=jobs.filter(o=>o.stage>0);
+    return {day,jobs,buffer,types:[...types.values()],items,boxes:sum(jobs,boxes),pieces:sum(jobs,pieces),
+      packed:sum(ready,boxes),picked:jobs.filter(o=>o.stage===2).length,
+      gross:sum(jobs,total),paid:sum(jobs,o=>o.paid),balance:sum(jobs,o=>total(o)-o.paid),
+      target:sum(items,i=>i.target),left:sum(items,i=>i.left),extra:sum(items,i=>i.extra)};
+  }
+  function setPrep(s,day,buffer,counts) {
+    const rec={day,buffer,counts};
+    s.prep=s.prep.filter(p=>p.day!==day);
+    if(buffer||counts.length)s.prep.push(rec);
+  }
+  function retainPacked(s,day) {
+    const r=series(s,day);
+    const counts=s.prep.find(p=>p.day===day)?.counts.map(t=>({...t}))||[];
+    for(const f of r.items)if(f.packed){
+      const c=counts.find(x=>norm(x.name)===f.key);
+      if(c)c.n=Math.max(c.n,f.packed);
+      else counts.push({name:f.name,n:f.packed});
+    }
+    setPrep(s,day,r.buffer,counts);
+  }
+  function nextId(day,ids) {
+    const prefix=day.replaceAll('-','').slice(2)+'-';
+    for(let i=1;i<9999;i++){
+      const candidate=prefix+String(i).padStart(3,'0');
+      if(!ids.has(norm(candidate)))return candidate;
+    }
+    fail('請指定新的單號');
+  }
+  function example(day=today()) {
+    const box=(name,price,...items)=>({name,price,items:items.map(([name,n])=>({name,n}))});
+    const tea='小山抹茶',butter='鹽花奶油',cacao='厚焙可可',berry='莓果紅茶';
+    const catalog=[
+      box('經典六入',420,[butter,3],[cacao,2],[tea,1]),
+      box('午後四入',300,[tea,2],[berry,1],[butter,1]),
+      box('雙味八入',560,[cacao,4],[berry,4])];
+    function make(id,who,time,paid,stage,q,note='',d=day) {
+      return {id:'A'+id,day:d,time,who,note,paid,stage,
+        lines:q.flatMap((qty,i)=>qty?[{...catalog[i],qty}]:[])};
+    }
+    const orders=[
+      make('01','林小姐','10:30',840,2,[2]),
+      make('02','阿晴','11:00',300,1,[0,2],'附兩張小卡'),
+      make('03','小島設計','13:30',1000,0,[3,0,1],'分兩袋，貼公司名'),
+      make('04','楊先生','15:00',420,0,[1,1]),
+      make('05','沐沐','16:30',0,0,[0,0,2],'提袋加一'),
+      make('06','阿棠','10:00',0,0,[1,2],'',addDay(day,1))
+    ];
+    const s={v:1,shop:'小麥菓子店',catalog,orders,prep:[{day,buffer:0,counts:[{name:butter,n:16},{name:cacao,n:12},{name:tea,n:12},{name:berry,n:6}]}]};
+    return JSON.parse(JSON.stringify(s));
+  }
+  const blank=(d=today())=>({v:1,shop:'我的工作室',catalog:example(d).catalog,orders:[],prep:[]});
+  return {iso,today,addDay,norm,check,uint,date,clock,sum,recipe,order,state,total,units,boxes,pieces,series,setPrep,retainPacked,nextId,example,blank,headers};
+})();
+if(typeof module!=='undefined')module.exports=Boxday;
+'use strict';
+const Sheet=(()=>{
+  const B=typeof Boxday==='undefined'?require('./core.js'):Boxday;
+  const {norm,check,uint,date,sum,total,boxes}=B;
+  const rowFirst=['單號','取貨日','時間','稱呼'],rowLast=['已收','備註'];
+  const escape=value=>{
+    let v=String(value??'');
+    if(/^[\s\u200b-\u200f\ufeff]*[-+=@＝＋－＠]/u.test(v)||/^[\t\r\n]/.test(v))v="'"+v;
+    return '"'+v.replaceAll('"','""')+'"';
+  };
+  const serialize=rows=>'\ufeff'+rows.map(row=>row.map(escape).join(',')).join('\r\n')+'\r\n';
+  const columns=s=>[...rowFirst,...s.catalog.map(x=>x.name),...rowLast];
+  function sample(s,d) {
+    const n=s.catalog.length;
+    check(n,'請先新增盒款，再下載範例');
+    return [columns(s),['S01',d,'09:00','範例甲',...Array.from({length:n},(_,i)=>i===0?2:i===1?1:''),0,'麻煩分袋'],
+      ['S02',d,'13:30','範例乙',...Array.from({length:n},(_,i)=>i===n-1?1:''),0,'']];
+  }
+  function parse(source) {
+    check(typeof source==='string'&&source.length<=2500000,'表格過大，請先分批貼上');
+    const s=source.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').replace(/^\n+/,'');
+    const sep=s.split('\n',1)[0].includes('\t')?'\t':',';
+    const rows=[];
+    let row=[],cell='',quoted=false,end=false,line=1,start=1;
+    function pushCell(){
+      row.push(cell.trim());cell='';end=false;
+      check(row.length<=150,'第 '+start+' 行有太多欄，請只保留訂單資料');
+    }
+    for(let j=0;j<=s.length;j++) {
+      let c=s[j];
+      if(quoted){
+        check(c!==undefined,'第 '+start+' 行的雙引號沒有成對');
+        if(c==='"'){
+          if(s[j+1]==='"'){cell+='"';j++}
+          else{quoted=false;end=true}
+        } else {cell+=c;if(c==='\n')line++}
+      } else if(c===undefined||c==='\n'||c===sep){
+        pushCell();
+        if(c!==sep){if(row.some(Boolean))rows.push({fields:row,line:start});row=[];start=++line}
+      } else if(end) {
+        check(c===' '||c==='\t','第 '+start+' 行雙引號後多出文字');
+      } else if(c==='"') {
+        check(!cell.trim(),'第 '+start+' 行有未跳脫的雙引號');quoted=true;cell='';
+      } else cell+=c;
+      check(cell.length<=1200,'第 '+start+' 行欄位太長');
+      check(rows.length<=3001,'一次最多讀取 3,000 列');
+    }
+    check(rows.length>1,'貼上標題列和至少一筆訂單。支援逗號分隔的 CSV 或試算表直接複製');
+    return rows;
+  }
+  const alias=new Map([['姓名','稱呼'],['客戶','稱呼'],['顧客','稱呼'],['取貨時間','時間'],['訂單編號','單號'],['取貨日期','取貨日'],['訂金','已收'],['數量','盒數']]);
+  function fingerprint(o) {
+    return JSON.stringify([o.day,o.time,norm(o.who),o.lines.map(l=>[norm(l.name),l.qty]).sort()]);
+  }
+  function read(text,s,limit) {
+    const [{fields:raw},...data]=parse(text);
+    const header=raw.map(k=>alias.get(norm(k))||norm(k));
+    const byName=new Map(s.catalog.map(b=>[norm(b.name),b]));
+    const fixed=[...rowFirst,...rowLast,'盒款','盒數'];
+    const unknown=raw.filter((_,i)=>!byName.has(header[i])&&!fixed.includes(header[i]));
+    check(!header.includes(''),'標題不能留白，請刪除多餘的欄位');
+    check(new Set(header).size===header.length,'有重複欄位，例如「稱呼」和「姓名」。請只保留一個');
+    check(!unknown.length,'不認得標題「'+unknown.slice(0,4).join('、')+'」。請先建立同名盒款或移除多餘欄位');
+    for(const k of ['取貨日','稱呼'])check(header.includes(k),'找不到「'+k+'」欄');
+    const many=header.filter(k=>byName.has(k));
+    const single=header.includes('盒款')||header.includes('盒數');
+    check(single?(!many.length&&header.includes('盒款')&&header.includes('盒數')):many.length,
+      '請擇一使用「盒款、盒數」兩欄，或各盒款一欄的表格');
+    check(s.orders.length+data.length<=limit.orders,'匯入後會超過本版 '+limit.orders+' 筆訂單的上限。這次沒有寫入資料');
+    const ids=new Set(s.orders.map(o=>norm(o.id))),known=new Set(s.orders.map(fingerprint));
+    const rows=[],errors=[],warnings=[];
+    for(const row of data){
+      try{
+        const get=k=>row.fields[header.indexOf(k)]??'';
+        check(row.fields.length===header.length,'標題共 '+header.length+' 欄，此列有 '+row.fields.length+' 欄。空白儲存格也要保留');
+        const day=date(get('取貨日'));
+        const id=get('單號')||B.nextId(day,ids);
+        check(!ids.has(norm(id)),'單號重複「'+id+'」');
+        const lines=[];
+        if(single){
+          const box=byName.get(norm(get('盒款')));
+          check(box,'找不到盒款「'+get('盒款')+'」');
+          lines.push({...box,qty:uint(get('盒數'),'盒數',1,999)});
+        }else{
+          for(const key of many){
+            const q=uint(get(key)||0,'「'+key+'」盒數',0,999);
+            if(q)lines.push({...byName.get(key),qty:q});
+          }
+        }
+        check(lines.length,'至少要有一盒');
+        const order=B.order({day,id,who:get('稱呼'),time:get('時間'),note:get('備註'),paid:get('已收')||0,stage:0,lines});
+        const signature=fingerprint(order);
+        if(known.has(signature)){
+          check(get('單號'),'同時段已有相同客人和盒數。若確實加訂，請加上新的單號');
+          warnings.push('第 '+row.line+' 行與已有訂單的日期、時間、稱呼和盒數相同，請確認是加訂');
+        }
+        rows.push(order);known.add(signature);ids.add(norm(id));
+      }catch(e){errors.push('第 '+row.line+' 行 · '+e.message)}
+    }
+    return {rows,errors,warnings,amount:sum(rows,total),quantity:sum(rows,boxes),balance:sum(rows,q=>total(q)-q.paid)};
+  }
+  function exportList(report) {
+    return serialize([['單號','取貨日','時間','稱呼','盒款明細','總盒數','總顆數','總金額','已收','待收','進度','備註'],
+      ...report.jobs.map(o=>[o.id,o.day,o.time,o.who,o.lines.map(l=>l.name+' × '+l.qty).join('、'),boxes(o),B.pieces(o),total(o),o.paid,total(o)-o.paid,['待裝盒','已裝盒','已取貨'][o.stage],o.note])]);
+  }
+  return {parse,serialize,columns,sample,read,exportList};
+})();
+if(typeof module!=='undefined')module.exports=Sheet;
+
+'use strict';
+(()=>{
+ const B=Boxday,S=Sheet,L={orders:8,types:3}, $=sel=>document.querySelector(sel);
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const qty=x=>Number(x).toLocaleString('en-US'), cash=x=>'NT$'+qty(x), plus=(a,b)=>a+b;
+ const dayShort=d=>d.slice(5).replace('-','/'), stamp=d=>dayShort(d)+' 週'+'日一二三四五六'[new Date(d+'T12:00:00').getDay()];
+ const icon=n=>`<svg class="ic" aria-hidden="true"><use href="#${n}"/></svg>`;
+ const button=(go,txt='',kind='',ix='',more='')=>`<button type="button" data-go="${go}" class="${kind}" data-i="${esc(ix)}" ${more}>${txt}</button>`;
+ const input=(key,label,value='',type='text',etc='')=>`<label>${label}<input type="${type}" name="${key}" value="${esc(value)}" ${etc}></label>`;
+ const number=(key,label,v,max=999,min=0)=>input(key,label,v,'number',`min="${min}" max="${max}" inputmode="numeric" step="1" required`);
+ const flags=['待裝盒','已裝盒','已取貨'];
+ const col=n=>/可可|巧克力|咖啡|摩卡|黑糖/.test(n)?0:/茶(?!.*果)|抹茶|開心果|綠/.test(n)&&!/莓果|紅茶/.test(n)?1:/莓|紅|玫瑰|櫻|草/.test(n)?2:/奶油|原味|金|鹽/.test(n)?3:[...n].reduce((v,c)=>v+c.codePointAt(0),0)%6;
+ const flavor=(name,cls='')=>`<span class="taste ${cls} c${col(name)}" aria-hidden="true"><i></i></span>`;
+ const pack=b=>{
+   const all=B.units(b);
+   const cols=all===6?3:all===4?2:all===8?4:Math.min(5,Math.max(2,Math.ceil(Math.sqrt(all))));
+   const bits=all<=15?b.items.map(f=>flavor(f.name).repeat(f.n)).join(''):`<strong>${all} 入</strong>`;
+   return `<div class="pack ${all>15?'bign':''}" style="--cols:${cols}" aria-hidden="true">${bits}</div>`;
+ };
+ const description=(l,m=1)=>l.items.map(i=>`${esc(i.name)} × ${i.n*m}`).join('　');
+ const summary=o=>o.lines.map(l=>esc(l.name)+' × '+l.qty).join('、');
+ const dialog=$('#modal');
+ let s,day=B.today(),view='board',demo=true,unsaved=false,previous=null,
+   query='',stage='all',pending=null,cursor=0,toastID,confirmFn,orderTmp,boxTmp;
+ if(!s)s=B.state(demo?B.example(day):B.blank(day),L);
+ const note=msg=>{const box=$('#snack');box.textContent=msg;box.classList.add('show');clearTimeout(toastID);toastID=setTimeout(()=>box.classList.remove('show'),3900)};
+ function mutate(edit,msg,cfg={}){
+   const draft=structuredClone(s);
+   const value=B.state(edit(draft)||draft,L);
+   previous={data:s,day,demo,view,unsaved};
+   s=value;unsaved=true;
+   if(cfg.day)day=cfg.day;
+   if(cfg.view)view=cfg.view;
+   if('demo'in cfg)demo=cfg.demo;
+   query='';stage='all';cursor=0;
+   close();render();if(msg)note(msg);
+ }
+ function undo(){
+   if(!previous)return;
+   s=previous.data;day=previous.day;demo=previous.demo;view=previous.view;
+   unsaved=previous.unsaved;previous=null;query='';stage='all';cursor=0;
+   render();note('已復原上一步');
+ }
+ function close(){if(dialog.open)dialog.close();document.body.classList.remove('modal');pending=null;confirmFn=null}
+ function open(title,body,wide=false,form=''){
+   dialog.className=wide?'wide':'';
+   dialog.innerHTML=`<div class="dhead"><h2 id="dialogTitle">${esc(title)}</h2>${button('close',icon('cross'),'icon','','aria-label="關閉"')}</div>
+    <form id="action" data-form="${form}" method="dialog" novalidate><div class="derr" role="alert" hidden></div>${body}</form>`;
+   document.body.classList.add('modal');
+   if(!dialog.open)dialog.showModal();
+   dialog.scrollTop=0;
+ }
+ function error(e){
+   const msg=e.message||String(e);
+   if(!dialog.open){note(msg);return}
+   const m=$('.derr');m.hidden=false;m.textContent=msg;m.scrollIntoView({block:'nearest'});
+ }
+ const finish=(name='儲存',other=button('close','取消','plain'))=>`<div class="formFoot">${other}<button type="submit" class="primary">${name}</button></div>`;
+ function ask(title,msg,done,label='確定'){
+   confirmFn=done;
+   open(title,`<div class="pad"><p>${esc(msg)}</p></div>${finish(esc(label))}`,false,'yes');
+ }
+ function download(content,filename,type){
+   const url=URL.createObjectURL(new Blob([content],{type}));
+   const link=document.createElement('a');
+   link.href=url;link.download=filename;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+ }
+ const csv=(data,filename)=>download(data,filename+'.csv','text/csv;charset=utf-8');
+ function updateStatus(){
+   $('#undoBtn').disabled=!previous;
+   $('#redDot').hidden=!unsaved;
+   $('#saveStatus').textContent='僅留在這個分頁'+(unsaved?' · 有變更，記得下載備份':'')+' · 資料不會上傳';
+ }
+ const empty=(h,p,go,btn)=>`<div class="empty"><svg class="alone"><use href="#logo"/></svg><h3>${h}</h3><p>${p}</p>${button(go,btn,'primary')}</div>`;
+ function navBar(){
+   $('#nav').innerHTML=[['board','備貨台'],['orders','訂單'],['types','盒款'],['print','列印']].map(([id,label])=>button('view',label,view===id?'here':'',id,view===id?'aria-current="page"':'')).join('');
+   $('#banner').innerHTML=(demo?`<div class="tip"><span><b>範例工作室</b><span class="hideS">　可試改預留比例。接自己的單前請先清空範例。</span></span>${button('start','換成我的訂單 '+icon('arrow'),'link')}</div>`:'');
+   updateStatus();
+ }
+ function dayBar(){
+   const ds=[...new Set([...s.orders.map(o=>o.day),day,B.today()])].sort();
+   return `<div class="dayBar">
+    <div class="dnav">${button('day',icon('prev'),'icon','-1','aria-label="前一天"')}
+    <label class="choose">${icon('cal')}<b>${day.slice(0,4)} / ${stamp(day)}</b><input id="currentDate" type="date" aria-label="切換取貨日" min="1900-01-01" max="2199-12-31" value="${day}"></label>
+    ${button('day',icon('next'),'icon','1','aria-label="後一天"')}</div>
+    <select id="days" aria-label="跳到其他取貨日">${ds.map(d=>`<option value="${d}" ${d===day?'selected':''}>${d===day?'切換日期':d===B.today()?'今天':d+'（'+s.orders.filter(o=>o.day===d).length+' 單）'}</option>`).join('')}</select>
+    </div>`;
+ }
+ function title(h,secondary='',acts=''){
+   return `<div class="title"><div><div class="eyebrow">${esc(s.shop)}${secondary?'　/　'+esc(secondary):''}</div><h1>${h}</h1></div><div class="acts">${acts}</div></div>`;
+ }
+ const orderTools=()=>button('import',icon('paste')+'貼上訂單')+button('new',icon('plus')+'新增訂單','primary');
+ function ticket(r){
+   return `<section class="ticket" aria-label="當日統計">
+     <div class="lead"><span>當日取貨</span><div><strong>${qty(r.boxes)}</strong> 盒　<strong>${qty(r.pieces)}</strong> 顆</div><span>${r.jobs.length} 張訂單 · 已取 ${r.picked} 張</span></div>
+     <div><span>還要備</span><div><strong>${qty(r.left)}</strong> 顆</div><span>計畫 ${qty(r.target)} 顆，含預留 ${qty(r.extra)}</span></div>
+     <div><span>待裝盒</span><div><strong>${qty(r.boxes-r.packed)}</strong> 盒</div><span>已裝 ${r.packed} / ${r.boxes} 盒</span></div>
+     <div><span>待收尾款</span><div><strong class="money">${cash(r.balance)}</strong></div><span>訂單合計 ${cash(r.gross)}</span></div>
+    </section>`;
+ }
+ function bar(a,b){
+   return `<div class="bar"><i style="width:${Math.min(100,100*a/Math.max(1,b))}%"></i></div>`;
+ }
+ function board(r){
+   const jobs=[...r.jobs.filter(o=>o.stage<2),...r.jobs.filter(o=>o.stage===2)];
+   const header=title('備貨台','依取貨日統計',orderTools());
+   if(!r.jobs.length)return header+dayBar()+empty('這天還沒有訂單','先設定你的盒款，再加入取貨訂單。','viewTypes','設定盒款');
+   return header+dayBar()+ticket(r)+`<div class="duo"><div>
+   <section class="panel prep">
+    <div class="row heading"><h2>口味備貨</h2>${button('prep',icon('pen')+'填寫已備','small')}</div>
+    <div class="row muted"><span>每種口味預留 ${r.buffer}% · 無條件進位</span>${button('prep','調整','link')}</div>
+    <div class="flRow hdr"><span>口味與來源</span><span>訂單＋預留</span><span>已備</span><span>還缺</span></div>
+    ${r.items.map((t,i)=>`<div class="flRow">
+      ${button('where',flavor(t.name)+`<b>${esc(t.name)}${icon('next')}</b>`,'plain flav',i)}
+      <span>${qty(t.base)}<small> + ${qty(t.extra)}</small></span>
+      <span>${qty(t.made)}</span><b class="${t.left?'red':'green'}">${t.left?qty(t.left):'齊了'}</b>
+      <div class="entrybar">${bar(t.made,t.target)}${t.surplus?`<small>多備 ${qty(t.surplus)} 顆</small>`:''}</div>
+    </div>`).join('')}
+    <div class="row total"><span>合計</span><b>${qty(r.target)} 顆</b></div>
+   </section>
+   <section class="panel"><div class="row heading"><h2>裝盒明細</h2>${button('view',icon('print')+'列印','small','print')}</div>
+    ${r.types.map(b=>`<div class="boxtype">${pack(b)}<div><b>${esc(b.name)}</b><p>${description(b)}</p></div><strong>${qty(b.qty)} 盒</strong></div>`).join('')}
+   </section></div>
+   <section class="panel queue"><div class="row heading"><h2>取貨順序</h2>${button('view','所有訂單 '+icon('arrow'),'link','orders')}</div>
+    <div class="smallhint">未取優先 · 點訂單看每盒怎麼裝</div>
+    ${jobs.slice(0,7).map(o=>`<div class="job">
+      ${button('detail',`<span><time>${esc(o.time||'未定')}</time><strong>${esc(o.who)}</strong><small>${esc(o.id)}</small></span><span class="job2">${summary(o)}</span>`,'plain jobText',o.id)}
+      ${button('detail',flags[o.stage]+icon('next'),'pill st'+o.stage,o.id)}
+    </div>`).join('')}
+    ${jobs.length>7?button('view','還有 '+(jobs.length-7)+' 張訂單','block','orders'):''}
+   </section></div>`;
+ }
+ function orderList(r) {
+   const v=r.jobs.filter(o=>(stage==='all'||(stage==='due'&&B.total(o)>o.paid)||String(o.stage)===stage)&&B.norm([o.id,o.who,o.note,...o.lines.map(l=>l.name)].join(' ')).includes(B.norm(query)));
+   if(cursor>=v.length)cursor=0;
+   return `<div class="row muted result"><span>${v.length} 張訂單 · ${B.sum(v,B.boxes)} 盒</span><strong>待收 ${cash(B.sum(v,o=>B.total(o)-o.paid))}</strong></div>
+    ${v.length?v.slice(cursor,cursor+30).map(o=>`<article class="order"><div><time>${esc(o.time||'未定')}</time><small>#${esc(o.id)}</small></div>
+     <div><h3>${esc(o.who)}</h3><p>${summary(o)}</p>${o.note?`<span class="memo">${esc(o.note)}</span>`:''}</div>
+     <div class="num"><b>${cash(B.total(o))}</b><small class="${B.total(o)>o.paid?'red':'green'}">${B.total(o)>o.paid?'待收 '+cash(B.total(o)-o.paid):'已收齊'}</small></div>
+     ${button('detail',flags[o.stage]+icon('next'),'pill st'+o.stage,o.id)}
+    </article>`).join(''):`<p class="emptxt">找不到相符訂單，請換個條件或日期。</p>`}
+    ${v.length>30?`<div class="row pager">${button('page','上一頁','small',cursor-30,cursor===0?'disabled':'')}${cursor/30+1} / ${Math.ceil(v.length/30)}${button('page','下一頁','small',cursor+30,cursor+30>=v.length?'disabled':'')}</div>`:''}`;
+ }
+ function orders(r){
+   return title('取貨訂單',s.orders.length+' / '+qty(L.orders)+' 筆',orderTools())+dayBar()+`<section class="panel"><div class="search"><input id="search" value="${esc(query)}" aria-label="搜尋當日訂單" placeholder="找稱呼、單號、盒款或備註">
+    <select id="stage" aria-label="篩選進度">${[['all','全部進度'],...flags.map((f,i)=>[String(i),f]),['due','尚有尾款']].map(([v,txt])=>`<option value="${v}" ${stage===v?'selected':''}>${txt}</option>`).join('')}</select>
+    ${button('listCSV',icon('dow')+'對帳 CSV','small','','title="下載整天的訂單，不套用篩選"')}</div><div id="results">${orderList(r)}</div></section>`;
+ }
+ function types(){
+   return title('禮盒款式',s.catalog.length+' / '+L.types+' 款',button('newBox',icon('plus')+'新增盒款','primary'))+`<div class="explain">相同名稱的口味合併計數。修改盒款會套用在新訂單，已接的訂單保留原本內容和價格。</div>
+   <div class="typegrid">${s.catalog.map((b,i)=>`<section class="panel type"><div class="tray">${pack(b)}</div>
+     <div class="row"><h2>${esc(b.name)}</h2><b class="red">${cash(b.price)}</b></div><p>每盒共 ${B.units(b)} 顆</p>
+     ${b.items.map(t=>`<div class="row liner"><span>${flavor(t.name,'tiny')}${esc(t.name)}</span><b>× ${t.n}</b></div>`).join('')}
+     ${button('editBox',icon('pen')+'編輯盒款','block',i)}</section>`).join('')}</div>`;
+ }
+ function render(){
+   navBar();
+   const r=B.series(s,day);
+   $('#main').innerHTML=({board,orders,types,print:printView})[view](r);
+ }
+function source(i) {
+   const t=B.series(s,day).items[i];
+   open('從哪幾盒來？',`<section class="pad">
+    <div class="row"><h3>${flavor(t.name,'tiny')}${esc(t.name)}</h3><strong>訂單 ${qty(t.base)} 顆</strong></div>
+    ${t.byBox.map(z=>`<div class="row liner"><div>${esc(z.who)} <small>${esc(z.id)}</small><p>${esc(z.box)} · ${z.qty} 盒 × ${z.each} 顆</p></div><b>${z.n} 顆</b></div>`).join('')}
+    <div class="row liner"><span>預留 ${B.series(s,day).buffer}%</span><span>＋ ${t.extra} 顆</span></div>
+    <div class="row total"><b>共要備 ${qty(t.target)} 顆</b><span>還缺 ${qty(t.left)} 顆</span></div>
+   </section><div class="formFoot">${button('close','返回')+button('prep','調整備貨','primary')}</div>`);
+ }
+ function book(id){const o=s.orders.find(q=>q.id===id);B.check(o,'找不到這筆訂單');return o}
+ function detail(id){
+   const o=book(id),amt=B.total(o)-o.paid;
+   open('訂單 '+o.id,`<div class="pad">
+   <div class="row"><h2>${esc(o.who)}</h2><b class="st${o.stage} chip">${flags[o.stage]}</b></div>
+   <p>${stamp(o.day)}　${o.time||'時間未定'}　/　共 ${B.boxes(o)} 盒，${B.pieces(o)} 顆</p>
+   ${o.note?`<div class="memo">${esc(o.note)}</div>`:''}
+   ${o.lines.map(l=>`<div class="row liner"><b>${esc(l.name)} × ${l.qty} 盒</b><span>${cash(l.qty*l.price)}</span></div>
+    <div class="lineBox">${pack(l)}<div><p>每盒 · ${description(l)}</p>${l.qty>1?`<p>合計 · ${description(l,l.qty)}</p>`:''}</div></div>`).join('')}
+   <div class="payblock"><div class="row"><small>共 ${cash(B.total(o))}，已收 ${cash(o.paid)}</small>${amt?button('paid','記為已收齊','small',id):''}</div>
+    <h3 class="${amt?'red':'green'}">${amt?'待收 '+cash(amt):'已收齊'}</h3></div>
+    <p class="muted">進度和收款分開記錄，這裡不會執行扣款。</p>
+    <div class="switcher">${flags.map((name,i)=>button('status',name,i===o.stage?'on':'',id,'data-stage="'+i+'"')).join('')}</div>
+    </div><div class="formFoot">${button('edit',icon('pen')+'編輯訂單','plain',id)+button('close','完成','primary')}</div>`);
+ }
+ function prep(){
+   const r=B.series(s,day);
+   open('填寫已備數量',`<div class="pad">
+   <p>${stamp(day)} · 填到目前為止做好的總數，含已裝盒和已取貨。已裝的數量會自動算入，若要減少請先退回待裝盒。</p>
+   ${number('buffer','每種口味額外預留（%）',r.buffer,100)}
+    ${r.items.map((i,n)=>`<div class="row liner"><div><b>${flavor(i.name,'tiny')}${esc(i.name)}</b><p data-target="${n}">訂單 ${qty(i.base)} 顆，含預留 ${qty(i.target)} 顆</p><small>已裝 ${i.packed} 顆</small></div>
+      ${number('made'+n,'已備',i.made,3999999999,i.packed)}</div>`).join('')}
+     ${button('fillPrep','所有口味填入目標數量','block')}</div>${finish('更新備貨')}`,false,'prep');
+ }
+ function updateTargets(fill=false){
+    const r=B.series(s,day),p=B.uint($('[name=buffer]').value,'預留',0,100);
+    r.items.forEach((t,i)=>{
+      const target=t.base+Math.ceil(t.base*p/100);
+      $('[data-target="'+i+'"]').textContent='訂單 '+qty(t.base)+' 顆，含預留 '+qty(target)+' 顆';
+      if(fill)$('[name=made'+i+']').value=target;
+    });
+ }
+ function orderForm(id){
+   if(!id && !s.catalog.length){close();view='types';render();note('請先建立一個盒款');return}
+   if(!id && s.orders.length>=L.orders){showLimit('訂單已達 '+L.orders+' 筆上限');return}
+   const cur=id?book(id):null;
+   const pairs=(cur?.lines||[]).map(l=>({...l,saved:true}));
+   for(const b of s.catalog)if(!pairs.some(z=>B.norm(z.name)===B.norm(b.name)))pairs.push({...b,qty:0});
+   const o=cur||{id:B.nextId(day,new Set(s.orders.map(x=>B.norm(x.id)))),day,time:'',who:'',note:'',paid:0,stage:0};
+   orderTmp={cur,pairs};
+   open(id?'編輯訂單':'新增訂單',`<section class="pad grid2">
+     ${input('id','單號',o.id,'text','maxlength="24" required')}
+     ${input('who','稱呼',o.who,'text','placeholder="小名或代號即可" maxlength="24" required')}
+     ${input('day','取貨日',o.day,'date','required min="1900-01-01" max="2199-12-31"')}
+     ${input('time','時間（選填）',o.time,'time')}
+     <div class="span"><h3>各款要幾盒？</h3>${id?'<p>原有盒款沿用接單時的售價和內容。要改用新版，請另建新單。</p>':''}
+     ${pairs.map((b,i)=>`<div class="row liner"><div><b>${esc(b.name)}</b> <small>${cash(b.price)} / 盒</small><p>${description(b)}</p></div>
+       <input class="amount" type="number" min="0" max="999" inputmode="numeric" aria-label="${esc(b.name)}盒數" name="qty${i}" value="${b.qty||''}" placeholder="0"></div>`).join('')}</div>
+     <div>${number('paid','已收（含訂金）',o.paid,999999999)}</div><div id="lineTotal" class="live"></div>
+     <label class="span">備註（選填）<textarea rows="2" maxlength="160" name="note" placeholder="取貨或裝袋提醒">${esc(o.note)}</textarea></label>
+     ${cur?.stage?'<small class="span">修改盒數或取貨日會回到「待裝盒」。原日期的已備數量會保留，請核對現貨。</small>':''}
+   </section>${finish('儲存訂單',cur?button('remove','刪除訂單','link red',cur.id):button('close','取消','plain'))}`,true,'order');
+   calcOrder();
+ }
+ function calcOrder(){
+   const data=new FormData($('#action'));
+   let amount=0,n=0,p=0;
+   for(const [i,l] of orderTmp.pairs.entries()){
+     const q=Number(data.get('qty'+i)||0);
+     n+=q;amount+=l.price*q;p+=q*B.units(l);
+   }
+   const left=amount-Number(data.get('paid'));
+   $('#lineTotal').innerHTML=`<small>${qty(n)} 盒 · ${qty(p)} 顆</small><b>合計 ${cash(amount)}</b><span class="${left<0?'red':''}">${left<0?'已收大於總額':'待收 '+cash(left)}</span>`;
+ }
+ function boxForm(i){
+   if (i==='' && s.catalog.length>=L.types){showLimit('盒款已達 '+L.types+' 款上限');return}
+   boxTmp=i;
+   const cur=s.catalog[i]||{name:'',price:'',items:[{name:'',n:''}]};
+   open(i===''?'新增盒款':'編輯盒款',`<div class="pad">
+    <div class="grid2">${input('name','盒款名稱',cur.name,'text','maxlength="20" required placeholder="例如 經典六入"')}
+    ${number('price','每盒售價（元）',cur.price,999999)}</div>
+    <p>一行一個口味。跨盒款合併計算時，口味名稱請寫一致。</p>
+    <datalist id="tastes">${[...new Set(s.catalog.flatMap(b=>b.items.map(t=>t.name)))].map(n=>`<option value="${esc(n)}"></option>`).join('')}</datalist>
+    <div id="mix">${cur.items.map(t=>boxLine(t)).join('')}</div>
+    <div class="row">${button('addLine',icon('plus')+'加口味','small')}<b id="units"></b></div>
+   </div>${finish('儲存盒款',i===''?button('close','取消','plain'):button('delBox','移除盒款','link red',i))}`,false,'box');
+   calcBox();
+ }
+ function boxLine(t={name:'',n:''}){
+   return `<div class="mixRow">${input('flavor','口味',t.name,'text','list="tastes" maxlength="18" required')}${number('each','每盒顆數',t.n,999,1)}${button('delLine',icon('cross'),'icon','','aria-label="刪除此口味"')}</div>`;
+ }
+ function calcBox(){$('#units').textContent='每盒 '+qty([...dialog.querySelectorAll('[name=each]')].reduce((sum,i)=>sum+Number(i.value||0),0))+' 顆'}
+ function importForm(){
+   if(!s.catalog.length){note('請先到盒款新增自己的品項');return}
+   const sample=S.sample(s,day);
+   open('從試算表加入訂單',`<div class="pad"><p>複製試算表含標題的區域，或讀取 UTF-8 CSV。一列一張單，不同盒款各一欄。單號可留空。已收填整筆金額，未收可填 0。</p>
+    <div class="tableRoll"><table>${sample.slice(0,2).map(row=>`<tr>${row.map(t=>`<td>${esc(t)}</td>`).join('')}</tr>`).join('')}</table></div>
+    <p>也可以用「取貨日、稱呼、盒款、盒數」四欄格式。請使用已建立的盒款名稱。</p>
+    <div class="acts">${button('template','下載範例','small')+button('sample','試填兩筆','small')+button('csvfile','讀取 CSV','small')}</div>
+    <input id="upCSV" type="file" hidden accept=".csv,.tsv,.txt,text/plain,text/csv">
+    <label>貼上標題與訂單<textarea name="table" id="table" rows="6" spellcheck="false" placeholder="${esc(sample[0].join('    '))}"></textarea></label>
+    <div id="preview" role="status"></div></div>${finish('檢查訂單',button('close','取消','plain'))}`,true,'import');
+ }
+ function resetPreview(){pending=null;$('#preview').innerHTML='';$('#action [type=submit]').textContent='檢查訂單'}
+ function preview(){
+   const r=S.read($('#table').value,s,L);
+   const msgs=[...r.errors,...r.warnings];
+   $('#preview').innerHTML=`<div class="explain ${r.errors.length?'bad':''}">${r.errors.length?'有 '+r.errors.length+' 筆要修正，尚未寫入任何資料。':'準備匯入 '+r.rows.length+' 筆 · '+r.quantity+' 盒 · 合計 '+cash(r.amount)+' · 待收 '+cash(r.balance)}
+   ${msgs.slice(0,8).map(m=>`<p>${esc(m)}</p>`).join('')}</div>
+   ${r.rows.slice(0,10).map(o=>`<div class="row liner"><span>${o.day}　${esc(o.who)}　${summary(o)}</span><b>${cash(B.total(o))}</b></div>`).join('')}
+   ${r.rows.length>10?'僅預覽前 10 筆，儲存時匯入全部。':''}`;
+   if(!r.errors.length){
+     pending=r;
+     $('#action [type=submit]').textContent=(r.warnings.length?'已核對，':'')+'匯入 '+r.rows.length+' 筆';
+   }
+   $('#preview').scrollIntoView({block:'start'});
+ }
+function printView(r){
+   return title('當日工作單',r.jobs.length+' 張訂單',button('view','回備貨台','', 'board'))+dayBar()+
+     '<section class="panel"><h2>列印備貨與取貨明細</h2><p class="explain">含當天全部訂單、稱呼、備註和金額，請留作店內使用。建議直式 A4、縮放 100%，關閉頁首頁尾。</p><div class="acts">'+
+     button('paper',icon('print')+'列印或存成 PDF','primary','daily',r.jobs.length?'':'disabled')+
+     button('listCSV',icon('dow')+'整日對帳 CSV','','',r.jobs.length?'':'disabled')+
+     '</div></section>';
+ }
+ function daily(r) {
+   const row=(data,h='td')=>`<tr>${data.map(x=>`<${h}>${x}</${h}>`).join('')}</tr>`;
+   return `<section class="sheet"><div class="row"><h1>${esc(s.shop)} · 每日工作單</h1><b>${r.day}</b></div>
+    <p>訂單 ${r.jobs.length} 筆　共 ${qty(r.boxes)} 盒　實裝 ${qty(r.pieces)} 顆　預留 ${r.buffer}%　還要備 ${qty(r.left)} 顆</p>
+    <h2>備貨</h2><table><thead>${row(['口味','訂單','預留','目標','已備','還要備','完成'],'th')}</thead>
+    <tbody>${r.items.map(t=>row([esc(t.name),t.base,t.extra,t.target,t.made,t.left,'□'])).join('')}</tbody></table>
+    <h2>取貨　<span>訂單合計 ${cash(r.gross)}　待收 ${cash(r.balance)}</span></h2>
+    <table><thead>${row(['單號 / 時間','稱呼','盒款與備註','已收','待收','進度'],'th')}</thead><tbody>
+    ${r.jobs.map(o=>row([esc(o.id)+'<br>'+esc(o.time||'未定'),esc(o.who),summary(o)+(o.note?'<br>'+esc(o.note):''),qty(o.paid),qty(B.total(o)-o.paid),flags[o.stage]+' □'])).join('')}</tbody></table>
+    <p>店內核對使用 · 裝盒日　${demo?'【範例資料】':''}請在交付前核對實際品項與金額。</p></section>`;
+ }
+ function paper(kind){
+   const r=B.series(s,day);
+   B.check(r.jobs.length,'這個日期沒有訂單');
+   $('#paper').innerHTML=daily(r);
+   const original=document.title;
+   document.title='裝盒日-'+r.day+'-每日工作單';
+   window.addEventListener('afterprint',()=>{document.title=original;$('#paper').innerHTML=''},{once:true});
+   window.print();
+ }
+function backups(){
+   open('工作室與備份',`<div class="pad">
+   ${input('shop','店名（印在工作單與小卡上）',s.shop,'text','maxlength="24" required')}
+   <p>共 ${s.catalog.length} 款禮盒、${s.orders.length} 筆訂單。${demo?'正在使用範例。':''}</p>
+   <div class="acts">${button('backup',icon('dow')+'下載 JSON 備份','primary')+button('restore','還原備份')}</div>
+   <input type="file" id="upJson" accept=".json,application/json" hidden>
+   <p>改完店名請先按「儲存設定」，再下載備份。備份包含所有日期、進度、金額及備註，請私下保存。換裝置、關閉分頁前先下載。</p>
+   <p>訂單只存在當前分頁。關閉前先存好 JSON，請勿公開分享含客人資料的備份。</p>
+   <div class="row liner">${button('start','開新工作室','link')+button('demo','載入示範單','link')}</div></div>
+   ${finish('儲存設定')}`,false,'files');
+ }
+ function backup(){
+   download(JSON.stringify({app:'boxday',saved:new Date().toISOString(),day,demo,data:s}),'裝盒日-'+B.today()+'-'+Date.now()+'.json','application/json;charset=utf-8');
+   unsaved=false;updateStatus();note('已送出下載，請確認備份檔已存好');
+ }
+ function restore(file,body){
+   const t=JSON.parse(body);
+   B.check(t && t.app==='boxday'&&typeof t.demo==='boolean','請選擇裝盒日 JSON 備份');
+   const v=B.state(t.data,L), d=B.date(t.day);
+   ask('還原整份備份？',`${file} 內有「${v.shop}」的 ${v.orders.length} 筆訂單。還原會取代目前的 ${s.orders.length} 筆和所有盒款。保留目前資料請先取消並下載備份。`,
+   ()=>mutate(()=>v,'已還原備份',{day:d,view:'board',demo:t.demo}),'還原');
+ }
+ function start(isDemo){
+   ask(isDemo?'載入範例？':'開啟新工作室？','現有資料會從此工作區移除，請先下載備份。'+(isDemo?'範例含兩天共 6 張虛構訂單。':'新工作室有三款可改的範例盒款，從零張訂單開始。'),
+      ()=>mutate(()=>isDemo?B.example():B.blank(),isDemo?'載入完成':'請先把範例盒款換成你的內容',{day:B.today(),view:isDemo?'board':'types',demo:isDemo}),isDemo?'載入範例':'從零開始');
+ }
+ function showLimit(title='免費版'){
+   const copy='請先保存 JSON 備份，再開新工作室。免費版可同時存放 8 筆訂單和 3 款禮盒。';
+   open(title,`<div class="pad">${copy}</div><div class="formFoot">${button('close','返回')+button('backup',icon('dow')+'下載備份','primary')}</div>`);
+ }
+ function help(){
+   open('第一次用裝盒日',`<div class="pad guide"><p>今天 12 盒共要裝 72 顆。打開「填寫已備」，把預留調成 5%，看看目標會不會變成 78 顆。</p>
+    <h3>01　整理盒款</h3><p>先下載備份保留舊資料。如有範例，先按「換成我的訂單」清空示範單。到「盒款」設定每盒售價和口味顆數。同口味名稱請統一，例如果茶和紅茶會分開計算。</p>
+    <h3>02　把訂單放進來</h3><p>每個取貨人一張單，能同時買不同禮盒。直接新增，或從 Excel 和 Google 試算表選取標題與資料一起複製。訂金和尾款用新台幣整數記錄，已收填累計金額。建議只寫代號。</p>
+    <h3>03　依取貨日做足數量</h3><p>點口味看來源。用「填寫已備」設定預留比例和各口味已做好的總數，含已裝、已取。例如訂單要 21 顆，預留 5% 會多算 2 顆，要做 23 顆。預留量不分進客人的盒子。</p>
+    <h3>04　取貨和金額各自核對</h3><p>訂單裡點選裝盒進度，再核對尾款。已裝的數量至少會計入已備。訂單取消、改期或退回待裝時，原已備數會保留，請手動調整。已取貨也列入當日合計。這裡無法付款或連接銀行。</p>
+    <h3>05　結束前留一份備份</h3><p>預設只在當前分頁運作。要保存設定和訂單，請下載 JSON 備份，日後在「備份」還原。對帳 CSV 用來核對，不是完整備份。請勿將含客戶資料的檔案上傳公開網站。</p>
+    <p><a class="about" href="https://github.com/a88132100/RowReceipt/tree/main/docs/boxday" target="_blank" rel="noreferrer noopener">範例、操作說明與版本差異 ↗</a></p><small>支援電腦版 Chrome / Edge。取貨時間按店家當地時間記錄。此工具為獨立工作表，不會發出取貨通知。由 RowReceipt 與 OpenAI Codex 協作製作。</small>
+   </div><div class="formFoot">${button('close','知道了')+button('files','工作室與備份','primary')}</div>`,true);
+ }
+ function submit(){
+   const form=$('#action'),data=new FormData(form),get=k=>String(data.get(k)??'');
+   const role=form.dataset.form;
+   if(role==='yes')return confirmFn?.();
+   if(role==='files'){
+     const shop=get('shop').trim();
+     B.state({...s,shop},L);
+     if(s.shop===shop){close();render();note('設定已儲存')}
+     else mutate(q=>{q.shop=shop},'店名與設定已更新');
+     return;
+   }
+   if(role==='prep'){
+     const p=B.series(s,day),buffer=B.uint(get('buffer'),'預留比例',0,100);
+     const old=(s.prep.find(c=>c.day===day)?.counts||[]).filter(c=>!p.items.some(t=>t.key===B.norm(c.name)));
+     const counts=p.items.map((i,n)=>({name:i.name,n:B.uint(get('made'+n),i.name+'已備數',i.packed,3999999999)}));
+     return mutate(d=>{B.setPrep(d,day,buffer,[...old,...counts])},'備貨已更新');
+   }
+   if(role==='box'){
+     const v=data.getAll('each');
+     const b=B.recipe({name:get('name'),price:get('price'),items:data.getAll('flavor').map((name,i)=>({name,n:v[i]}))});
+     return mutate(q=>{if(boxTmp==='')q.catalog.push(b);else q.catalog[boxTmp]=b},'盒款已更新');
+   }
+   if(role==='order'){
+     const {cur,pairs}=orderTmp;
+     const lines=pairs.map((l,i)=>({...l,qty:B.uint(get('qty'+i)||0,l.name+'盒數',0,999)})).filter(l=>l.qty);
+     B.check(lines.length,'請至少填一盒');
+     const q=B.order({id:get('id'),who:get('who'),day:get('day'),time:get('time'),paid:get('paid'),note:get('note'),lines,stage:cur?.stage||0});
+     if(cur && (q.day!==cur.day||JSON.stringify(q.lines)!==JSON.stringify(cur.lines)))q.stage=0;
+     return mutate(d=>{if(!cur)d.orders.push(q);else d.orders[d.orders.findIndex(o=>o.id===cur.id)]=q;B.retainPacked(d,q.day)},'訂單已儲存',{day:q.day});
+   }
+   if(role==='import'){
+     if(!pending)return preview();
+     const {rows}=pending;
+     return mutate(d=>{d.orders.push(...rows)},'已加入 '+rows.length+' 筆，顯示第一筆的取貨日',{day:rows[0].day,view:'orders'});
+   }
+ }
+ function dateChange(d){day=B.date(d);query='';stage='all';cursor=0;render()}
+ function go(btn){
+   const id=btn.dataset.i,cmd=btn.dataset.go;
+   switch(cmd){
+    case 'help':help();break;
+    case 'view':case 'viewTypes':
+     view=cmd==='viewTypes'?'types':id;query='';stage='all';cursor=0;render();window.scrollTo(0,0);break;
+    case 'files':backups();break;
+    case 'restore':$('#upJson').click();break;
+    case 'demo':case 'start':start(cmd==='demo');break;
+    case 'backup':backup();break;
+    case 'close':close();break;
+    case 'undo':undo();break;
+    case 'day':dateChange(B.addDay(day,Number(id)));break;
+    case 'page':cursor=Number(id);$('#results').innerHTML=orderList(B.series(s,day));$('.search').scrollIntoView({block:'start'});break;
+    case 'where':source(id);break;
+    case 'prep':prep();break;
+    case 'fillPrep':updateTargets(true);break;
+    case 'limit':showLimit();break;
+    case 'detail':detail(id);break;
+    case 'status':{
+       const a=Number(btn.dataset.stage),o=book(id);
+       if(o.stage===a)return;
+       const apply=()=>{mutate(d=>{d.orders.find(q=>q.id===id).stage=a;B.retainPacked(d,o.day)},'已更新取貨進度');detail(id)};
+       if(a===2&&o.paid<B.total(o))ask('尾款還沒收齊','尚有 '+cash(B.total(o)-o.paid)+' 未收。只標記已取貨，保留這筆尾款？',apply,'保留尾款並標記');
+       else apply();
+       break;
+    }
+    case 'paid':{
+       const o=book(id);
+       ask('確認實際已收到款項？','將 '+o.id+' 的累計已收從 '+cash(o.paid)+' 改成 '+cash(B.total(o))+'。這只會更新記錄。',()=>{mutate(d=>{d.orders.find(q=>q.id===id).paid=B.total(o)},'已記為收齊');detail(id)},'記為收齊');break;
+    }
+    case 'new':case 'edit':orderForm(id);break;
+    case 'remove':ask('刪除訂單 '+id+'？','這張單和它的金額會從報表移除，已備數量會保留。可用右上角復原上一步。',()=>mutate(d=>{d.orders=d.orders.filter(o=>o.id!==id)},'訂單已移除'),'刪除');break;
+    case 'newBox':case 'editBox':boxForm(id);break;
+    case 'delBox':ask('從盒款清單移除？','舊訂單仍保有這個盒款的內容，未來新訂單無法選取。',()=>mutate(d=>{d.catalog.splice(Number(id),1)},'盒款已移除'),'移除');break;
+    case 'delLine':B.check($('#mix').children.length>1,'請至少保留一種口味');btn.closest('.mixRow').remove();calcBox();break;
+    case 'addLine':B.check($('#mix').children.length<12,'一盒最多 12 種口味');$('#mix').insertAdjacentHTML('beforeend',boxLine());$('#mix .mixRow:last-child input').focus();calcBox();break;
+    case 'import':importForm();break;
+    case 'sample':$('#table').value=S.sample(s,day).map(row=>row.join('\t')).join('\n');resetPreview();break;
+    case 'template':csv(S.serialize(S.sample(s,day)),'訂單匯入範例-'+day);break;
+    case 'csvfile':$('#upCSV').click();break;
+    case 'listCSV':{const r=B.series(s,day);B.check(r.jobs.length,'這個取貨日沒有訂單');csv(S.exportList(r),'整日對帳-'+day);note('已匯出當日全部 '+r.jobs.length+' 筆');break}
+    case 'paper':paper(id);break;
+
+   }
+ }
+ document.addEventListener('click',e=>{
+  const btn=e.target.closest('button[data-go]');if(btn)try{go(btn)}catch(x){error(x)}
+ });
+ dialog.addEventListener('submit',e=>{e.preventDefault();try{submit()}catch(x){error(x)}});
+ dialog.addEventListener('cancel',e=>{e.preventDefault();close()});
+ document.addEventListener('input',e=>{
+   const t=e.target;
+   if(t.id==='search'){query=t.value;cursor=0;$('#results').innerHTML=orderList(B.series(s,day));return}
+   if(!dialog.open)return;
+   $('.derr').hidden=true;
+   if(t.id==='table')resetPreview();
+   if(t.name==='buffer'&&t.value!==''&&t.validity.valid)updateTargets();
+   if(t.name==='each')calcBox();
+   if(t.name==='paid'||t.name.startsWith('qty'))calcOrder();
+ });
+ document.addEventListener('change',async e=>{
+   const t=e.target;
+   try{
+     if(['currentDate','days'].includes(t.id)&&t.value)return dateChange(t.value);
+     if(t.id==='stage'){stage=t.value;cursor=0;$('#results').innerHTML=orderList(B.series(s,day));return}
+     if(!['upJson','upCSV'].includes(t.id)||!t.files.length)return;
+     const file=t.files[0];t.value='';
+     if(t.id==='upCSV')resetPreview();
+     B.check(file.size<=(t.id==='upJson'?35000000:3000000),'檔案過大，請先分批處理');
+     const text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+     if(!dialog.open||!t.isConnected)return;
+     if(t.id==='upJson')restore(file.name,text);
+     else {$('#table').value=text;resetPreview();preview()}
+   }catch(x){error(x instanceof SyntaxError||x instanceof TypeError?new Error('無法讀取檔案，請檢查格式與 UTF-8 編碼'):x)}
+ });
+ window.addEventListener('beforeunload',e=>{if(unsaved){e.preventDefault();e.returnValue=true}});
+ if(/^https?:$/.test(location.protocol))$('#offline').innerHTML='<a class="about" download="Boxday-free.html" href="./index.html">下載離線版 ↓</a>';
+ render();
+})();
+</script>
+</body>
+</html>
