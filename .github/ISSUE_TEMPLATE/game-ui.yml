@@ -1,0 +1,45 @@
+name: "Game UI · 遊戲介面"
+description: "Ask about the Parcelwing demo or a custom design. 詢問範例或客製需求。"
+title: "[Parcelwing] Game UI · 遊戲介面"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Public discussion.** Your account and choices are visible. Please use only the options below. No files, links, private details or contact information. AI may assist our replies. Asking creates no order or fee.
+
+        **公開討論。** GitHub 帳號與選項會公開。請只勾選選項，勿附檔案、連結、私人資料或聯絡方式。回覆可能使用 AI 協助。詢問不會成立訂單或產生費用。
+  - type: dropdown
+    id: purpose
+    attributes:
+      label: "What would you like to do? · 需求"
+      options:
+        - "Understand the demo · 詢問操作"
+        - "Report a display issue · 回報顯示問題"
+        - "Suggest another style · 建議新風格"
+        - "Ask for a custom estimate · 詢問客製費用"
+    validations:
+      required: true
+  - type: dropdown
+    id: target
+    attributes:
+      label: "Where would you use it? · 使用環境"
+      options:
+        - "Browser · 瀏覽器"
+        - "Godot 4"
+        - "GDevelop"
+        - "Unity"
+        - "Another engine or prototype · 其他引擎或原型"
+    validations:
+      required: true
+  - type: dropdown
+    id: item
+    attributes:
+      label: "Which part? · 元件"
+      options:
+        - "Buttons and panels · 按鈕及面板"
+        - "Health, energy or progress · 血量或進度條"
+        - "Settings and inputs · 設定及輸入"
+        - "Icons and portraits · 圖示及頭像"
+        - "Complete menu · 整個選單"
+    validations:
+      required: true

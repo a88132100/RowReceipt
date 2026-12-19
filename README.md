@@ -10,6 +10,8 @@
 
 [English subtitles](media/RowReceipt-en.srt) · [How two 12-cue subtitle tracks can still hide a missing line](media/subtitle-review/)
 
+[雲上郵務所](https://a88132100.github.io/RowReceipt/parcelwing/#zh) · [Parcelwing button workshop](https://a88132100.github.io/RowReceipt/parcelwing/#en)　拉寬同一張 96 像素的按鈕，比較圓角，再看 Godot 實測。[設定筆記與需求討論](media/parcelwing/)
+
 [字卡便當](https://a88132100.github.io/RowReceipt/cuebento/) · [CueBento offline test kit](media/cuebento/)　把 3 句 SRT 或 WebVTT 做成透明動畫字卡與獨立音效。[30 秒示範](https://a88132100.github.io/RowReceipt/cuebento/Demo.mp4)
 
 [開蓋快報](https://a88132100.github.io/RowReceipt/steam-pop/) · [Steam Pop](https://a88132100.github.io/RowReceipt/steam-pop/#en)　輸入店名和消息，搭配原創小籠包開蓋動畫，做成五秒直式公告或單張海報。可直接在本機匯出，免登入。 [夜市有戲 · 免費原素材與使用說明](media/night-market/) · [Watch the 26-second reel](https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/night-market/Preview.mp4)
