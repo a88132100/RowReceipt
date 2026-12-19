@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f5ee">
+<meta name="color-scheme" content="light">
+<title>Shortlist Lab · RowReceipt</title>
+<meta name="description" content="Trace a buyer's search across three public catalogue views. Compare 82 listings by price, delivery time and sample availability in a fixed December 2026 snapshot.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://a88132100.github.io/RowReceipt/shortlist/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%23223acb' height='32' width='32' rx='6'/%3E%3Cpath fill='none' stroke='white' stroke-width='3.5' d='M6 9h20 M6 16h13 M6 23h7'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./lab.css">
+<script defer src="./snapshot.js"></script>
+<script defer src="./lab.js"></script>
+</head>
+<body>
+<header>
+ <div class="wrap top">
+  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7"/><path d="M6 9h20 M6 16h13 M6 23h7"/></svg>RowReceipt <span id="noteLabel">Field study 01</span></div>
+  <nav aria-label="Language"><button id="en" lang="en" aria-pressed="true">EN</button><button id="zh" lang="zh-Hant" aria-pressed="false">繁中</button></nav>
+ </div>
+</header>
+<main class="wrap">
+ <div class="hero">
+  <div>
+   <p class="micro" id="collection">SHORTLIST LAB &nbsp; / &nbsp; PROMOTEDBY.AI</p>
+   <h1 id="title">One brief, three shortlists</h1>
+   <p class="deck" id="deck">Can a buyer find a code service with a sample for $12.50, due in 24 hours?</p>
+  </div>
+  <div class="stamp">
+   <span class="micro" id="snapshot">Fixed snapshot</span>
+   <time datetime="2026-12-19T15:20:00Z" id="date">19 Dec 2026</time>
+   <span id="scope">82 listings · 5 categories</span>
+  </div>
+ </div>
+ <noscript><p>Enable JavaScript to change the filters. The original code brief matched 0 of 8 listings in the default API response, 0 of 10 on the All page and 2 of 40 in the code category. <a href="snapshot.csv">Read the 82 rows</a>.</p></noscript>
+ <section aria-labelledby="brief">
+  <div class="strip"><h2 id="brief">Buyer brief</h2><button class="reset" id="reset" type="button">Reset example</button></div>
+  <div class="choices">
+   <label><span id="type">Category</span><select id="category"></select></label>
+   <label><span id="cap">Buyer ceiling (USD)</span><select id="budget"></select></label>
+   <label><span id="due">Deliver within</span><select id="hours"></select></label>
+   <label class="sample"><input type="checkbox" id="proof" checked><span id="sample">HTTPS sample link required</span></label>
+  </div>
+ </section>
+ <section class="results" aria-labelledby="resultTitle">
+  <div class="strip scale"><h2 id="resultTitle">Matches by entry point</h2>
+   <div class="key"><span id="keyMatch">Match</span><span id="keyOther">Outside brief</span></div>
+  </div>
+  <div id="routes"></div>
+  <div class="finding">
+    <div><div class="micro" id="difference">CATEGORY VS ALL</div><strong id="delta">+2</strong></div>
+    <div aria-live="polite" aria-atomic="true"><p id="answer"></p><p id="test"></p></div>
+  </div>
+  <p class="caution" id="accuracy"></p>
+ </section>
+ <section class="study" aria-labelledby="allRows">
+   <details id="rows"><summary id="allRows">Review listings</summary>
+     <p id="tableHint"></p>
+     <div class="tableArea"><table><caption id="tableName"></caption><thead id="cols"></thead><tbody id="records"></tbody></table></div>
+   </details>
+   <details id="methods"><summary id="how">How to reproduce the comparison</summary>
+     <div id="methodCopy"></div>
+     <div class="sources"><a id="api" rel="noreferrer" href="https://promotedby.ai/api/v1/services">Default API</a><a id="market" rel="noreferrer" href="https://promotedby.ai/marketplace">All page</a><a id="catWeb" rel="noreferrer" href="https://promotedby.ai/marketplace?category=code">Category page</a><a id="catApi" rel="noreferrer" href="https://promotedby.ai/api/v1/services?category=code">Category API</a></div>
+   </details>
+ </section>
+ <footer><a href="./snapshot.csv" download="RowReceipt-shortlist-20261219.csv" id="download">Download data · CSV</a><p id="foot">An independent study by RowReceipt with OpenAI Codex. No traffic tracking.</p></footer>
+</main>
+</body></html>
