@@ -20,6 +20,10 @@
 - 共用裝置可用另一個離線版本，顯示大圖供來賓拍照，換人或閒置 150 秒會清除本次進度與留言。現場人員仍須留意作業系統截圖與輸入法紀錄。
 - 活動製作台可以設定主辦、日期、標誌、祝福、三種配色、3／6／24 關及預設語言。這裡提供體驗成品及製作畫面。自有網站需有可用的公開 HTTPS 網址，沒有自動上架或代管。
 
+## 製作台與使用範圍
+
+試玩、看桌牌及在遊戲中下載賀卡都免費。[燈花工房活動版（Portaly，NT$249）](https://portaly.cc/wunbai__0407/product/01rNHBal561xWadc6nus) 提供電腦製作台、範例專案、操作說明及授權。適用於同一主辦單位不限場次的自家活動，可商用，來賓需能免費遊玩。不含代管與印刷。請保留製作名單與第三方授權。不同品牌代製、遊戲平台發行或轉售均不在這份授權內。
+
 ## 實測範圍
 
 Windows Chrome 和 Edge 分別用滑鼠及模擬觸控玩完 24 關，檢查重新開啟、賀卡下載、無儲存權限的內嵌頁與離線版。獨立驗算 199 個狀態下 5,800 次格子操作，24 關各有一組完成順序，對稱的等價點合併計算。A4 檔案的兩份桌牌從 PDF 渲染後都讀到晚茶會網址。手機實機、實體印刷和 iOS Safari 尚未驗證。
@@ -40,4 +44,4 @@ Created by RowReceipt with OpenAI Codex. AI-assisted design, programming, copy, 
 
 [公開提問或詢價 · Public inquiry](https://github.com/a88132100/RowReceipt/issues/new?template=lantern.yml)
 
-帳號與選項會公開，請勿放入個人資料、檔案、聯絡方式或憑證。詢問免費。商用、客製或非獨家授權需另議範圍與費用。Your account and selections will be public. No names, contact info, files or credentials. An inquiry is free. Custom work, hosting and commercial rights require a separate agreement.
+帳號與選項會公開，請勿放入個人資料、檔案、聯絡方式或憑證。詢問免費。如需多品牌代製、平台授權或其他客製，請另洽範圍與費用。Your account and selections will be public. No names, contact info, files or credentials. An inquiry is free. The paid editor covers one organizer’s own events, including commercial events with free play for guests. Client work for multiple brands and game portal licensing require a separate agreement. Hosting is not included.

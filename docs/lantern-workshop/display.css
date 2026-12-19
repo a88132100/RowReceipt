@@ -89,3 +89,9 @@ footer .wrap p{max-width:75%}footer a{flex:none;color:#f7cf86}
 }
 @media(max-width:375px){.wrap{width:92%}.home{font-size:17px}nav{gap:9px}#lang{padding:6px 8px}.gold{gap:9px}.buttons{gap:14px}.link{font-size:14px}h1{font-size:37px}}
 @media(prefers-reduced-motion:no-preference){.gold{transition:filter .2s,transform .2s}.paper img{transition:transform .3s ease}.paper:hover img{transform:translateY(-4px)}}
+.license{margin-top:24px;padding-top:19px;border-top:1px solid #bfad8d;color:#36514d;font-size:16px;line-height:1.8}
+.license a{display:flex;align-items:center;flex-wrap:wrap;width:fit-content;min-height:44px;gap:0 12px;color:#873b23;margin-top:8px;font-weight:700}
+.license a span{text-decoration:underline;text-underline-offset:.26em}
+.license a small{letter-spacing:normal;color:#6f4229;font-weight:600}
+.license a:hover span{text-decoration-thickness:2px}
+@media(max-width:430px){.license a{padding-block:5px;gap:3px 10px;font-size:15px}.license a small{font-size:13px}}
