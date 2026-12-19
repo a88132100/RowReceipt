@@ -1,0 +1,1780 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'sha256-WzkL9DoQHnu0OuOxUEboTQVapEHU1JrpxRulBwW+nFg='; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>補拍簿 體驗版｜按點位整理施工前中後照片和待辦單</title>
+<meta name="description" content="從點位清單找出施工前、中、後缺了哪些照片，列印補拍單、下載可編輯 Word，照片只在本機瀏覽器處理。">
+<meta property="og:title" content="補拍簿｜現場漏了哪一張？">
+<meta property="og:description" content="從點位表找出缺圖、重複和日期異常，匯出 Word 和交辦清單。打開就能試，無須上傳照片。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2044%2044%22%20aria-hidden%3D%22true%22%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2242%22%20height%3D%2242%22%20rx%3D%2210%22%20fill%3D%22%23ffc45e%22%2F%3E%3Cpath%20d%3D%22M10%2011h12l3%203h9v20H10z%22%20stroke%3D%22%23123742%22%20stroke-width%3D%222.6%22%20fill%3D%22%23fff9e7%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M12%2027l6-7%205%205%205-2%204%205v4H12z%22%20fill%3D%22%23168372%22%2F%3E%3Ccircle%20cx%3D%2227.4%22%20cy%3D%2219%22%20r%3D%222.6%22%20fill%3D%22%23dd632d%22%2F%3E%3Cpath%20d%3D%22M23%2031l4%204%2010-12%22%20fill%3D%22none%22%20stroke%3D%22%23123742%22%20stroke-width%3D%225.8%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M23%2031l4%204%2010-12%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.1%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+<style>
+/* 補拍簿 · Field ledger */
+:root{--ink:#132f38;--deep:#103641;--slate:#4e626a;--muted:#596e76;--fog:#edf2f0;--line:#d2dcd8;--paper:#fff;--green:#096757;--tint:#e5f5ef;--gold:#ffbe54;--safety:#a14215;--sun:#fff1d8;--r:15px;--sans:Inter,"Segoe UI","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;--num:Consolas,"SFMono-Regular",monospace}
+*{box-sizing:border-box}
+html{min-width:300px;scroll-padding-top:24px;scrollbar-gutter:stable}
+body{margin:0;font:15px/1.55 var(--sans);color:var(--ink);background:#f2f4ef;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button,select,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button,input,textarea,select{border:0;margin:0}
+button{background:none;cursor:pointer;line-height:1.35;padding:0;touch-action:manipulation;font-weight:650}
+button:disabled{cursor:default;opacity:.45}
+button,select,input[type=checkbox]{-webkit-tap-highlight-color:transparent}
+button,a,input,textarea,select{outline-offset:3px}
+:focus-visible,.spot:focus-visible{outline:3px solid #126dd5}
+.mast :focus-visible,.ink:focus-visible,.green:focus-visible,.gold:focus-visible{outline:3px solid #ffc35e;outline-offset:3px}
+::selection{background:#ffe1aa;color:#133642}
+[hidden]{display:none!important}
+a{color:var(--green)}
+h1,h2,h3,p,pre{margin:0}
+b,strong,h1,h2,h3{font-weight:750}
+svg{flex:none}img{display:block;width:100%;height:100%;object-fit:contain}
+.ic{vertical-align:-.15em}
+.skip{position:absolute;z-index:60;top:-180px;left:20px;padding:12px;background:white}
+.skip:focus{top:10px}
+.wrap{max-width:1510px;margin:0 auto;padding:0 clamp(22px,3.75vw,66px)}
+.btn{position:relative;border:1px solid var(--line);background:white;display:inline-flex;min-height:40px;justify-content:center;align-items:center;gap:7px;padding:9px 15px;border-radius:9px;font-size:14px;font-weight:700;white-space:nowrap;color:var(--ink);transition:background .16s,color .16s,border-color .16s}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:hover:not(:disabled){background:var(--fog);border-color:#a7bcb6}
+.btn.endic{flex-direction:row-reverse}
+.btn.small{font-size:14px;min-height:36px;padding:8px 12px}
+.btn.mini{font-size:13px;min-height:32px;padding:5px 8px}
+.btn.green{color:white;background:var(--green);border-color:var(--green)}
+.btn.green:hover:not(:disabled){background:#075046;border-color:#075046}
+.btn.ink{color:white;background:var(--deep);border-color:var(--deep)}
+.btn.ink:hover:not(:disabled){background:#224d58;border-color:#224d58}
+.btn.gold{color:#1e302e;background:var(--gold);border-color:var(--gold)}
+.btn.gold:hover:not(:disabled){background:#ffd08a;border-color:#ffd08a}
+.btn.link,.btn.navitem,.btn.iconbtn{background:transparent;border-color:transparent;color:inherit}
+.btn.link{color:var(--green)}
+.btn.link:hover:not(:disabled),.btn.iconbtn:hover:not(:disabled){color:#064539;background:#dcebe6;border-color:transparent}
+.btn.iconbtn{min-width:36px;min-height:36px;padding:6px}
+.btn.danger{color:#a73925;margin-right:auto}
+.btn.red,.btn.red:hover:not(:disabled){background:#a9371d;color:white;border-color:#a9371d}
+.mast{background:var(--deep);color:white}
+.mast-inner,.lockup,.mast nav,.actions,.case-acts,.casefile,.casefile>div,.foot,.foot>div,.banner,.banner>div{display:flex;align-items:center}
+.mast-inner{min-height:71px;gap:18px}
+.lockup{gap:10px;white-space:nowrap}
+.lockup>svg{width:39px;height:39px}
+.lockup h1{font-size:23px;letter-spacing:.1em;line-height:1}
+.lockup>span{font-size:12px;font-weight:600;color:#bee2d8;padding:2px 7px;border-radius:6px;border:1px solid #527279}
+.mast nav{margin-left:auto;gap:2px}
+.mast .btn:not(.gold){padding-inline:10px;color:#f1faf5}
+.mast .btn:not(.gold):not(:disabled):hover{color:#fff;background:#2d535d;border-color:transparent}
+.mast .vr{height:20px;background:#537079;width:1px;margin:0 8px}
+.page{padding-block:20px 32px}
+.banner{justify-content:space-between;border-radius:11px;background:#ffedcc;color:#523414;border:1px solid #f0d5a2;padding:9px 11px 9px 17px;gap:12px;font-size:14px}
+.banner>div{gap:12px}
+.banner b{border-right:1px solid #d0ae71;padding-right:13px;white-space:nowrap;color:#734014}
+.banner .actions{gap:3px}
+.banner .link{color:#694218}
+.banner .link:not(:disabled):hover{color:#462d11;background:#f6daa6}
+.casefile{justify-content:space-between;color:var(--muted);font-size:13px}
+.casefile>div{gap:7px}
+.overview{display:grid;grid-template-columns:minmax(350px,1.2fr) minmax(325px,1fr);gap:6vw;align-items:center;margin:24px 0;padding:0 3px}
+.micro{font-size:13px;color:var(--muted);font-weight:550;overflow-wrap:anywhere}
+.micro span{font-size:12px;letter-spacing:.13em;font-weight:750;color:var(--green)}
+.micro i{display:inline-block;height:11px;width:1px;background:#a9b5af;margin:0 10px -1px}
+.case-title h2{font-size:clamp(24px,2.1vw,32px);letter-spacing:.025em;line-height:1.32;margin:4px 0 14px;overflow-wrap:anywhere}
+.case-acts{gap:8px;flex-wrap:wrap}
+.numbers{width:100%;align-self:center;margin-left:auto;max-width:545px;padding-right:4px}
+.score-top{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:550;color:var(--slate)}
+.score-top b,.score-top strong{color:var(--ink);font-weight:770}
+.score-top b{font-size:29px;line-height:.8;padding-left:5px}
+.score-top strong{font-size:18px}
+.bar{display:flex;height:12px;overflow:hidden;background:#d6dfdb;border-radius:6px;margin:12px 0 10px}
+.bar i{display:block;flex-shrink:0;background:#128471}
+.bar i.caution{background:repeating-linear-gradient(-50deg,#e79737,#e79737 5px,#f5af51 5px,#f5af51 9px)}
+.legend,.legend span,.idhead,.idhead span,.shot-foot,.issue,.selecting,.box h2,.jobrow,.aside-help,.undated,.allok,.jobbuttons{display:flex;align-items:center}
+.legend{justify-content:space-between;gap:10px;flex-wrap:wrap}
+.legend span{gap:5px;font-size:13px;color:var(--slate);font-weight:600}
+.legend em{font-style:normal;color:var(--ink);font-size:15px;font-weight:750}
+.mintdot,.greydot,.golddot{width:9px;height:9px;background:#10806c;border-radius:50%;display:inline-block;flex:none}
+.greydot{background:#b4c2be;box-shadow:inset 0 0 0 1px #8297905c}
+.golddot{background:#e88b25}
+.split{display:grid;grid-template-columns:minmax(0,1fr) clamp(278px,23.25vw,346px);gap:20px;align-items:start}
+.board,.box{border:1px solid var(--line);border-radius:var(--r);background:#fff;box-shadow:0 2px 3px #122b2405;min-width:0}
+.board{overflow:visible;scroll-margin-top:12px}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 14px;min-height:60px;flex-wrap:wrap}
+.tabs{display:flex;gap:2px;align-items:center}
+.tab{display:flex;align-items:center;gap:7px;padding:9px 12px;font-size:14px;border-radius:8px;color:var(--slate);min-height:38px}
+.tab b{font:600 13px var(--num)}
+.tab.active{background:var(--deep);color:white}
+.tab:not(.active):hover{background:var(--fog)}
+.search{display:flex;gap:6px;color:var(--slate);align-items:center;border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:#fcfdfb}
+.search input{min-width:0;width:124px;font-size:13px;background:none;padding:0;outline:none;color:var(--ink)}
+.search:focus-within{outline:2px solid var(--green)}
+.search input::placeholder{color:var(--muted)}
+.selecting{gap:9px;font-weight:bold;color:var(--green);position:sticky;z-index:6;top:0;background:#d9f0e9;padding:7px 16px;font-size:14px;overflow-wrap:anywhere}
+.selecting button{margin-left:auto}
+.hdr,.point{display:grid;grid-template-columns:clamp(129px,13vw,187px) repeat(3,minmax(0,1fr));gap:clamp(8px,1vw,15px);align-items:stretch;padding:0 clamp(12px,1.35vw,21px)}
+.hdr{color:#3a575e;background:#f0f4f2;font-size:13px;font-weight:750;letter-spacing:.06em;border-block:1px solid var(--line);position:sticky;top:0;z-index:4}
+.hdr>div{padding:9px 0;text-align:center}
+.hdr>div:first-child{text-align:left}
+.hdr small{display:inline-block;font:700 11px var(--num);color:#637b7e;margin-right:8px}
+.point{padding-block:16px;border-bottom:1px solid #dce3df}
+.point:hover{background:#fcfdfa}
+.idcell{display:flex;flex-direction:column;align-items:start;min-width:0;overflow-wrap:anywhere}
+.idhead{gap:5px;flex-wrap:wrap}
+.idhead b{font:750 14px var(--num);letter-spacing:.04em;background:#e5efed;color:#13584e;border-radius:5px;padding:3px 7px;max-width:100%}
+.idhead span{font-size:12px;color:var(--green);gap:2px;white-space:nowrap}
+.idcell h3{font-size:17px;line-height:1.4;letter-spacing:.015em;margin:8px 0 3px}
+.idcell p{font-size:13px;color:var(--slate);line-height:1.6;margin-bottom:8px}
+.idcell .btn{margin:auto 0 -4px -7px;font-weight:650;gap:5px}
+.spot{border-radius:10px;display:flex;flex-direction:column;border:1px solid #c7d4cd;overflow:hidden;min-width:0;gap:0;background:white;transition:border-color .13s,box-shadow .13s,background .13s}
+button.spot:hover,.spot.lit,.spot.chosen{border-color:var(--green);box-shadow:0 0 0 2px #10806c40}
+.spot.lit,.over,.box.over{outline:3px solid #126dd5!important;outline-offset:2px}
+.shot{background:#ecf1ee;width:100%;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative;aspect-ratio:1.6;overflow:hidden}
+.shot:before{content:"";width:100%;padding-top:63%;flex-shrink:0}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.shot-foot{min-height:30px;padding:6px 8px;justify-content:center;width:100%;font-size:12px;gap:5px;color:#435b63;line-height:1.34}
+.shot-foot .ic{color:#147262}
+.spot.trouble{border-color:#e19d52;background:#fff6e6}
+.trouble .shot-foot .ic{color:#a14215}
+.issue,.target{position:absolute;top:7px;left:7px;z-index:1;background:#ffcf7c;border:1px solid #9a62283d;box-shadow:0 1px 2px #2136352b;color:#512808;font-size:12px;font-weight:750;border-radius:6px;padding:4px 6px;gap:4px}
+.target{top:auto;bottom:6px;color:white;background:var(--green)}
+.void{border:1.5px dashed #acbbb6;background:#f7f9f6}
+.void .shot,.skip-cell{background:repeating-linear-gradient(-45deg,#f7f9f6,#f7f9f6 7px,#eff3ef 7px,#eff3ef 8px)}
+.void:hover .shot{background:var(--tint)}
+.void .shot-foot{color:var(--muted)}
+.void .shot-foot .ic{display:none}
+.missing{position:absolute;inset:0;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;font-size:13px;color:#486369}
+.missing .ic{width:31px;height:31px;border:1px solid #bdcdc6;border-radius:50%;background:white;padding:5px}
+.skip-cell{border:0;align-items:center;justify-content:center;border-radius:9px;color:var(--muted);font-size:13px}
+.addline{width:100%;padding:16px 10px;font-size:14px;display:flex;gap:6px;align-items:center;justify-content:center;color:var(--green);border-radius:0 0 var(--r) var(--r)}
+.addline:hover{background:#e7f5f0}
+.emptyview{padding:60px 16px;text-align:center}
+.side{display:grid;gap:16px;align-content:start;position:sticky;top:16px;max-height:calc(100dvh - 30px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;min-width:0}
+.box{padding:16px}
+.box h2{font-size:16px;gap:8px;margin-bottom:13px;line-height:1.3}
+.box h2 b{margin-left:auto;font:700 14px var(--num);border-radius:6px;background:#e9efec;min-width:26px;padding:4px;text-align:center}
+.tray h2 b{background:#fff0d4;color:#804015}
+.traylist{display:grid;gap:8px;max-height:327px;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin}
+.tray-entry{border:1px solid var(--line);border-radius:10px;padding:10px 10px 2px;overflow:hidden}
+.tray-entry:hover,.tray-entry.focus{border-color:#41887f}
+.tray-entry.focus{background:#e9f5f1}
+.pick-entry{display:grid;grid-template-columns:32% minmax(0,1fr);align-items:center;gap:11px;text-align:left;width:100%}
+.tray-thumb{background:var(--fog);border-radius:6px;overflow:hidden;aspect-ratio:1.5}
+.tray-name,.tray-name b,.tray-name small{display:block;min-width:0;overflow-wrap:anywhere}
+.tray-name b{font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tray-name small{font-size:12px;margin-top:4px;color:var(--safety);font-weight:600}
+.sub-acts{display:flex;gap:8px;justify-content:space-between;align-items:center;margin:5px -4px 0}
+.faint{font-size:12px;font-weight:500;margin-top:9px;color:var(--muted)}
+.traydrop{border:1.5px dashed #adbfbb;border-radius:10px;background:#f7faf7;display:flex;flex-direction:column;gap:7px;align-items:center;width:100%;padding:22px 8px;color:var(--green);font-size:14px}
+.traydrop span{font-size:12px;color:var(--muted)}
+.traydrop:hover{background:var(--tint)}
+.joblist{max-height:254px;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin}
+.jobrow{width:100%;min-height:37px;gap:9px;font-size:13px;text-align:left;padding:5px 3px;border-bottom:1px solid #e4eae6}
+.jobrow strong{font-family:var(--sans);overflow-wrap:anywhere;max-width:44%}
+.jobrow span{margin-left:auto;white-space:nowrap;color:var(--slate);font-size:13px}
+.jobrow .ic{color:#677f7e}
+.jobrow:hover{background:var(--fog)}
+.undated,.allok{gap:6px;color:var(--green);font-size:13px;margin-top:10px;text-align:left}
+.jobbuttons{gap:8px;margin-top:12px;flex-wrap:wrap}
+.jobbuttons .btn{flex:1;font-size:13px;padding:8px 6px}
+.aside-help{margin:2px 6px;gap:10px;align-items:start;color:var(--slate);font-size:13px}
+.aside-help .ic{margin-top:2px}
+.aside-help p{margin-top:3px;line-height:1.65}
+.foot{justify-content:space-between;color:var(--muted);font-size:12px;flex-wrap:wrap;margin-top:26px;border-top:1px solid var(--line);padding-top:17px;gap:13px}
+.foot b{color:#34565a}
+.foot>div{gap:7px;flex-wrap:wrap}
+body.dragging .board{outline:2px dashed #326b60;outline-offset:2px}
+body:has(dialog[open]){overflow:hidden}
+dialog{border:0;background:var(--paper);color:var(--ink);border-radius:17px;padding:0;width:min(680px,94vw);max-width:calc(100vw - 20px);max-height:90dvh;overflow:auto;box-shadow:0 20px 98px #102b3454}
+dialog::backdrop{background:#0b222abd;backdrop-filter:blur(2px)}
+dialog.medium{width:min(805px,95vw)}
+dialog.wide{width:min(1350px,96vw)}
+dialog.narrow,#ask,#work{width:min(506px,95vw)}
+.d-head,.d-foot,.linehead,.deliveries button,.mini-info{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.d-head{position:sticky;top:0;background:white;border-bottom:1px solid var(--line);min-height:66px;padding:11px 19px 11px 23px;z-index:5}
+.d-head h2{font-size:20px;line-height:1.4;outline:none;overflow-wrap:anywhere}
+.d-body{padding:20px 24px 23px}
+.d-foot{position:sticky;bottom:0;justify-content:flex-end;padding:14px 22px;border-top:1px solid var(--line);background:#fcfcfa;flex-wrap:wrap;z-index:4}
+.d-foot .btn.link:first-child{margin-right:auto}
+.lede,.q-text,.prose p{font-size:15px;line-height:1.75;overflow-wrap:anywhere;color:#304a53}
+.q-text{white-space:pre-line}
+.prose p,.lede{margin-bottom:14px}
+.prose p:last-child,.lede:last-child{margin-bottom:0}
+.prose h3{margin-bottom:6px;color:var(--green);font-size:17px}
+.prose p+h3{margin-top:22px}
+.field{display:grid;gap:7px;min-width:0;margin:0 0 15px;font-size:14px}
+.field>span,.linehead label{font-weight:700}
+.field input,.field select,textarea{width:100%;min-width:0;max-width:100%;border:1px solid #bccdc8;border-radius:8px;background:#fff;padding:10px 12px;font-size:15px}
+.field input:focus,.field select:focus,textarea:focus{outline:2px solid #14836e;outline-offset:0;border-color:transparent}
+.field input::placeholder,textarea::placeholder{color:#6b7c80}
+textarea{resize:vertical;display:block}
+.twocol{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+.grid-guide{display:flex;gap:35px;background:var(--fog);color:var(--slate);padding:9px 12px;margin-top:7px;border:1px solid #bccdc8;border-bottom:0;border-radius:8px 8px 0 0;font-size:13px;font-weight:700}
+textarea.gridinput{line-height:1.94;font-family:var(--num),"Microsoft JhengHei",sans-serif;font-size:15px;tab-size:9;white-space:pre;border-radius:0 0 8px 8px}
+.hint,.subtle,.print-tip{font-size:13px;line-height:1.68;color:var(--muted);margin-top:8px;overflow-wrap:anywhere}
+.note,.notice,.warnbox,.guide-card,.mini-info{color:#335459;font-size:14px;line-height:1.7;font-weight:550;background:#eef3ef;border-radius:9px;padding:12px 15px;margin:14px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.warnbox{background:#fff0da;color:#87390f;border-left:3px solid #ec8b2a}
+.notice{background:var(--tint);color:var(--green)}
+.guide-card{margin:0 0 14px;background:#f0f6f2;color:#30564d}
+.guide-card b{display:block;color:var(--green);margin-bottom:5px}
+.guide-card p{font:14px/1.8 var(--num),var(--sans)}
+.check{display:flex;align-items:flex-start;gap:9px;padding:5px 3px 5px 0;font-size:14px;cursor:pointer;margin-top:9px}
+.check input{width:18px;height:18px;flex-shrink:0;accent-color:var(--green);margin-top:2px}
+.deliveries,.traygrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:18px 0}
+.deliveries button,.traygrid button{justify-content:start;border:1px solid var(--line);border-radius:10px;padding:15px 16px;text-align:left;font-size:15px;overflow-wrap:anywhere;gap:14px}
+.deliveries button .ic{color:var(--green)}
+.deliveries small,.traygrid small{display:block;font-size:13px;color:var(--slate);font-weight:500;margin-top:6px;line-height:1.5}
+.deliveries button:hover,.traygrid button:hover{background:#eff6f1;border-color:#76a89a}
+.traygrid{grid-template-columns:repeat(auto-fill,minmax(135px,1fr))}
+.traygrid button{display:flex;flex-direction:column;align-items:start;padding:9px;gap:7px}
+.traygrid img{width:100%;height:auto;aspect-ratio:1.5;background:var(--fog);border-radius:6px}
+.traygrid b{width:100%;font-size:14px}.traygrid small{margin-top:0;color:var(--safety)}
+.failed{max-height:310px;overflow:auto;font:14px/1.7 var(--sans);background:#fff5df;border-radius:10px;padding:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.print-tip{margin:0 0 12px}
+.editor,.compare{display:grid;gap:24px;grid-template-columns:1.1fr 1fr}
+.editor>div,.compare>*{min-width:0;overflow-wrap:anywhere}
+.original,.wide-pic{background:#ecf1ed;min-width:0;display:grid;place-items:center;overflow:hidden;border-radius:10px}
+.original{height:clamp(200px,39vh,400px)}
+.picname{font-size:15px;font-weight:700;margin-top:10px}
+.original img,.wide-pic img{min-height:0;min-width:0}
+.compare{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.compare.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.compare article{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+.compare h3{font-size:16px}
+.wide-pic{height:min(39vh,27vw);color:var(--muted)}
+.comp-note{min-height:54px;font-size:14px;line-height:1.7;color:var(--slate);flex:1}
+.comp-note p{margin-top:8px;color:var(--ink)}
+.comp-note strong{color:var(--safety);display:block}
+#announce{position:fixed;bottom:22px;left:50%;max-width:min(90vw,590px);width:max-content;transform:translate(-50%,10px);border-radius:12px;pointer-events:none;transition:opacity .18s ease,transform .18s ease;padding:13px 19px;background:var(--deep);color:white;opacity:0;font-size:14px;z-index:9999;box-shadow:0 8px 22px #06202e35;overflow-wrap:anywhere}
+#announce.show{opacity:1;transform:translate(-50%,0)}
+.job,.boot{padding:36px 24px;text-align:center;font-size:16px}
+.job b{font-size:21px}
+.job p{margin:14px 0}
+.job progress{width:90%;accent-color:var(--green)}
+#canceljob{display:block;margin:12px auto 0;color:var(--safety);padding:10px;border-radius:8px;background:var(--sun);font-size:14px}
+@media(max-width:1190px){
+ .wrap{padding-inline:25px}.split{gap:16px;grid-template-columns:minmax(0,1fr) 268px}
+ .tab{font-size:13px;gap:5px;padding:9px}.hdr,.point{grid-template-columns:134px repeat(3,minmax(0,1fr));gap:10px}
+ .side{gap:12px}.box{padding:14px}.banner>div{gap:9px}.banner .actions .btn{font-size:13px;padding-inline:9px}.shot-foot{padding-inline:3px}
+ .overview{gap:38px}.idcell h3{font-size:16px}
+}
+@media(max-width:1030px){
+ .wrap{padding-inline:20px}.split{grid-template-columns:minmax(0,1fr) 255px;gap:12px}
+ .hdr,.point{grid-template-columns:115px repeat(3,minmax(0,1fr));gap:8px}
+ .lockup{gap:7px}.mast-inner{gap:8px}.mast nav{gap:0}.mast .btn:not(.gold){padding-inline:7px}
+ .mast .vr{margin:0 3px}.banner{font-size:13px}.banner .actions .btn{padding-inline:7px}
+ .point{padding-block:13px}.shot-foot{font-size:11px;min-height:28px}
+ .tools{padding-inline:10px}.tab{font-size:13px;padding:8px}.search input{width:108px}
+ .jobrow{gap:6px}.jobbuttons .btn{font-size:12px;gap:5px}.faint{font-size:12px}
+ .issue{font-size:11px;padding:3px 5px}.idcell h3{font-size:16px}
+}
+@media(max-width:939px){
+ .mast-inner{flex-wrap:wrap;min-height:64px}
+ .lockup h1{font-size:21px}.lockup>svg{width:32px;height:32px}
+ .mast .btn{font-size:13px}.mast .btn:not(.gold){padding-inline:6px}.mast .btn.gold{padding-inline:12px}
+ .overview{gap:22px;margin:20px 0;grid-template-columns:1.2fr 1fr}.numbers{padding-right:0}.legend{gap:6px}
+ .legend span{font-size:12px;gap:4px}.case-acts{gap:5px}.case-acts .btn{font-size:13px;padding:7px 8px}
+ .split{display:flex;flex-direction:column;gap:15px}.side,.board{width:100%}
+ .side{position:relative;top:auto;grid-template-columns:1fr 1fr;gap:12px;overflow:visible;max-height:none}
+ .traylist{max-height:242px}.joblist{max-height:222px}.aside-help{grid-column:1/-1}.aside-help p{display:inline;margin-left:7px}
+ .hdr,.point{grid-template-columns:130px repeat(3,minmax(0,1fr));gap:12px}
+ .shot-foot{font-size:12px}.tab{font-size:14px;padding:10px 11px}
+ .banner{flex-wrap:wrap;gap:4px;padding:11px 14px;align-items:center}.banner .actions{margin-left:auto}
+ .banner>div:first-child{flex:1;min-width:305px}
+ .shot{aspect-ratio:1.5}
+}
+@media(max-width:739px){
+ .wrap{padding-inline:16px}.page{padding-block:13px 24px}
+ .mast-inner{padding-top:13px;gap:7px}
+ .lockup h1{font-size:21px}.lockup>span{font-size:11px}
+ .mast nav{width:100%;order:3;justify-content:space-between;margin:0;padding-bottom:6px;border-top:1px solid #ffffff24}
+ .mast .major{margin-left:auto}.mast .btn:not(.gold):not(.iconbtn){padding:8px 5px;font-size:14px}.mast .btn.gold{min-height:36px;padding:7px 10px}
+ .mast .iconbtn{min-width:35px}.mast .vr{margin-left:auto}.mast .btn{gap:6px}
+ .overview{display:block;margin:19px 0 15px;padding:0}
+ .case-title h2{margin:4px 0 11px;font-size:23px}
+ .numbers{max-width:unset;margin:18px 0 0;border-top:1px solid var(--line);padding:13px 0 0}
+ .score-top b{font-size:23px}.score-top strong{font-size:16px}
+ .bar{margin:8px 0 5px;height:9px}
+ .banner{padding:10px 12px;gap:8px}.banner .actions{margin-left:0}.banner>div:first-child{flex:1 1 100%;min-width:0}.banner .actions{justify-content:space-between;width:100%}.banner .btn.link{padding:5px 0}.banner .btn.ink{padding-inline:10px}
+ .case-acts .btn{font-size:13px;padding:8px 10px;gap:5px}.casefile{font-size:12px}.casefile .btn{font-size:12px;padding:5px}
+ .tabs{width:100%;justify-content:space-between}.tab{font-size:13px;padding:8px 9px;gap:5px;min-height:34px}
+ .search{width:100%}.search input{width:100%;font-size:15px}.tools{gap:8px;padding:10px}
+ .hdr{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 11px}.hdr>div:first-child{display:none}
+ .point{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:14px 11px}
+ .idcell{grid-column:1/-1;display:flex;flex-direction:row;align-items:center;gap:6px;flex-wrap:wrap}.idcell h3{margin:0;font-size:16px}
+ .idcell p{margin:0;font-size:13px}.idcell .btn{margin:0 0 0 auto;font-size:12px}
+ .shot{min-height:85px}.shot-foot{font-size:11px;gap:3px}
+ .issue{font-size:11px;top:3px;left:3px;padding:3px 4px;gap:2px}.issue .ic{width:12px}.missing{font-size:12px;gap:4px}.missing .ic{width:28px;height:28px}
+ .traylist{max-height:245px}.foot{padding-top:16px}.foot .btn{padding:4px 0}
+ .d-body{padding:16px}.d-head{min-height:54px;padding:9px 11px 9px 16px}.d-head h2{font-size:18px}
+ .d-foot{padding:12px 15px;gap:7px}.d-foot .btn{padding:8px 11px;font-size:14px}.editor{grid-template-columns:1fr;gap:16px}.original{height:30vh}
+ .deliveries button{padding:12px;gap:8px;font-size:14px}.deliveries small{font-size:12px}.twocol{grid-template-columns:1fr;gap:0}
+ .field input,.field select,textarea{font-size:16px}
+ .compare,.compare.n2{display:grid;grid-template-columns:1fr}.wide-pic{height:32vh}.comp-note{min-height:0}
+}
+@media(max-width:560px){
+ .side{grid-template-columns:1fr}.hdr small{margin-right:4px}.shot-foot .ic{display:none}.idcell p{width:100%;order:3;margin-top:-5px}
+ .shot{min-height:76px}.skip-cell{font-size:12px}.d-foot .btn{padding-inline:8px;font-size:13px}.d-foot{gap:5px}
+ .deliveries{gap:8px}.deliveries button{display:block}.deliveries button svg{display:block;margin-bottom:8px}.issue{padding:2px 4px}
+ .grid-guide{gap:17px}.case-acts button:last-child{padding-inline:6px}
+ .aside-help p{display:block;margin:3px 0 0}
+}
+@media(max-width:439px){
+ .wrap{padding-inline:12px}.tab{font-size:12px;gap:4px;padding:8px 6px}.tab b{font-size:12px}
+ .mast .btn:not(.gold):not(.iconbtn){font-size:13px}.mast .vr{margin-inline:1px}.mast .btn{gap:4px}
+ .legend span{font-size:12px;gap:4px}.legend em{font-size:13px}
+ .hdr,.point{gap:6px;padding-inline:8px}.shot-foot{font-size:11px;padding-block:5px}
+ .case-acts .btn{padding:8px;gap:4px}
+ .issue .ic{display:none}.shot{min-height:68px}.shots{border-radius:7px}.casefile .ic{display:none}
+ .d-foot .btn{font-size:13px;padding:7px}.d-foot .btn .ic{width:15px;height:15px}
+ .d-body{padding:14px}.print-tip{font-size:12px}
+}
+@media(max-width:374px){
+ .wrap{padding-inline:9px}.tab{font-size:12px;padding:8px 4px;gap:3px}
+ .mast .navitem .ic,.case-acts .btn.link .ic,.legend i{display:none}
+ .mast .btn:not(.gold):not(.iconbtn){padding-inline:6px}
+ .shot-foot{font-size:10px;letter-spacing:-.03em}.issue{font-size:10px}
+ .tools{padding:8px 6px}.legend{gap:3px}.case-acts .btn{padding-inline:6px}
+ .sub-acts .btn{min-height:38px}.lockup h1{font-size:19px}
+ .hdr small{display:none}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important;animation:none!important}}
+
+.rowtools{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:10px 0}
+.f-checks{max-height:32vh;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:10px}
+.eachfolder{margin:0;padding:10px;overflow-wrap:anywhere}
+.eachfolder+.eachfolder{border-top:1px solid var(--line)}
+.eachfolder small{display:block;color:var(--slate);font-size:13px;margin-top:4px}
+
+.phonequick{display:none}
+.traylist.modaltray{max-height:60vh}
+@media(max-width:939px){
+.phonequick{display:flex;justify-content:space-between;align-items:center;gap:3px;padding:6px 10px 1px;background:#fff;border-radius:var(--r) var(--r) 0 0}
+.phonequick .btn{min-height:38px;color:var(--green);background:#edf5f2;flex:1;gap:5px}
+}
+@media(max-width:360px){.phonequick{padding-inline:4px}.phonequick .btn{font-size:12px;padding:5px}}
+#printer{display:none}
+#preview{background:#dce3e1;padding:20px 12px;overflow:auto;max-height:61vh;overscroll-behavior:contain}
+.sheet{font-family:"Microsoft JhengHei",Arial,sans-serif;box-sizing:border-box;position:relative;width:210mm;height:296.7mm;color:#19384a;background:#fff;margin:0 auto 15px;padding:14mm 15mm 13mm;box-shadow:0 3px 18px #10203016;line-height:1.5;overflow-wrap:anywhere;word-break:break-word;font-size:10pt;text-align:left;display:flex;flex-direction:column;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet *{box-sizing:border-box}
+.sheet h1,.sheet h2,.sheet p{margin:0}
+.sheet .ps-top,.sheet .ps-foot,.sheet .ps-info,.sheet .ps-meta{display:flex;align-items:center;justify-content:space-between;gap:3mm;flex-wrap:wrap}
+.sheet .ps-top{border-bottom:.6mm solid #183b45;color:#145751;font-size:9.5pt;font-weight:700;padding-bottom:2mm}
+.sheet .ps-top b{font-family:Consolas,monospace;letter-spacing:.15mm}
+.sheet h1{font-size:15pt;letter-spacing:.04em;line-height:1.36;margin:3.4mm 0 1.8mm;color:#163643}
+.sheet .ps-meta{font-weight:700;font-size:12pt;justify-content:flex-start;flex-wrap:nowrap}
+.ps-meta b{color:#146560;font-family:Consolas,monospace;flex-shrink:0}
+.ps-task{font-size:10pt;margin:.8mm 0 3mm;color:#445a67}
+.ps-table{border:.35mm solid #9aadb3;display:grid;min-height:0;flex:1}
+.ps-table.tri{grid-template-rows:repeat(3,minmax(0,1fr))}
+.ps-table.pair{grid-template-rows:repeat(2,minmax(0,1fr))}
+.ps-row{display:grid;grid-template-columns:60fr 40fr;min-height:0;min-width:0}
+.ps-row+.ps-row{border-top:.35mm solid #a4b5be}
+.ps-art{display:flex;align-items:center;justify-content:center;background:#f4f7f6;border-right:.35mm solid #c4d1d2;min-width:0;min-height:0;color:#a44119;font-weight:bold;font-size:14pt;padding:2.5mm}
+.ps-art img{width:100%;height:100%;object-fit:contain;min-width:0;min-height:0;max-width:none;max-height:none;border-radius:0}
+.ps-detail{display:flex;flex-direction:column;justify-content:center;padding:3mm 4.5mm;gap:1.5mm;min-width:0;min-height:0;line-height:1.5}
+.sheet .ps-detail h2{color:#146560;font-size:13pt}
+.ps-detail b{font-size:10.5pt;font-weight:600;font-family:Arial,"Microsoft JhengHei",sans-serif}
+.ps-detail strong{font-size:9pt;color:#a44119}
+.ps-detail p{white-space:pre-wrap;font-size:10pt}
+.sheet .ps-foot{font-size:9pt;color:#465d67;padding-top:3mm;margin-top:auto;flex-shrink:0}
+.ps-foot b{letter-spacing:.1em}
+.sheet .ps-memo{margin:1.5mm 0 3mm}
+.sheet .ps-info{margin:1mm 0 4mm;font-size:10pt}
+.ps-job{display:grid;grid-template-columns:minmax(0,62fr) minmax(0,68fr) minmax(0,49fr);width:100%;border:.25mm solid #a8b4b7;border-top:0;align-items:stretch;min-height:29mm;font-size:9pt;line-height:1.41}
+.ps-job>*{padding:2mm 2.6mm;display:block}
+.ps-job>*+*{border-left:.25mm solid #a8b4b7}
+.ps-job.title{color:#fff;background:#183b45;font-weight:bold;min-height:unset}
+.ps-job b{color:#0f5556}
+.ps-answer{line-height:1.95}
+.ps-side{padding:3mm 0;font-size:9pt}
+.ps-okay{text-align:center;margin:26mm 0}
+@media screen and (min-width:790px){#preview .sheet{zoom:.76}}
+@media screen and (max-width:789px){#preview .sheet{zoom:.58}}
+@media screen and (max-width:519px){#preview .sheet{zoom:.42}}
+@media screen and (max-width:403px){#preview .sheet{zoom:.345}}
+@media screen and (max-width:335px){#preview .sheet{zoom:.29}}
+@page{size:A4 portrait;margin:0}
+@media print{
+  html,body{margin:0!important;padding:0!important;width:210mm!important;min-width:0!important;background:white!important;height:auto!important;overflow:visible!important}
+  body>*:not(#printer){display:none!important}
+  body #printer{display:block!important}
+  body #printer .sheet{margin:0;box-shadow:none;zoom:1;page-break-inside:avoid;break-inside:avoid;break-after:page;page-break-after:always}
+  body #printer .sheet:last-child{break-after:auto;page-break-after:auto}
+  body #printer:empty:after{display:block;padding:25mm;content:"請從「匯出交接」選擇照片表或補拍單後再列印。"}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#board">跳至點位</a>
+<div id="root"><div class="boot">補拍簿　正在準備插畫範例…<noscript>這項工具需要啟用 JavaScript。請在電腦的 Chrome 或 Edge 開啟。</noscript></div></div>
+<dialog id="dialog" aria-labelledby="d-title"></dialog>
+<dialog id="ask" aria-labelledby="a-title"></dialog>
+<dialog id="work" aria-label="處理中"><div class="job"><b>補拍簿</b><p id="jobtext">正在準備</p><progress id="progress"></progress><button type="button" id="canceljob" hidden>停止並取消這批</button></div></dialog>
+<div id="announce" aria-live="polite" role="status"></div>
+<div id="printer" aria-hidden="true"></div>
+<input type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple hidden id="pick">
+<input type="file" webkitdirectory multiple hidden id="folders">
+<input type="file" accept=".bupai" hidden id="open">
+<script>
+/* © RowReceipt · 補拍簿. No external services. */
+const Field = (() => {
+  'use strict'
+  const code = v=>String(v??'').normalize('NFKC').trim().toUpperCase();
+  const clean = v=>String(v??'').replace(/[\uD800-\uDFFF]/gu,'�').replace(/[\u0000-\u001F\u007F-\u009F\u202A-\u202E\u2066-\u2069\uFFFE\uFFFF]/g,' ').trim();
+  const clip=(v,n)=>Array.from(clean(v)).slice(0,n).join('');
+  const okID=v=>/^[A-Z0-9][A-Z0-9-]{0,13}[A-Z0-9]$|^[A-Z0-9]$/.test(v);
+  const validDate=d=>{
+    if(typeof d!=='string'||!/^(?:19|20|21)\d\d-(?:0[1-9]|1[012])-(?:0[1-9]|[12]\d|3[01])$/.test(d))return false;
+    const t=new Date(d+'T00:00:00Z');
+    return !Number.isNaN(+t)&&t.toISOString().slice(0,10)===d
+  };
+  const stamp=(d,roc=false)=>!validDate(d)?'未填日期':(roc?String(Number(d.slice(0,4))-1911)+d.slice(4):d).replaceAll('-','/');
+  const validID=v=>okID(v)&&!['PRE','POST','DURING','BEFORE','AFTER','MID'].includes(v)&&!/^([0-9]{8})$/.test(v);
+  const desc=['施工前','施工中','施工後'];
+  const short=['前','中','後'];
+  const slot=(k,p)=>k+'|'+p;
+  const parts=k=>[k.split('|')[0],Number(k.split('|')[1])];
+  const phases=r=>r.mid?[0,1,2]:[0,2];
+  const slotName=k=>k?(parts(k)[0]+'・'+desc[parts(k)[1]]):'待分配';
+  const fbase=v=>(clip(v,60).replace(/[\\/:*?"<>|]+/g,'-').replace(/^\.+|[. ]+$/g,'').replace(/^(?:CON|AUX|NUL|PRN|COM\d|LPT\d)(?=\.|$)/i,'_$&')||'未命名');
+  function grid(t,limit=100){
+    const seen=new Set(),rows=[],issues=[];
+    for(const [i,input] of String(t).replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').split('\n').entries()){
+      const line=input.trim();if(!line)continue;
+      const a=(input.includes('\t')?input.split('\t'):input.split(/[,，]/)).map(clean);
+      if(!seen.size&&!issues.length&&/^(?:編號|點位編號|ID|代號|點位代號)$/i.test(a[0])&&/位置|區域|地點|房間|點位/.test(a[1]||''))continue;
+      let [id,area,task='',mode='']=a;id=code(id);mode=code(mode);
+      let err='';
+      if(a.length>4)err='欄位超過四欄，建議直接從試算表複製';
+      else if(!validID(id))err='編號請用 1 到 15 個英文字母、數字或內部短橫，不能用階段字或八位純數字';
+      else if(seen.has(id))err='編號重複，請改成不同代號';
+      else if(!area)err='請填位置';
+      else if([...area].length>28||[...task].length>36)err='位置最多 28 字，工項最多 36 字';
+      else if(!['','3','2','前後','前中後','三','二','前后','前中后'].includes(mode))err='階段填 2、3、前後或前中後';
+      if(err)issues.push('第 '+(i+1)+' 列'+(id?'（'+clip(id,15)+'）':'')+'　'+err);
+      else {seen.add(id);rows.push({id,area,task,mid:!['2','前後','前后','二'].includes(mode)})}
+    }
+    if(!rows.length&&!issues.length)issues.push('請至少列一個點位和位置');
+    if(rows.length>limit)issues.push('這一版每案最多 '+limit+' 處，不會只匯入前幾列。');
+    return {rows,issues}
+  }
+  const asGrid=rows=>rows.map(r=>[r.id,r.area,r.task,r.mid?'3':'2'].join('\t')).join('\n');
+  const words=[['前','施工前','改善前','修繕前','處理前','清潔前','BEFORE','PRE'],['中','施工中','改善中','修繕中','處理中','清潔中','DURING','MID'],['後','后','施工後','施工后','改善後','改善后','修繕後','處理後','清潔後','AFTER','POST']];
+  const phaseKey=new Map(words.flatMap((a,i)=>a.map(z=>[z,i])));
+  const separators=/[ _\/\\.,，。・、#()[\]{}+–—【】「」\t]+/u;
+  function readName(path,rows){
+    // Read explicit tokens only. Never pick a target from timestamps or upload order.
+    if(/[?*<>|"\u0000-\u001f]/.test(path))return {ids:[],ps:[],reason:'檔名格式需確認',target:''};
+    const stem=code(path).replace(/\.[A-Z0-9]{1,6}$/,'');
+    const ids=new Set(),ps=new Set();
+    const lookup=new Set(rows.map(r=>r.id));
+    const chunks=stem.split(separators).filter(Boolean);
+    for(const piece of chunks){
+      if(lookup.has(piece)){ids.add(piece);continue}
+      if(phaseKey.has(piece)){ps.add(phaseKey.get(piece));continue}
+      // Only strip a stage prefix/suffix if the remainder is an entire, known ID.
+      let paired=false;
+      for(const [w,p] of phaseKey){
+        if(piece.endsWith(w)){
+          const id=piece.slice(0,-w.length).replace(/-$/,'');
+          if(lookup.has(id)){ids.add(id);ps.add(p);paired=true}
+        }
+        if(piece.startsWith(w)){
+          const id=piece.slice(w.length).replace(/^-/,'');
+          if(lookup.has(id)){ids.add(id);ps.add(p);paired=true}
+        }
+      }
+      if(paired)continue;
+      // Hyphenated names may contain a date. Match exact tokens, retaining ambiguities.
+      if(piece.includes('-')&&!/^\d{4}-\d\d?-\d\d?$/.test(piece)){
+        const seg=piece.split('-').filter(Boolean);
+        // Preserve boundaries of a known compound ID, e.g. B-01-後-002.
+        // Do not choose between two overlapping IDs.
+        for(let j=0;j<seg.length;j++){
+          const v=seg[j];if(phaseKey.has(v))ps.add(phaseKey.get(v));
+          let compound='';
+          for(let end=j;end<seg.length;end++){
+            compound+=(end>j?'-':'')+seg[end];
+            if(compound.length>15)break;
+            if(lookup.has(compound)&&!/^\d+$/.test(compound))ids.add(compound)
+          }
+        }
+      }
+    }
+    const id=[...ids][0],phase=[...ps][0];
+    let status=ids.size>1||ps.size>1?'檔名有衝突':ids.size===0?'缺點位編號':ps.size===0?'缺階段':phase===1&&!rows.find(r=>r.id===id).mid?'此點位只需前後':'';
+    return {ids:[...ids],ps:[...ps],reason:status,target:status?'':slot(id,phase)}
+  }
+  function validSlots(rows){return new Set(rows.flatMap(r=>phases(r).map(p=>slot(r.id,p))))}
+  function clash(image){
+    if(!image.at)return false;
+    const [id,p]=parts(image.at),h=image.hint||{ids:[],ps:[]};
+    return h.ids.some(k=>k!==id)||h.ps.some(v=>v!==p)
+  }
+  function dropAt(state,uid,target,allowSwap=false){
+    const move=state.images.find(x=>x.uid===uid);
+    if(!move)throw Error('找不到這張照片');
+    if(target&&!validSlots(state.rows).has(target))throw Error('該點位或階段不存在');
+    const old=move.at;
+    if(old===target)return;
+    const other=target&&state.images.find(x=>x.at===target);
+    if(other&&!allowSwap)throw Error('這裡已有照片，請確認是否交換');
+    if(other){other.at=old;other.confirmed=false;other.changed=false;other.reason=old?'':'已被換下'}
+    move.at=target;move.confirmed=false;move.changed=false;move.reason=target?'':'手動移出';
+  }
+  function assign(state,newImages){
+    const taken=new Set(state.images.filter(x=>x.at).map(x=>x.at)),piles=new Map();
+    for(const item of newImages){
+      const to=item.hint.target;
+      if(to){if(!piles.has(to))piles.set(to,[]);piles.get(to).push(item)}
+    }
+    for(const item of newImages){
+      const to=item.hint.target;
+      item.at='';item.confirmed=false;
+      if(!to)item.reason=item.hint.reason||'未標示點位';
+      else if(taken.has(to))item.reason=slotName(to)+'已經有圖';
+      else if(piles.get(to).length!==1)item.reason=slotName(to)+'有多張候選';
+      else {item.at=to;item.reason=''}
+      state.images.push(item)
+    }
+    return newImages.filter(x=>x.at).length
+  }
+  function revise(state,rows){
+    const valid=validSlots(rows),old=new Map(state.rows.map(r=>[r.id,r]));
+    state.rows=rows;
+    for(const x of state.images){
+      if(x.at&&!valid.has(x.at)){x.at='';x.confirmed=false;x.reason='原點位或階段已移除'}
+      if(x.at){
+        const id=parts(x.at)[0],before=old.get(id),now=rows.find(y=>y.id===id);
+        if(!before||before.area!==now.area||before.task!==now.task){
+          x.changed=true;x.confirmed=false
+        }
+      }
+      const next=readName(x.name,rows);
+      if(next.ids.some(id=>!x.hint.ids.includes(id)))x.confirmed=false;
+      x.hint={ids:[...new Set([...x.hint.ids,...next.ids])],ps:[...new Set([...x.hint.ps,...next.ps])]};
+    }
+  }
+  function inspect(state){
+    const bank=new Map(),copies=new Map(),all=[],tray=[];
+    const stat={slots:0,filled:0,missing:0,retake:0,flags:0,ready:0,undated:0};
+    for(const x of state.images){
+      if(!x.at){tray.push(x);continue}
+      if(bank.has(x.at))throw Error('同一格有多張照片');
+      bank.set(x.at,x);
+      if(!copies.has(x.sig))copies.set(x.sig,[]);
+      copies.get(x.sig).push(x.at)
+    }
+    const points=state.rows.map(r=>{
+      let prev=null;
+      const cells=phases(r).map(p=>{
+        const k=slot(r.id,p),img=bank.get(k);stat.slots++;
+        const errors=[];
+        if(!img){errors.push('缺照片');stat.missing++}
+        else{
+          stat.filled++;
+          if(img.retake){errors.push('需補拍 · '+img.retake);stat.retake++}
+          if(!validDate(img.date))stat.undated++;
+          if(copies.get(img.sig).length>1){
+            const others=copies.get(img.sig).filter(s=>s!==k);
+            errors.push('同圖 '+slotName(others[0])+(others.length>1?' 等 '+others.length+' 格':''))
+          }
+          if(img.changed&&!img.confirmed)errors.push('點位說明已改，請重核');
+          if(clash(img)&&!img.confirmed)errors.push('檔名與點位或階段不符');
+          if(validDate(img.date)){
+            if(prev&&img.date<prev.date)errors.push('早於'+desc[prev.p]+'的日期');
+            if(!prev||img.date>prev.date)prev={p,date:img.date}
+          }
+        }
+        if(errors.length&&img)stat.flags++;
+        const c={k,p,img,errors,r};all.push(c);return c
+      });
+      const open=cells.filter(x=>x.errors.length);
+      if(!open.length)stat.ready++;
+      return {r,cells,open}
+    });
+    if(stat.filled!==bank.size)throw Error('照片與點位表不同步');
+    return {bank,points,all,tray,stat,complete:points.length>0&&stat.ready===points.length}
+  }
+  function checklist(s,res=inspect(s)){
+    const lines=[s.meta.title||'現場紀錄','待辦 '+(res.stat.missing+res.stat.flags)+' 格，包含缺圖 '+res.stat.missing+' 格、待確認 '+res.stat.flags+' 格。'];
+    if(s.meta.demo)lines.unshift('【插畫範例】');
+    for(const {r,open} of res.points){
+      if(!open.length)continue;
+      lines.push('',r.id+'　'+r.area+(r.task?'｜'+r.task:''));
+      open.forEach(x=>lines.push('□ '+desc[x.p]+'　'+x.errors.join('、')))
+    }
+    if(res.tray.length)lines.push('','另有 '+res.tray.length+' 張待分配，請先查找現有照片。');
+    if(res.stat.undated)lines.push('目前有 '+res.stat.undated+' 張未填寫日期。');
+    if(res.complete)lines.push('所有點位的必要格都有照片，請人工核對內容與角度。');
+    lines.push('','先核對檔案再請現場補拍。無法還原的階段請如實註記。');
+    return lines.join('\n')
+  }
+  function csv(table){
+    return '\uFEFF'+table.map(row=>row.map(x=>{
+      const text=clean(x);
+      return '"'+((/^[=+\-@＝＋－＠]/.test(text)?"'":'')+text).replaceAll('"','""')+'"'
+    }).join(',')).join('\r\n')+'\r\n'
+  }
+  return {grid,asGrid,code,clean,clip,fbase,validDate,stamp,phases,slot,parts,slotName,validSlots,readName,assign,dropAt,revise,inspect,clash,desc,short,checklist,csv}
+})();
+/* RowReceipt 補拍簿 — local image copies and resumable projects */
+const Photos=(()=>{
+  'use strict';
+  const F=Field,MAX_BYTES=24*1024**2,MAX_PIXELS=48000000,MAX_SIDE=1440;
+  let next=1;
+  const uid=()=> 'photo'+(next++);
+  const ensure=(yes,msg='專案格式或檔案內容不完整，請選原始的 .bupai 檔')=>{if(!yes)throw Error(msg)};
+  const ascii=(b,k,n)=>String.fromCharCode(...b.subarray(k,k+n));
+  const sha=async b=>{
+    ensure(globalThis.crypto?.subtle,'請在電腦的 Chrome 或 Edge 開啟檔案或 HTTPS 網址。');
+    const v=await crypto.subtle.digest('SHA-256',b);
+    return Array.from(new Uint8Array(v),x=>x.toString(16).padStart(2,'0')).join('')
+  };
+  function dateOriginal(t){
+    // Read DateTimeOriginal only. Never access GPS tags or infer the capture date.
+    try{
+      const le=ascii(t,0,2)==='II',v=new DataView(t.buffer,t.byteOffset,t.byteLength);
+      if(!le&&ascii(t,0,2)!=='MM')return '';
+      const get16=k=>v.getUint16(k,le),get32=k=>v.getUint32(k,le);
+      if(get16(2)!==42)return '';
+      function find(dir,want,type,count){
+        const len=get16(dir);if(len>1024)return 0;
+        for(let i=0,j=dir+2;i<len;i++,j+=12){
+          if(get16(j)===want&&get16(j+2)===type&&get32(j+4)===count)return get32(j+8)
+        }
+        return 0
+      }
+      const exif=find(get32(4),0x8769,4,1);if(!exif)return '';
+      const offset=find(exif,0x9003,2,20);if(!offset||offset+20>t.length)return '';
+      const a=ascii(t,offset,19);
+      if(!/^\d{4}:\d\d:\d\d \d\d:\d\d:\d\d$/.test(a))return '';
+      const d=a.slice(0,10).replaceAll(':','-');
+      return F.validDate(d)?d:''
+    }catch{return ''}
+  }
+  function header(b,readDate=false,saved=false){
+    const v=new DataView(b.buffer,b.byteOffset,b.byteLength);
+    const no='請選一般 JPEG、PNG 或 WebP 靜態照片';
+    let w=0,h=0,date='',type='';
+    ensure(b.length>=24,no);
+    if(b[0]===255&&b[1]===216){
+      type='image/jpeg';
+      for(let i=2;i+4<=b.length;){
+        if(b[i]!==255)break;
+        while(b[i]===255)i++;
+        const tag=b[i++];
+        if(tag===0xd9||tag===0xda)break;
+        if(tag===1||tag>=0xd0&&tag<=0xd7)continue;
+        if(i+2>b.length)break;
+        const len=v.getUint16(i);
+        if(len<2||i+len>b.length)break;
+        if(saved)ensure(!(tag>=0xe1&&tag<=0xef&&tag!==0xe2)&&tag!==0xfe);
+        if(tag===0xe1&&readDate&&len>=16&&ascii(b,i+2,6)==='Exif\0\0')date=dateOriginal(b.subarray(i+8,i+len))||date;
+        if([0xc0,0xc1,0xc2].includes(tag)&&len>=8){h=v.getUint16(i+3);w=v.getUint16(i+5)}
+        i+=len
+      }
+    }else if(b[0]===137&&ascii(b,1,7)==='PNG\r\n\x1a\n'&&ascii(b,12,4)==='IHDR'){
+      type='image/png';w=v.getUint32(16);h=v.getUint32(20);
+      for(let i=8;i+12<=b.length;){
+        const tag=ascii(b,i+4,4);if(tag==='IDAT'||tag==='IEND')break;
+        ensure(tag!=='acTL','不支援動畫 PNG');i+=12+v.getUint32(i)
+      }
+    }else if(ascii(b,0,4)==='RIFF'&&ascii(b,8,4)==='WEBP'&&b.length>=30){
+      type='image/webp';
+      const u24=k=>b[k]+256*b[k+1]+65536*b[k+2];
+      const tag=ascii(b,12,4);
+      if(tag==='VP8X'){
+        ensure(!(b[20]&2),'不支援動畫 WebP');w=1+u24(24);h=1+u24(27)
+      }else if(tag==='VP8L'&&b[20]===0x2f){
+        const a=v.getUint32(21,true);w=(a&16383)+1;h=((a>>>14)&16383)+1
+      }else if(tag==='VP8 '){
+        w=v.getUint16(26,true)&16383;h=v.getUint16(28,true)&16383
+      }
+    }
+    ensure(type&&w&&h,no);
+    ensure(w*h<=MAX_PIXELS&&Math.max(w,h)<=16000,'照片上限 4,800 萬像素，單邊最多 16,000 px');
+    return {w,h,date,type}
+  }
+  async function fromCanvas(canvas,name,path,rows,date='',source=''){
+    const blob=await new Promise((ok,fail)=>canvas.toBlob(x=>x?ok(x):fail(Error('瀏覽器無法製作副本')),'image/jpeg',0.88));
+    const bytes=new Uint8Array(await blob.arrayBuffer());
+    return {uid:uid(),name:F.clip(name,255),bytes,sig:await sha(bytes),w:canvas.width,h:canvas.height,date,source:date?source:'',note:'',retake:'',at:'',confirmed:false,changed:false,reason:'',hint:F.readName(path,rows)}
+  }
+  async function read(file,rows,exif=false){
+    ensure(file.size&&file.size<=MAX_BYTES,'空檔或超過單張 24 MB 上限');
+    const path=file.webkitRelativePath||file.name;
+    const bytes=new Uint8Array(await file.arrayBuffer());
+    const {type,date}=header(bytes,exif);
+    let bmp;
+    try{bmp=await createImageBitmap(new Blob([bytes],{type}),{imageOrientation:'from-image'})}
+    catch{throw Error('瀏覽器無法解讀照片，請另存為一般 JPEG 再試')}
+    const c=document.createElement('canvas');
+    try{
+      const ratio=Math.min(1,MAX_SIDE/Math.max(bmp.width,bmp.height));
+      c.width=Math.max(1,Math.round(bmp.width*ratio));c.height=Math.max(1,Math.round(bmp.height*ratio));
+      const g=c.getContext('2d',{alpha:false});g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);
+      g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(bmp,0,0,c.width,c.height);
+      bmp.close();
+      return await fromCanvas(c,file.name,path,rows,date,'EXIF')
+    }finally{bmp.close();c.width=c.height=1}
+  }
+  // Compact project with a small UTF-8 manifest followed by the unmodified JPEG copies.
+  // No local file paths, no persisted browser data, no dependence on the original file tree.
+  const enc=new TextEncoder(),magic='BUPAI01\n';
+  const safeString=x=>typeof x==='string'&&F.clean(x)===x;
+  const total=s=>s.images.reduce((n,x)=>n+x.bytes.byteLength,0);
+  function pack(s){
+    const info={meta:s.meta,rows:s.rows,images:s.images.map(({uid,bytes,hint,...x})=>{
+      return {...x,len:bytes.byteLength,hint:{ids:hint.ids,ps:hint.ps}}
+    })};
+    const body=enc.encode(JSON.stringify(info)),prefix=new Uint8Array(12);
+    prefix.set(enc.encode(magic));new DataView(prefix.buffer).setUint32(8,body.length);
+    ensure(body.length<=2*1024**2,'標註資料過長，請縮短說明。');
+    return new Blob([prefix,body,...s.images.map(x=>x.bytes)],{type:'application/octet-stream'})
+  }
+  async function unpack(file,limits,tick=()=>{}){
+    ensure(file.size>=20&&file.size<=limits.total+2*1024**2+12,'專案超出本版容量或檔案不完整');
+    const readPart=async(i,len)=>new Uint8Array(await file.slice(i,i+len).arrayBuffer());
+    const prefix=await readPart(0,12);ensure(ascii(prefix,0,8)===magic);
+    const len=new DataView(prefix.buffer).getUint32(8);
+    ensure(len>0&&len<=2*1024**2&&12+len<=file.size);
+    let obj;
+    try{obj=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await readPart(12,len)))}catch{throw Error('此專案的清單不完整')}
+    const valid=(v,n,empty=true)=>{ensure(safeString(v)&&(empty||v.length)&&[...v].length<=n);return v};
+    const bool=x=>{ensure(typeof x==='boolean');return x};
+    const {meta:m,rows:r,images:ims}=obj||{};
+    ensure(m&&Array.isArray(r)&&Array.isArray(ims)&&r.length>0);
+    ensure(r.length<=limits.rows&&ims.length<=limits.images,'專案超過這一版的點位或照片上限，請用完整版開啟');
+    const meta={title:valid(m.title,36,false),team:valid(m.team,26),demo:bool(m.demo)};
+    const rows=r.map(a=>{ensure(a);return {id:valid(a.id,15,false),area:valid(a.area,28,false),task:valid(a.task,36),mid:bool(a.mid)}});
+    const checked=F.grid(F.asGrid(rows),limits.rows);
+    ensure(!checked.issues.length&&F.asGrid(checked.rows)===F.asGrid(rows));
+    const state={meta,rows,images:[]},validKeys=F.validSlots(rows);
+    let i=12+len;
+    ensure(file.size-i<=limits.total);
+    for(const x of ims){
+      ensure(x&&Number.isSafeInteger(x.len)&&x.len>0&&x.len<MAX_BYTES&&x.len+i<=file.size);
+      ensure(Number.isInteger(x.w)&&Number.isInteger(x.h)&&x.w>0&&x.h>0&&x.w<=MAX_SIDE&&x.h<=MAX_SIDE);
+      ensure(typeof x.sig==='string'&&/^[a-f0-9]{64}$/.test(x.sig)&&x.hint&&Array.isArray(x.hint.ids)&&Array.isArray(x.hint.ps)&&x.hint.ids.length<=256&&x.hint.ps.length<=3);
+      const name=valid(x.name,255,false),at=valid(x.at,19);
+      ensure(!/[\\\/]/.test(name)&&(!at||validKeys.has(at)));
+      const hint={ids:x.hint.ids.map(z=>{ensure(typeof z==='string'&&/^[A-Z0-9-]{1,15}$/.test(z));return z}),ps:x.hint.ps.map(z=>{ensure([0,1,2].includes(z));return z})};
+      const base=F.readName(name,rows);hint.ids=[...new Set(hint.ids.concat(base.ids))];hint.ps=[...new Set(hint.ps.concat(base.ps))];
+      ensure((!x.date&&x.date===''&&x.source==='')||(F.validDate(x.date)&&['手填','EXIF','示意'].includes(x.source)));
+      const bytes=await readPart(i,x.len);i+=x.len;
+      const head=header(bytes,false,true);
+      ensure(head.type==='image/jpeg'&&head.w===x.w&&head.h===x.h);
+      ensure(await sha(bytes)===x.sig,'有照片副本損毀，請改用先前保存的專案檔');
+      state.images.push({uid:uid(),name,bytes,sig:x.sig,w:x.w,h:x.h,date:x.date,source:x.source,note:valid(x.note,72),retake:valid(x.retake,22),at,confirmed:bool(x.confirmed),changed:bool(x.changed),reason:valid(x.reason,70),hint});
+      tick(state.images.length,ims.length)
+    }
+    ensure(i===file.size);F.inspect(state);return state
+  }
+  return {read,fromCanvas,pack,unpack,total,header,sha}
+})();
+/* Built-in illustrated example. All sites, dates and names are fictional. */
+const Example=(()=>{
+  const ink='#243F46',cream='#fff3d8',light='#fff9e7',stone='#d9d4be';
+  const colors=['#b35c40','#95aabb','#157266'];
+  const accent=['#633a30','#59707b','#0b4a4e'];
+  const outline=['#814032','#798e95','#105c5b'];
+  function draw(i,p){
+    const canvas=document.createElement('canvas');
+    canvas.width=1080;canvas.height=720;
+    const g=canvas.getContext('2d');
+    g.scale(2,2);
+    const rect=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
+    function poly(a,c,weight=0,stroke=ink){
+      g.beginPath();
+      a.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();
+      g.fillStyle=c;g.fill();if(weight){g.lineWidth=weight;g.strokeStyle=stroke;g.stroke()}
+    }
+    function line(a,c=ink,w=1){
+      g.beginPath();a.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.lineWidth=w;g.strokeStyle=c;g.lineJoin='round';g.lineCap='round';g.stroke()
+    }
+    const dot=(x,y,r,c,sy=r,ang=0)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,r,sy,ang,0,2*Math.PI);g.fill()};
+    const text=(t,x,y,size,c=ink,font='bold')=>{g.font=font+' '+size+'px "Microsoft JhengHei", sans-serif';g.fillStyle=c;g.fillText(t,x,y)};
+    const box=(x,y,w,h,c,edge=ink,b=2)=>{rect(x,y,w,h,edge);rect(x+b,y+b,w-2*b,h-2*b,c)};
+    const col=colors[p],dark=accent[p],trim=outline[p];
+    function bush(x,y,f=1,pot=false){
+      g.save();g.translate(x,y);g.scale(f,f);
+      dot(8,0,37,'#25372934',6);
+      for(let j=0;j<12;j++){
+        const a=Math.cos(5*j)*33,b=40+Math.sin(j*3)*18;
+        line([[0,-10],[a*.6,-b]],'#306359',2);
+        dot(a*.76,-b-4,9,['#366857','#6d9158','#9ead60','#41785a'][j%4],19,Math.sin(j*7)*1.1)
+      }
+      if(pot){
+        poly([[-25,-31],[25,-31],[18,0],[-18,0]],'#c16b3e',1);
+        poly([[7,-31],[25,-31],[18,0],[2,0]],'#8d442b');
+        box(-27,-35,54,9,'#e4854a',ink,1)
+      }g.restore()
+    }
+    function can(x,y,f=1){
+      g.save();g.translate(x,y);g.scale(f,f);dot(12,0,36,'#25372935',6);
+      box(-20,-37,40,36,'#fffcf0');rect(-18,-25,36,17,'#dd7839');line([[-19,-30],[0,-17],[18,-30]],ink,1);dot(0,-36,21,ink,4);dot(0,-36,19,'#157266',3);line([[0,-38],[17,-67]],ink,4);line([[1,-38],[15,-61]],'#f3ce7a',2);g.restore()
+    }
+    function cone(x,y){
+      dot(x+12,y,32,'#2537292b',5);rect(x-19,y-6,38,6,ink);
+      poly([[x-14,y-6],[x-2,y-45],[x+2,y-45],[x+14,y-6]],'#f57833',1);
+      poly([[x-10,y-17],[x-7,y-26],[x+7,y-26],[x+10,y-17]],light)
+    }
+    function brickwall(x,y,w,h){
+      rect(x,y,w,h,'#e0ac7c');
+      g.save();g.beginPath();g.rect(x,y,w,h);g.clip();
+      for(let r=0;r<h/13;r++)for(let j=-1;j<w/39+1;j++){
+        rect(x+j*39+(r%2)*19,y+r*13,37,11,['#c67750','#cf8558','#b56747','#d39262'][(r*7+j*11+40)%4])
+      }g.restore()
+    }
+    function glass(x,y,w,h){
+      const sky=g.createLinearGradient(0,y,0,y+h);
+      sky.addColorStop(0,'#226276');sky.addColorStop(1,'#80b4b1');
+      box(x,y,w,h,sky,dark,3);
+      g.save();g.beginPath();g.rect(x+3,y+3,w-6,h-6);g.clip();
+      for(let j=0;j<4;j++){
+        const z=j===1?23:6;
+        const a=x+w*.8-j*34;
+        poly([[a,y-1],[a+z,y-1],[a+z-h*.45,y+h],[a-h*.45,y+h]],'#e5fbff38')
+      }
+      poly([[x,y],[x+w,y],[x+w,y+8],[x+10,y+8],[x+10,y+h],[x,y+h]],'#112b404a');g.restore()
+    }
+    function panel(x,y,w,h){
+      rect(x,y,w,h,col);line([[x,y+h],[x,y],[x+w,y]],dark,3);line([[x,y+h],[x+w,y+h],[x+w,y]],'#ffffff80',2)
+    }
+    function holes(x,y,w,h,t=0){
+      for(let n=1;n<26;n++){
+        const a=x+(n*41.83)%w,b=y+(n*23.1)%h;
+        const z=Math.cos(n)*3+5;
+        poly([[a-z,b],[a,b-z/2],[a+z,b-1],[a+1,b+z/1.6]],t?'#54372994':'#f3bd825b')
+      }
+    }
+    function ladder(x,y,f=1){
+      g.save();g.translate(x,y);g.scale(f,f);
+      dot(11,0,65,'#2537292b',7);
+      line([[13,0],[0,-160],[49,-160],[61,0]],'#934f20',8);
+      for(let i=0;i<6;i++)line([[-5*i-23,-23-i*24],[23-i*5,-23-i*24]],ink,6);
+      for(let n of [-27,23]){
+        line([[n,0],[n-32,-164]],ink,9);line([[n,0],[n-32,-164]],'#eba848',6)
+      }
+      line([[-61,-165],[18,-165]],ink,11);line([[-61,-165],[18,-165]],'#fcbd53',7);g.restore()
+    }
+    const sun=g.createLinearGradient(0,0,500,370);
+    sun.addColorStop(0,'#fff0ce');sun.addColorStop(1,'#e6c59e');
+    rect(0,0,540,360,sun);
+    rect(0,259,540,105,'#d1ccba');
+    for(let j=0;j<3;j++)line([[0,263+(j**2)*18],[540,263+(j**2)*18]],'#adae9e',1);
+    for(let j=0;j<=12;j++)line([[j*57-72,259],[j*86-246,360]],'#b3b1a1',1);
+    if(i===0){
+      brickwall(0,0,540,260);
+      rect(0,230,540,31,'#969e92');
+      box(119,8,302,268,'#d9c6a3',ink,2);rect(130,19,280,255,ink);
+      rect(139,22,262,243,col);
+      for(let j=0;j<4;j++)glass(146+j*63,28,59,34);
+      for(let j=0;j<2;j++){
+        const x=j*126+146;
+        box(x,68,122,196,col,dark,2);
+        glass(x+11,79,100,113);panel(x+12,205,98,44);
+        const k=x+(j?7:108);
+        line([[k,150],[k,187]],ink,7);line([[k,150],[k,187]],'#f6c270',4);
+        if(p===0){holes(x+19,213,81,28,1);holes(x+1,248,112,13);holes(x+5,73,100,4)}
+      }
+      line([[269,71],[269,262]],dark,3);
+      box(107,263,326,16,'#e5dcbe',ink,2);box(92,278,356,16,'#b1b4a1',ink,2);
+      rect(92,280,356,4,light);
+      box(57,83,38,48,'#f1d590',ink,2);text('18',64,114,23);
+      rect(0,0,540,10,ink);poly([[0,10],[540,10],[540,27],[0,27]],'#253d432f');
+      poly([[130,21],[410,21],[410,46],[163,46],[163,262],[130,262]],'#0e263340');
+      bush(482,273,1.42,true);bush(42,279,1.31,true);bush(9,282,.7);
+      if(p===1){can(348,307);ladder(179,305,1.04);cone(421,314)}
+      if(!p){line([[135,232],[130,244],[134,252],[128,261]],'#784128',3);dot(314,255,8,'#6b4236',5)}
+    }else if(i===1){
+      rect(0,217,540,46,'#aba994');rect(0,215,540,4,cream);
+      for(let x of [0,485])brickwall(x,0,55,263);
+      box(73,21,394,170,'#f3e6c8',ink,2);
+      box(86,31,368,145,'#32605a',ink,3);
+      for(let j=0;j<4;j++){
+        const a=95+j*89;
+        glass(a,41,83,122);
+        rect(a+1,87,81,5,'#f4dbab');
+        line([[a+2,158],[a+78,158]],'#122e37',2)
+      }
+      rect(75,26,10,146,'#3d3d3e31');
+      poly([[62,184],[479,184],[512,208],[95,208]],'#28393835');
+      box(60,165,420,23,p===0?'#be8a6b':p===1?'#9ba59a':'#358474',ink,2);
+      rect(62,166,416,4,light);
+      line([[69,181],[471,181]],dark,3);
+      if(p===0){
+        holes(67,170,400,10,1);
+        for(let x of [123,381,421]){
+          poly([[x,188],[x+22,188],[x+12,241],[x+6,232]],'#7e513945');
+          line([[x,156],[x+6,171],[x,178],[x+9,193],[x+3,215]],'#784128',2)
+        }
+      }
+      if(p===1){
+        for(let k=0;k<26;k++)line([[69+k*16,156],[73+k*16,170]],'#edbf42',6);
+        can(366,280,.83);cone(435,297);ladder(121,294,.9)
+      }
+      if(p===2)line([[89,162],[450,162]],'#ffffff',4);
+      bush(3,277,1.33);bush(511,270,1.35,true);bush(553,280,1.04)
+    }else{
+      rect(0,0,540,238,'#b3d9dd');
+      dot(404,66,32,'#ffe6a1');dot(201,54,36,'#ffffffb9',12);dot(169,52,20,'#fffdf5',18);
+      for(let j=0;j<18;j++)rect(j*37,75+(j*27)%44,36,177,j%2?'#749f98':'#91b4a9');
+      for(let j=0;j<20;j++)dot(j*29,165,21+(j*13)%45,j%2?'#4c7554':'#659261');
+      for(let x of [30,509]){
+        line([[x,213],[x+4,90],[x-12,16]],'#6e4d35',16);
+        line([[x,115],[x+43,49]],'#6e4d35',9);
+        for(let n=0;n<6;n++)dot(x+Math.sin(n*2)*59,28+Math.cos(n)*27,47,n%2?'#6a8f42':'#84a548')
+      }
+      brickwall(0,189,540,71);box(-3,172,548,20,'#e2cdb0',ink,2);
+      bush(40,267,1.25);bush(515,265,1.05);
+      dot(275,274,197,'#25372939',18);
+      for(let x of [132,393]){
+        line([[x,274],[x+16,207],[x+5,126]],ink,12);
+        line([[x-16,272],[x+9,222]],ink,11)
+      }
+      for(let n=0;n<5;n++){
+        const q=n<3?n*27+121:205+(n-3)*17;
+        box(99,q,342,n<3?23:15,p===0?'#966144':'#d38945',ink,2);
+        line([[103,q+2],[435,q+2]],'#ffe295',2);
+        if(p===0){holes(102,q+5,326,n<3?11:6);line([[242,q+4],[266,q+7],[248,q+12],[312,q+10]],'#65482f',2)}
+        for(let x of [135,401])dot(x,q+8,2,ink);
+      }
+    }
+    poly([[0,0],[34,0],[0,122]],'#2438391a');
+    rect(0,319,540,41,ink);
+    text('插畫示意  /  非現場照片',16,346,16,light);
+    text(['A01','A02','B01'][i]+'    '+Field.desc[p],412,346,16,'#ffe6a1');
+    return canvas
+  }
+  async function make(finished=false){
+    const rows=Field.grid('A01\t一樓大門\t門框除鏽補漆\t3\nA02\t東側窗台\t防水收邊\t3\nB01\t中庭長椅\t木面整修\t2').rows;
+    const s={meta:{title:'青禾里活動中心修繕',team:'青禾小隊',demo:true},rows,images:[]};
+    const items=[];
+    for(const [i,r] of rows.entries()){
+      if(i===2&&!finished)continue;
+      for(const p of Field.phases(r)){
+        const duplicate=!finished&&i===1&&p===1;
+        const c=draw(i,duplicate?0:p),name=!finished&&p===1&&i===0?'IMG_0372.jpg':r.id+'_'+Field.short[p]+'.jpg';
+        const x=await Photos.fromCanvas(c,name,name,rows,'2026-09-'+[15,16,18][p],'示意');
+        x.note=[
+          ['門框下緣可見鏽蝕，保留近照另存。','清理後塗底漆。','面漆完成，核對左右門框。'],
+          ['窗台下緣有舊裂紋。','窗台接縫清理與收邊。','封邊完成。'],
+          ['木條表面破損。','','表面整修完成。']
+        ][i][duplicate?0:p];
+        c.width=c.height=1;items.push(x)
+      }
+    }
+    Field.assign(s,items);return s
+  }
+  return {draw,make}
+})();
+/* Local, uncompressed ZIP writer. JPEGs are already encoded. Office Open XML has no macros, external relationships, or tracking references. */
+const Delivery=(()=>{
+  'use strict';
+  const F=Field;
+  const enc=new TextEncoder(),utf=s=>enc.encode(s);
+  const C=new Uint32Array(256);
+  for(let i=0;i<C.length;i++){
+    let v=i;
+    for(let j=0;j<8;j++)v=v&1?0xedb88320^(v>>>1):v>>>1;
+    C[i]=v>>>0
+  }
+  function crc(a){
+    let c=0xffffffff;
+    for(let i=0;i<a.length;i++)c=C[(c^a[i])&255]^(c>>>8);
+    return (c^0xffffffff)>>>0
+  }
+  function hdr(n){
+    const b=new Uint8Array(n),v=new DataView(b.buffer);
+    let i=0;return {b,s(x){v.setUint16(i,x,true);i+=2;return this},l(x){v.setUint32(i,x,true);i+=4;return this}}
+  }
+  function zip(files,type='application/zip'){
+    const data=[],central=[],seen=new Set(),now=new Date();
+    const time=(now.getHours()<<11)|(now.getMinutes()<<5)|(now.getSeconds()>>1);
+    const date=((Math.max(1980,Math.min(2107,now.getFullYear()))-1980)<<9)|((now.getMonth()+1)<<5)|now.getDate();
+    let offset=0,cs=0;
+    for(const [key,input] of files){
+      if(!key||key.startsWith('/')||key.includes('..')||key.includes('\\')||seen.has(key))throw Error('輸出檔名不正確');
+      seen.add(key);
+      const name=utf(key),bytes=typeof input==='string'?utf(input):input;
+      const r=crc(bytes),n=bytes.length;
+      const common=h=>h.s(20).s(2048).s(0).s(time).s(date).l(r).l(n).l(n).s(name.length).s(0);
+      const front=common(hdr(30).l(0x04034b50)).b;
+      const info=common(hdr(46).l(0x02014b50).s(20)).s(0).s(0).s(0).l(key.endsWith('/')?16:0).l(offset).b;
+      data.push(front,name,bytes);central.push(info,name);offset+=30+name.length+n;cs+=46+name.length
+    }
+    const eof=hdr(22).l(0x06054b50).s(0).s(0).s(files.length).s(files.length).l(cs).l(offset).s(0).b;
+    return new Blob([...data,...central,eof],{type})
+  }
+  const ns='http://schemas.openxmlformats.org/',w=ns+'wordprocessingml/2006/main',rel=ns+'officeDocument/2006/relationships',d=ns+'drawingml/2006/';
+  const decl='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const rels=rows=>decl+'<Relationships xmlns="'+ns+'package/2006/relationships">'+rows.map(([id,type,target])=>'<Relationship Id="'+id+'" Type="'+rel+'/'+type+'" Target="'+target+'"/>').join('')+'</Relationships>';
+  const types=decl+'<Types xmlns="'+ns+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="jpg" ContentType="image/jpeg"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>';
+  const esc=x=>F.clean(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+  const font='<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Microsoft JhengHei" w:cs="Calibri"/>';
+  const ink='19384A',sea='116A65',dust='506779',clay='B4471E';
+  function format(size,color,bold){return '<w:rPr>'+font+(bold?'<w:b/><w:bCs/>':'')+'<w:color w:val="'+color+'"/><w:sz w:val="'+size+'"/><w:szCs w:val="'+size+'"/><w:lang w:val="en-US" w:eastAsia="zh-TW"/></w:rPr>'}
+  const styles=decl+'<w:styles xmlns:w="'+w+'"><w:docDefaults><w:rPrDefault>'+format(20,ink,false)+'</w:rPrDefault><w:pPrDefault><w:pPr><w:widowControl w:val="0"/><w:spacing w:after="0" w:line="260" w:lineRule="atLeast"/></w:pPr></w:pPrDefault></w:docDefaults>'+[
+    ['Normal','Normal',20,ink,false],['Heading1','heading 1',28,ink,true],['Stage','拍攝階段',25,sea,true],['Quiet','附註',17,dust,false]
+  ].map(([id,label,size,color,b])=>'<w:style w:type="paragraph" '+(id==='Normal'?'w:default="1" ':'')+'w:styleId="'+id+'"><w:name w:val="'+label+'"/>'+(id!=='Normal'?'<w:basedOn w:val="Normal"/>':'')+'<w:next w:val="Normal"/><w:qFormat/>'+(id==='Heading1'?'<w:pPr><w:outlineLvl w:val="0"/></w:pPr>':'')+format(size,color,b)+'</w:style>').join('')+'</w:styles>';
+  function par(text,size=20,color=ink,bold=false,extra={}){
+    const {style='Normal',br=false,before=0,after=0,align='left'}=extra;
+    return '<w:p><w:pPr><w:pStyle w:val="'+style+'"/>'+(br?'<w:pageBreakBefore/>':'')+'<w:spacing w:before="'+before+'" w:after="'+after+'" w:line="'+Math.round(size*13.6)+'" w:lineRule="atLeast"/><w:jc w:val="'+align+'"/></w:pPr><w:r>'+format(size,color,bold)+'<w:t xml:space="preserve">'+esc(text)+'</w:t></w:r></w:p>'
+  }
+  function drawing(x,idx,height){
+    const k=Math.min(5680/x.w,height/x.h);
+    const cx=Math.max(1,Math.floor(x.w*k*635)),cy=Math.max(1,Math.floor(x.h*k*635));
+    const size=' cx="'+cx+'" cy="'+cy+'"';
+    return '<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:sz w:val="4"/></w:rPr><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent'+size+'/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:docPr id="'+idx+'" name="Photo '+idx+'" descr="'+esc(F.slotName(x.at))+'"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri="'+d+'picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="'+idx+'" name="Photo '+idx+'"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rId'+idx+'"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext'+size+'/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>'
+  }
+  function cell(body,width,bg,pad){
+    const sides=['top','left','bottom','right'].map(k=>'<w:'+k+' w:w="'+pad+'" w:type="dxa"/>').join('');
+    return '<w:tc><w:tcPr><w:tcW w:w="'+width+'" w:type="dxa"/><w:shd w:val="clear" w:fill="'+bg+'"/><w:tcMar>'+sides+'</w:tcMar><w:vAlign w:val="center"/></w:tcPr>'+body+'</w:tc>'
+  }
+  const border=['top','left','bottom','right','insideH','insideV'].map(k=>'<w:'+k+' w:val="single" w:sz="5" w:color="C6D5DC"/>').join('');
+  const table=body=>'<w:tbl><w:tblPr><w:tblW w:w="10200" w:type="dxa"/><w:jc w:val="center"/><w:tblBorders>'+border+'</w:tblBorders><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid><w:gridCol w:w="6120"/><w:gridCol w:w="4080"/></w:tblGrid>'+body+'</w:tbl>';
+  const status=(s,final)=>[s.meta.demo?'插畫範例':'',final?'照片紀錄':'整理草稿'].filter(Boolean).join(' · ');
+  function docx(s,final=false){
+    const result=F.inspect(s);
+    if(final&&!result.complete)throw Error('請先解決缺圖和待確認項目');
+    let html='',n=0;
+    const media=[],refs=[['rStyles','styles','styles.xml']];
+    for(const [i,{r,cells,open}] of result.points.entries()){
+      const count=String(i+1).padStart(2,'0')+' / '+String(result.points.length).padStart(2,'0');
+      const banner=status(s,final)+'　　　'+count+(s.meta.team?'　　　'+s.meta.team:'');
+      html+=par(banner,18,final?sea:clay,true,{br:i>0,after:54});
+      html+=par(s.meta.title,27,ink,true,{style:'Heading1',after:40});
+      html+=par(r.id+'　'+r.area,23,ink,true,{after:8});
+      html+=par((r.task||'未填工項')+'　｜　'+(r.mid?'前・中・後':'前・後'),19,dust,false,{after:112});
+      const body=cells.map(({k,p,img:x,errors})=>{
+        const pic=x?drawing(x,++n,r.mid?3260:4940):par('缺照片　／　'+F.desc[p],23,clay,true,{align:'center'});
+        if(x){
+          const name='media/photo'+n+'.jpg';refs.push(['rId'+n,'image',name]);media.push(['word/'+name,x.bytes])
+        }
+        let desc=par(F.desc[p],25,errors.length?clay:sea,true,{style:'Stage',after:112});
+        desc+=par(x?.date?F.stamp(x.date)+(x.source==='EXIF'?(final?'  ·  EXIF':'  ·  EXIF 待核'):''):'未填日期',20,x?.date?ink:dust,false,{after:86});
+        if(errors.length)desc+=par(!x?'查找原檔或如實註記':x.retake?'待補拍 · '+x.retake:'有待確認項目，請查待辦單',18,clay,true,{after:54});
+        desc+=par(x?.note||'說明　＿＿＿＿＿＿＿',19,x?.note?ink:dust);
+        return '<w:tr><w:trPr><w:cantSplit/><w:trHeight w:val="'+(r.mid?3780:5500)+'" w:hRule="atLeast"/></w:trPr>'+cell(pic,6120,x?'F3F6F6':'FCF3E9',116)+cell(desc,4080,'FFFFFF',182)+'</w:tr>'
+      }).join('');
+      html+=table(body);
+      const note=s.meta.demo?'全為插畫與虛構資料，不得作為現場紀錄。':!final?'整理中，請核對照片內容、視角與日期。':'照片為版面用副本，原始檔由製表人另存。';
+      html+=par((open.length?'本點待處理 '+open.length+' 格。':'')+note,17,dust,false,{style:'Quiet',before:111,after:0})
+    }
+    const sect='<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="794" w:right="852" w:bottom="794" w:left="852" w:header="340" w:footer="340" w:gutter="0"/></w:sectPr>';
+    const content=decl+'<w:document xmlns:w="'+w+'" xmlns:r="'+rel+'" xmlns:wp="'+d+'wordprocessingDrawing" xmlns:a="'+d+'main" xmlns:pic="'+d+'picture"><w:body>'+html+sect+'</w:body></w:document>';
+    return zip([['[Content_Types].xml',types],['_rels/.rels',rels([['rDoc','officeDocument','word/document.xml']])],['word/styles.xml',styles],['word/document.xml',content],['word/_rels/document.xml.rels',rels(refs)],...media],'application/vnd.openxmlformats-officedocument.wordprocessingml.document')
+  }
+  function copyName(r,p){return '照片副本/'+F.fbase(r.id)+'/'+String(p+1).padStart(2,'0')+'_'+r.id+'_'+F.desc[p]+'.jpg'}
+  function ledger(s,names=false){
+    const cols=['案件','點位編號','位置','工項','階段','日期','日期來源','狀態','待辦','說明','副本路徑'];
+    if(names)cols.push('匯入檔名');
+    const table=[cols];
+    for(const {r,p,img:x,errors} of F.inspect(s).all){
+      const row=[(s.meta.demo?'【插畫範例】':'')+s.meta.title,r.id,r.area,r.task,F.desc[p],x?.date||'',x?.source||'',!x?'缺圖':errors.length?'待確認':'已放圖',errors.join(' / '),x?.note||'',x?copyName(r,p):''];
+      if(names)row.push(x?.name||'');
+      table.push(row)
+    }
+    return F.csv(table)
+  }
+  async function bundle(s,final,names=false){
+    const r=F.inspect(s),label=status(s,final);
+    const files=[
+      [label+'.docx',new Uint8Array(await docx(s,final).arrayBuffer())],
+      ['照片索引.csv',ledger(s,names)],
+      ['核對待辦.txt','\uFEFF'+F.checklist(s,r).replaceAll('\n','\r\n')],
+      ['交接說明.txt','\uFEFF'+[label+'　｜　'+s.meta.title,s.meta.demo?'此案為虛構插畫範例，不得作為現場紀錄。':'由整理人依點位清單選圖。','共 '+r.points.length+' 個點位，'+r.stat.filled+' 張已放入，另 '+r.tray.length+' 張未分配照片不隨包提供。','資料夾收錄縮圖用 JPEG 副本（長邊最多 1440 px），請向製表人另取所需原始檔。','現場角度、拍攝內容與日期須人工核實。EXIF 日期未必準確。','如需在試算表保留編號前導零，請以 UTF-8 匯入並將「點位編號」指定為文字。',names?'索引含匯入檔名，外傳前請留意個資。':'索引未附匯入檔名。','補拍簿 · RowReceipt'].join('\r\n')]
+    ];
+    for(const {r:point,p,img:x} of r.all)if(x)files.push([copyName(point,p),x.bytes]);
+    return zip(files)
+  }
+  return {zip,docx,ledger,bundle,status,copyName}
+})();
+const PrintOut=(()=>{
+  const F=Field;
+  function render(s,res,mode,final,url,esc,from=0,to=res.points.length){
+    const e=esc;
+    const counter=(i,n)=>String(i+1).padStart(2,'0')+' / '+String(n).padStart(2,'0');
+    function head(kind,i,n){
+      return '<header class="ps-top"><span>'+kind+'</span><span>'+e(s.meta.team)+'</span><b>'+counter(i,n)+'</b></header><h1>'+e(s.meta.title)+'</h1>'
+    }
+    function foot(note){
+      return '<div class="ps-foot"><b>補拍簿</b><span>'+note+'</span></div>'
+    }
+    if(mode==='todo'){
+      const open=res.all.filter(c=>c.errors.length);
+      const sheets=[];
+      for(let i=0;i<open.length||i===0;i+=6)sheets.push(open.slice(i,i+6));
+      return sheets.map((list,i)=>{
+        let html=head((s.meta.demo?'插畫範例 · ':'')+'查找與補拍交辦單',i,sheets.length);
+        html+='<p class="ps-memo">共 '+res.stat.missing+' 格缺圖、'+res.stat.flags+' 格待確認，另有 '+res.tray.length+' 張待分配。請先查找原檔，已過去的階段請如實註記。</p>';
+        html+='<div class="ps-info"><span>交辦人 ＿＿＿＿＿＿</span><span>交辦日 ＿＿＿＿＿＿</span><span>回覆日 ＿＿＿＿＿＿</span></div>';
+        html+='<div class="ps-job title"><span>點位 / 工項</span><span>階段和問題</span><span>處理結果</span></div>';
+        for(const c of list){
+          html+='<div class="ps-job"><div><b>'+e(c.r.id)+'</b><br>'+e(c.r.area)+'<br>'+e(c.r.task)+'</div><div><b>'+F.desc[c.p]+'</b><br>'+e(c.errors.join('、'))+'</div><div class="ps-answer">□ 已找到　□ 已補拍<br>□ 無法補拍，原因<br>＿＿＿＿＿＿＿＿＿</div></div>'
+        }
+        if(!list.length)html+='<div class="ps-okay">目前沒有缺圖或待確認格，仍請核對內容、日期及角度。</div>';
+        html+='<div class="ps-side">另有 '+res.stat.undated+' 張已放照片未填日期。備註　＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿</div>';
+        return '<article class="sheet todo">'+html+foot(s.meta.demo?'全為虛構範例，不得作為現場紀錄。':'此清單依點位表整理。先核實檔案和現場情況，再安排補拍。')+'</article>'
+      }).join('')
+    }
+    return res.points.slice(from,to).map(({r,cells,open},i)=>{
+      let html=head(Delivery.status(s,final),i+from,res.points.length);
+      html+='<div class="ps-meta"><b>'+e(r.id)+'</b><div>'+e(r.area)+'</div></div><div class="ps-task">'+e(r.task||'未填工項')+'　·　'+(r.mid?'前、中、後':'前、後')+'</div>';
+      html+='<div class="ps-table '+(r.mid?'tri':'pair')+'">';
+      for(const {img:x,p,errors} of cells){
+        const date=x?.date?F.stamp(x.date)+(x.source==='EXIF'?(final?' · EXIF':' · EXIF 待核'):''):'未填日期';
+        html+='<section class="ps-row"><div class="ps-art">'+(x?'<img loading="eager" src="'+url(x)+'" alt="'+F.desc[p]+'">':'<div>缺照片</div>')+'</div><div class="ps-detail"><h2>'+F.desc[p]+'</h2><b>'+date+'</b>';
+        if(errors.length)html+='<strong>'+(!x?'查找原檔或如實註記':x.retake?'需補拍 · '+e(x.retake):'有待確認項目，請查待辦單')+'</strong>';
+        html+='<p>'+e(x?.note||'說明　＿＿＿＿＿＿＿')+'</p></div></section>'
+      }
+      html+='</div>';
+      html+=foot((open.length?'本點待處理 '+open.length+' 格。':'')+(s.meta.demo?'全為虛構插畫，不得作為現場紀錄。':final?'照片為版面用副本，原始檔由製表人另存。':'整理中，請核對照片內容、視角與日期。'));
+      return '<article class="sheet photo">'+html+'</article>'
+    }).join('')
+  }
+  return {render}
+})();
+(()=>{
+  'use strict';
+  const F=Field,CFG=Object.freeze({"trial":true,"rows":3,"images":12,"total":12582912});
+  const $=s=>document.querySelector(s);
+  const byID=id=>document.getElementById(id);
+  const root=byID('root'),dialog=byID('dialog'),ask=byID('ask'),work=byID('work');
+  const e=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+  const paths={
+    plus:'M12 5v14M5 12h14',folder:'M3 5h7l2 3h9v12H3zM3 9h18',
+    save:'M5 3h12l4 4v14H3V3h2Zm2 0v7h10V3M7 21v-7h10v7',
+    undo:'M8 5 3 10l5 5M3 10h12a6 6 0 0 1 6 6v2',
+    redo:'m16 5 5 5-5 5m5-5H9a6 6 0 0 0-6 6v2',
+    help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM9 9a3 3 0 1 1 4 2.83c-1 .5-1 1-1 2M12 17h.01',
+    out:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+    check:'m4 12 5 5L20 6',right:'M4 12h16m-7-7 7 7-7 7',
+    cross:'M5 5l14 14M5 19 19 5',
+    camera:'M3 7h4l2-3h6l2 3h4v13H3zM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z',
+    image:'M3 4h18v16H3zM3 16l5-5 5 5 3-3 5 5M12 9h.01',
+    list:'M3 6h.5M3 12h.5M3 18h.5M8 6h13M8 12h13M8 18h13',
+    review:'M5 4h14v17H5zM9 2h6v4H9zM9 13l2 2 4-5',
+    warn:'M12 3 2 20h20L12 3Zm0 6v4m0 3h.01',
+    edit:'M14 6l4 4M4 20l4-1 13-13-3-3L5 16z',
+    repeat:'M8 8h13v13H8zM4 16H3V3h13v1',
+    search:'M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Zm-1.5 5 5 5',
+    print:'M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1',
+    lock:'M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3',
+    clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 6v6l4 2',
+    expand:'M5 9V4h5m4 0h5v5M5 15v5h5m4 0h5v-5',
+    trash:'M4 6h16M6 6l1 15h10l1-15M9 6V3h6v3m-5 4v7m4-7v7',
+    file:'M5 3h10l4 4v14H5zM14 3v6h5M8 13h8M8 17h6',
+    tray:'M3 13h5l2 3h4l2-3h5M3 13l3-9h12l3 9v7H3z',
+    as:'M4 4h16v16H4zM8 12h8M12 8v8',
+    refresh:'M4 10a8.3 8.3 0 1 1 2.1 8M4 4v6h6',
+    grid:'M3 4h18v16H3zM3 12h18M9 4v16M15 4v16',
+    slide:'M3 5h8v14H3zM14 5h7v14h-7z',
+    back:'m15 5-7 7 7 7',next:'m9 5 7 7-7 7',
+    move:'m5 7 4-4M5 7l4 4M5 7h14m0 10-4 4m4-4-4-4m4 4H5'
+  };
+  const I=(id,size=17)=>id?`<svg class="ic" width="${size}" height="${size}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="${paths[id]}"/></svg>`:'';
+  const logo='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" aria-hidden="true"><rect x="1" y="1" width="42" height="42" rx="10" fill="#ffc45e"/><path d="M10 11h12l3 3h9v20H10z" stroke="#123742" stroke-width="2.6" fill="#fff9e7" stroke-linejoin="round"/><path d="M12 27l6-7 5 5 5-2 4 5v4H12z" fill="#168372"/><circle cx="27.4" cy="19" r="2.6" fill="#dd632d"/><path d="M23 31l4 4 10-12" fill="none" stroke="#123742" stroke-width="5.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M23 31l4 4 10-12" fill="none" stroke="#fff" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+  const btn=(a,txt,icon='',cls='',v='',extra='')=>`<button class="btn ${cls}" type="button" data-a="${a}" data-v="${e(v)}" ${extra}>${I(icon)}${txt?'<span>'+e(txt)+'</span>':''}</button>`;
+  const tiny=(a,icon,label,v='',disabled=false)=>btn(a,'',icon,'iconbtn',v,`aria-label="${e(label)}" title="${e(label)}"${disabled?' disabled':''}`);
+  const labelDate=x=>x.date?F.stamp(x.date)+(x.source==='EXIF'?' · EXIF':''):'未填日期';
+  const input=(key,label,value,limit,ph='',attrs='')=>`<label class="field" for="${key}"><span>${e(label)}</span><input type="text" autocomplete="off" id="${key}" value="${e(value)}" maxlength="${limit}" placeholder="${e(ph)}" ${attrs}></label>`;
+  let S=null,R=null,mode='all',query='',selected='',dirty=false,generation=0,checkpoint=0;
+  let shown='demo',lastModal='',pending='',cancelled=false;
+  let past=[],future=[],noticeTimer,displayMode='todo',printFinal=false,autoDate=false;
+  const resources=new Map();
+  const getPhoto=id=>S.images.find(x=>x.uid===id);
+  const where=k=>R.all.find(x=>x.k===k);
+  const url=x=>{
+    if(!resources.has(x.bytes))resources.set(x.bytes,URL.createObjectURL(new Blob([x.bytes],{type:'image/jpeg'})));
+    return resources.get(x.bytes)
+  };
+  const smallPic=(x,lazy=true)=>`<img src="${url(x)}" alt="${e(x.at?F.slotName(x.at):x.name)}" ${lazy?'loading="lazy"':''} draggable="false">`;
+  const no=e=>e.preventDefault();
+  function cleanup(){
+    const live=new Set([S,...past.map(v=>v.s),...future.map(v=>v.s)].flatMap(s=>s.images.map(x=>x.bytes)));
+    for(const [bytes,u] of resources)if(!live.has(bytes)){URL.revokeObjectURL(u);resources.delete(bytes)}
+  }
+  function tell(s,time=3800){
+    const box=byID('announce');clearTimeout(noticeTimer);box.textContent=s;box.classList.add('show');
+    noticeTimer=setTimeout(()=>box.classList.remove('show'),time)
+  }
+  function pop(title,body,footer='',size='',kind=''){
+    lastModal=kind;dialog.className=size;
+    dialog.innerHTML=`<div class="d-head"><h2 id="d-title" tabindex="-1">${e(title)}</h2>${tiny('close','cross','關閉')}</div><div class="d-body">${body}</div>${footer?'<div class="d-foot">'+footer+'</div>':''}`;
+    if(!dialog.open)dialog.showModal();
+    byID('d-title').focus({preventScroll:true});
+    dialog.scrollTop=0
+  }
+  const close=()=>{if(dialog.open)dialog.close();dialog.innerHTML='';lastModal=''};
+  function confirmBox(title,detail,ok='確定',negative='取消',danger=false){
+    if(ask.open)return Promise.resolve(false);
+    ask.innerHTML=`<div class="d-head"><h2 id="a-title">${e(title)}</h2></div><div class="d-body"><p class="q-text">${e(detail)}</p></div><div class="d-foot"><button class="btn" type="button" id="cancelask" autofocus>${e(negative)}</button><button class="btn ${danger?'red':'green'}" type="button" id="yesask">${e(ok)}</button></div>`;
+    return new Promise(resolve=>{
+      ask.returnValue='cancel';
+      ask.addEventListener('close',()=>resolve(ask.returnValue==='yes'),{once:true});
+      byID('yesask').onclick=()=>ask.close('yes');byID('cancelask').onclick=()=>ask.close('cancel');ask.showModal()
+    })
+  }
+  const alertDetail=(title,v)=>confirmBox(title,v,'知道了','關閉');
+  const msg=(s)=>{const q=byID('msg');if(q&&dialog.open){q.hidden=false;q.textContent=s;q.scrollIntoView({block:'nearest'})}else tell(s,6500)};
+  const warnBox='<p id="msg" role="alert" class="warnbox" hidden></p>';
+  function tick(t,n=0,m=0){
+    byID('jobtext').textContent=t;
+    const p=byID('progress');if(m){p.max=m;p.value=n}else p.removeAttribute('value')
+  }
+  function begin(t,allow=false){
+    cancelled=false;byID('canceljob').hidden=!allow;tick(t);if(!work.open)work.showModal()
+  }
+  const end=()=>{if(work.open)work.close()};
+  const defer=()=>new Promise(ok=>setTimeout(ok,16));
+  work.addEventListener('cancel',no);byID('canceljob').onclick=()=>{cancelled=true};
+  const saveAs=(blob,n)=>{
+    const a=document.createElement('a'),u=URL.createObjectURL(blob);
+    a.href=u;a.download=n;a.hidden=true;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),90000)
+  };
+  const fileTitle=()=>F.fbase((S.meta.demo?'插畫範例-':'')+S.meta.title);
+  const copyState=()=>({s:{meta:{...S.meta},rows:[...S.rows],images:S.images.map(x=>({...x}))},gen:generation});
+  let sequence=0;
+  function mutate(change){
+    const old=copyState();
+    try{change();R=F.inspect(S)}
+    catch(err){S=old.s;R=F.inspect(S);throw err}
+    past.push(old);if(past.length>14)past.shift();
+    future=[];generation=++sequence;dirty=true;selected='';
+    const retained=new Set(S.images.map(x=>x.bytes));
+    let n=Photos.total(S);
+    for(let j=past.length-1;j>=0;j--){
+      for(const x of past[j].s.images)if(!retained.has(x.bytes)){retained.add(x.bytes);n+=x.bytes.length}
+      if(n>CFG.total*1.75&&j!==past.length-1){past=past.slice(j+1);break}
+    }
+    paint()
+  }
+  function undo(forward=false){
+    const a=forward?future:past;if(!a.length)return;
+    (forward?past:future).push(copyState());const x=a.pop();
+    S=x.s;R=F.inspect(S);generation=x.gen;dirty=generation!==checkpoint;selected='';paint();
+    tell(forward?'已重做':'已復原上一步')
+  }
+  function replaceState(next,why,edited=false){
+    const inspect=F.inspect(next);
+    S=next;R=inspect;mode='all';query='';selected='';pending='';shown=why;
+    past=[];future=[];autoDate=false;generation=++sequence;dirty=edited;checkpoint=edited?-1:generation;
+    close();paint();window.scrollTo(0,0)
+  }
+  const abandon=()=>!dirty||confirmBox('此案還沒另存','繼續會清除目前頁面的變更和復原紀錄。若想保留，請先按「回去存檔」，再選「存專案」。','放棄變更','回去存檔',true);
+  async function demo(filled){
+    if(!await abandon())return;
+    begin('準備虛構插畫範例');
+    try{replaceState(await Example.make(filled),filled?'done':'demo')}finally{end()}
+  }
+  function keep(){
+    const p=Photos.pack(S);saveAs(p,fileTitle()+'.bupai');checkpoint=generation;dirty=false;paint();
+    tell('已請瀏覽器下載 .bupai。請在關閉前確認檔案已存妥。',5700)
+  }
+  async function reopen(file){
+    if(!file||!await abandon())return;
+    begin('檢查專案');
+    try{
+      const restored=await Photos.unpack(file,CFG,(n,m)=>tick('核對副本 '+n+' / '+m,n,m));
+      replaceState(restored,'restore');tell('已開啟 '+restored.meta.title)
+    }finally{end()}
+  }
+  window.addEventListener('beforeunload',event=>{if(dirty||work.open){event.preventDefault();event.returnValue=true}});
+  window.addEventListener('pagehide',event=>{if(!event.persisted)for(const x of resources.values())URL.revokeObjectURL(x)});
+
+  function topBar(){
+    return `<header class="mast"><div class="wrap mast-inner">
+      <div class="lockup">${logo}<h1>補拍簿</h1><span>${CFG.trial?'體驗版':'工作版'}</span></div>
+      <nav aria-label="專案">${btn('new','新案','plus','navitem')}${btn('load','開啟','folder','navitem')}${btn('keep','存專案','save','navitem')}<span class="vr"></span>${tiny('undo','undo','復原 Ctrl+Z','',!past.length)}${tiny('redo','redo','重做 Ctrl+Shift+Z','',!future.length)}${tiny('help','help','使用說明')}</nav>
+      <div class="major">${btn('export','匯出交接','out','gold')}</div>
+    </div></header>`
+  }
+  function banner(){
+    if(!S.meta.demo)return `<div class="casefile"><div>${I('lock',15)} 照片只在本機處理 · ${dirty?'有變更尚未另存':'請自行確認下載檔已保留'}</div>${btn('demo','開啟範例','image','link')}</div>`;
+    return `<div class="banner"><div><b>插畫範例</b><span>${R.complete?'已補齊 3 處，試著匯出可編輯的 Word 照片表。':!dirty&&shown==='demo'?'先把 IMG_0372 放進 A01 施工中，再看看窗台有什麼問題。':'此案只用虛構插畫。要放自己的照片，請另開新案。'}</span></div>
+      <div class="actions">${R.complete?btn('demo','看缺漏時','refresh','link'):btn('finish','看補齊後','check','link')}${btn('new','用自己的照片','right','ink small endic')}</div></div>`
+  }
+  function score(){
+    const {filled,slots,missing,flags,ready,undated}=R.stat;
+    const n=filled-flags,t=Math.round(n/slots*100);
+    return `<section class="overview">
+       <div class="case-title"><div class="micro"><span>${S.meta.demo?'示範案件':dirty?'尚未另存':'目前案件'}</span><i></i>${e(S.meta.team||'未填單位')}</div>
+       <h2>${e(S.meta.title)}</h2>
+       <div class="case-acts">${btn('revise','編輯點位','edit','outline small')}${btn('add','匯入照片','camera','green small')}${btn('folder','整個資料夾','folder','link small')}</div></div>
+       <div class="numbers">
+        <div class="score-top"><span>點位已齊 <b>${ready}</b> / ${S.rows.length}</span><span>已放入 <strong>${filled}</strong> / ${slots} 格</span></div>
+        <div class="bar" aria-label="通過基本檢查 ${t}%"><i style="width:${n/slots*100}%"></i><i class="caution" style="width:${flags/slots*100}%"></i></div>
+        <div class="legend"><span><i class="mintdot"></i><em>${n}</em> 已放無警示</span><span><i class="golddot"></i><em>${flags}</em> 待確認</span><span><i class="greydot"></i><em>${missing}</em> 缺照片</span></div>
+       </div>
+      </section>`
+  }
+  const buckets=()=>[['all','全部點位',S.rows.length],['open','缺照片',R.stat.missing],['flag','待確認',R.stat.flags],['ready','已齊',R.stat.ready]];
+  const matches=({r,cells,open})=>{
+    if(mode==='open'&&!cells.some(x=>!x.img)||mode==='flag'&&!cells.some(x=>x.img&&x.errors.length)||mode==='ready'&&open.length)return false;
+    const t=F.code(query);return !t||F.code([r.id,r.area,r.task,...cells.flatMap(c=>[c.img?.name,c.img?.note,c.img?.retake])].join(' ')).includes(t)
+  };
+  const issue=(x,errors)=>!x?'缺照片':errors.find(s=>s.startsWith('同圖'))?'重複照片':x.retake?'需補拍':errors.some(s=>s.startsWith('早於'))?'日期顛倒':x.changed?'點位已改':'核對檔名';
+  function cell(c){
+    if(!c)return `<div class="spot skip-cell"><span>不需施工中</span></div>`;
+    const {k,p,img:x,errors}=c,show=!!errors.length,a=selected?'place':x?'detail':'empty';
+    const help=(selected?(x?'交換照片至':'放到'):'')+F.slotName(k)+(show?'　'+errors.join('、'):'')+(x?'　'+x.name:'');
+    return `<button type="button" class="spot ${!x?'void':show?'trouble':'taken'} ${x&&selected===x.uid?'chosen':''}" data-a="${a}" data-v="${e(k)}" data-k="${e(k)}" ${x?'draggable="true" data-uid="'+e(x.uid)+'"':''} title="${e(help)}" aria-label="${e(help)}">
+      <span class="shot">${x?smallPic(x):`<span class="missing">${I(selected?'right':'plus',22)}<span>${selected?'放這裡':'缺照片'}</span></span>`}
+      ${x&&show?`<span class="issue">${I('warn',14)}${issue(x,errors)}</span>`:''}
+      ${x&&selected?`<span class="target">${selected===x.uid?'已選':'換到這裡'}</span>`:''}
+      </span>
+      <span class="shot-foot">${x?(show?I('warn',14):I('check',14))+'<span>'+e(labelDate(x))+'</span>':I('camera',14)+'<span>'+F.desc[p]+'</span>'}</span></button>`
+  }
+  function points(){
+    const list=R.points.filter(matches);
+    return `<div class="hdr"><div>點位 / 工項</div>${F.desc.map((s,i)=>`<div><small>0${i+1}</small>${s}</div>`).join('')}</div>`+
+    (list.length?list.map(({r,cells,open})=>`<section class="point" id="row-${r.id}">
+      <div class="idcell"><div class="idhead"><b>${r.id}</b>${open.length?'':'<span>'+I('check',13)+'已齊</span>'}</div><h3>${e(r.area)}</h3><p>${e(r.task||'未填工項')}</p>
+      ${btn('compare','並排看','slide','link mini',r.id)}</div>
+      ${[0,1,2].map(p=>cell(cells.find(c=>c.p===p))).join('')}
+    </section>`).join(''):`<section class="emptyview"><h3>這個篩選下沒有點位</h3>${btn('reset','顯示全部','refresh','link')}</section>`)
+  }
+  function board(){
+    return `<main class="board" id="board" tabindex="-1">
+      <div class="phonequick">${btn('trayopen','待分配 '+R.tray.length,'tray','link mini')}${btn('todo','待辦 '+(R.stat.missing+R.stat.flags),'review','link mini')}${btn('export','匯出','out','link mini')}</div>
+      <div class="tools"><nav class="tabs" aria-label="篩選點位">${buckets().map(([key,title,n])=>`<button type="button" data-a="filter" data-v="${key}" class="tab ${mode===key?'active':''}" aria-pressed="${mode===key}" aria-label="${title} ${n}${key==='ready'||key==='all'?' 處':' 格'}">${title}<b>${n}</b></button>`).join('')}</nav>
+      <label class="search">${I('search')}<input id="query" type="search" value="${e(query)}" placeholder="找點位、檔名" aria-label="搜尋點位、檔名和註記" autocomplete="off"></label></div>
+      ${selected?`<div class="selecting">${I('move')}<span>點選要放的格子 · ${e(getPhoto(selected).name)}</span>${btn('deselect','取消','','link mini')}</div>`:''}
+      <div id="points">${points()}</div>
+      <button type="button" class="addline" data-a="revise">${I('plus')} 編輯或貼上點位表</button>
+    </main>`
+  }
+  const trayItem=x=>`<div class="tray-entry ${selected===x.uid?'focus':''}" data-uid="${e(x.uid)}" draggable="true"><button type="button" class="pick-entry" data-a="select" data-v="${e(x.uid)}" aria-pressed="${selected===x.uid}">
+      <span class="tray-thumb">${smallPic(x)}</span><span class="tray-name"><b>${e(x.name)}</b><small>${e(x.reason||'待分配')}</small></span></button>
+      <div class="sub-acts">${btn(selected===x.uid?'deselect':'select',selected===x.uid?'取消選取':'放到格子','move','link mini',x.uid)}${btn('edit','詳情','expand','link mini',x.uid)}</div></div>`;
+  function side(){
+    const count=R.stat.missing+R.stat.flags,jobs=R.all.filter(x=>x.errors.length);
+    return `<aside class="side" aria-label="整理助手">
+      <section class="box tray" id="tray">
+        <h2>${I('tray',20)}待分配<b>${R.tray.length}</b></h2>
+        ${R.tray.length?`<div class="traylist">${R.tray.map(trayItem).join('')}</div><p class="faint">先點一張，再點格子放入。可拖曳。</p>`:`<button type="button" data-a="add" class="traydrop">${I('camera',24)}<b>拖曳照片或點此匯入</b><span>JPEG · PNG · WebP</span></button>`}
+      </section>
+      <section class="box tasks">
+        <h2>${I('review',20)}核對待辦<b>${count}</b></h2>
+        <div class="joblist">${jobs.slice(0,7).map(({k,r,p,img,errors})=>`<button type="button" class="jobrow" data-a="jump" data-v="${k}"><i class="${img?'golddot':'greydot'}"></i><strong>${r.id} ${F.short[p]}</strong><span>${issue(img,errors)}</span>${I('next',15)}</button>`).join('')||'<p class="allok">'+I('check')+' 已放齊，請人工核對角度及內容。</p>'}</div>
+        ${count>7?'<div class="faint">另有 '+(count-7)+' 格，開啟待辦單檢視。</div>':''}
+        ${R.stat.undated?`<button type="button" class="undated" data-a="dates">${I('clock',14)}${R.stat.undated} 張未填日期 · 批次填寫</button>`:''}
+        <div class="jobbuttons">${btn('todo','待辦單','list','outline small')}${btn('copy','複製交辦','repeat','outline small')}</div>
+      </section>
+      <div class="aside-help">${I('lock',16)}<div><b>在此裝置處理</b><p>原檔不會修改。離開前請下載專案，這裡不會自動存檔。</p></div></div>
+    </aside>`
+  }
+  function paint(){
+    if(selected&&!getPhoto(selected))selected='';
+    const before=$('.traylist')?.scrollTop;
+    root.innerHTML=topBar()+`<div class="wrap page">${banner()}${score()}<div class="split">${board()}${side()}</div>
+    <footer class="foot"><div><b>RowReceipt</b> · 補拍簿 1.0　${CFG.trial?'體驗版':'工作版'}　每案 ${CFG.rows} 處 / ${CFG.images} 張內</div><div>${CFG.trial?btn('editions','工作版差異','','link mini'):''}${btn('help','操作與限制','','link mini')}${btn('about','授權與 AI 協作','','link mini')}</div></footer></div>`;
+    if(before&&$('.traylist'))$('.traylist').scrollTop=before;
+    cleanup()
+  }
+  function jump(k){
+    mode='all';query='';close();paint();
+    const target=$('[data-k="'+k+'"]');if(target){target.focus({preventScroll:true});target.scrollIntoView({block:'center'});target.classList.add('lit');setTimeout(()=>target.classList.remove('lit'),2400)}
+  }
+  function select(uid){
+    selected=selected===uid?'':uid;
+    if(selected){mode='all';query=''}
+    paint();if(selected&&innerWidth<940)byID('board').scrollIntoView({block:'start'})
+  }
+  function compare(id){
+    const idx=R.points.findIndex(x=>x.r.id===id),item=R.points[idx];if(!item)return;
+    const {r,cells}=item;
+    pop(r.id+'　'+r.area,`<p class="lede">${e(r.task||'未填工項')}　·　請核對同一位置、方向與視角。</p>
+      <div class="compare n${cells.length}">${cells.map(({k,img:x,p,errors})=>`<article>
+        <h3>${F.desc[p]}</h3>
+        <div class="wide-pic">${x?smallPic(x,false):'缺照片'}</div>
+        <div class="comp-note">${x?e(labelDate(x)):''}${errors.length?'<strong>'+e(errors.join('、'))+'</strong>':''}<p>${e(x?.note)}</p></div>
+        ${btn(x?'detail':'empty',x?'查看或編輯':'補這一格',x?'edit':'plus','outline small',k)}
+      </article>`).join('')}</div>`,
+      btn('compare','上一處','back','',S.rows[idx-1]?.id,idx===0?'disabled':'')+btn('compare','下一處','next','endic',S.rows[idx+1]?.id,idx===S.rows.length-1?'disabled':'')+btn('close','回點位表','check','green'),'wide','compare')
+  }
+
+  function setup(isNew){
+    const {meta,rows}=S;
+    pop(isNew?'建立現場專案':'編輯案件與點位',`<p class="lede">從預計拍攝的位置開始。即使一張都沒拍，清單也會留下待辦。</p>
+      <div class="twocol">${input('title','案件名稱',isNew?'':meta.title,36,'例如　中庭修繕紀錄','required')}${input('team','單位或小組（選填）',isNew?'':meta.team,26,'會列在照片表上')}</div>
+      <div class="linehead"><label for="plan">點位清單</label>${btn('sample','套用三行範本','list','link mini')}</div>
+      <div class="grid-guide"><span>編號</span><span>位置</span><span>工項（選填）</span><span>階段</span></div>
+      <textarea id="plan" class="gridinput" spellcheck="false" placeholder="A01,一樓門口,除鏽補漆,3&#10;A02,二樓窗台,填縫,2" rows="6">${isNew?'':e(F.asGrid(rows))}</textarea>
+      <p class="hint">直接從試算表複製四欄，或用逗號分隔。每列一處，編號要唯一。末欄填 3 代表前中後、2 代表只需前後，留白採 3。共可放 ${CFG.rows} 處。</p>
+      <p class="hint">例　A01,一樓門口,除鏽補漆,3<br>編號用英文字母、數字和內部短橫，最多 15 字。位置和工項限 28、36 字。位置有逗號時請用試算表貼上。</p>
+      ${CFG.trial?'':repeatTool()}
+      ${isNew?'':`<p class="note">更改編號或刪除階段，原本的照片會回到待分配區。若只改位置或工項，請重新確認該點的照片。${S.meta.demo?'這仍是示例，實際整理請用新案。':''}</p>`}
+      ${warnBox}`,btn('close','取消')+btn('commit-plan',isNew?'建立點位表':'套用修改','check','green',isNew?'new':'revise'),'medium','plan');
+    if(isNew)byID('title').focus()
+  }
+  async function commitPlan(v){
+    const title=F.clean(byID('title').value),team=F.clean(byID('team').value);
+    if(!title)return msg('請填案件名稱');
+    const res=F.grid(byID('plan').value,CFG.rows);
+    if(res.issues.length)return msg(res.issues.slice(0,6).join('\n'));
+    if(v==='new'){
+      if(!await abandon())return;
+      replaceState({meta:{title,team,demo:false},rows:res.rows,images:[]},'new',true);
+      tell('已建立 '+S.rows.length+' 處。點「匯入照片」或拖到對應格子。')
+    }else{
+      const keys=F.validSlots(res.rows),removed=S.images.filter(x=>x.at&&!keys.has(x.at));
+      if(removed.length&&!await confirmBox('點位或階段已改變',removed.length+' 張照片會移回待分配區。可以稍後重新指定位置。','套用並保留照片'))return;
+      close();mode='all';query='';
+      mutate(()=>{S.meta={title,team,demo:S.meta.demo};F.revise(S,res.rows)});
+      tell('點位清單已更新。'+(removed.length?'已保留 '+removed.length+' 張待分配照片。':''))
+    }
+  }
+  function addPanel(k='',folder=false){
+    if(S.meta.demo){
+      pop('開始整理自己的照片','<p class="lede">這是虛構插畫案。為了避免和現場照片混在一起，請另建一案。可直接貼上你的點位清單或使用三行範本。</p>',btn('close','繼續看範例')+btn('new','建立新案','plus','green'),'narrow');return
+    }
+    if(k&&!where(k))throw Error('找不到這一格');
+    pending=k;
+    const left=CFG.images-S.images.length;
+    pop(k?'放入 '+F.slotName(k):'匯入照片',`<div class="guide-card"><b>檔名用「編號_階段」</b><p>${e(S.rows[0].id)}_前.jpg　·　${e(S.rows[0].id)}_施工後.jpg<br>也可選「${e(S.rows[0].id)}/施工前/001.jpg」這類資料夾。</p></div>
+       <p class="lede">${k?'這一格一次只放一張。檔名不符會提醒核對。':'找不到對應、同格有多張或檔名矛盾時，會保留在待分配區，不任意覆蓋。'}</p>
+       <label class="check"><input id="auto-date" type="checkbox" ${autoDate?'checked':''}><span>讀取 JPEG 拍攝日期（EXIF，可手動更正）</span></label>
+       <p class="hint">不依拍攝順序猜階段。未選日期或找不到拍攝欄位時會留白。拖曳匯入沿用本案上次選項。</p>
+       <div class="mini-info">剩 ${left} 張額度　·　副本容量尚有 ${Math.max(0,(CFG.total-Photos.total(S))/1048576).toFixed(1)} MB</div>
+       <p class="hint">限靜態 JPEG、PNG、WebP。每張上限 24 MB、4,800 萬像素。副本長邊最多 1440 px。請另存原圖，不支援 HEIC、RAW 或影片。</p>
+       ${warnBox}`,btn('close','取消')+(k?'':btn('choose-folder','選資料夾','folder',folder?'green':''))+btn('choose','選照片','camera',folder?'':'green'),'narrow','add')
+  }
+  function choose(folder){
+    const id=folder?'folders':'pick';
+    autoDate=!!byID('auto-date')?.checked;
+    if(!folder)byID(id).multiple=!pending;
+    byID(id).value='';byID(id).click()
+  }
+  async function ingest(files,target=''){
+    if(!files.length)return;
+    if(S.meta.demo){addPanel();return}
+    if(target&&files.length!==1)throw Error('一個格子只能放一張。多張請拖到工具列或選匯入照片。');
+    if(target&&!where(target))throw Error('點位已變更，請重新指定');
+    const possible=[],bad=[];
+    const reject=(f,why)=>bad.push(F.clip(f.name,255)+'　'+why);
+    for(const f of files){
+      if(/\.(jpe?g|webp|png)$/i.test(f.name)||/^image\/(jpeg|webp|png)$/.test(f.type))possible.push(f);
+      else reject(f,'不支援的格式')
+    }
+    if(S.images.length+possible.length>CFG.images)throw Error('本版每案最多 '+CFG.images+' 張。尚能加入 '+(CFG.images-S.images.length)+' 張，這批還沒存入，請減少張數再試。');
+    if(target&&R.bank.has(target)&&!await confirmBox(F.slotName(target)+' 已經有照片','繼續後舊圖會回到待分配區。若新照片讀取失敗，原本內容不變。','換成新照片'))return;
+    const added=[];
+    let n=Photos.total(S);
+    close();pending='';begin('製作本機副本',true);
+    try{
+      for(const [i,f] of possible.entries()){
+        tick('正在整理 '+(i+1)+' / '+possible.length,i,possible.length);
+        if(cancelled)break;
+        let x;
+        try{x=await Photos.read(f,S.rows,autoDate)}catch(err){reject(f,err.message);continue}
+        n+=x.bytes.length;
+        if(n>CFG.total)throw Error('副本超過本版每案 '+(CFG.total/1048576)+' MB，上批照片仍保留。這批尚未加入，請減量或分成不同案件。');
+        added.push(x)
+      }
+      if(cancelled){tell('已取消，這一批未加入');return}
+      let placed=0;
+      if(added.length){
+        mode='all';query='';
+        mutate(()=>{
+          if(target){const x=added[0];S.images.push(x);F.dropAt(S,x.uid,target,true);placed=1}
+          else placed=F.assign(S,added)
+        })
+      }
+      const line='本批 '+placed+' 張已放入，'+(added.length-placed)+' 張待分配，'+bad.length+' 張未匯入。';
+      if(bad.length){
+        end();pop('匯入結果',`<p class="lede">${line}</p><p>未匯入的檔案</p><pre class="failed">${e(bad.slice(0,150).join('\n'))}</pre>${bad.length>150?'<p>只列出前 150 筆。</p>':''}`,btn('close','回到點位','check','green'),'narrow')
+      }else tell(line,5000)
+    }finally{end()}
+  }
+  function empty(k){
+    if(!where(k))return;
+    if(!R.tray.length){addPanel(k);return}
+    pop(F.slotName(k)+'　選一張照片',`<p class="lede">請先核對位置和階段，點選一張即可放入。</p><div class="traygrid">${R.tray.map(x=>`<button type="button" data-a="from-tray" data-v="${x.uid}" data-key="${k}">${smallPic(x)}<b>${e(x.name)}</b><small>${e(x.reason)}</small></button>`).join('')}</div>`,btn('close','取消')+(S.meta.demo?'':btn('add','選其他照片','camera','green',k)),'medium','empty')
+  }
+  async function move(uid,to){
+    const x=getPhoto(uid);if(!x)return;
+    const label=to?F.slotName(to):'待分配';
+    if(to===x.at){selected='';paint();return}
+    if(to&&R.bank.has(to)){
+      const other=R.bank.get(to);
+      if(!await confirmBox(label+' 已放照片',other.name+' 會移到 '+F.slotName(x.at)+'，'+x.name+' 會放到 '+label+'。',x.at?'交換兩張':'更換並保留舊圖'))return
+    }
+    close();mutate(()=>F.dropAt(S,uid,to,true));
+    tell('已移到 '+label+(to&&F.clash(x)?'，請核對檔名。':''))
+  }
+  function edit(uid){
+    const x=getPhoto(uid);if(!x)return;
+    const c=where(x.at),errs=c?.errors||[];
+    const targetLabel=k=>{const c=where(k);return c.r.id+'　'+c.r.area+'／'+F.desc[c.p]+(c.img&&c.img.uid!==uid?'（已有圖）':'')};
+    const status=x.at?F.slotName(x.at):'待分配';
+    pop(status+'　照片詳情',`<div class="editor">
+      <div class="editpic"><div class="original">${smallPic(x,false)}</div>
+       <div class="picname">${e(x.name)}</div><div class="subtle">副本 ${x.w} × ${x.h} px　·　${e(x.source||'未填日期')}</div>
+       ${errs.length?`<p class="warnbox">${e(errs.join('\n'))}</p>`:''}
+       ${!x.at?'<p class="hint">'+e(x.reason)+'</p>':''}
+      </div>
+      <div>
+       <label class="field"><span>放置位置</span><select id="target"><option value="">待分配</option>${R.all.map(y=>`<option value="${e(y.k)}" ${y.k===x.at?'selected':''}>${e(targetLabel(y.k))}</option>`).join('')}</select></label>
+       <label class="field"><span>拍攝日期（選填）</span><input id="pdate" type="date" min="1900-01-01" max="2199-12-31" value="${e(x.date)}"></label>
+       <label class="field"><span>照片表說明（72 字內）</span><textarea id="pnote" maxlength="72" rows="3" placeholder="寫下位置、視角或處理情形">${e(x.note)}</textarea></label>
+       ${input('retake','補拍原因（填寫即加入待辦）',x.retake,22,'例如　逆光、角度偏移、遮擋','list="reasons"')}
+       <datalist id="reasons"><option value="角度偏移"><option value="畫面模糊"><option value="現場有遮擋"><option value="逆光不清楚"></datalist>
+       ${x.at&&(F.clash(x)||x.changed)?`<label class="check"><input id="confirmed" type="checkbox" ${x.confirmed?'checked':''}><span>已核對照片的點位與階段正確（換格後會重設）</span></label>`:''}
+       ${warnBox}</div></div>`,
+       btn('delete','移除','trash','danger link',uid)+(x.at?btn('remove','退回待分配','tray','link',uid):'')+btn('close','取消')+btn('apply','完成','check','green',uid),'medium','edit')
+  }
+  async function apply(uid){
+    const x=getPhoto(uid);if(!x)return;
+    const target=byID('target').value,date=byID('pdate').value;
+    if((date&&!F.validDate(date))||!byID('pdate').validity.valid)return msg('請填寫 1900 至 2199 年的有效日期，或清空日期。');
+    if(x.at!==target&&target&&R.bank.has(target)){
+      if(!await confirmBox('這一格已經有照片',R.bank.get(target).name+' 會移至 '+F.slotName(x.at)+'。',x.at?'交換兩張':'更換並保留舊圖'))return
+    }
+    const confirmed=!!byID('confirmed')?.checked;
+    const fields={note:F.clip(byID('pnote').value,72),retake:F.clip(byID('retake').value,22),source:!date?'':x.date===date?x.source:'手填',date};
+    close();mutate(()=>{
+      Object.assign(x,fields);
+      if(target===x.at)x.confirmed=confirmed;
+      else F.dropAt(S,uid,target,true)
+    });tell('照片記錄已更新')
+  }
+  async function remove(uid){
+    const x=getPhoto(uid);if(!x)return;
+    if(!await confirmBox('從本案移除照片',x.name+' 的副本和註記會從這個專案移除。原檔不會變動。','從本案移除','取消',true))return;
+    close();mutate(()=>S.images=S.images.filter(z=>z!==x));tell('已移除副本，可按復原')
+  }
+  function dates(){
+    const n=S.images.filter(x=>x.at&&!x.date).length;
+    pop('批次填寫日期',`<p class="lede">只填已放入且沒有日期的照片。請先確認選定階段確實是同一天。</p>
+       <label class="field"><span>階段</span><select id="batch-stage">${F.desc.map((v,p)=>`<option value="${p}">${v}（${R.all.filter(x=>x.p===p&&x.img&&!x.img.date).length} 張空白）</option>`).join('')}</select></label>
+       <label class="field"><span>實際拍攝日期</span><input id="batch-date" type="date" min="1900-01-01" max="2199-12-31"></label>${warnBox}`,btn('close','取消')+btn('commit-dates','套用日期','check','green','',''+(n?'':'disabled')),'narrow','dates')
+  }
+  function fillDates(){
+    const date=byID('batch-date').value,p=Number(byID('batch-stage').value);
+    const batch=R.all.filter(y=>y.img&&!y.img.date&&y.p===p);
+    if(!batch.length)return msg('這個階段沒有空白日期。');
+    if(!F.validDate(date))return msg('請填有效的實際拍攝日。');
+    close();mutate(()=>{for(const {img} of batch){img.date=date;img.source='手填'}});
+    tell('已更新 '+batch.length+' 張'+F.desc[p]+'照片')
+  }
+
+  function handoff(){
+    const n=R.stat.missing+R.stat.flags;
+    const message=R.complete?'每個點位的必要格都放了照片，請人工檢查視角、內容與日期。':'缺圖 '+R.stat.missing+' 格、待確認 '+R.stat.flags+' 格。目前可輸出標有缺口的草稿。';
+    const options=[['docx','file','Word 照片表','每處一表，可編輯 .docx'],['report','print','A4 照片表','預覽、列印或另存 PDF'],['todo','review','查找與補拍單','交給同事逐項核對'],['copy','repeat','複製交辦文字','可貼進通訊軟體，不含照片'],['csv','grid','照片索引','含點位、日期、狀態和副本路徑'],['zip','out','交接整包','Word、照片副本、CSV、待辦文字']];
+    if(!CFG.trial&&n)options.push(['folders','folder','建立收圖包','只產生待補格子的空資料夾，不附照片']);
+    pop('匯出交接',`<p class="lede">${e(S.meta.title)}　·　${S.rows.length} 處 / ${R.stat.filled} 張已放入</p>
+      <p class="${n?'warnbox':'notice'}">${e(message)}${R.tray.length?'另有 '+R.tray.length+' 張未分配，不會附在交接檔。':''}${R.stat.undated?'另有 '+R.stat.undated+' 張未填日期。':''}</p>
+      ${R.complete?`<label class="check"><input type="checkbox" id="checked"><span>我已核對照片、日期及未分配項目，可以移除「整理草稿」字樣。${S.meta.demo?'插畫註記會保留。':''}</span></label>`:''}
+      <label class="check"><input id="names" type="checkbox"><span>在 CSV 索引加上匯入檔名（檔名可能含個資）</span></label>
+      <div class="deliveries">${options.map(([a,ico,title,desc])=>`<button type="button" data-a="generate" data-v="${a}">${I(ico,23)}<span><b>${title}</b><small>${desc}</small></span></button>`).join('')}</div>
+      <p class="hint">縮圖副本不取代原始檔。交接包不含可繼續編輯的 .bupai 專案，請另按「存專案」。外傳前請檢查畫面裡的人臉、地址與註記。</p>${warnBox}`,
+      R.stat.undated?btn('dates','填寫空白日期','clock','link')+btn('close','回點位表'):btn('close','回點位表'),'medium','export')
+  }
+  async function copyList(){
+    const value=F.checklist(S,R);
+    try{
+      if(!navigator.clipboard?.writeText)throw Error('clipboard');
+      await navigator.clipboard.writeText(value);close();tell('已複製核對待辦。貼出前請先檢查內容。')
+    }catch{
+      pop('複製交辦文字',`<p class="lede">此頁無法直接寫入剪貼簿。請按 Ctrl+C 或長按選取，也可下載文字檔。</p><textarea readonly id="tcopy" rows="10">${e(value)}</textarea>`,btn('close','關閉')+btn('text','下載待辦','out','green'),'narrow','copy');
+      byID('tcopy').select()
+    }
+  }
+  function preview(what,final=false,from=0){
+    const chunk=15, count=R.points.length;
+    const to=what==='todo'?count:Math.min(count,from+chunk);
+    const groups=what==='todo'||count<=chunk?'':`<label class="field"><span>大型案件每次列印最多 ${chunk} 處，完整內容可直接匯出 Word。</span><select id="print-part">${Array.from({length:Math.ceil(count/chunk)},(_,i)=>`<option value="${i*chunk}" ${from===i*chunk?'selected':''}>點位 ${i*chunk+1} 至 ${Math.min((i+1)*chunk,count)}　·　${S.rows[i*chunk].id} 起</option>`).join('')}</select></label>`;
+    displayMode=what;printFinal=final;
+    pop(what==='todo'?'查找與補拍單':'A4 照片表',`<p class="print-tip">A4 直向，比例 100%，邊界選「無」，關閉瀏覽器頁首頁尾。目的地可選「另存為 PDF」。</p>${groups}<div id="preview">${PrintOut.render(S,R,what,final,url,e,from,to)}</div>${warnBox}`,
+    btn('export','回匯出','back','link')+(what==='todo'?btn('text','下載文字','out'):'')+btn('print','列印或另存 PDF','print','green'),'medium','preview')
+  }
+  async function print(){
+    const part=byID('print-part'),suffix=part?'-第'+(part.selectedIndex+1)+'批':'';
+    const area=byID('printer');
+    area.innerHTML=byID('preview').innerHTML;area.removeAttribute('aria-hidden');
+    begin('準備列印');
+    try{
+      await document.fonts.ready;
+      await Promise.all([...area.querySelectorAll('img')].map(x=>x.decode()));
+      end();close();await defer();
+      document.title=fileTitle()+(displayMode==='todo'?'-查找與補拍單':'-'+Delivery.status(S,printFinal))+suffix;
+      window.print()
+    }catch(err){area.innerHTML='';throw err}finally{end()}
+  }
+  const savedTitle=document.title;
+  window.addEventListener('afterprint',()=>{
+    const area=byID('printer');area.innerHTML='';area.setAttribute('aria-hidden','true');document.title=savedTitle
+  });
+  async function generate(type){
+    const final=R.complete&&!!byID('checked')?.checked,names=!!byID('names')?.checked;
+    if(type==='copy')return copyList();
+    if(type==='folders'&&!CFG.trial)return folderList();
+    if(['todo','report'].includes(type))return preview(type,final);
+    const n=fileTitle(),label=final?'照片紀錄':'整理草稿';
+    begin('在此裝置整理檔案');await defer();
+    try{
+      if(type==='docx')saveAs(Delivery.docx(S,final),n+'-'+label+'.docx');
+      if(type==='csv')saveAs(new Blob([Delivery.ledger(S,names)],{type:'text/csv;charset=utf-8'}),n+'-照片索引.csv');
+      if(type==='zip')saveAs(await Delivery.bundle(S,final,names),n+'-'+label+'-交接.zip');
+      if(type==='text')saveAs(new Blob(['\uFEFF'+F.checklist(S,R).replaceAll('\n','\r\n')],{type:'text/plain;charset=utf-8'}),n+'-核對待辦.txt');
+      end();close();tell('已請瀏覽器下載，請確認檔案內容後再交接。')
+    }finally{end()}
+  }
+  function help(license=false){
+    const more=`<div class="prose"><h3>補拍簿 ${CFG.trial?'體驗版':'工作版'} 1.0</h3>
+    <p>© 2026 RowReceipt。由 RowReceipt 和 OpenAI Codex 協作設計、撰寫程式與測試。內建場景由程式繪製，資料為虛構。此工具沒有照片辨識模型。</p>
+    <p>${CFG.trial?'可在這個頁面免費整理自己的案件，每案最多 3 處、12 張圖片。':'單一使用者可在自己的裝置使用，整理自有或受託案件。'}可交付自己有權使用的照片和輸出結果。請勿販售、散布或重新包裝程式、範例或授權。你的照片及案件資料由你自行管理。</p>
+    <h3>使用範圍</h3>
+    <p>依使用者提供的清單檢查格子是否有圖。不檢核現場是否完工、工法、時間真偽、拍攝角度或案件驗收條件。請依案件需要保留原檔、另行確認格式與規格。</p>
+    <h3>隱私</h3>
+    <p>程式在瀏覽器內處理，沒有雲端辨識或自動備份。檔案副本不保留來源照片的 EXIF 區塊。若勾選拍攝日期，讀到的 DateTimeOriginal 年月日會成為資料欄。專案內含已放及待分配的圖、原檔名與註記，未加密。請勿把敏感資料交給未獲授權的人。</p></div>`;
+    const body=`<div class="prose"><h3>1　先列出應該拍的地方</h3><p>選「新案」，從試算表貼上編號、位置、工項、階段數。只需前後圖的地方填 2，需前中後填 3。每一格只放一張代表圖。同處要多個角度，請分成多個編號。</p>
+      <h3>2　把照片放到對的位置</h3><p>建議檔名用 A01_前.jpg、A01_中.jpg、A01_後.jpg。也可用「A01/施工前/001.jpg」這樣的資料夾。名稱衝突或有多張候選會留在待分配區。只看明確標示，不會按時間猜測內容。</p><p>點待分配的照片後，點要放的格子。也能拖曳到格子或在照片詳情中選位置。要換下照片，可在詳情按「退回待分配」。點位表可復原最近的操作。</p>
+      <h3>3　用「並排看」核對同一處</h3><p>查看缺圖、重複副本、逆序日期或檔名不符。照片拍得不清楚時，點圖填補拍原因。重複檢查只比對本工具產生的相同 JPEG 副本，相似畫面、重壓或重拍可能不會被標出。請由人核對。</p>
+      <h3>4　下載待辦和照片表</h3><p>從「匯出交接」複製文字或列印補拍單。未排除警示可先匯出草稿。表格齊全並人工核對後可移除草稿字樣。Word 的分頁可能隨字型和軟體版本變動，固定版面建議使用 A4 列印。</p>
+      <h3>5　離開前要手動存專案</h3><p>用「存專案」下載 .bupai，確認檔案存在後再關閉。下次從「開啟」接續。專案不含原始高畫質檔，請另行備份。不要開啟未知來源的專案。</p>
+      <div class="note">每案最多 ${CFG.rows} 個點位、${CFG.images} 張照片、${CFG.total/1048576} MB 副本。建議用電腦版 Chrome 或 Edge。單張 24 MB、長邊 16,000 px 和 4,800 萬像素以內的靜態 JPEG、PNG、WebP。長邊縮到 1440 px 內，透明處為白底。裝置記憶體也會影響可處理的量。</div></div>`;
+    pop(license?'授權與 AI 協作':'使用說明',license?more:body,btn(license?'help':'about',license?'操作與限制':'授權與 AI 協作','','link')+btn('close','知道了','check','green'),'medium')
+  }
+  function editions(){
+    pop('兩個版本怎麼選',`<div class="prose"><h3>體驗版　每案 3 處</h3>
+      <p>小案可以直接完成。最多 12 張圖片、12 MB 縮圖副本。支援另存專案、Word 照片表、照片索引、補拍單、列印 PDF 和交接整包。</p>
+      <h3>工作版　每案 100 處</h3>
+      <p>一次管理最多 360 張圖片、128 MB 縮圖副本。可用「第 # 層梯間」等模板建立多個點位，按照待辦產生收圖用的空資料夾，回收後依路徑放回對應格子。</p>
+      <p>單人使用的離線 HTML 檔，用電腦版 Chrome 或 Edge 開啟。兩版都需要人核對照片並手動儲存。體驗版存下的專案可以用工作版接續。</p>
+      <div class="note">工作版正在準備上架。請先用這裡的插畫範例檢查 Word 與 A4 版面，確認符合交接習慣。</div></div>`,btn('close','回點位表','check','green'),'medium','editions')
+  }
+
+  const catchErrors=action=>async event=>{
+    try{await action(event)}catch(err){
+      end();
+      const info=err&&err.message||'請重試，並確認瀏覽器可用的儲存空間';
+      if(dialog.open&&byID('msg'))msg(info);
+      else await alertDetail('沒有完成這個操作',info)
+    }
+  };
+  let dragged='';
+  document.addEventListener('click',catchErrors(async event=>{
+    const el=event.target.closest('[data-a]');if(!el||el.disabled||work.open||ask.open)return;
+    const {a,v='',key=''}=el.dataset;
+    switch(a){
+      case 'new':return setup(true);
+      case 'rep-add':if(!CFG.trial)addBatch();return;
+      case 'editions':if(CFG.trial)editions();return;
+      case 'revise':return setup(false);
+      case 'sample':{
+        const field=byID('plan');
+        if(!field.value.trim()||await confirmBox('套用三行範本','會替換文字框中的內容。確認建立或套用修改才會影響專案。','替換內容'))field.value='A01\t一樓大門\t門框補漆\t3\nA02\t東側窗台\t防水收邊\t3\nB01\t中庭長椅\t木面整修\t2';
+        if(!CFG.trial&&byID('rep')?.open)previewBatch();
+        return
+      }
+      case 'load':byID('open').value='';return byID('open').click();
+      case 'keep':return keep();
+      case 'undo':return undo(false);
+      case 'redo':return undo(true);
+      case 'demo':return demo(false);
+      case 'finish':return demo(true);
+      case 'help':return help(false);
+      case 'about':return help(true);
+      case 'commit-plan':return commitPlan(v);
+      case 'close':return close();
+      case 'filter':mode=v;paint();return;
+      case 'reset':mode='all';query='';paint();return;
+      case 'add':return addPanel(v);
+      case 'folder':return addPanel('',true);
+      case 'choose':return choose(false);
+      case 'choose-folder':return choose(true);
+      case 'jump':return jump(v);
+      case 'trayopen':
+        if(!R.tray.length)return addPanel();
+        return pop('待分配 · '+R.tray.length+' 張',`<p class="lede">先選照片，再點需要的格子。</p><div class="traylist modaltray">${R.tray.map(trayItem).join('')}</div>`,btn('close','回到點位表'),'narrow','tray');
+      case 'select':if(dialog.open)close();return select(v);
+      case 'deselect':if(dialog.open)close();selected='';paint();return;
+      case 'compare':return compare(v);
+      case 'detail':return edit(where(v)?.img?.uid);
+      case 'edit':return edit(v);
+      case 'delete':return remove(v);
+      case 'remove':return move(v,'');
+      case 'apply':return apply(v);
+      case 'empty':return empty(v);
+      case 'from-tray':return move(v,key);
+      case 'place':return move(selected,v);
+      case 'dates':return dates();
+      case 'commit-dates':return fillDates();
+      case 'export':return handoff();
+      case 'copy':return copyList();
+      case 'text':return generate('text');
+      case 'fdefault':case 'fnone':{
+        dialog.querySelectorAll('.f-choose').forEach(x=>x.checked=a==='fdefault'&&x.dataset.default==='1');return
+      }
+      case 'build-folders':if(!CFG.trial)return buildFolders();return;
+      case 'generate':return generate(v);
+      case 'todo':return preview('todo');
+      case 'print':return print()
+    }
+  }));
+  byID('open').addEventListener('change',catchErrors(event=>reopen(event.target.files[0])));
+  for(const key of ['pick','folders']){
+    byID(key).addEventListener('change',catchErrors(event=>ingest(Array.from(event.target.files),key==='pick'?pending:'')))
+  }
+  dialog.addEventListener('change',e=>{if(e.target.id==='print-part')preview('report',printFinal,Number(e.target.value))});
+  root.addEventListener('input',e=>{
+    if(e.target.id==='query'){query=e.target.value;byID('points').innerHTML=points()}
+  });
+  document.addEventListener('keydown',catchErrors(event=>{
+    if(event.defaultPrevented||event.isComposing||work.open||ask.open||!S)return;
+    if(dialog.open){
+      if(event.key==='Escape'){event.preventDefault();close()}
+      return
+    }
+    if(event.target.closest('input,textarea,select,[contenteditable]'))return;
+    if((event.metaKey||event.ctrlKey)&&!event.altKey){
+      const k=event.key.toLowerCase();
+      if(k==='z'||k==='y'){event.preventDefault();undo(k==='y'||event.shiftKey)}
+      if(k==='s'){event.preventDefault();keep()}
+      if(k==='o'){event.preventDefault();byID('open').value='';byID('open').click()}
+    }else if(event.key==='Escape'&&selected){selected='';paint()}
+  }));
+  const clearDrop=()=>{document.querySelectorAll('.over').forEach(node=>node.classList.remove('over'));document.body.classList.remove('dragging')};
+  root.addEventListener('dragstart',event=>{
+    dragged=event.target.closest('[data-uid]')?.dataset.uid||'';
+    if(!dragged){event.preventDefault();return}
+    event.dataTransfer.effectAllowed='move';event.dataTransfer.setData('text/plain','補拍簿 · 移動照片')
+  });
+  document.addEventListener('dragend',()=>{dragged='';clearDrop()});
+  document.addEventListener('dragover',event=>{
+    if(!dragged&&!event.dataTransfer.types.includes('Files'))return;
+    event.preventDefault();
+    if(dialog.open||ask.open||work.open||!S){event.dataTransfer.dropEffect='none';return}
+    const target=event.target.closest('[data-k],#tray');
+    event.dataTransfer.dropEffect=dragged?(target?'move':'none'):'copy';
+    if(!document.body.classList.contains('dragging'))document.body.classList.add('dragging');
+    if(target!==$('.over')){document.querySelectorAll('.over').forEach(x=>x.classList.remove('over'));target?.classList.add('over')}
+  });
+  document.addEventListener('dragleave',event=>{if(!event.relatedTarget)clearDrop()});
+  document.addEventListener('drop',catchErrors(async event=>{
+    if(!dragged&&!event.dataTransfer.types.includes('Files'))return;
+    event.preventDefault();clearDrop();
+    if(dialog.open||ask.open||work.open||!S)return;
+    const who=dragged;dragged='';
+    const k=event.target.closest('[data-k]')?.dataset.k||'';
+    if(who){
+      if(k||event.target.closest('#tray'))return move(who,k);
+      return
+    }
+    const files=Array.from(event.dataTransfer.files);if(!files.length)return;
+    if(files.length===1&&/\.bupai$/i.test(files[0].name))return reopen(files[0]);
+    if([...event.dataTransfer.items].some(x=>x.webkitGetAsEntry?.()?.isDirectory))throw Error('資料夾請按「整個資料夾」選取，才能比對子資料夾名稱。');
+    return ingest(files,k)
+  }));
+  function fail(err){
+    end();root.innerHTML=`<div class="boot">${logo}<h1>補拍簿</h1><p>無法開啟示例。請於電腦上的新版 Chrome 或 Edge 開啟完整 HTML 檔。</p><p>${e(err?.message)}</p></div>`
+  }
+  demo(false).catch(fail)
+})();
+</script>
+</body>
+</html>
