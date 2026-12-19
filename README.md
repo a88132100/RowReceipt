@@ -1,5 +1,7 @@
 # RowReceipt
 
+[小店工具試用室](https://a88132100.github.io/RowReceipt/studio/)　想做掃碼活動、五秒公告、短片動態字幕或禮盒工作單？先試做，再依你的用途比較免費版與付費版。附可下載範例、單件價格和使用範圍。
+
 [一剪燈花](https://a88132100.github.io/RowReceipt/snip-light/?lang=zh) · [晚茶會剪一盞燈、寫張賀卡](https://a88132100.github.io/RowReceipt/lantern-workshop/#zh) · [Lantern Workshop](https://a88132100.github.io/RowReceipt/lantern-workshop/#en)　掃桌牌進入虛構活動，玩一關就能下載窗花賀卡。[26 秒示範與檢查紀錄](media/lantern-workshop/) · [單一主辦活動版授權（NT$249）](https://portaly.cc/wunbai__0407/product/01rNHBal561xWadc6nus)
 
 [一籃到店](https://a88132100.github.io/RowReceipt/branch-basket/) · [40 秒實機與測試紀錄](media/branch-basket/)　兩間分店都要最後一箱檸檬塔。切換誰先確認、哪座倉庫先出貨，核對運費與庫存。
