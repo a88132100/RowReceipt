@@ -1,0 +1,4 @@
+# The generated runtime files and license texts retain the original upstream bytes.
+mp/vision* -text linguist-vendored whitespace=-blank-at-eof,-blank-at-eol
+mp/pose_full.task binary linguist-vendored
+OFL-Huninn.txt -text whitespace=-blank-at-eol

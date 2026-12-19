@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123f46">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'self' 'unsafe-inline';script-src 'self' 'wasm-unsafe-eval';connect-src 'self';img-src 'self' data: blob:;worker-src 'self' blob:;font-src 'self';media-src blob:;base-uri 'none';object-src 'none';form-action 'none'">
+<title>橘子港｜摘橘子、分水果、跟著敲，三個單手遊戲</title>
+<meta name="description" content="跟著小船長摘橘子、分水果、敲船鈴。可點按、用鍵盤或選擇鏡頭揮手，沒有倒數。手勢辨識在瀏覽器內處理。">
+<meta property="og:title" content="橘子港｜跟小船長玩三關">
+<meta property="og:description" content="三個單手就能玩的海港小遊戲。用滑鼠、觸控、鍵盤或選用鏡頭揮手。">
+<link rel="canonical" href="https://a88132100.github.io/RowReceipt/citrus-pier/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://a88132100.github.io/RowReceipt/citrus-pier/">
+<meta property="og:image" content="https://a88132100.github.io/RowReceipt/citrus-pier/cover.jpg">
+<meta property="og:image:alt" content="橘子港遊戲首頁，一隻戴帽子的小海鷗載著橘子在港口揮手。">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="fruit.svg" type="image/svg+xml">
+<link rel="stylesheet" href="pier.css">
+<link rel="preload" href="pier-round.ttf" as="font" type="font/ttf" crossorigin>
+<script defer src="core.js"></script><script defer src="art.js"></script><script defer src="camera.js"></script>
+<script defer src="sound.js"></script><script defer src="pier.js"></script></head>
+<body><main id="scene" data-screen="home">
+ <div id="sea" aria-hidden="true"></div>
+ <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+ <canvas id="confetti" aria-hidden="true"></canvas>
+ <nav class="toolbar" aria-label="遊戲工具">
+   <button class="circle" data-act="help" aria-label="遊戲說明" title="遊戲說明"></button>
+   <button class="circle" data-act="sound" aria-pressed="true" aria-label="音效" title="音效"></button>
+   <button class="circle" data-act="full" aria-label="全螢幕" title="全螢幕"></button>
+   <button class="circle" data-act="pause" aria-label="暫停" title="暫停" hidden></button>
+ </nav>
+ <div id="cameraTray" hidden><button class="small" data-act="off">關鏡頭</button><button class="small" data-act="range" aria-pressed="true">小動作</button></div>
+ <section id="home" aria-label="開始遊戲">
+  <div class="intro">
+    <div class="overline" lang="en"><i></i>CITRUS PIER<i></i></div>
+    <h1><span>橘</span><span>子</span><span>港</span></h1>
+    <p>跟小船長，揮揮手玩三關</p>
+  </div>
+  <div class="sail" aria-hidden="true"></div>
+  <div class="choices">
+    <div class="row"><button data-act="play" class="big amber">直接玩</button><button data-act="camera" class="big teal">鏡頭揮手</button></div>
+    <p>點按、鍵盤都能玩　•　不限時</p>
+  </div>
+  <button class="credit" data-act="about">製作與授權</button>
+ </section>
+ <section id="game" hidden aria-label="小船長的任務">
+  <div class="mission"><div id="badge"></div><h2 id="instruction" role="status" aria-live="polite"></h2><div id="notes" hidden></div></div>
+  <section id="field" aria-label="遊戲區"></section>
+  <div id="mini" aria-hidden="true"></div>
+  <div id="assist"><span id="hint"></span><button id="replay" class="small" data-act="replay" hidden>再聽一次</button></div>
+ </section>
+ <section id="win" hidden aria-label="關卡完成"><div class="postcard">
+  <div id="stamp" aria-hidden="true"></div>
+  <h2 id="cheer" tabindex="-1"></h2><p id="tally"></p>
+  <div class="stamps"></div>
+  <button class="big amber" id="forward" data-act="advance"></button>
+  <div class="row endrow"><button class="flat" data-act="repeat">再玩這關</button><button class="flat" data-act="home">回港口</button></div>
+ </div></section>
+ <section id="calibrate" hidden aria-label="準備鏡頭遊戲">
+    <div class="calibration"><h2>把手移到橘子上</h2><p>面向鏡頭，露出雙肩和至少一隻手。<br>慢慢移動，讓圓圈繞完一圈。</p></div>
+    <button id="practice" aria-label="碰這顆橘子開始" class="orb" data-act="ready"></button>
+    <div id="cameraHint" role="status">找一找你的手…</div>
+ </section>
+ <div class="hands" aria-hidden="true"><div class="palm" hidden></div><div class="palm" hidden></div></div>
+ <div id="alert" role="status" hidden></div>
+ <dialog id="dialog" aria-labelledby="dtitle"></dialog>
+ <noscript>請開啟 JavaScript 以遊玩橘子港。</noscript>
+</main></body></html>
