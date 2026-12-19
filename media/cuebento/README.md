@@ -19,6 +19,16 @@
 
 軟體若讀不到 QuickTime Animation 透明影片，可以選 `Green.mp4` 或 `Blue.mp4` 做色鍵去背。色鍵的半透明邊緣可能有殘色，也可以用 Stills 內的透明 PNG。已用 Windows 版 Chrome、Edge 和 FFmpeg 驗證，未在商用剪輯軟體實測。
 
+## 用 Blender 打開排好的三條軌道
+
+[下載 LunchBreak.blend 練習專案，約 275 KB](https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/cuebento/LunchBreak.blend)。這個檔案只記錄軌道和設定，搭配上方的**免費試剪包**使用。
+
+1. 解壓縮免費試剪包。把 `LunchBreak.blend` 放在 `00-Start.html` 旁，保留 `02-Lunch` 和 `03-Test` 的原名。請勿放進另外兩個資料夾或直接在 ZIP 內開啟。
+2. 用 Blender 5.2 開啟專案，回到第 1 格播放。第 1 軌放底片，第 2 軌是透明字卡，第 3 軌是音效。第 5、38、74 格是三句的入場標記。畫面全粉紅通常表示素材沒在對的位置。
+3. 想改字就先複製整個練習資料夾。在字卡便當開啟 `02-Lunch/01-Edit.json`，只修改台詞，保留 24 fps、橫式和秒數。匯出剪輯包，關閉 Blender，把副本內 `03-Test` 的 MOV 和 WAV 換成新檔，檔名維持一致，再開啟副本的專案。
+
+在 Windows 用 Blender 5.2.2 影片剪輯器做過背景合成測試。試剪版 108 格、剪輯版練習片 432 格都能以 1920 × 1080、24 fps 輸出。另將試剪檔移到中文路徑重開，重新輸出的畫面與音訊解碼後一致。這項測試僅涵蓋 Blender，購買前仍請在自己慣用的軟體試剪。
+
 ## 做自己的版本
 
 在編輯器選「開啟」，用 `02-Lunch/01-Edit.json` 改一個字。再按「原片對位」，選擇同個資料夾的影片。預覽是靜音的。想從已有的字幕開始，在「匯入 SRT / VTT」選擇檔案或貼上時間碼。關閉分頁前，請按「另存專案」。
@@ -45,3 +55,5 @@
 [Try CueBento in a desktop browser](https://a88132100.github.io/RowReceipt/cuebento/) or [download the offline test kit](https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/cuebento/CueBento-Trial.zip). The interface is in Traditional Chinese. Build a motion-caption track and a separate 48 kHz effects track from SRT or WebVTT. The test kit contains a 4.5-second scene, a straight-alpha MOV, green and blue MP4s for chroma keying, transparent stills and a reference composite. Place the picture and audio tracks at the same timeline origin.
 
 The free edition supports two styles, three cues and a 15-second timeline. One person may deliver finished commercial work to clients. Please share the link to this page and keep the editor, samples and source assets out of redistributed packs.
+
+[Download the Blender practice timeline](https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/cuebento/LunchBreak.blend) and place it next to `00-Start.html` in the **extracted free kit**. Keep both media folders together. Open the project in Blender 5.2 and play frames 1–108. The card layer uses straight alpha over the source video. Frame markers 5, 38 and 74 show where each title starts. The timeline references the free kit and contains no media or scripts.
