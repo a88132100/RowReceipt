@@ -2,6 +2,18 @@
 
 打開蒸籠，讓答案從蓋子底下冒出來。這份 2 秒的動畫附竹蓋輕叩、蒸氣與亮音，可以直接拿去剪自己的影片或客戶的廣告。
 
+在「開蓋快報」輸入店名和消息，不用剪片就能製作 5 秒公告。試試完售、新品、預購和公休四種情境，切換海報配色，拖動時間軸選一張封面。
+
+[免費試做一則公告](https://a88132100.github.io/RowReceipt/steam-pop/)　·　[Use the English editor](https://a88132100.github.io/RowReceipt/steam-pop/#en)
+
+- 要發限時動態可選 9:16。要發貼文可試 4:5。兩種寬度均為 1080 像素。
+- PNG 只存下目前畫格。MP4 從頭製作完整 5 秒，含兩次開蓋。下載前可關掉音效。
+- 建議用電腦版 Chrome 或 Edge。沒有 AAC 編碼器時可存無聲影片，沒有影片編碼器時可存圖片。
+- 文字和所選檔案都在本機處理，重整就會清除。請先儲存成品。想離線使用，可下載 [單檔 HTML](https://raw.githubusercontent.com/a88132100/RowReceipt/main/docs/steam-pop/index.html)，再用瀏覽器開啟。
+- 內建小籠包可獨立使用。如果你已有其他款，展開「換素材」，從解壓後的 `05_WebP` 選一個動圖，再從 `04_WAV` 選同名音效。這樣就不用自己處理去背和聲音對位。
+
+## 下載原素材
+
 [下載小籠包 ZIP，約 19 MB](https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/night-market/Steamer.zip)　·　[試看 12 款動作和音效，26 秒](https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/night-market/Preview.mp4)
 
 <img src="Steamer.webp" alt="小籠包從竹蒸籠裡探頭，蓋子打開時有蒸氣和亮點" width="288">
@@ -45,6 +57,8 @@
 RowReceipt 與 OpenAI Codex 協作。以程式在 Blender 建立 3D 造型、材質、燈光與動畫，音效以數位合成製作。
 
 ## English
+
+[Steam Pop](https://a88132100.github.io/RowReceipt/steam-pop/#en) turns the included dumpling into a five-second shop announcement. Try the four presets, type your own text and choose a 9:16 story or a 4:5 feed post. Save the selected frame as a PNG or render the full clip as an MP4 in recent desktop Chrome or Edge. Your edits stay in the tab and disappear on refresh. Video export depends on local H.264 support. Turn sound off if your browser lacks AAC. If you own other clips from the set, load a WebP and the matching WAV from your unzipped folders.
 
 [Download the original steamer sample](https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/night-market/Steamer.zip) and extract the entire folder. Open `00-PLAY.html` offline or import the clips directly. Choose the transparent ProRes 4444 MOV or key out the green background in the H.264 MP4. Both include sound. Mute the clip if you use the included WAV. You also get a transparent still and an animated, silent WebP.
 

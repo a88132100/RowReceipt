@@ -10,7 +10,7 @@
 
 [English subtitles](media/RowReceipt-en.srt) · [How two 12-cue subtitle tracks can still hide a missing line](media/subtitle-review/)
 
-[夜市有戲 · 小籠包開蓋](media/night-market/)　下載 2 秒透明動畫、綠幕版、音效和靜態圖，練習在短片上疊圖與對聲。附單人商用完稿授權。[Watch the 26-second reel](https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/night-market/Preview.mp4)
+[開蓋快報](https://a88132100.github.io/RowReceipt/steam-pop/) · [Steam Pop](https://a88132100.github.io/RowReceipt/steam-pop/#en)　輸入店名和消息，搭配原創小籠包開蓋動畫，做成五秒直式公告或單張海報。可直接在本機匯出，免登入。 [夜市有戲 · 免費原素材與使用說明](media/night-market/) · [Watch the 26-second reel](https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/night-market/Preview.mp4)
 
 [退訂核對](https://a88132100.github.io/RowReceipt/opt-out/#tw) · [退订核对](https://a88132100.github.io/RowReceipt/opt-out/#cn) · [Opt-out check](https://a88132100.github.io/RowReceipt/opt-out/#en) Use two exports to find three rows to exclude for just two overlapping addresses. [Test the example offline](cli/opt-out/).
 
