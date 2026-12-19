@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#103d36"><meta name="referrer" content="no-referrer">
+<meta name="robots" content="index,follow"><title>最後一箱檸檬塔，哪家店訂得到？｜一籃到店・分店叫貨示範</title>
+<meta name="description" content="選青禾或松嶺先送單，試算分店運費。再看兩個倉庫分批出貨，怎麼保留最後一箱、避免重複扣庫。附 40 秒實機短片。">
+<link rel="canonical" href="https://a88132100.github.io/RowReceipt/branch-basket/">
+<meta property="og:title" content="兩家店、一箱檸檬塔。哪張叫貨單會成立？"><meta property="og:type" content="website">
+<meta property="og:description" content="親手試一張訂單，從運費試算、庫存保留到兩倉出貨。">
+<meta property="og:image" content="https://a88132100.github.io/RowReceipt/branch-basket/Cover.jpg">
+<meta property="og:url" content="https://a88132100.github.io/RowReceipt/branch-basket/">
+<style>*{box-sizing:border-box}html{color-scheme:light;--deep:#103e37;--leaf:#16634f;--sand:#f6f5ed;--gold:#ffce65;--line:#d5e1da;--hint:#526964;--pale:#e5f2e8;background:var(--sand);color:#152f2e;font:16px/1.58 "Microsoft JhengHei","PingFang TC",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body,p,h1,h2,h3,h4,ol{margin:0}a{color:var(--leaf);text-underline-offset:4px;text-decoration-thickness:1px}button,a,.step{touch-action:manipulation}button{border:0;font:inherit;font-weight:700;cursor:pointer;background:transparent;color:var(--leaf);border-radius:11px;min-height:44px}button:hover:not(:disabled){background:#dceddf}button:disabled{opacity:.35;cursor:default}a:focus-visible,button:focus-visible{outline:3px solid #c65319;outline-offset:3px}button:active:not(:disabled){transform:translateY(1px)}
+.wrap{max-width:1240px;width:92%;margin:auto}.skip{position:fixed;top:-100px;background:white;z-index:3;padding:14px}.skip:focus{top:5px}.sprites{position:absolute;width:0;height:0;overflow:hidden}
+header{background:#fff;border-bottom:1px solid var(--line)}.bar,.row,.sectiontop,nav,.brand,.actions,footer{display:flex;gap:14px;align-items:center;justify-content:space-between}.bar{min-height:75px}.brand{font-size:19px;color:var(--deep);font-weight:800;letter-spacing:.055em;gap:10px;line-height:1.1;text-decoration:none}.brand small{font:700 10px/1.65 system-ui;letter-spacing:.13em}.sig{width:42px;height:42px;display:grid;place-items:center;background:var(--gold);border-radius:15px 15px 15px 4px}nav{gap:27px;font-size:15px}nav a{font-weight:650;text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}.talk{padding:8px 17px;border:1px solid #b6cfc2;border-radius:99px}
+.hero{position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:1.35fr 1fr;background:var(--deep);border-radius:26px;color:#fffcf2;margin-top:26px}
+.headline{padding:38px clamp(25px,4vw,61px) 40px;z-index:1;align-self:center}
+.kicker{font-weight:750;letter-spacing:.11em;font-size:14px;color:var(--leaf);margin-bottom:13px}
+.hero .kicker,#discuss .kicker{color:var(--gold)}h1{font-size:clamp(36px,4.35vw,63px);letter-spacing:.025em;line-height:1.25;font-weight:850}
+.headline p:last-child{font-size:clamp(16px,1.45vw,18px);max-width:29em;color:#e2eee8;margin-top:15px}
+.art{position:relative;display:grid;place-items:center;min-width:0}
+.sun{background:#ffdda1;width:clamp(214px,23vw,319px);aspect-ratio:1;position:absolute;border-radius:50%;box-shadow:0 0 0 23px #1a5547,0 0 0 45px #154b41}
+.pie{z-index:1;width:82%;max-width:387px;transform:translateY(-3%);filter:drop-shadow(0 10px 7px #7c400619)}.pin{position:absolute;bottom:11%;right:clamp(24px,4.4vw,55px);background:var(--gold);color:var(--deep);padding:8px 17px;border:3px solid var(--deep);border-radius:13px;font-size:22px;font-weight:750;z-index:2;transform:rotate(-6deg)}
+#exercise,#film,#rules,#discuss{scroll-margin-top:16px}.sectiontop{margin:32px 0 14px}h2{font-size:clamp(22px,2.2vw,30px);line-height:1.35;letter-spacing:.035em;color:var(--deep)}
+#task:focus{outline:0}.reset{white-space:nowrap;min-width:94px;border:1px solid #afc4bc}
+.columns{display:grid;grid-template-columns:2fr 1fr;gap:18px;align-items:stretch}.pair,.warehouses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.invoice,.slate{background:#fff;padding:clamp(18px,1.8vw,28px);border:1px solid var(--line);border-radius:22px;min-width:0;box-shadow:0 4px 12px #0c412805;position:relative;overflow:hidden}
+.invoice:before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:#238460}
+.invoice.hill:before{background:#e3a342}.invoice h3{font-size:24px;letter-spacing:.075em}
+.invoice p,.slate p,.notice,.muted{font-size:14px;color:var(--hint);line-height:1.6}.invoice p{margin-top:5px}.tag{background:#f0f4f1;color:var(--leaf);padding:4px 11px;border-radius:10px;font-size:13px;font-weight:700;white-space:nowrap}.hill .tag,.tag.active{background:#ffefcb;color:#834715}
+.tag.ok,.free b{color:#096240}
+.goods{margin:14px 0 10px;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);padding:7px 0}
+.good{display:grid;gap:8px;grid-template-columns:58px 1fr auto;align-items:center;min-height:68px;font-size:16px}
+.food{width:100%;height:auto}small{font-size:13px;color:var(--hint);display:block}
+.step{display:inline-grid;grid-template-columns:36px 27px 36px;align-items:center;justify-items:center;background:#f1f5f1;border:1px solid #cfdfd4;border-radius:11px}
+.step button{font-size:18px;min-height:42px;width:100%}.invoice p.only{display:grid;align-content:center;background:#fcf7e9;color:#735431;min-height:64px;margin:2px 0;border-radius:12px;padding:3px 12px}
+.amounts{margin:8px 0 17px}.amounts .row{font-size:14px;padding:3px 1px;color:var(--hint)}.amounts b{color:#1b3931}.row.total{padding-top:8px;font-weight:650;font-size:16px;color:#264139}.total b{font-size:24px}
+.full,.cta{display:flex;align-items:center;justify-content:center;background:var(--deep);color:#fff;box-sizing:border-box;width:100%;padding:11px 13px;border-radius:12px;min-height:51px;gap:13px;font-weight:700;text-align:center;text-decoration:none}
+.full:not(.alternate):hover:not(:disabled){background:#1e644d}.full.alternate,.cta{background:var(--gold);color:#103327}
+.full.alternate:hover:not(:disabled),.cta:hover{background:#f9bb4b}
+.slate{background:#e5efe7;box-shadow:none;border-color:#d0dfd6}.slate h2{font-size:22px}
+.slate .tag{background:#fbfdfc}.stock{margin-top:15px;padding:13px 16px 12px;background:#fff;border-radius:15px}
+.stock>b{font-size:15px}.counts{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:9px;align-items:center;text-align:center;margin-top:7px}
+.counts div{padding:6px 2px}.counts strong{font-size:24px;line-height:1.25}.counts i{font-style:normal;font-weight:bold;color:#58806d}
+.counts .av{background:#ffefcb;border-radius:11px}.counts .av small{color:#5c503a}.slate p{font-size:13px;margin:10px 0 18px}
+.slate h3{font-size:16px}.slate ol{margin-top:7px;padding-left:21px;font-size:14px;line-height:1.75}.slate li::marker{font-weight:bold;color:var(--leaf)}
+.notice:not(:empty){margin-top:14px;padding:9px 16px;background:#ffeac1;color:#5a421f;border-radius:11px}.muted{font-size:13px;margin-top:10px}
+.link{padding:6px 12px;text-decoration:underline;text-underline-offset:4px}.denial{margin-top:18px;padding:10px 15px;border-radius:11px;background:#fbecde;color:#793819}
+.depot{padding:17px;background:#f3f6f2;border-radius:15px}.depot .good{margin:13px 0}.depot h4{font-size:17px}.depot .tag{background:#fff}
+.warehouses{margin:22px 0 18px}.depot:only-child{grid-column:1/-1}
+.check{padding:16px 0;border-top:1px dashed #c1d3c6}.result .actions{flex-wrap:wrap;margin-top:20px}.actions .full{flex:1;min-width:min(100%,213px)}
+.theatre{margin:52px 0 20px;padding:36px;background:#fff;border-radius:24px;display:grid;gap:40px;grid-template-columns:.8fr 1.35fr;align-items:center}
+.theatre p:not(.kicker),.notes p,#discuss p:not(.kicker){margin-top:12px;color:var(--hint);line-height:1.8}
+.chapters{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}.chapters button{font-size:14px;border:1px solid #c5d6cc;padding:8px 14px}
+video{display:block;width:100%;aspect-ratio:16/9;border-radius:16px;margin-bottom:10px;background:#0a2924}.theatre a{font-size:14px}
+#rules{margin-top:61px}.notes{display:grid;gap:35px;grid-template-columns:repeat(3,1fr);margin:28px 0 57px}.notes article{border-top:2px solid #bfd2c6;padding-top:19px}
+.notes b{color:var(--leaf);font-size:19px}.notes p{font-size:15px}.cta{width:auto;min-width:210px}
+#discuss{display:flex;align-items:center;gap:32px;justify-content:space-between;background:var(--deep);color:white;border-radius:20px;padding:37px}
+#discuss h2{color:#fff}#discuss p:not(.kicker){color:#e5efe7;max-width:44em;font-size:15px}
+footer{font-size:14px;color:var(--hint);padding:35px 0 40px}
+
+@media(max-width:1080px){
+ .columns{grid-template-columns:1fr}.slate #audit{display:grid;grid-template-columns:1fr 1fr;gap:6px 15px}.slate #audit>*:nth-child(n+3){grid-column:1/-1}.slate ol{margin-top:0}.slate p{margin:4px 0 7px}.slate{padding:22px}
+ .theatre{padding:24px;gap:26px;grid-template-columns:1fr 1.3fr}.theatre p{font-size:15px}.chapters button{padding:6px}
+ .notes{gap:22px}.invoice p.only{font-size:14px}
+}
+@media(max-width:800px){
+ .wrap{width:93%}nav{gap:17px}.theatre{grid-template-columns:1fr}.notes{grid-template-columns:1fr;gap:16px;margin-bottom:27px}#rules{margin-top:34px}
+ #discuss,footer{flex-wrap:wrap;gap:16px}#discuss{padding:27px}.headline{padding:24px}.art .sun{width:82%}.hero h1{font-size:4.7vw}.hero{margin-top:18px}
+ .hero .pin{font-size:17px;right:10%;bottom:10%}.goods .good{grid-template-columns:49px 1fr auto}.pair{gap:12px}
+ .sectiontop{margin-top:25px}
+}
+@media(max-width:675px){
+ .pair,.warehouses{display:flex;flex-direction:column}.slate #audit{display:block}.slate h3{margin-top:20px}
+ .bar{min-height:62px}.brand{font-size:17px;gap:7px}.brand small{font-size:9px}.sig{width:36px;height:36px;border-radius:12px 12px 12px 4px}
+ nav a{font-size:14px;white-space:nowrap}nav a:nth-child(2){display:none}nav{gap:11px}.talk{padding:6px 12px}
+ .hero{grid-template-columns:1fr;margin-top:14px;border-radius:19px}
+ .headline{padding:24px 22px}.hero .kicker{margin-bottom:8px;font-size:12px}.headline p:last-child{font-size:15px;max-width:none;margin-top:16px}
+ .hero h1{font-size:clamp(23px,6.3vw,38px);line-height:1.28;letter-spacing:0}.art{position:absolute;width:32%;right:2.4%;top:10%}.pie{width:100%}
+ .art .sun{box-shadow:0 0 0 8px #175545}.art .pin{font-size:13px;bottom:-20%;padding:3px 8px;border-width:2px}
+ .sectiontop{margin:23px 0 12px;gap:7px}.sectiontop h2{font-size:19px;letter-spacing:0}
+ .reset{min-width:72px;font-size:14px;min-height:40px}.invoice h3{font-size:21px}
+ .invoice,.slate{border-radius:17px;padding:18px}.invoice p{margin-top:2px}.goods{margin:10px 0;padding:3px 0}.good{min-height:58px}
+ .step{grid-template-columns:43px 27px 43px}.goods .good{grid-template-columns:56px 1fr auto}
+ .amounts{margin-bottom:9px}.amounts .row{padding:1px}
+ .columns{gap:12px}.result .actions{gap:5px;margin-top:13px}.theatre{margin-top:27px;border-radius:17px;padding:19px}.chapters button{font-size:14px;padding:5px 10px}
+ .warehouses{margin-top:16px;gap:10px}.depot .good{margin:4px 0 8px}.theatre a{font-size:13px}footer{font-size:13px;padding:23px 0 36px}
+}
+@media(max-width:380px){
+ .brand small{display:none}nav a,.talk{font-size:13px}.talk{padding:6px 8px}nav{gap:6px}.sig{width:30px;height:30px}.brand{font-size:16px}
+ .headline{padding:18px 15px}.headline p:last-child{font-size:14px}.hero h1{font-size:22px}.art{right:2%;top:14%}
+ .sectiontop h2{font-size:17px}.goods .good,.good{grid-template-columns:40px 1fr auto;font-size:15px}.step{grid-template-columns:38px 21px 38px}
+ .slate,.invoice{padding:15px}.result h3{font-size:18px}.warehouses .tag{font-size:12px}
+ .stock{padding:12px}.counts{gap:5px}.chapters button{font-size:13px;padding:5px}.chapters{gap:5px}.theatre{padding:14px}
+}
+@media print{header,.art,.pin,.reset,footer,.actions,.full,#discuss,.theatre,.step button,.notice{display:none!important}.wrap{width:100%}.hero{background:white;display:block}.headline{padding:0}.hero h1,.headline .kicker,.headline p:last-child{color:#133d35}.hero h1 br{display:none}.hero h1{font-size:20pt}.pair{display:grid;grid-template-columns:1fr 1fr}.invoice,.slate,#rules,.depot{break-inside:avoid}.slate #audit{display:grid;grid-template-columns:1fr 1fr}.slate #audit>*:nth-child(n+3){grid-column:1/-1}.step{display:block}.step b:after{content:" 箱"}.notes{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#exercise">跳到叫貨練習</a>
+<svg class="sprites" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 110">
+<defs>
+ <linearGradient id="crust" x2=".3" y2="1"><stop stop-color="#fff0b7"/><stop offset=".34" stop-color="#f4ae49"/><stop offset=".76" stop-color="#c06823"/><stop offset="1" stop-color="#913f17"/></linearGradient>
+ <linearGradient id="toast" x2=".2" y2="1"><stop stop-color="#ffc660"/><stop offset=".58" stop-color="#f19835"/><stop offset="1" stop-color="#9c411e"/></linearGradient>
+ <linearGradient id="cream" x2=".5" y2="1"><stop stop-color="#fffdf1"/><stop offset=".71" stop-color="#ffebbd"/><stop offset="1" stop-color="#f3c47e"/></linearGradient>
+ <g id="plate"><ellipse cx="75" cy="94" rx="57" ry="7.8" fill="#8b4815" opacity=".13"/><ellipse cx="74" cy="93" rx="42" ry="4.4" fill="#8b4815" opacity=".1"/></g>
+ <g id="crumbs" fill="#a8561c"><circle cx="26" cy="88" r="2"/><circle cx="21" cy="93" r="1.4"/><circle cx="120" cy="95" r="1.8"/><circle cx="126" cy="90" r="1.05"/></g>
+ <path id="leaf" d="M0 0C4 -6 11 -6 16 -5Q12 4 0 0" fill="#528658" stroke="#2b5d44" stroke-width="1.3"/>
+ <g id="flecks" fill="none" stroke-linecap="round" stroke="#ffe6a6" stroke-width="2.7">
+  <path d="m-16 -2 3 2m20 -7 4 -2m-13 4 3 1m-19 12 2 -1m25 3 3 -1m-5 6 1 2m-23 2 4 -2m10 -5 3 2"/>
+ </g>
+</defs>
+
+
+<symbol id="croissant" viewBox="0 0 150 110">
+ <use href="#plate"/><use href="#crumbs"/>
+ <g fill="url(#crust)" stroke="#7a3b17" stroke-width="2.2" stroke-linejoin="round">
+  <path d="M34 50Q10 58 20 80Q28 94 49 94Q54 90 45 86L37 79Q32 73 44 61Z"/>
+  <path d="M115 50Q140 58 130 80Q122 94 101 94Q96 90 105 86L113 79Q118 73 106 61Z"/>
+  <path d="M38 31Q13 39 19 70Q22 76 31 74L50 69Q55 67 55 60Z"/>
+  <path d="M112 31Q137 39 131 70Q128 76 119 74L100 69Q95 67 95 60Z"/>
+  <path d="M56 20Q36 17 30 42L44 62Q49 71 64 63L80 52Z"/>
+  <path d="M94 20Q113 17 120 42L106 62Q101 71 86 63L70 52Z"/>
+  <path d="M54 28Q52 15 75 15Q98 15 96 28L86 62Q75 69 64 62Z"/>
+ </g>
+ <g stroke="#ffdb86" fill="none" stroke-width="3.4" stroke-linecap="round"><path d="M64 25Q75 20 86 25M66 36Q75 33 84 36M40 35Q39 41 50 53M110 35Q111 41 100 53M25 55L27 64M125 55L123 64M26 80L32 85M124 80L118 85"/></g>
+</symbol>
+
+
+
+<symbol id="tart" viewBox="0 0 150 110">
+ <use href="#plate"/><use href="#crumbs"/>
+ <g stroke-linejoin="round" stroke="#743c16" stroke-width="2.2">
+  <path d="M20 47Q32 18 75 24Q121 21 130 47L123 78L116 79L111 86L100 88L95 91L88 90L80 94L74 92L64 94L57 91L48 90L42 86L31 83L27 74Z" fill="url(#crust)"/>
+  <ellipse cx="75" cy="48" rx="55" ry="27" fill="#ea9833"/>
+  <ellipse cx="75" cy="49" rx="48" ry="20" fill="#ffdb46" stroke="#b06e18"/>
+  <path d="M33 73L35 82M44 73L46 87M55 76L57 90M67 78L68 92M79 77L79 92M91 76L89 90M102 74L100 87M113 70L110 84M123 65L120 77" stroke="#944019" stroke-linecap="round"/>
+  <path d="M53 50Q43 43 62 37Q51 26 77 24Q87 21 80 12Q105 26 92 36Q118 48 87 56Q61 60 53 50" fill="url(#cream)"/>
+  <path fill="none" d="M63 38Q74 42 92 36M60 44Q79 50 96 43" stroke="#ce8a47"/>
+ </g>
+ <use href="#leaf" transform="translate(84 30) rotate(-16) scale(1.55)"/>
+ <use href="#leaf" transform="translate(84 29) rotate(-49) scale(1.2)"/>
+ <path d="M40 53Q51 63 73 63" stroke="#fff4af" stroke-width="3" fill="none" stroke-linecap="round"/>
+</symbol>
+
+
+
+</svg>
+<header><div class="wrap bar"><a href="../" class="brand" aria-label="RowReceipt 作品首頁"><span class="sig"><svg width="25" height="25" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M2 10h20l-3 11H5zM6 10l4-7m8 7-4-7M8 14l1 3m3-3v3m4-3-1 3"/></svg></span><span>一籃到店 <small>ROWRECEIPT</small></span></a>
+<nav aria-label="作品導覽"><a href="#film">看 40 秒實機</a><a href="#rules">驗收方法</a><a class="talk" href="#discuss">討論規則 ↗</a></nav></div></header>
+<main class="wrap">
+<section class="hero">
+ <div class="headline"><p class="kicker">分店叫貨　/　庫存練習</p>
+ <h1>最後一箱檸檬塔，<br>哪家店訂得到？</h1>
+ <p>兩張叫貨單，同一箱檸檬塔。選誰先送出，再看常溫和冷藏兩倉怎麼扣庫。</p></div>
+ <div class="art"><div class="sun"></div><svg class="pie" viewBox="0 0 150 110" aria-hidden="true"><use href="#tart"/></svg><span class="pin">C01 <b>× 1</b></span></div>
+</section>
+<section id="exercise" aria-label="兩店一箱的互動練習">
+<div class="sectiontop"><h2 id="task" tabindex="-1">第一步，選一間店先送單</h2><button type="button" class="reset" data-do="reset">↺　重來</button></div>
+<div class="columns"><div class="left" id="zone"></div><aside class="slate" aria-label="庫存明細與出貨歷程">
+<div class="row"><h2>倉庫看板</h2><span class="tag">虛構資料</span></div>
+<div id="audit"></div>
+</aside></div>
+<p class="notice" role="status" aria-live="polite" id="news"></p>
+<p class="muted">這頁只模擬兩張訂單。沒有登入、扣款或實際出貨。重新整理就會清空操作。</p>
+<noscript>開啟 JavaScript 可操作練習，也可以直接看下方的實機短片。</noscript></section>
+<section id="film" class="theatre">
+ <div><p class="kicker">本機示範　／　00:40</p><h2>跟著第 6 張單走一遍</h2>
+ <p>影片裡的青禾店叫了三箱可頌、一箱檸檬塔。從門市回填到總部核款，兩個倉的出貨紀錄都留在 BK-00006。</p>
+ <div class="chapters"><button data-do="seek" data-at="8">00:08　運費試算</button><button data-do="seek" data-at="12">00:12　後送的訂單</button><button data-do="seek" data-at="20">00:20　分倉揀貨</button><button data-do="seek" data-at="32">00:32　核對報表</button></div></div>
+ <div><video id="movie" controls playsinline preload="none" poster="Cover.jpg" aria-label="一籃到店實際操作與配樂，畫面包含說明文字"><source src="Basket.mp4" type="video/mp4"><track kind="captions" label="繁體中文" srclang="zh-Hant" src="Basket.vtt">此瀏覽器無法播放影片。</video>
+ <a href="Basket.mp4">另開影片</a>　·　<a href="https://github.com/a88132100/RowReceipt/tree/main/media/branch-basket">畫面文字稿及測試紀錄 ↗</a></div>
+</section>
+<section id="rules"><p class="kicker">核對方法</p><h2>先決定保留時間，再核對帳和貨</h2>
+<div class="notes"><article><b>01　試算與送單</b><p>兩店都能試算，先確認成功的一店才保留庫存。後送的那張若有任一品項不夠，就整單退回。試著把青禾的可頌減到兩箱，再看運費差多少。</p></article><article><b>02　取消與人工核款</b><p>本例允許截單前、尚未回填的分店取消，取消會回補可訂量。總部核款通過後才進揀貨單。這裡把回填與核款合併示範，沒有串接銀行。</p></article><article><b>03　分倉與報表</b><p>可訂 ＝ 在庫 − 保留。每倉出貨時同時扣除在庫和保留，可訂量不會再扣一次。影片中的五張報表分別是訂單、明細、統計、揀貨與庫存。</p></article></div>
+</section>
+<section id="discuss"><div><p class="kicker">公開討論</p><h2>你們在哪一步保留庫存？</h2><p>可用選項詢問範例或提出你想核對的規則。GitHub 帳號、標題和選項會公開，請勿填入客戶、訂單、聯絡或帳務資料。詢問不成立委託。</p></div><a class="cta" href="https://github.com/a88132100/RowReceipt/issues/new?template=data-check.yml">用 GitHub 討論 ↗</a></section>
+</main>
+<footer class="wrap"><span>RowReceipt 與 OpenAI Codex 協作製作　·　原創練習與虛構資料</span><a href="../tools/">其他核對練習 ↗</a></footer>
+<script>(()=>{
+ "use strict";
+ const el=id=>document.getElementById(id);
+ const money=n=>"NT$"+n.toLocaleString("en-US");
+ let q=3,winner="",paid=false,sent=[],events=[],blocked=false;
+ const stores={a:"青禾店",b:"松嶺店"};
+ function quote(k){
+  let n=k==="a"?q:0,sub=n*550+510,limit=k==="a"?2000:3000,basic=k==="a"?120:160,fee=sub>=limit?0:basic,cold=k==="a"?80:120;
+  return {n,sub,limit,basic,fee,cold,total:sub+fee+cold}
+ }
+ const art=(p,s="")=>`<svg aria-hidden="true" class="food ${s}" viewBox="0 0 150 110"><use href="#${p}"/></svg>`;
+ const row=(a,b,c="")=>`<div class="row ${c}"><span>${a}</span><b>${b}</b></div>`;
+ function invoice(k){
+  let a=quote(k),first=k==="a";
+  return `<article class="invoice ${first?"":"hill"}">
+  <div class="row"><h3>${stores[k]}</h3><span class="tag">${first?"TP-01":"NT-02"}</span></div>
+  <p>滿 ${money(a.limit)} 免基本運費</p>
+  <div class="goods">
+   <div class="good">${art("tart")}<div><strong>檸檬塔</strong><small>冷藏 · 510 元</small></div><strong>1 箱</strong></div>
+   ${first?`<div class="good">${art("croissant")}<div><strong>可頌</strong><small>常溫 · 550 元</small></div>
+     <div class="step"><button data-do="minus" aria-label="少一箱可頌" ${q<=1?"disabled":""}>−</button><b aria-live="polite">${q}</b><button data-do="plus" aria-label="多一箱可頌" ${q>=5?"disabled":""}>＋</button></div></div>`:
+     '<p class="only">只要一箱檸檬塔。<br>沒有常溫品，仍有基本運費。</p>'}
+  </div>
+  <div class="amounts">
+  ${row("商品小計",money(a.sub))}${row("基本運費",a.fee?money(a.fee):"免收",a.fee?"":"free")}${row("冷藏加收",money(a.cold))}
+  ${row("含運合計",money(a.total),"total")}</div>
+  <button data-do="reserve" data-store="${k}" class="full ${first?"":"alternate"}">讓${stores[k]}先送單 <span>→</span></button>
+  </article>`
+ }
+ const hasHot=()=>winner==="a",other=()=>hasHot()?"b":"a";
+ const depots=()=>hasHot()?["warm","cold"]:["cold"];
+ const done=()=>winner&&depots().every(d=>sent.includes(d));
+ const names={warm:"中央常溫倉",cold:"林口冷藏倉"};
+ const count=d=>d==="warm"?q:1;
+ function warehouse(d){
+  let isHot=d==="warm",n=count(d),complete=sent.includes(d),state=complete?"已出貨":paid?"待出貨":"保留中";
+  return `<div class="depot"><div class="row"><h4>${names[d]}</h4><span class="tag ${complete?"ok":""}">${state}</span></div>
+   <div class="good">${art(isHot?"croissant":"tart")}<b>${isHot?"法式奶油可頌":"檸檬凝乳塔"}</b><strong>${n} 箱</strong></div>
+   ${paid&&!complete?`<button class="full alt" data-do="dispatch" data-id="${d}">${isHot?"常溫":"冷藏"} ${n} 箱確認出貨 →</button>`:""}
+  </div>`
+ }
+ function detail(){
+  const a=quote(winner),state=done()?"已出貨":sent.length?"部分出貨":paid?"已核款":"待回填",miss=stores[other()];
+  return `<article class="invoice result"><div class="row"><h3>${stores[winner]}　${money(a.total)}</h3><span class="tag active">${state}</span></div>
+  <p>基本運費 ${a.fee} 元，另含冷藏費 ${a.cold} 元。${done()?"本單所有倉庫都已出貨。":sent.length?"尚待另一倉出貨。":hasHot()?"可選擇先出哪一倉。":"只有冷藏品，僅需一倉出貨。"}</p>
+  ${!paid?`<div class="denial"><b>${blocked?miss+"沒訂到。":miss+"也想送單。"}</b> ${blocked?"檸檬塔不夠，整張未成立。"+(hasHot()?"":"可頌也沒有被保留。"):`<button class="link" data-do="second">試送第二張單 →</button>`}</div>`:""}
+  <div class="warehouses">${depots().map(warehouse).join("")}</div>
+  ${!paid?`<p>使用虛構末五碼 <b>00127</b> 模擬回填，由總部人工核對。</p>
+  <div class="actions"><button class="full" data-do="approve">模擬回填及核款 →</button><button class="link" data-do="cancel">取消並回補</button></div>`:done()?`<div class="check"><b>本單已出 ${a.n+1} 箱，保留量已用完。</b><p>影片開場另有 24 箱。用這組選項計算，總訂購 ${24+a.n+1} 箱 ＝ 未核款 11 ＋ 待出 5 ＋ 已出 ${8+a.n+1}。</p></div>
+  <div class="actions"><button class="full" data-do="swap">換${miss}先試一次 →</button><button class="link" data-do="reset">重新設定</button></div>`:
+  '<p>點選倉庫確認出貨。該倉已保留的數量會和在庫同時減少。</p>'}
+ </article>`
+ }
+ function stock(d){
+  const warm=d==="warm",n=winner&&depots().includes(d)?count(d):0,used=sent.includes(d)?n:0;
+  const on=(warm?17:1)-used,held=(warm?6:0)+(n-used),avail=on-held;
+  return `<div class="stock" data-kind="${d}"><b>${warm?"A03　法式奶油可頌":"C01　檸檬凝乳塔"}</b>
+  <div class="counts"><div><small>在庫</small><strong>${on}</strong></div><i>−</i><div><small>保留</small><strong>${held}</strong></div><i>＝</i><div class="av"><small>可訂</small><strong>${avail}</strong></div></div></div>`
+ }
+ function render(msg="",move=false){
+  const focus=document.activeElement?.dataset?.do;
+  el("task").textContent=!winner?"第一步，選一間店先送單":done()?"全部出貨，回頭核對庫存":paid?"第三步，逐倉確認出貨":"第二步，試送另一張單或模擬核款";
+  el("zone").innerHTML=winner?detail():invoice("a")+invoice("b");
+  el("zone").classList.toggle("pair",!winner);
+  el("audit").innerHTML=stock("cold")+stock("warm")+
+    '<p>單位為箱。可頌已有 6 箱被先前訂單保留。</p><h3>這一輪的紀錄</h3><ol>'+
+    (events.length?events:["兩店都能先試算，試算不扣庫。"]).map(s=>"<li>"+s+"</li>").join("")+"</ol>";
+  el("news").textContent=msg;
+  if(move){el("task").focus({preventScroll:true});if(el("task").getBoundingClientRect().top<0||innerWidth<800)el("exercise").scrollIntoView({block:"start"})}
+  else if(focus==="minus"||focus==="plus"){
+   let btn=document.querySelector('button[data-do="'+focus+'"]');
+   if(btn?.disabled)btn=document.querySelector(".step button:not(:disabled)");
+   btn?.focus({preventScroll:true})
+  }
+ }
+ function reset(){winner="";paid=false;sent=[];events=[];blocked=false}
+ function reserve(k){
+  winner=k;events.push(k==="a"?`青禾保留 ${q} 箱可頌和 1 箱塔。`:"松嶺保留 1 箱塔。");
+  render(stores[k]+"先送出，可訂檸檬塔剩 0 箱。",true)
+ }
+ document.addEventListener("click",e=>{
+  const b=e.target.closest("button[data-do]");if(!b||b.disabled||!b.isConnected)return;
+  const {do:op,store,id,at}=b.dataset;
+  if(op==="seek"){
+   let movie=el("movie");movie.scrollIntoView({block:"center"});
+   const go=()=>{movie.currentTime=Number(at);movie.play().catch(()=>movie.focus())};
+   if(movie.readyState>0)go();else{movie.addEventListener("loadedmetadata",go,{once:true});movie.load()}return
+  }
+  if(op==="reset"){reset();q=3;render("已恢復開場數量。",true);return}
+  if(!winner){
+   if(op==="reserve"&&["a","b"].includes(store))return reserve(store);
+   if(["plus","minus"].includes(op)){q=Math.max(1,Math.min(5,q+(op==="plus"?1:-1)));render("青禾店改為 "+q+" 箱可頌，合計 "+money(quote("a").total)+"。")}
+   return
+  }
+  if(!paid){
+    if(op==="cancel"){let who=stores[winner];reset();events.push(who+"取消，已釋放本單保留量。");return render("已取消，現在兩店都可以再試。",true)}
+    if(op==="second"&&!blocked){blocked=true;events.push(stores[other()]+"缺貨退回，未額外扣庫。");return render("第二張沒有成立。",true)}
+    if(op==="approve"){paid=true;events.push("總部已核對示範款 "+money(quote(winner).total)+"。");return render("已模擬核款，可分倉出貨。",true)}
+    return
+  }
+  if(op==="swap"&&done()){const k=other();reset();return reserve(k)}
+  if(op==="dispatch"&&depots().includes(id)&&!sent.includes(id)){
+    sent.push(id);events.push(names[id]+"出貨 "+count(id)+" 箱。");
+    render(done()?"本單完成，已清除本單保留量。":"本單已部分出貨。",true)
+  }
+ });
+ render()
+})();</script>
+</body>
+</html>

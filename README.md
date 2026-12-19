@@ -1,5 +1,7 @@
 # RowReceipt
 
+[一籃到店](https://a88132100.github.io/RowReceipt/branch-basket/) · [40 秒實機與測試紀錄](media/branch-basket/)　兩間分店都要最後一箱檸檬塔。切換誰先確認、哪座倉庫先出貨，核對運費與庫存。
+
 [核對工具箱](https://a88132100.github.io/RowReceipt/tools/) · [简体中文](https://a88132100.github.io/RowReceipt/tools/#cn/box) · [Try the three interactive examples](https://a88132100.github.io/RowReceipt/tools/#en/box)
 
 試算 12 盒餅乾的備貨量，或切換到退訂核對、名單去重。工具箱只用虛構資料。從備貨試算開啟裝盒日，選好的預留比例會套用在範例上。
