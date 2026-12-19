@@ -6,6 +6,8 @@
 
 <img src="Steamer.webp" alt="小籠包從竹蒸籠裡探頭，蓋子打開時有蒸氣和亮點" width="288">
 
+想用影片裡其餘的 11 款？[夜市有戲・12 款商用素材與授權說明（Portaly）](https://portaly.cc/wunbai__0407/product/cm7ARVI61a4K2Ukrqkxq)。整包 NT$249，已含這一款。單用小籠包可直接下載上方免費版。
+
 ## 第一次試剪
 
 1. 在電腦解開 ZIP，保留資料夾結構。用瀏覽器打開 `00-PLAY.html`，試聽聲音，切換深、淺兩種底色看邊緣。無須登入。
@@ -47,5 +49,7 @@ RowReceipt 與 OpenAI Codex 協作。以程式在 Blender 建立 3D 造型、材
 [Download the original steamer sample](https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/night-market/Steamer.zip) and extract the entire folder. Open `00-PLAY.html` offline or import the clips directly. Choose the transparent ProRes 4444 MOV or key out the green background in the H.264 MP4. Both include sound. Mute the clip if you use the included WAV. You also get a transparent still and an animated, silent WebP.
 
 One person can use this sample in unlimited finished commercial projects, including client work. No attribution required. Do not redistribute the source files or resell them as assets. The [26-second reel](https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/night-market/Preview.mp4) is for viewing only. Created with OpenAI Codex using procedural Blender models and synthesized audio.
+
+The [full 12-item set](https://portaly.cc/wunbai__0407/product/cm7ARVI61a4K2Ukrqkxq) includes this sample. You can use the free steamer on its own without purchasing the set.
 
 SHA-256 · `Steamer.zip` · `d6f96153a42c34a8144cef983d3fc6c776dd44ba7620a7b91a6a7d8bcd27e2c7`
