@@ -4,6 +4,8 @@
 
 [直接開啟體驗版](https://a88132100.github.io/RowReceipt/cuebento/)　·　[下載試剪包，約 15 MB](https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/cuebento/CueBento-Trial.zip)　·　[看 30 秒示範](https://a88132100.github.io/RowReceipt/cuebento/Demo.mp4)
 
+[字卡便當剪輯版 NT$249](https://portaly.cc/wunbai__0407/product/n6lnkLLBH0GJ8LQ11mBg)　·　12 款字卡、每段最多 60 句與 90 秒。建議先用免費檔案在自己的剪輯軟體試剪。
+
 [![字卡便當，免費體驗版有兩款字卡，可製作三句字幕](../../docs/cuebento/Trial.jpg)](https://a88132100.github.io/RowReceipt/cuebento/)
 
 ## 先確認剪輯軟體吃得下這些檔案
@@ -15,7 +17,7 @@
 3. 把 `03-Test/02_Hits.wav` 放到音軌。三個檔案的頭都對齊 0 秒。
 4. 對照 `02-Lunch/04-Result.mp4`。第二句「開飯倒數」約在 1.54 秒出現。
 
-軟體若讀不到 QuickTime Animation 透明影片，可以選 `Green.mp4` 或 `Blue.mp4` 做色鍵去背。色鍵的半透明邊緣可能有殘色，也可以用 Stills 內的透明 PNG。已用 Windows 版 Chrome、Edge 和 FFmpeg 驗證，未逐一在商用剪輯軟體測試。
+軟體若讀不到 QuickTime Animation 透明影片，可以選 `Green.mp4` 或 `Blue.mp4` 做色鍵去背。色鍵的半透明邊緣可能有殘色，也可以用 Stills 內的透明 PNG。已用 Windows 版 Chrome、Edge 和 FFmpeg 驗證，未在商用剪輯軟體實測。
 
 ## 做自己的版本
 
@@ -29,6 +31,8 @@
 | 匯出 | MOV、色鍵 MP4、PNG、WAV、SRT、JSON | 同左 |
 
 兩版皆支援固定 24、25、30 fps 與 16:9、9:16、4:5。原片只供預覽，字卡軌和音效軌要在剪輯軟體中與原片合成。色鍵包需要瀏覽器支援 H.264 編碼。示範片前 18 秒用剪輯版製作，左上方款名標籤和背景配樂另加。
+
+想用 12 種字卡剪完一支 90 秒短片？[在 Wunbai 製作室查看剪輯版和授權](https://portaly.cc/wunbai__0407/product/n6lnkLLBH0GJ8LQ11mBg)。一次購買，下載後可在 Windows 離線使用。
 
 ### 使用範圍
 
