@@ -1179,7 +1179,7 @@ const Bento=(()=>{
        help.append(make('strong','','第一次試剪？'),make('p','','1　換成自己的字幕，挑上方款式。'),make('p','','2　播放聽音效，檢查斷行與時間。'),make('p','','3　匯出剪輯包，疊在原片上。'));
        const demo=make('button','textbtn','如何匯入剪輯軟體 →');demo.onclick=guide;help.append(demo);
        const links=make('div','links');
-       for(const [t,l] of [['試剪包 ↗','https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/cuebento/CueBento-Trial.zip'],['30 秒示範 ↗','https://a88132100.github.io/RowReceipt/cuebento/Demo.mp4'],['款式與說明 ↗','https://github.com/a88132100/RowReceipt/tree/main/media/cuebento']]){
+       for(const [t,l] of [['試剪包 ↗','https://github.com/a88132100/RowReceipt/releases/download/editor-samples-2026.12/CueBento-Trial.zip'],['30 秒示範 ↗','https://a88132100.github.io/RowReceipt/cuebento/Demo.mp4'],['款式與說明 ↗','https://github.com/a88132100/RowReceipt/tree/main/media/cuebento']]){
          let a=make('a','',t);a.href=l;a.target='_blank';a.rel='noopener noreferrer';links.append(a)
        }
        help.append(links);menu.append(help,make('p','feedback','體驗版提供 2 款樣式、3 句、15 秒。'));el('styles').append(menu)

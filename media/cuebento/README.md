@@ -2,7 +2,7 @@
 
 把一段 SRT 做成有聲音的動態字卡。用桌面 Chrome 或 Edge 選兩個關鍵字，改成另一種顏色，試試它跳進畫面時的聲音。繁體中文介面，不用登入，不加浮水印。
 
-[直接開啟體驗版](https://a88132100.github.io/RowReceipt/cuebento/)　·　[下載試剪包，約 15 MB](https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/cuebento/CueBento-Trial.zip)　·　[看 30 秒示範](https://a88132100.github.io/RowReceipt/cuebento/Demo.mp4)
+[直接開啟體驗版](https://a88132100.github.io/RowReceipt/cuebento/)　·　[下載試剪包，約 15 MB](https://github.com/a88132100/RowReceipt/releases/download/editor-samples-2026.12/CueBento-Trial.zip)　·　[看 30 秒示範](https://a88132100.github.io/RowReceipt/cuebento/Demo.mp4)
 
 [字卡便當剪輯版 NT$249](https://portaly.cc/wunbai__0407/product/n6lnkLLBH0GJ8LQ11mBg)　·　12 款字卡、每段最多 60 句與 90 秒。建議先用免費檔案在自己的剪輯軟體試剪。
 
@@ -52,7 +52,7 @@
 
 ## In English
 
-[Try CueBento in a desktop browser](https://a88132100.github.io/RowReceipt/cuebento/) or [download the offline test kit](https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/cuebento/CueBento-Trial.zip). The interface is in Traditional Chinese. Build a motion-caption track and a separate 48 kHz effects track from SRT or WebVTT. The test kit contains a 4.5-second scene, a straight-alpha MOV, green and blue MP4s for chroma keying, transparent stills and a reference composite. Place the picture and audio tracks at the same timeline origin.
+[Try CueBento in a desktop browser](https://a88132100.github.io/RowReceipt/cuebento/) or [download the offline test kit](https://github.com/a88132100/RowReceipt/releases/download/editor-samples-2026.12/CueBento-Trial.zip). The interface is in Traditional Chinese. Build a motion-caption track and a separate 48 kHz effects track from SRT or WebVTT. The test kit contains a 4.5-second scene, a straight-alpha MOV, green and blue MP4s for chroma keying, transparent stills and a reference composite. Place the picture and audio tracks at the same timeline origin.
 
 The free edition supports two styles, three cues and a 15-second timeline. One person may deliver finished commercial work to clients. Please share the link to this page and keep the editor, samples and source assets out of redistributed packs.
 

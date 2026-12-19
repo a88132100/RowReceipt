@@ -14,7 +14,7 @@
 
 ## 下載原素材
 
-[下載小籠包 ZIP，約 19 MB](https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/night-market/Steamer.zip)　·　[試看 12 款動作和音效，26 秒](https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/night-market/Preview.mp4)
+[下載小籠包 ZIP，約 19 MB](https://github.com/a88132100/RowReceipt/releases/download/editor-samples-2026.12/Steamer.zip)　·　[試看 12 款動作和音效，26 秒](https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/night-market/Preview.mp4)
 
 <img src="Steamer.webp" alt="小籠包從竹蒸籠裡探頭，蓋子打開時有蒸氣和亮點" width="288">
 
@@ -60,7 +60,7 @@ RowReceipt 與 OpenAI Codex 協作。以程式在 Blender 建立 3D 造型、材
 
 [Steam Pop](https://a88132100.github.io/RowReceipt/steam-pop/#en) turns the included dumpling into a five-second shop announcement. Try the four presets, type your own text and choose a 9:16 story or a 4:5 feed post. Save the selected frame as a PNG or render the full clip as an MP4 in recent desktop Chrome or Edge. Your edits stay in the tab and disappear on refresh. Video export depends on local H.264 support. Turn sound off if your browser lacks AAC. If you own other clips from the set, load a WebP and the matching WAV from your unzipped folders.
 
-[Download the original steamer sample](https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/night-market/Steamer.zip) and extract the entire folder. Open `00-PLAY.html` offline or import the clips directly. Choose the transparent ProRes 4444 MOV or key out the green background in the H.264 MP4. Both include sound. Mute the clip if you use the included WAV. You also get a transparent still and an animated, silent WebP.
+[Download the original steamer sample](https://github.com/a88132100/RowReceipt/releases/download/editor-samples-2026.12/Steamer.zip) and extract the entire folder. Open `00-PLAY.html` offline or import the clips directly. Choose the transparent ProRes 4444 MOV or key out the green background in the H.264 MP4. Both include sound. Mute the clip if you use the included WAV. You also get a transparent still and an animated, silent WebP.
 
 One person can use this sample in unlimited finished commercial projects, including client work. No attribution required. Do not redistribute the source files or resell them as assets. The [26-second reel](https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/night-market/Preview.mp4) is for viewing only. Created with OpenAI Codex using procedural Blender models and synthesized audio.
 
