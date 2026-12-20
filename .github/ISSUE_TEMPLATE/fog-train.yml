@@ -1,0 +1,54 @@
+name: "霧港末班車 · 主持練習與帶場詢問"
+description: "試過第 0 站了嗎？告訴我們場地、遊戲時間或操作上最需要幫忙的地方。"
+title: "[霧港末班車] 試乘與帶場詢問"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **這裡是公開討論。** 登入的 GitHub 帳號、標題及選項都會公開。請保留上面的標題，別留下姓名、公司、聯絡方式、活動日期或其他識別資料。回覆有 AI 協助。詢問免費，送出不會下單、預約或取得付費檔案。
+
+        [回第 0 站試玩或列印暖場題卡](https://a88132100.github.io/RowReceipt/fog-train/)
+  - type: dropdown
+    id: goal
+    attributes:
+      label: "最想先了解哪件事？"
+      options:
+        - "玩一題或試當主持人"
+        - "紙本題卡與舉牌的用法"
+        - "電腦投影與離線備援"
+        - "活動時間與桌數安排"
+        - "有意購買主持包，想確認使用範圍"
+        - "操作遇到問題"
+    validations:
+      required: true
+  - type: dropdown
+    id: teams
+    attributes:
+      label: "有幾桌要一起玩？"
+      options:
+        - "先自己試"
+        - "2 至 4 桌"
+        - "5 至 8 桌"
+        - "9 至 12 桌"
+        - "超過 12 桌，想討論分組"
+        - "還不確定"
+  - type: dropdown
+    id: duration
+    attributes:
+      label: "可以留多少時間給遊戲？"
+      options:
+        - "少於 15 分鐘"
+        - "15 至 20 分鐘"
+        - "21 至 30 分鐘"
+        - "31 至 40 分鐘"
+        - "超過 40 分鐘"
+        - "還不確定"
+  - type: dropdown
+    id: equipment
+    attributes:
+      label: "現場打算怎麼出題？"
+      options:
+        - "電腦和延伸投影"
+        - "只有一個共用畫面"
+        - "桌上發紙本"
+        - "還不確定"
