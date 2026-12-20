@@ -2,6 +2,8 @@
 
 [小店工具試用室](https://a88132100.github.io/RowReceipt/studio/)　想做掃碼活動、五秒公告、短片動態字幕或禮盒工作單？先試做，再依你的用途比較免費版與付費版。附可下載範例、單件價格和使用範圍。
 
+[改到哪](https://a88132100.github.io/RowReceipt/repoint/)　影片重剪後，客戶說的「第 9 秒」在哪裡？在兩支短片裡找回同一幕，遇到重複鏡頭先保留待查。免費用自己的片，核對四則意見、匯出文字。[操作與測試結果](docs/repoint/)
+
 [霧港末班車 · 第 0 站](https://a88132100.github.io/RowReceipt/fog-train/)　尾牙沒投影機也能玩。每桌一張 A4，剪下四張舉牌，一起找出誰掉了鑰匙。免費試當主持人，估算 6、9 或 12 題需要幾分鐘、印幾張紙。
 
 [補拍簿](https://a88132100.github.io/RowReceipt/bupai/)　先列要拍的地方，再找漏拍的施工前、中、後照片。免費整理三個點位，下載可編輯 Word 和補拍單。照片在本機處理。[48 張還少哪兩張？34 秒示範與照片判讀練習](https://a88132100.github.io/RowReceipt/bupai/48/) · [輸出樣本](media/bupai/) · [工作版 NT$249，批次收圖與 100 點位](https://portaly.cc/wunbai__0407/product/2od8fjKlWMVKai52D49n)

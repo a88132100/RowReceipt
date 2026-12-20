@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>改到哪 ✦ 用舊版時間碼找回新剪輯裡的同一幕｜RowReceipt</title>
+<meta name="description" content="貼上客戶的秒數和意見，選擇新舊兩支短片，依畫面尋找重剪後的位置。重複或差很多的畫面逐一複核。影片留在你的電腦。">
+<meta property="og:title" content="改到哪｜舊版的留言，新版去哪找？">
+<meta property="og:description" content="用四則意見試試看。核對兩版影片，重複畫面留待確認，匯出修改清單。">
+<meta property="og:image" content="https://a88132100.github.io/RowReceipt/repoint/preview.jpg">
+<link rel="icon" href="badge.svg"><link rel="stylesheet" href="screen.css">
+<script src="settings.js" defer></script>
+<script src="vendor/mediabunny.js" defer></script><script src="reader.js" defer></script>
+<script src="repoint.js" defer></script><script src="sample/pack.js" defer></script>
+<!-- ADDONS -->
+<script src="desk.js" defer></script>
+</head>
+<body>
+<header class="top">
+<div class="id"><img src="badge.svg" alt="" width="39" height="39"><span>改到哪</span><b id="edition">短片對版</b></div>
+<div class="right"><small>影片留在你的電腦</small><button id="help" class="light">使用說明</button></div>
+</header>
+<main>
+<noscript>請啟用 JavaScript，才能在這台電腦比對影片。</noscript>
+<section id="start">
+<div class="hero">
+<div class="intro">
+<p class="rubric"><i></i> ROWRECEIPT　／　剪輯室</p>
+<h1>片頭剪短了，<br>留言跟得上嗎<span>？</span></h1>
+<p class="lead">客戶說「第 9 秒，字留久一點」。重剪後那裡已經換了畫面。貼上舊版意見，找回新版裡的同一幕。</p>
+<div class="actions"><button id="sample" class="primary">用範例跑一次 <span>↗</span></button><button id="bring" class="sand">選自己的影片</button></div>
+<p class="fine" id="introLimit"></p>
+</div>
+<article class="monitor">
+<div class="topbar"><strong>午餐大逃亡</strong><span class="led">試片 B　／　重剪後</span></div>
+<div class="preview"><img id="preview" src="sample/aligned.jpg" width="640" height="360" alt="新版字卡「找到了！」，番茄在便當盒裡。"></div>
+<div class="tabs" role="group" aria-label="比較新版中的兩個位置">
+<button id="miss" aria-pressed="false">沿用舊時間 <strong>00:09.375</strong></button>
+<button id="hit" aria-pressed="true">找到同一幕 <strong>00:07.625</strong></button></div>
+</article>
+</div>
+<p class="noSupport" id="support" hidden></p>
+<form id="setup">
+<div class="setupTitle"><div><p class="overline">01　準備對片</p><h2 id="formTitle" tabindex="-1">從兩支短片開始</h2></div>
+ <div class="inline" id="projOpen"></div></div>
+<div class="split">
+<div>
+<label class="plate" id="aDrop"><b>A</b><span><strong>舊版影片</strong><span id="aName">客戶看到的那一版</span></span><em>選檔</em><input id="aFile" type="file" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" aria-label="選擇舊版影片"></label>
+<label class="plate" id="bDrop"><b>B</b><span><strong>新版影片</strong><span id="bName">要找回位置的那一版</span></span><em>選檔</em><input id="bFile" type="file" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" aria-label="選擇新版影片"></label>
+<p class="fine" id="shape"></p>
+</div>
+<div class="slip"><label for="brief"><strong>舊版時間與意見</strong><span id="nlines"></span></label>
+<textarea id="brief" spellcheck="false" rows="5" placeholder="00:05 番茄的名字再大一點&#10;00:12.500 加上腳步聲" maxlength="72000" aria-describedby="format"></textarea>
+<p id="format" class="fine">每行一則，分:秒和意見之間留空格。小數可寫到毫秒。</p></div>
+</div>
+<div id="restored" hidden></div>
+<div class="runline"><label class="check"><input id="mask" type="checkbox">略過畫面底部約 20%（兩版字幕不同時適用）</label><button class="primary" id="go" type="submit">開始比對 <span>→</span></button></div>
+</form>
+</section>
+<section id="working" hidden>
+<p class="rubric"><i></i> 本機比對中</p><h2 id="doing" tabindex="-1">正在準備</h2><progress max="100" value="0" aria-label="影片比對進度"></progress><p id="workDetail" role="status"></p><button id="stop" class="sand">停止比對</button></section>
+<p role="alert" id="alert" hidden></p>
+<section id="bench" hidden>
+<div class="headline"><div><p class="overline" id="where">02　逐則看畫面</p><h2 id="label" tabindex="-1"></h2></div>
+ <div class="inline"><button id="restart" class="light">換一組</button><button id="handoff" class="primary">整理與匯出 <span>↗</span></button></div></div>
+<div class="desk"><aside><div class="summary"><strong>修改清單</strong><output id="count"></output></div><nav id="items" aria-label="選擇修改意見"></nav></aside>
+<article class="board">
+<div class="note"><span id="idx"></span><h3 id="comment"></h3></div>
+<div class="two">
+<div class="shot"><div><strong>A　舊版</strong><time id="ta"></time></div><div class="glass"><canvas id="frameA"></canvas><video id="va" muted playsinline preload="metadata" hidden></video></div></div>
+<div class="shot"><div><strong>B　新版</strong><time id="tb"></time></div><div class="glass"><canvas id="frameB"></canvas><video id="vb" muted playsinline preload="metadata" hidden></video><p class="missing" hidden id="missing">差異太大，請手動找位置</p></div></div>
+</div>
+<div class="compare"><button id="play" class="dark">▷ 對看前後</button><span id="distance"></span><div id="alts" class="inline"></div></div>
+<div id="tip" role="status"></div>
+<div class="tune"><label for="bRange">調整新版</label><input id="bRange" type="range" min="0" max="100" value="0" step=".001"><div class="inline"><button class="step" id="back" aria-label="新版往前 0.1 秒">−0.1</button><input id="bText" type="text" aria-label="指定新版時間 分秒或秒數" placeholder="分:秒" maxlength="13"><button class="step" id="next" aria-label="新版往後 0.1 秒">+0.1</button></div></div>
+<div class="reportLine" id="reportLine"></div>
+<div class="judge"><div class="inline"><button class="primary" id="use">採用這個時間</button><button id="skip" class="sand">這幕已刪</button><button id="unjudge" class="light">改回待查</button></div><div class="inline"><button id="prevRow" aria-label="上一則意見" title="上一則">↑</button><button id="nextRow" aria-label="下一則意見" title="下一則">↓</button></div></div>
+</article></div>
+<p class="fine" id="resultNote"></p>
+</section>
+</main>
+<footer><span>RowReceipt　×　OpenAI Codex 協作開發</span><div class="inline" id="more"><button class="textlink" id="about">元件與授權</button></div></footer>
+<dialog id="guide"><form method="dialog"><button class="close" aria-label="關閉說明">×</button></form><p class="overline">使用說明</p><h2>兩個檔案，一張修改單</h2>
+<ol><li>選客戶看過的舊版和目前的新版，兩支影片的畫面比例要一致。建議在 Windows 桌面版 Chrome 或 Edge 使用 H.264 MP4。</li>
+<li>從影片的第 0 秒開始計時。依序貼上「00:08 字再大些」這種意見，每行一則。也接受 00:00:08.250，最後的小數是秒，沒有影格欄位。</li>
+<li>工具讀取畫面的顏色、結構和前後變化，不分析聲音或逐字稿。適合保留相同素材的短片。重複鏡位、靜態簡報、大幅改色、變速或重新裁切時，請手動確認。</li>
+<li>點「對看前後」靜音試播附近片段。新版可用滑桿、按鈕或輸入時間微調。沒有可靠線索時，畫面會留白，可先拉動滑桿找位置。</li>
+<li>用「採用這個時間」確認位置，確定已移除再按「這幕已刪」。只有手動採用的時間會進入新版欄，仍待查的意見會保留。採用表示位置正確，修改進度請另行追蹤。</li></ol>
+<p id="storeNote"></p><p>不需登入。頁面會在本機讀取檔案，沒有上傳按鈕。匯出前請確認你有權分享參考畫面及修改內容。</p></dialog>
+<dialog id="finish"><form method="dialog"><button class="close" aria-label="回到對片">×</button></form>
+<p class="overline">03　交接</p><h2>整理修改清單</h2><p id="finSummary"></p>
+<label for="memo" class="fine">可選取複製，適合貼進訊息</label><textarea rows="7" id="memo" readonly></textarea>
+<div class="inline"><button id="copy" class="primary">複製文字</button><button id="txt" class="sand">下載 TXT</button><div id="saves" class="inline"></div></div><p role="status" id="finNote"></p></dialog>
+<dialog id="license"><form method="dialog"><button class="close" aria-label="返回">×</button></form><h2>素材和程式來源</h2>
+<p>示範片《午餐大逃亡》取自 RowReceipt 原創的「字卡便當」展示片，採用無聲節錄及重新剪輯。僅供試用，請勿另行分發或轉售。</p>
+<p id="rights"></p>
+<p>影片讀取採用未修改的 Mediabunny 1.66.8。Copyright © 2026-present Vanilagy and contributors。該元件依 Mozilla Public License 2.0 提供，其授權獨立於本工具。</p><p><a href="vendor/LICENSE-MPL-2.0.txt" target="_blank" rel="noopener noreferrer">檢視 MPL 2.0</a>　<a href="https://registry.npmjs.org/mediabunny/-/mediabunny-1.66.8.tgz" target="_blank" rel="noopener noreferrer">原始碼與原廠發行檔</a></p></dialog>
+<dialog id="reset"><p class="overline">換一組影片</p><h2>離開這張修改單？</h2><p>回到選片頁會清除剛才核對與調整的結果。兩支原片都會保持不變。</p><form method="dialog" class="inline"><button value="keep" class="primary">先保留</button><button value="reset" class="sand">清除並換片</button></form></dialog>
+</body>
+</html>
