@@ -225,6 +225,21 @@ body.wideview{overflow:hidden}
 
 .links{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:8px;font:700 12px/1.6 "Microsoft JhengHei",sans-serif}.links a{letter-spacing:0;color:#a13622;text-underline-offset:3px}.links a:focus-visible{outline:2px solid #a13622;outline-offset:3px}
 
+.appname{margin:0;font:inherit;line-height:1}
+.cueOffer,.miniAudition{font-size:12px;line-height:1.55;font-weight:700;text-decoration:none}
+.miniAudition{display:none}
+.cueOffer{display:flex;align-items:center;justify-content:space-between;gap:3px 9px;flex-wrap:wrap;background:#fff1e5;border:1px solid #efccb0;border-radius:10px;padding:8px 10px;color:#842a16;margin:3px 0}
+.cueOffer b{display:flex;gap:6px;align-items:center;font-weight:800}
+.cueOffer b::before{content:'';width:14px;height:15px;background:currentColor;clip-path:polygon(0 32%,13% 32%,13% 68%,0 68%,0 32%,30% 32%,30% 0,43% 0,43% 100%,30% 100%,30% 32%,58% 32%,58% 20%,71% 20%,71% 80%,58% 80%,58% 32%,87% 32%,87% 6%,100% 6%,100% 94%,87% 94%,87% 32%)}
+.cueOffer span{color:#693f26;font-weight:600;white-space:nowrap}
+.cueOffer small{display:block;width:100%;font:inherit;font-weight:500;color:#644937}
+.cueOffer:hover{background:#ffe0ca;border-color:#b84121}
+.cueOffer:focus-visible,.miniAudition:focus-visible{outline:3px solid #2245ab;outline-offset:2px}
+@media(max-width:940px){
+ .miniAudition{display:inline-flex;align-items:center;justify-content:center;color:#862611;margin-left:auto;min-height:34px;padding:3px 6px;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+ .tracktools{flex-wrap:wrap;column-gap:7px}
+}
+@media(max-width:360px){.tracktools{column-gap:2px}.miniAudition{padding-inline:2px}}
 /* The complete-file verdict is separate from the selected trial rows. */
 #sheet:has(.fit-file){width:min(559px,calc(100% - 24px))}
 #sheet .fit-file{--accent:#17634c;--wash:#edf6ee;--edge:#c2dfcf;background:var(--wash);border:1px solid var(--edge);padding:15px 17px;border-radius:13px;margin:0 0 16px;color:var(--ink);line-height:1.48}
@@ -268,7 +283,7 @@ body.wideview{overflow:hidden}
 </style></head>
 <body>
 <header class="bar">
- <a class="mark" aria-label="字卡便當使用說明" href="#guide" id="brand"><svg viewBox="0 0 54 49" aria-hidden="true"><rect x="2" y="9" width="50" height="38" rx="12" fill="#ec492e" stroke="currentColor" stroke-width="3"/><rect x="2" y="7" width="50" height="34" rx="11" fill="#ff714d" stroke="currentColor" stroke-width="3"/><path d="M10 26Q5 33 15 34H30Q38 34 34 26L27 14Q22 7 17 15Z" fill="#fffaf0" stroke="currentColor" stroke-width="2.3"/><rect x="18" y="28" width="9" height="6" rx="1.5" fill="currentColor"/><circle cx="18" cy="23" r="1.6"/><circle cx="26" cy="23" r="1.6"/><rect x="35" y="13" height="7" width="11" rx="3.5" fill="#ffe464" stroke="currentColor" stroke-width="1.8"/><circle cx="42" cy="29" r="4.8" fill="#badd94" stroke="currentColor" stroke-width="1.8"/></svg><span><b>字卡便當</b><small>CUEBENTO</small></span></a>
+ <h1 class="appname"><a class="mark" aria-label="字卡便當使用說明" href="#guide" id="brand"><svg viewBox="0 0 54 49" aria-hidden="true"><rect x="2" y="9" width="50" height="38" rx="12" fill="#ec492e" stroke="currentColor" stroke-width="3"/><rect x="2" y="7" width="50" height="34" rx="11" fill="#ff714d" stroke="currentColor" stroke-width="3"/><path d="M10 26Q5 33 15 34H30Q38 34 34 26L27 14Q22 7 17 15Z" fill="#fffaf0" stroke="currentColor" stroke-width="2.3"/><rect x="18" y="28" width="9" height="6" rx="1.5" fill="currentColor"/><circle cx="18" cy="23" r="1.6"/><circle cx="26" cy="23" r="1.6"/><rect x="35" y="13" height="7" width="11" rx="3.5" fill="#ffe464" stroke="currentColor" stroke-width="1.8"/><circle cx="42" cy="29" r="4.8" fill="#badd94" stroke="currentColor" stroke-width="1.8"/></svg><span><b>字卡便當</b><small>CUEBENTO</small></span></a></h1>
  <span class="edition">體驗版</span>
  <div class="history"><button id="undo" class="icon" aria-label="復原" title="復原 Ctrl Z" data-ico="undo"></button><button id="redo" class="icon" aria-label="重做" title="重做 Ctrl Y" data-ico="redo"></button></div>
  <span class="fill"></span>
@@ -287,6 +302,7 @@ body.wideview{overflow:hidden}
   <div class="tracktools">
     <button id="shift" class="lite" data-ico="shift">整軌移時</button>
     <button id="reset" class="lite" data-ico="refresh">載入範例</button>
+    <a class="miniAudition" href="https://a88132100.github.io/RowReceipt/cuebento/listen/#set=4-9-10" target="_blank" rel="noopener noreferrer" aria-label="另開分頁試聽 12 款字卡音效，只使用網站範例">聽 12 款 ↗</a>
   </div>
  </aside>
  <section class="middle" aria-label="對位預覽與編輯">
@@ -1217,14 +1233,19 @@ const Bento=(()=>{
          let b=make('button');b.style.background=hex;b.title=['番茄紅','芒果黃','水蜜桃粉','薄荷綠','天空藍','葡萄紫'][i];b.setAttribute('aria-label',b.title);
          b.onclick=()=>{change(c=>c.tint=hex);el('tint').value=hex};swatch.append(b)
        });
+       const showcase=make('a','cueOffer');
+       showcase.href='https://a88132100.github.io/RowReceipt/cuebento/listen/#set=4-9-10';showcase.target='_blank';showcase.rel='noopener noreferrer';
+       showcase.append(make('b','','12 款試聽 ↗'),make('span','','剪輯版 NT$249'),make('small','','一次購買 · 每段 60 句、90 秒'));
+       showcase.title='另開三句試聽範例，保留目前剪輯。';
+       const free=make('p','feedback','免費試剪 · 2 款、3 句、15 秒');
        let help=make('div','tinyguide');
-       help.append(make('strong','','第一次試剪？'),make('p','','1　換成自己的字幕，挑上方款式。'),make('p','','2　播放聽音效，檢查斷行與時間。'),make('p','','3　匯出剪輯包，疊在原片上。'));
+       help.append(make('strong','','第一次試剪？'),make('p','','改字、挑款式，播放看節奏。再匯出剪輯包，疊在原片上。'));
        const demo=make('button','textbtn','如何匯入剪輯軟體 →');demo.onclick=guide;help.append(demo);
        const links=make('div','links');
-       for(const [t,l] of [['試剪包 ↗','https://github.com/a88132100/RowReceipt/releases/download/editor-samples-2026.12/CueBento-Trial.zip'],['12 款試聽 ↗','https://a88132100.github.io/RowReceipt/cuebento/listen/'],['30 秒示範 ↗','https://a88132100.github.io/RowReceipt/cuebento/Demo.mp4'],['款式與說明 ↗','https://github.com/a88132100/RowReceipt/tree/main/media/cuebento'],['兩版差異 ↗','https://a88132100.github.io/RowReceipt/studio/#caption']]){
+       for(const [t,l] of [['試剪包 ↗','https://github.com/a88132100/RowReceipt/releases/download/editor-samples-2026.12/CueBento-Trial.zip'],['30 秒示範 ↗','https://a88132100.github.io/RowReceipt/cuebento/Demo.mp4'],['款式與說明 ↗','https://github.com/a88132100/RowReceipt/tree/main/media/cuebento'],['兩版差異 ↗','https://a88132100.github.io/RowReceipt/studio/#caption']]){
          let a=make('a','',t);a.href=l;a.target='_blank';a.rel='noopener noreferrer';links.append(a)
        }
-       help.append(links);menu.append(help,make('p','feedback','體驗版提供 2 款樣式、3 句、15 秒。'));el('styles').append(menu)
+       help.append(links);menu.append(free,showcase,help);el('styles').append(menu)
     }
  }
  function focusStyle(){

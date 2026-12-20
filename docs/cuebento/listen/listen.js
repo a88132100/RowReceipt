@@ -54,7 +54,7 @@
  function stop(reset=false){
    ++operation;mode='';clearTimeout(timeout);cancelAnimationFrame(raf);
    video.pause();showPoster(current);screen.classList.remove('running');
-   el('reel').textContent='試聽這組';el('one').textContent='▶ 播這款';el('all').textContent='連播 18 秒';
+   el('reel').textContent='試聽這組';quickLabel();el('one').textContent='▶ 播這款';el('all').textContent='連播 18 秒';
    if(reset)progress.value=0;
  }
  function report(msg){
@@ -71,7 +71,7 @@
    mode=all?'all':queue?'queue':'one';
    start=i*1.5;target=all?18:start+1.5;
    (all?el('all'):el('one')).textContent='■ 停止';
-   if(queue){el('one').textContent='■ 停止組合';el('reel').textContent='停止播放'}
+   if(queue){el('one').textContent='■ 停止組合';el('reel').textContent='停止播放';quickLabel()}
    if(!video.hasAttribute('src')||retry)video.src=formats[source][0];
    function fail(err){
      if(id!==operation)return;
@@ -126,7 +126,18 @@
    if(mode==='queue'){stop(true);return}
    if(picks.length)play(picks[0],false,false,picks.slice(1));
  };
+ // Only the preset numbers travel in the URL fragment. Play on an explicit click.
+ function quickLabel(){
+   const n=picks.length, btn=el('playHere');
+   if(!btn)return;
+   btn.textContent=mode==='queue'?'■ 停止播放':'▶ 聽 '+n+' 句・'+(n*1.5)+' 秒';
+ }
+ el('playHere')?.addEventListener('click',()=>el('reel').click());
  function redraw(){
+   const hasPreset=picks.length>0&&/^#set=(?:[1-9]|1[0-2])(?:-(?:[1-9]|1[0-2])){0,2}$/.test(location.hash);
+   if(el('quickMix')){
+     el('quickMix').hidden=!hasPreset;el('welcomeLine').hidden=hasPreset;quickLabel();
+   }
    const paid=picks.some(i=>i>=2), n=picks.length;
    const tray=el('basket');tray.replaceChildren();
    el('reel').disabled=!n;el('offers').hidden=!paid;el('clear').disabled=!n;el('kit').hidden=!n;el('full').hidden=!paid;

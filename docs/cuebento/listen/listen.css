@@ -122,3 +122,9 @@ footer{margin-top:32px;padding:20px 0 32px;border-top:1px solid #d3c5b1;flex-wra
 @media(max-width:1090px) and (min-width:811px){.basket li{gap:3px;padding:9px}.basket button{min-width:28px;padding:0}.basket .shift{font-size:.88rem}}
 @media(max-width:375px){.basket li{gap:6px;padding:6px 7px 6px 9px}.small{padding-inline:8px}.mixops{gap:6px}#make{font-size:1.05rem}.basket button{min-width:39px}.basket span{font-size:.8rem}}
 @media(max-width:330px){#make{font-size:1rem}.small{font-size:.82rem}.clear{padding-inline:4px}.basket b{font-size:.9rem}}
+
+.quickMix:not([hidden]){display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:12px 17px}
+.quickMix .hot{font-size:.92rem;line-height:1.4;min-width:154px;min-height:44px;padding:9px 12px;text-align:center;font-variant-numeric:tabular-nums}
+.quickMix a{color:var(--ink);font-weight:700;font-size:.83rem}
+@media(max-width:890px){.quickMix:not([hidden]){justify-content:flex-start;margin-top:11px}}
+@media(max-width:455px){.quickMix:not([hidden]){gap:9px 12px}.quickMix .hot{font-size:.84rem;min-width:136px;padding-inline:6px}.quickMix a{font-size:.78rem}}
