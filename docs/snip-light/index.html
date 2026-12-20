@@ -247,7 +247,7 @@ header button,.actions button,.shelf{white-space:nowrap;flex:none}
  .welcome{gap:0}
  .welcome .shelf{min-height:39px}
  .welcome .main-action{min-height:49px}
- #paperzone{width:min(94vw,max(294px,calc(100dvh - 313px)))}
+ #paperzone{width:min(94vw,max(294px,calc(100dvh - 323px)))}
  .puzzle{row-gap:6px}
  .heading{margin-bottom:5px}
  .heading h2{font-size:clamp(18px,3.5vh,25px)}
@@ -303,7 +303,7 @@ header button,.actions button,.shelf{white-space:nowrap;flex:none}
  .intro{gap:16vh}
  #tag{font-size:12px}
 }
-@media (min-aspect-ratio:1101/1000) and (max-height:652px){
+@media (aspect-ratio > 11/10) and (max-height:652px){
  :root{--bh:52px;--fh:36px}
  .intro{gap:4vh}
  .main-action{min-height:48px;font-size:21px;padding:10px 20px;min-width:200px}
@@ -328,7 +328,7 @@ header button,.actions button,.shelf{white-space:nowrap;flex:none}
  .library h2{font-size:29px;margin:3px 0 10px}
  #libnote{margin-top:8px}
 }
-@media(min-aspect-ratio:1101/1000) and (max-height:520px){
+@media(aspect-ratio > 11/10) and (max-height:520px){
  body:not([data-view="title"]) #foot{display:none}
  body:not([data-view="title"]) header{padding-inline:2vw;gap:5px}
  body:is([data-view="game"],[data-view="finish"],[data-view="letter"]) header{position:absolute;width:50%;right:0;top:0;left:auto;height:50px;padding:0 1.6% 0 0}
@@ -369,7 +369,7 @@ header button,.actions button,.shelf{white-space:nowrap;flex:none}
  #libnote{margin:5px 0 0;max-width:none}
  #title{padding:0}
  #title .sprig{display:none}
- #title .intro{gap:2vh}
+ #title .intro{gap:clamp(3px,calc(5vh - 12px),2vh)}
  #tag{margin-top:6px;line-height:1.2;max-width:42vw;text-wrap:balance;font-size:clamp(12px,3.2dvh,16px)}
  .welcome{gap:1px}
  .welcome .shelf{min-height:34px;font-size:14px}
@@ -387,7 +387,7 @@ footer button{min-height:min(38px,var(--fh))}
  #title .portrait{width:max(77dvh,49%);background-size:cover;mask-image:linear-gradient(90deg,transparent 0%,#000 24%)}
 }
 @media(max-aspect-ratio:11/10) and (min-height:741px){
- #levels{width:min(91vw,calc(60dvh - 159px),580px)}
+ #levels{width:min(91vw,calc(60dvh - 172px),580px)}
  .pendant{width:min(85vw,50dvh)}
  .earned{gap:1.5vh}
 }
@@ -397,7 +397,7 @@ footer button{min-height:min(38px,var(--fh))}
 @media(max-aspect-ratio:11/10) and (min-height:540px) and (max-height:635px){
  #levels{width:min(90vw,calc((100dvh - 184px)*.66))}
 }
-@media(min-aspect-ratio:1101/1000) and (max-height:520px){
+@media(aspect-ratio > 11/10) and (max-height:520px){
  #paperzone{width:min(max(293px,46.8vw),92dvh)}
  body[data-view="game"] header{width:min(50vw,calc(100vw - 303px));padding-right:1.2%}
  .actions{gap:4px}
@@ -412,6 +412,70 @@ footer button{min-height:min(38px,var(--fh))}
  .write{gap:3px}
  .write input{padding:4px}
  .sheet{padding:20px 16px}
+}
+/* Embedded players can be short in both orientations. Leave the artboard
+   in proportion and reserve space for text, touch controls and the frame edge. */
+@media (max-aspect-ratio:11/10) and (max-height:484px){
+ body:not([data-view=title]){--bh:46px}
+ body:not([data-view=title]) header button{min-height:39px}
+ #paperzone{width:min(93vw,max(161px,calc(100dvh - 177px)))}
+ .seq{margin-top:7px}
+ #queue{height:30px;gap:6px}
+ .token{width:min(calc((100% - 48px)/var(--num)),29px)}
+ .directions{min-height:2.4em}
+ #game .actions button{min-height:39px}
+ .library h2{font-size:22px;margin:0 0 6px}
+ #libnote{font-size:13px;margin-top:5px}
+ .pendant{width:min(51vw,calc(100dvh - 231px))}
+ .earned{gap:3px}
+ #winlabel{margin-top:3px;font-size:11px}
+ .earned h2{font-size:clamp(21px,6.4vh,29px)}
+ #congrats{font-size:13px}
+ #next{min-height:42px;font-size:18px;min-width:195px;padding-block:7px;margin-top:4px}
+ .earned .shelf{min-height:38px;padding-block:3px;font-size:15px}
+ .print{display:grid;grid-template-columns:minmax(0,1fr) minmax(185px,57%);gap:3vw;padding:0 3vw}
+ #printArea,.write{width:100%;min-width:0}
+ .write input{min-width:0;padding:5px;min-height:36px}
+ #save{min-width:0;width:100%;max-width:100%;min-height:42px;gap:6px;padding:6px 12px;font-size:17px}
+}
+@media (max-aspect-ratio:11/10) and (max-height:348px){
+ .seq{margin-top:5px}
+ #queue{height:25px}
+ .token{width:min(calc((100% - 48px)/var(--num)),24px)}
+ #game .actions button{min-height:36px}
+ #libmark{display:none}
+ .library h2{font-size:20px}
+ #levels{width:min(92vw,263px);gap:4px}
+ .library{padding:0}
+ #libnote{max-width:95%}
+}
+@media (aspect-ratio > 11/10) and (max-width:560px) and (max-height:520px){
+ #paperzone{width:min(48vw,89dvh)}
+ body:is([data-view=game],[data-view=finish],[data-view=letter]) header{width:50.7vw;gap:3px;padding-inline:0 .9vw}
+ body:not([data-view=title]) header button{min-width:clamp(35px,8.2vw,43px);padding-inline:3px;min-height:39px}
+ .work{width:50vw;grid-template-columns:minmax(0,1fr);padding-inline:1vw}
+ #queue{gap:4px}
+ .token{width:min(calc((100% - 33px)/var(--num)),10.5dvh)}
+ #game .actions button{padding-inline:clamp(2px,calc(3vw - 10px),6px);font-size:12px;gap:3px;min-height:40px}
+ .actions button svg{width:1.15em;height:1.15em}
+ .earned .main-action,.write .main-action{min-width:0;width:98%;max-width:215px;padding-inline:6px;gap:5px;font-size:17px}
+ .earned .shelf{padding-inline:3px;gap:4px}
+ .write input{min-width:0}
+}
+@media (aspect-ratio > 11/10) and (max-height:309px){
+ .write{gap:1px;padding-top:49px}
+ .write input{padding-block:3px;min-height:32px}
+ #cardNote{margin:2px 0;font-size:12px}
+ #save{min-height:38px;padding-block:6px}
+}
+@media (aspect-ratio > 11/10) and (max-width:399px){
+ body:is([data-view=game],[data-view=finish],[data-view=letter]) header{width:51.5vw;gap:2px;padding-right:3px}
+ body:not([data-view=title]) header button{min-width:32px;padding-inline:2px}
+ #levels button{min-height:34px}
+ #game .actions button{padding-inline:2px;gap:1px;font-size:12px;flex:1 1 auto}
+ .earned .shelf{gap:2px;font-size:13px}
+ .earned .row{gap:3px}
+ .write .main-action,.earned .main-action{gap:3px;font-size:16px}
 }
 </style>
 </head>
@@ -1072,8 +1136,9 @@ const styles={
  D:['左上斜摺','Downhill fold','沿左上到右下的斜線對折，折線上不能剪。','Mirror across the line from top left to bottom right. Avoid the crease.'],
  A:['右上斜摺','Uphill fold','沿右上到左下的斜線對折，折線上不能剪。','Mirror across the line from top right to bottom left. Avoid the crease.']
 }
-let memory={}
-try{let r=JSON.parse(localStorage.getItem(slot));if(r&&r.v===1)memory=r}catch{}
+let memory={},persist=true,stored=null
+try{stored=localStorage.getItem(slot)}catch{persist=false}
+if(stored)try{let r=JSON.parse(stored);if(r&&r.v===1)memory=r}catch{}
 let prefs
 try{prefs=new URLSearchParams(location.search)}catch{prefs={get:()=>null}}
 let tw=prefs.get('lang')==='zh'||(prefs.get('lang')!=='en'&&(typeof memory.zh==='boolean'?memory.zh:/^zh/i.test(navigator.language||'')))
@@ -1081,7 +1146,7 @@ let on=memory.music!==false,saved=Array.isArray(memory.solved)?memory.solved:[],
 // Keep the tapped side of the cut for the card.
 done.forEach((s,i)=>{if(s)done[i]=saved[i].slice()})
 let last=Number.isInteger(memory.index)&&BOOK[memory.index]?memory.index:0
-let index=last,l=BOOK[index],st=[],picks=[],view='title',pid=null,held=-1,kb=0,ticket=0,mod='',hintOn=false,persist=true,stat='',vis=null
+let index=last,l=BOOK[index],st=[],picks=[],view='title',pid=null,held=-1,kb=0,ticket=0,mod='',hintOn=false,stat='',vis=null
 const t=(zh,en)=>tw?zh:en,active=()=>l.order[st.length],solved=()=>done.filter(Boolean).length
 const pz=$('targets'),info=$('info')
 function label(key,str){$(key).textContent=str}
