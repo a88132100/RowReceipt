@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'sha256-S9FQxUkXpWVJf0B9a8Fm8yPSht2F+5nqms3d1sNvPyU='; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'sha256-oAgrBkrlQBfL5nAtm0C+Iu5ICKXb0H9rJNoamSa89Qw='; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>補拍簿 體驗版｜按點位整理施工前中後照片和待辦單</title>
 <meta name="description" content="從點位清單找出施工前、中、後缺了哪些照片，列印補拍單、下載可編輯 Word，照片只在本機瀏覽器處理。">
 <meta property="og:title" content="補拍簿｜現場漏了哪一張？">
@@ -205,7 +205,7 @@ dialog.narrow,#ask,#work{width:min(506px,95vw)}
 .q-text{white-space:pre-line}
 .prose p,.lede{margin-bottom:14px}
 .prose p:last-child,.lede:last-child{margin-bottom:0}
-.prose h3{margin-bottom:6px;color:var(--green);font-size:17px}
+.case-link{color:var(--green);font-weight:700;text-underline-offset:3px}.prose h3{margin-bottom:6px;color:var(--green);font-size:17px}
 .prose p+h3{margin-top:22px}
 .field{display:grid;gap:7px;min-width:0;margin:0 0 15px;font-size:14px}
 .field>span,.linehead label{font-weight:700}
@@ -1380,7 +1380,7 @@ const PrintOut=(()=>{
         ${R.stat.undated?`<button type="button" class="undated" data-a="dates">${I('clock',14)}${R.stat.undated} 張未填日期 · 批次填寫</button>`:''}
         <div class="jobbuttons">${btn('todo','待辦單','list','outline small')}${btn('copy','複製交辦','repeat','outline small')}</div>
       </section>
-      <div class="aside-help">${I('lock',16)}<div><b>在此裝置處理</b><p>原檔不會修改。離開前請下載專案，這裡不會自動存檔。</p></div></div>
+      <div class="aside-help">${I('lock',16)}<div><b>在此裝置處理</b><p>原檔不會修改。離開前請下載專案，這裡不會自動存檔。</p><p><a class="case-link" href="https://a88132100.github.io/RowReceipt/bupai/48/" target="_blank" rel="noopener noreferrer">看 34 秒批次收圖示範 ↗</a></p></div></div>
     </aside>`
   }
   function paint(){
@@ -1663,6 +1663,7 @@ const PrintOut=(()=>{
       <p>少量修繕可以直接做完。最多 12 張、12 MB 圖片副本，可另存專案，匯出 Word 照片表、補拍單、照片索引、列印用 PDF 與交接包。</p>
       <h3>工作版　每案 100 處，NT$249</h3>
       <p>例如八層樓各有兩座梯間。批次建好 16 處，依缺照清單產生空資料夾，請現場人員分格放圖。收回整批後按資料夾路徑分配，遇到多張候選再親自挑選。</p>
+      <p><a class="case-link" href="https://a88132100.github.io/RowReceipt/bupai/48/" target="_blank" rel="noopener noreferrer">收了 48 張，還缺哪兩張？看 34 秒示範和 Word 樣張 ↗</a></p>
       <p>單次付費，上限 360 張、128 MB 圖片副本。附四份範本、收圖單和操作手冊。可接續體驗版存下的專案。單人可不限次承接商用案件、交付報告，禁止轉售程式。</p>
       <div class="note">建議先用插畫範例試印並開啟 Word 檢查版面。兩版都在電腦版 Chrome 或 Edge 操作，需人工核對與另存。尚未在桌面版 Word 實測。</div>
       </div>`,btn('close','回點位表','','link')+`<a class="btn green buy" href="https://portaly.cc/wunbai__0407/product/2od8fjKlWMVKai52D49n" target="_blank" rel="noopener noreferrer" aria-label="到 Portaly 看工作版，NT$249，另開分頁">工作版 NT$249 ${I('right',16)}</a>`,'medium','editions')
