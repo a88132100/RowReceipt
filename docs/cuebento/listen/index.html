@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; media-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="description" content="點一款，聽動態字幕怎麼進場。用便當動畫挑三句，下載可改字的 CueBento 範例專案。附兩款免費字卡、繁中字幕練習檔與剪輯版差異。免登入。">
+<link rel="canonical" href="https://a88132100.github.io/RowReceipt/cuebento/listen/">
+<meta property="og:title" content="午餐大逃亡｜字卡便當 12 款動態字幕試聽">
+<meta property="og:description" content="用三句字幕，替一顆小番茄安排逃跑路線。先聽音效，再帶走能改字的範例。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://a88132100.github.io/RowReceipt/cuebento/listen/">
+<meta property="og:image" content="https://a88132100.github.io/RowReceipt/cuebento/listen/still-04.webp">
+<meta property="og:image:width" content="960"><meta property="og:image:height" content="540">
+<meta property="og:image:alt" content="露出笑容的小番茄，配上「牠在偷笑？」字卡。">
+<title>動態字幕音效試聽｜12 款字卡便當，挑三句帶回剪輯室</title>
+<link rel="icon" href="../../studio/stamp.svg" type="image/svg+xml">
+<link rel="stylesheet" href="listen.css">
+<script defer src="listen.js"></script>
+</head>
+<body>
+<a class="skip" href="#sounds">跳到十二款音效</a>
+<header><div class="wrap bar"><a class="brand" href="../../studio/#caption"><img width="28" height="28" src="../../studio/stamp.svg" alt="">字卡便當 <span>CueBento</span></a>
+<nav aria-label="作品導覽"><a href="../#fit">檢查字幕</a><a href="../">免費試剪 ↗</a></nav></div></header>
+<main class="wrap">
+<div class="intro">
+<div><p class="eyebrow"><span>午餐大逃亡</span>　12 款動態字幕・音效試聽</p>
+<h1>這句話，怎麼出場<span>？</span></h1></div>
+<p>小番茄準備逃跑了。點一款試聽，<br class="wide">把喜歡的三句存成剪輯專案。</p>
+</div>
+<noscript>請開啟 JavaScript 以使用點播和選單，或<a href="../Demo.mp4">直接看 30 秒示範</a>。</noscript>
+<div class="desk">
+<section class="monitor" aria-label="試聽播放器">
+<div class="screen">
+<img id="poster" src="still-04.webp" alt="笑咪咪的小番茄，字卡寫著「牠在偷笑？」" width="960" height="540" fetchpriority="high">
+<video id="movie" playsinline preload="none" aria-label="午餐大逃亡動畫，無人聲，含音樂、硬字幕與字卡音效"></video>
+<button class="toggle" id="toggle" aria-label="播放這一款"><svg viewBox="0 0 36 36" width="32" height="32" aria-hidden="true"><path d="M10 5v26L31 18Z" fill="currentColor"/></svg></button>
+</div>
+<progress id="progress" max="1" value="0" aria-label="目前播放進度"></progress>
+<div class="transport">
+<button id="one">▶ 播這款</button>
+<button id="all">連播 18 秒</button>
+<button id="quiet" aria-pressed="false">靜音</button>
+</div>
+<div class="info">
+<div class="readout"><b id="name">04 星糖氣泡</b><span id="spoken">亮晶晶</span></div>
+<p id="tip">小表情被發現的那一刻，讓問句跟著亮一下。</p>
+<div class="pickrow"><button class="hot" id="add">＋ 選這句</button><a id="goto" href="#mix">已選 0 / 3 ↓</a></div>
+</div>
+<p id="issue" role="status" hidden></p>
+</section>
+<section id="sounds" aria-labelledby="soundtitle">
+<div class="overline"><h2 id="soundtitle">點一下，試聽 1.5 秒</h2><span>有聲・含配樂</span></div>
+<div id="pad" class="pad"></div>
+<p class="explain">01、02 可免費改字。其餘十款適用剪輯版。<br>首次播放約需 3 MB。<a href="#versions">比較版本與費用 ↓</a></p>
+<a class="more" href="../Demo.mp4">看 30 秒完整示範 ↗</a>
+</section>
+</div>
+<section id="mix" aria-labelledby="make">
+<div class="overline"><h2 id="make">我的三句小樣</h2><div class="mixops"><button class="small" id="reel" disabled>試聽這組</button><button id="clear" class="clear">清空</button></div></div>
+<p>照選取順序排，每句 1.5 秒，可重複選。</p>
+<div class="combos" role="group" aria-label="用範例取代目前選擇">
+<span>套用一組</span>
+<button data-pack="1-2-1">免費開場</button><button data-pack="4-9-10">抓到偷笑</button><button data-pack="8-6-11">筷子不見了</button>
+</div>
+<ol class="basket" id="basket" aria-label="目前的選擇"></ol>
+<p id="status" class="status" role="status">選一到三句，再把字幕專案帶走。</p>
+<div id="kit" hidden>
+<p id="map"></p><p class="offers" id="offers" hidden>想保留選到的款式？<a href="#versions">查看剪輯版 NT$249 ↓</a></p>
+<div class="downloads">
+<button class="primary" id="free">存免費專案</button>
+<button id="full">存剪輯版專案</button>
+<button id="srt">下載 SRT</button>
+<button id="share">複製這組連結</button>
+</div>
+<label id="copyline" hidden>請複製下方網址<input id="url" readonly></label>
+</div>
+<details open><summary>如何打開小樣？</summary>
+<p>在電腦上用 Chrome 或 Edge 打開<a href="../" target="_blank" rel="noopener noreferrer">字卡便當</a>，按「開啟」選剛下載的 JSON，再改成你的台詞。若已在剪其他作品，先另存手上的專案。</p>
+<p>小樣採用 16∶9、24 fps，包含文字、時間、動作與音效設定。點播用的午餐動畫和配樂只供示範。SRT 僅存純文字與時間。</p>
+</details>
+</section>
+<section id="versions" aria-labelledby="compare">
+<h2 id="compare">帶回剪輯室</h2>
+<div class="choices">
+<div><h3>先試一段</h3><p>免費兩款，每段最多 3 句、15 秒。先測試透明影片能否疊在自己的原片上。</p>
+<a class="action" href="../">打開免費版 ↗</a> <a class="kit" href="https://github.com/a88132100/RowReceipt/releases/download/editor-samples-2026.12/CueBento-Trial.zip" rel="noopener noreferrer">試剪包 · 15 MB</a></div>
+<div><h3>想用十二款</h3><p>剪輯版每段最多 60 句、90 秒，可分開匯出透明 MOV、色鍵 MP4 與 WAV。一次購買。</p>
+<a class="action buy" href="https://portaly.cc/wunbai__0407/product/n6lnkLLBH0GJ8LQ11mBg" rel="noopener noreferrer">剪輯版 NT$249 ↗</a></div>
+</div>
+<p class="explain">兩版均供單人製作自己或客戶的商用完稿，請勿轉售原檔。已用 Windows 的 Blender 5.2 測試，其他剪輯軟體請先試剪。沒有語音轉文字功能。</p>
+</section>
+</main>
+<footer class="wrap"><a href="../../studio/#caption">RowReceipt・其他工具</a><p>與 OpenAI Codex 協作開發、製作動畫和音效。本站不收集選單。分享網址只含款式編號。</p></footer>
+</body></html>

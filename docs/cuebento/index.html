@@ -1221,7 +1221,7 @@ const Bento=(()=>{
        help.append(make('strong','','第一次試剪？'),make('p','','1　換成自己的字幕，挑上方款式。'),make('p','','2　播放聽音效，檢查斷行與時間。'),make('p','','3　匯出剪輯包，疊在原片上。'));
        const demo=make('button','textbtn','如何匯入剪輯軟體 →');demo.onclick=guide;help.append(demo);
        const links=make('div','links');
-       for(const [t,l] of [['試剪包 ↗','https://github.com/a88132100/RowReceipt/releases/download/editor-samples-2026.12/CueBento-Trial.zip'],['30 秒示範 ↗','https://a88132100.github.io/RowReceipt/cuebento/Demo.mp4'],['款式與說明 ↗','https://github.com/a88132100/RowReceipt/tree/main/media/cuebento'],['兩版差異 ↗','https://a88132100.github.io/RowReceipt/studio/#caption']]){
+       for(const [t,l] of [['試剪包 ↗','https://github.com/a88132100/RowReceipt/releases/download/editor-samples-2026.12/CueBento-Trial.zip'],['12 款試聽 ↗','https://a88132100.github.io/RowReceipt/cuebento/listen/'],['30 秒示範 ↗','https://a88132100.github.io/RowReceipt/cuebento/Demo.mp4'],['款式與說明 ↗','https://github.com/a88132100/RowReceipt/tree/main/media/cuebento'],['兩版差異 ↗','https://a88132100.github.io/RowReceipt/studio/#caption']]){
          let a=make('a','',t);a.href=l;a.target='_blank';a.rel='noopener noreferrer';links.append(a)
        }
        help.append(links);menu.append(help,make('p','feedback','體驗版提供 2 款樣式、3 句、15 秒。'));el('styles').append(menu)
@@ -1554,7 +1554,7 @@ const Bento=(()=>{
    modal('把剪好的短片加上字卡',
     '<h3>1　選取第一句，改字試播</h3><p>按一列可預覽該句中間的樣子。輸入短句，再反白選取幾個字並按「重點字」加色。文字會出現成對的 **，匯出時只保留內文。</p>'+
     '<h3>2　對齊你的片段</h3><p>要配合自己的影片，可選「原片對位」。影片只供靜音預覽，請選擇相同比例。匯入 SRT 或 WebVTT 後，先核對首尾與斷行。這一版支援 '+POLICY.count+' 句、'+POLICY.seconds+' 秒，限單軌且時間不能重疊。</p>'+
-    '<h3>3　選一款，聽聽看</h3><p>逐句挑選款式，或按「整軌套用」統一設定。位置數字越大越靠下。播放會從游標開始，想聽完整入場聲，先點一列再播放，或按「試聽」。方向鍵可移一格。</p>'+
+    '<h3>3　選一款，聽聽看</h3><p>逐句挑選款式，或按「整軌套用」統一設定。位置數字越大越靠下。播放會從游標開始，想聽完整入場聲，先點一列再播放，或按「試聽」。方向鍵可移一格。<a href="https://a88132100.github.io/RowReceipt/cuebento/listen/" target="_blank" rel="noopener noreferrer">先聽 12 款，選三句當範例 ↗</a></p>'+
     '<h3>4　先試一小段，再整批輸出</h3><p>匯出剪輯包，解壓後把 01_Cards.mov 疊在原片上，02_Hits.wav 放到另一軌。兩者從 0 秒開始。透明模式選 Straight，幀率與專案相同。如果 MOV 無法匯入，可用透明 PNG 或以綠幕包、藍幕包做色鍵去背。</p>'+
     '<p class="note">專案不會自動儲存。按「另存專案」取得 JSON，之後用「開啟」載入。Ctrl Z、Ctrl Y 可復原及重做。請使用桌面版 Chrome 或 Edge。</p>',
      [['授權與限制',rights],['開始剪輯',close,'primary']])

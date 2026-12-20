@@ -8,6 +8,14 @@
 
 [![字卡便當，免費體驗版有兩款字卡，可製作三句字幕](../../docs/cuebento/Trial.jpg)](https://a88132100.github.io/RowReceipt/cuebento/)
 
+## 想先聽聽字卡怎麼進場？
+
+[逐款點播](https://a88132100.github.io/RowReceipt/cuebento/listen/)，或[試聽「偷笑、警告、溜走」三句](https://a88132100.github.io/RowReceipt/cuebento/listen/#set=4-9-10)。可重排、重複選，最多三句。分享連結只記錄選擇的款式。短片示範含音樂，專案檔保留字卡及音效設定。
+
+1. 先按「試聽這組」。01 與 02 可以在免費版改字。選到其他款式時，選單會列出免費的替代款。
+2. 將專案存成 JSON。先另存自己的工作，再從對應版本按「開啟」選取小樣。
+3. 要交給剪輯師看時間點，可另下載 SRT。檔案使用相對時間，沒有動畫、配樂或便當背景。
+
 ## 字幕從第 94 秒開始，要剪哪一段？
 
 [打開字幕檢查](https://a88132100.github.io/RowReceipt/cuebento/#fit)，按「用 5 句範例試試」。也可[下載同一份 SRT](../../docs/cuebento/fit-example.srt) 在自己的剪輯軟體比對。這是虛構的便當短片，用 OpenAI Codex 協作製作。
