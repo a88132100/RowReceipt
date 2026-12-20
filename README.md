@@ -6,6 +6,8 @@
 
 [一剪燈花](https://a88132100.github.io/RowReceipt/snip-light/?lang=zh) · [晚茶會剪一盞燈、寫張賀卡](https://a88132100.github.io/RowReceipt/lantern-workshop/#zh) · [Lantern Workshop](https://a88132100.github.io/RowReceipt/lantern-workshop/#en)　掃桌牌進入虛構活動，玩一關就能下載窗花賀卡。[26 秒示範與檢查紀錄](media/lantern-workshop/) · [單一主辦活動版授權（NT$249）](https://portaly.cc/wunbai__0407/product/01rNHBal561xWadc6nus)
 
+[遊戲授權與試剪第六關](https://a88132100.github.io/RowReceipt/snip-light/press/zh.html) · [A Snip of Light for publishers](https://a88132100.github.io/RowReceipt/snip-light/press/)　含中英操作、實際畫面與審閱圖檔。網頁發行需另議非獨家授權。
+
 [一籃到店](https://a88132100.github.io/RowReceipt/branch-basket/) · [40 秒實機與測試紀錄](media/branch-basket/)　兩間分店都要最後一箱檸檬塔。切換誰先確認、哪座倉庫先出貨，核對運費與庫存。
 
 [核對工具箱](https://a88132100.github.io/RowReceipt/tools/) · [简体中文](https://a88132100.github.io/RowReceipt/tools/#cn/box) · [Try the three interactive examples](https://a88132100.github.io/RowReceipt/tools/#en/box)

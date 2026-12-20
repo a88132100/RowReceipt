@@ -125,6 +125,10 @@ h1 em{font-size:.62em;font-style:normal;vertical-align:.13em;font-family:var(--d
 .earned{gap:21px}
 .earned h2{margin:0}
 .pendant canvas{display:block;width:100%;height:auto;position:relative;filter:drop-shadow(0 0 36px #ffa23934)}
+/* Keep the final high resolution shadow. The animated canvas already paints its own light. */
+.pendant canvas.unfolding{filter:none}
+body.quiet-stars .reveal{animation:none}
+body:not([data-view=title]) #dust,body.quiet-stars #dust{display:none}
 .pendant:before{content:"";position:absolute;top:-50%;width:2px;height:80%;left:50%;background:linear-gradient(#ffd27900 10%,#edb668 62%)}
 .reveal{animation:appear .4s ease-out}
 @keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
@@ -869,23 +873,51 @@ const Souvenir=(()=>{
   paper(c,0,0,w,h,.18);c.restore()
  }
  // Lift paired paper folds from the centre. The final frame is always the original pattern.
- let raf=0
- function settle(){if(raf)cancelAnimationFrame(raf);raf=0}
+ let raf=0,finishFrame=null
+ function settle(){
+  if(raf)cancelAnimationFrame(raf)
+  raf=0
+  if(finishFrame)finishFrame()
+ }
  function illuminate(canvas,id,picks){
   settle()
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){emblem(canvas,id,picks);return}
   const front=document.createElement('canvas')
-  front.width=front.height=canvas.width;emblem(front,id,picks)
+  const full=canvas.width
+  front.width=front.height=full;emblem(front,id,picks)
+  // Rasterize only the moving reveal near its displayed size. All static
+  // frames and saved artwork still use the original pixel grid.
+  const res=Math.min(full,document.body.classList.contains('quiet-stars')?432:720,Math.max(320,Math.ceil(canvas.clientWidth*(window.devicePixelRatio||1))))
+  canvas.classList.add('unfolding')
+  if(res!==full)canvas.width=canvas.height=res
+  // Sample the artwork once instead of scaling all 1.2M pixels on every cut.
+  let moving=front
+  if(res!==full){
+   moving=document.createElement('canvas')
+   moving.width=moving.height=res
+   moving.getContext('2d').drawImage(front,0,0,res,res)
+  }
+  finishFrame=()=>{
+   finishFrame=null
+   canvas.classList.remove('unfolding')
+   if(canvas.width!==full)canvas.width=canvas.height=full
+   const g=Craft.stage(canvas)
+   g.clearRect(0,0,1000,1000);g.drawImage(front,0,0,1000,1000)
+  }
   const ctx=Craft.stage(canvas),t0=performance.now(),N=[8,6,8,10,8,12][id%6],span=TAU/N
+  const glimmer=document.createElement('canvas')
+  glimmer.width=glimmer.height=res
+  const gl=Craft.stage(glimmer)
+  dot(gl,500,500,490,glow(gl,500,500,480,'#fff8be80','#ffb12c00'))
   function frame(now){
    const u=Math.max(0,(now-t0)/870)
    ctx.clearRect(0,0,1000,1000)
-   if(u>=1){ctx.drawImage(front,0,0,1000,1000);raf=0;return}
+   if(u>=1){raf=0;finishFrame();return}
    ctx.save();ctx.translate(500,500)
    const lerp=v=>1-Math.pow(1-Math.min(1,Math.max(0,v)),3)
    const open=lerp(u*1.30)
    const inner=68+440*lerp((u-.27)*1.81)
-   dot(ctx,0,0,490,glow(ctx,0,0,480,'#fff8be80','#ffb12c00'))
+   ctx.drawImage(glimmer,-500,-500,1000,1000)
    ctx.beginPath();ctx.arc(0,0,inner,0,TAU)
    for(let j=0;j<N;j++){
     const a=j*span-Math.PI/2
@@ -894,9 +926,10 @@ const Souvenir=(()=>{
     ctx.moveTo(0,0);ctx.arc(0,0,r,a-s,a+s);ctx.closePath()
    }
    ctx.clip()
-   ctx.drawImage(front,-500,-500,1000,1000)
+   ctx.drawImage(moving,-500,-500,1000,1000)
    ctx.globalAlpha=.61*Math.pow(1-u,1.7)
-   ctx.globalCompositeOperation='screen'
+   // On software renderers the glints can be blended as normal warm ink.
+   if(!document.body.classList.contains('quiet-stars'))ctx.globalCompositeOperation='screen'
    for(let j=0;j<N;j++){
     const a=j*span-Math.PI/2
     ctx.save();ctx.rotate(a+span*(.10+.41*open))
@@ -1387,6 +1420,18 @@ for(let id of ['line1','line2'])$(id).addEventListener('input',card)
 $('card').onclick=()=>openModal('image')
 for(let i=0;i<18;i++){
  let a=document.createElement('i');a.style.left=(3+i*29%95)+'%';a.style.top=(25+i*39%85)+'%';a.style.animationDelay=-(i*37%12)+'s';a.style.animationDuration=(6+i*11%7)+'s';$('dust').append(a)
+}
+// Keep the menu illustration still if the optional dust is too costly.
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+ let count=0,slow=0,last=0
+ function budget(now){
+  if(document.hidden||view!=='title')return
+  if(last>0&&count>=5&&now-last>21)slow++
+  last=now
+  if(++count<25)requestAnimationFrame(budget)
+  else if(slow>=9)document.body.classList.add('quiet-stars')
+ }
+ requestAnimationFrame(budget)
 }
 window.addEventListener('blur',()=>{if(pid!==null)abort()})
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&pid!==null)abort()})
