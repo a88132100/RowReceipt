@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light">
+<title>卡在哪？｜15 題實作排錯練習 · RowReceipt</title>
+<meta name="description" content="影片重剪、動態字幕、施工照、公告和禮盒訂單。從 15 個範例練習判斷，對照處理步驟，列印自己需要的一題。免上傳、免登入即可練習。">
+<link rel="canonical" href="https://a88132100.github.io/RowReceipt/help/"><link rel="stylesheet" href="./sheet.css"><script src="./guide.js" defer></script></head>
+<body><a class="skip" href="#practice">跳到練習</a>
+<div class="page">
+<header><a class="brand" href="../tools/"><span aria-hidden="true">R</span> RowReceipt</a><span>工具使用手冊 <i>/</i> 01</span></header>
+<main><div class="intro"><h1>卡在哪<span>？</span></h1><p>選一個工作中遇到的狀況，拿範例試試。<br>只用虛構資料，手邊的檔案留著就好。</p></div>
+<nav class="tabs" aria-label="選擇工具"><a data-product="repoint" href="#repoint-twice"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v14H3z M6 5v14 M18 5v14 M3 10h3 M3 14h3 M18 10h3 M18 14h3 M10 9l5 3-5 3z"/></svg><span>改到哪<small>重剪留言</small></span></a><a data-product="cuebento" href="#cuebento-late"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v14H3z M6 15h4 M13 15h5 M6 12h12"/></svg><span>字卡便當<small>字幕與合成</small></span></a><a data-product="bupai" href="#bupai-missing"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h5l2-3h4l2 3h5v12H3Z M16 13a4 4 0 1 1-8 0a4 4 0 1 1 8 0"/></svg><span>補拍簿<small>施工照交接</small></span></a><a data-product="steam-pop" href="#steam-pop-sound"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18v7H3z M7 15.5h10 M2 8l18-6 M8 3l4-1 M6 19v2 M18 19v2"/></svg><span>開蓋快報<small>五秒鐘公告</small></span></a><a data-product="boxday" href="#boxday-reserve"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7l8-4 8 4v10l-8 4-8-4z M4 7l8 4 8-4 M12 11v10 M8 5l8 4v4"/></svg><span>裝盒日<small>禮盒備貨</small></span></a></nav>
+<div class="layout">
+<div class="side">
+<nav aria-label="練習題目"><section data-questions="repoint"><h2><span>遇到哪個狀況？</span><small>改到哪</small></h2><a href="#repoint-twice" data-key="repoint-twice"><i>01</i><span>同一幕出現兩次，該選哪一個？</span><b aria-hidden="true">›</b></a><a href="#repoint-lost" data-key="repoint-lost"><i>02</i><span>找不到相近畫面，可以當作已刪嗎？</span><b aria-hidden="true">›</b></a><a href="#repoint-offset" data-key="repoint-offset"><i>03</i><span>片頭剪短，全部留言都往前移？</span><b aria-hidden="true">›</b></a></section><section data-questions="cuebento"><h2><span>遇到哪個狀況？</span><small>字卡便當</small></h2><a href="#cuebento-late" data-key="cuebento-late"><i>04</i><span>第一句在 94 秒，要剪哪段？</span><b aria-hidden="true">›</b></a><a href="#cuebento-static" data-key="cuebento-static"><i>05</i><span>下載 SRT，動畫和聲音怎麼不見了？</span><b aria-hidden="true">›</b></a><a href="#cuebento-black" data-key="cuebento-black"><i>06</i><span>字卡疊上去，四周一片黑？</span><b aria-hidden="true">›</b></a></section><section data-questions="bupai"><h2><span>遇到哪個狀況？</span><small>補拍簿</small></h2><a href="#bupai-missing" data-key="bupai-missing"><i>07</i><span>48 張放進來，怎麼只排到 46 格？</span><b aria-hidden="true">›</b></a><a href="#bupai-repeat" data-key="bupai-repeat"><i>08</i><span>標示日期不同，照片卻一樣？</span><b aria-hidden="true">›</b></a><a href="#bupai-zero" data-key="bupai-zero"><i>09</i><span>整個點位沒拍，清單怎麼抓？</span><b aria-hidden="true">›</b></a></section><section data-questions="steam-pop"><h2><span>遇到哪個狀況？</span><small>開蓋快報</small></h2><a href="#steam-pop-sound" data-key="steam-pop-sound"><i>10</i><span>MP4 有畫面，聽不到開蓋聲？</span><b aria-hidden="true">›</b></a><a href="#steam-pop-still" data-key="steam-pop-still"><i>11</i><span>想存開蓋那一刻，結果又從頭播？</span><b aria-hidden="true">›</b></a><a href="#steam-pop-echo" data-key="steam-pop-echo"><i>12</i><span>音效好像打了兩下？</span><b aria-hidden="true">›</b></a></section><section data-questions="boxday"><h2><span>遇到哪個狀況？</span><small>裝盒日</small></h2><a href="#boxday-reserve" data-key="boxday-reserve"><i>13</i><span>預留 5%，為什麼要做 78 顆？</span><b aria-hidden="true">›</b></a><a href="#boxday-balance" data-key="boxday-balance"><i>14</i><span>已經取貨，為什麼還有 820 元？</span><b aria-hidden="true">›</b></a><a href="#boxday-excel" data-key="boxday-excel"><i>15</i><span>從 Excel 貼過來，金額和盒數對不上？</span><b aria-hidden="true">›</b></a></section></nav>
+<details class="extra"><summary>想找其他問題？</summary><p>可先看各題下方的範例，或在 GitHub 上<a class="" href="https://github.com/a88132100/RowReceipt/issues/new?template=tool-help.yml" target="_blank" rel="noreferrer noopener">公開提出使用問題 ↗</a>。請保留預設標題，只選狀況，別貼個資。</p></details>
+</div>
+<label class="compact js">快速找題目<select><option value="repoint-twice">01　同一幕出現兩次，該選哪一個？</option><option value="repoint-lost">02　找不到相近畫面，可以當作已刪嗎？</option><option value="repoint-offset">03　片頭剪短，全部留言都往前移？</option><option value="cuebento-late">04　第一句在 94 秒，要剪哪段？</option><option value="cuebento-static">05　下載 SRT，動畫和聲音怎麼不見了？</option><option value="cuebento-black">06　字卡疊上去，四周一片黑？</option><option value="bupai-missing">07　48 張放進來，怎麼只排到 46 格？</option><option value="bupai-repeat">08　標示日期不同，照片卻一樣？</option><option value="bupai-zero">09　整個點位沒拍，清單怎麼抓？</option><option value="steam-pop-sound">10　MP4 有畫面，聽不到開蓋聲？</option><option value="steam-pop-still">11　想存開蓋那一刻，結果又從頭播？</option><option value="steam-pop-echo">12　音效好像打了兩下？</option><option value="boxday-reserve">13　預留 5%，為什麼要做 78 顆？</option><option value="boxday-balance">14　已經取貨，為什麼還有 820 元？</option><option value="boxday-excel">15　從 Excel 貼過來，金額和盒數對不上？</option></select></label>
+<div id="practice" tabindex="-1"><noscript>已列出每題的解法。使用上方連結可跳到各工具的第一題。</noscript>
+  <article id="repoint-twice" data-group="repoint" data-correct="1">
+   <div class="folio"><span>影片練習　/　改到哪</span><b>01 <i>of</i> 15</b></div>
+   <h2 tabindex="-1">同一幕出現兩次，該選哪一個？</h2>
+   <p class="story">舊版 00:06.625 的「飯糰認證」，新版兩段都出現。</p>
+   <section class="answer-tools js" aria-label="試選一個處理方式">
+    <div class="opts"><button type="button" data-answer="0" aria-pressed="false"><b>A</b><span>先套用第一次出現的時間</span></button><button type="button" data-answer="1" aria-pressed="false"><b>B</b><span>保留兩個位置，先確認要改哪段</span></button></div>
+    <div class="bar"><span role="status" class="note">試選一個做法，或直接看步驟。</span><button type="button" class="reveal" aria-expanded="false" aria-controls="result-repoint-twice">直接看步驟 ↓</button></div>
+   </section>
+   <section class="result" aria-label="操作與核對" id="result-repoint-twice">
+    <div class="metric"><strong>04.875 s ／ 15.625 s</strong><span>兩段都像，先留在待查清單</span></div>
+    <ol><li>另開「改到哪」，按「用範例跑一次」。選「飯糰認證」，在兩個候選位置各按「對看前後」。</li><li>若前後動作仍分不出來，請對方確認第一次、第二次，還是兩次都改。</li><li>確認後才按「採用這個時間」。重複畫面可能有多個解，匯出清單前別漏掉待查項目。</li></ol>
+    <div class="buttons"><a class="primary" href="../repoint/" target="_blank" rel="noreferrer noopener">試對四則留言 ↗</a><a class="more" href="https://github.com/a88132100/RowReceipt/tree/main/docs/repoint" target="_blank" rel="noreferrer noopener">範例與使用限制 ↗</a></div>
+   </section>
+   <aside class="request">
+    <div><b>還沒解決？</b> <a class="" href="https://github.com/a88132100/RowReceipt/issues/new?template=tool-help.yml&amp;title=%5B%E6%94%B9%E5%88%B0%E5%93%AA%2001%5D%20%E5%90%8C%E4%B8%80%E5%B9%95%E5%87%BA%E7%8F%BE%E5%85%A9%E6%AC%A1%EF%BC%8C%E8%A9%B2%E9%81%B8%E5%93%AA%E4%B8%80%E5%80%8B%EF%BC%9F" target="_blank" rel="noreferrer noopener">到 GitHub 公開詢問 ↗</a></div>
+    <p>登入後只需選項。送出後，帳號、標題和選項都會公開。請勿傳檔、貼客戶資料或留聯絡方式。詢問免費，回覆可能使用 AI。</p>
+   </aside>
+   <div class="strip js"><button type="button" class="copy">複製這題網址</button><button type="button" class="print">列印解法</button><a href="#repoint-lost" data-next>換一題 →</a></div>
+   <span class="flash" role="status"></span>
+   <div class="printid">https://a88132100.github.io/RowReceipt/help/#repoint-twice　·　RowReceipt × OpenAI Codex</div>
+  </article>
+  <article id="repoint-lost" data-group="repoint" data-correct="0">
+   <div class="folio"><span>影片練習　/　改到哪</span><b>02 <i>of</i> 15</b></div>
+   <h2 tabindex="-1">找不到相近畫面，可以當作已刪嗎？</h2>
+   <p class="story">舊版 00:03.625 的加蛋價格沒有對應時間。</p>
+   <section class="answer-tools js" aria-label="試選一個處理方式">
+    <div class="opts"><button type="button" data-answer="0" aria-pressed="false"><b>A</b><span>先拉新版的滑桿找一次</span></button><button type="button" data-answer="1" aria-pressed="false"><b>B</b><span>留白就直接標為已刪</span></button></div>
+    <div class="bar"><span role="status" class="note">試選一個做法，或直接看步驟。</span><button type="button" class="reveal" aria-expanded="false" aria-controls="result-repoint-lost">直接看步驟 ↓</button></div>
+   </section>
+   <section class="result" aria-label="操作與核對" id="result-repoint-lost">
+    <div class="metric"><strong>03.625 s　→　？</strong><span>留白只代表沒有找到候選</span></div>
+    <ol><li>先確認 A 是客戶看過的檔案，B 是新版，比例相同，時間都從零起算。</li><li>拖動新版滑桿，檢查剪接前後的畫面。若只有底部字幕不同，可試著略過底部約 20%。</li><li>這支範例已移除價格。自己的片若有裁切、調色、變速或下方有重要動作，請用完整畫面確認再標記。</li></ol>
+    <div class="buttons"><a class="primary" href="../repoint/" target="_blank" rel="noreferrer noopener">找出消失的標價 ↗</a><a class="more" href="https://github.com/a88132100/RowReceipt/tree/main/docs/repoint" target="_blank" rel="noreferrer noopener">範例與使用限制 ↗</a></div>
+   </section>
+   <aside class="request">
+    <div><b>還沒解決？</b> <a class="" href="https://github.com/a88132100/RowReceipt/issues/new?template=tool-help.yml&amp;title=%5B%E6%94%B9%E5%88%B0%E5%93%AA%2002%5D%20%E6%89%BE%E4%B8%8D%E5%88%B0%E7%9B%B8%E8%BF%91%E7%95%AB%E9%9D%A2%EF%BC%8C%E5%8F%AF%E4%BB%A5%E7%95%B6%E4%BD%9C%E5%B7%B2%E5%88%AA%E5%97%8E%EF%BC%9F" target="_blank" rel="noreferrer noopener">到 GitHub 公開詢問 ↗</a></div>
+    <p>登入後只需選項。送出後，帳號、標題和選項都會公開。請勿傳檔、貼客戶資料或留聯絡方式。詢問免費，回覆可能使用 AI。</p>
+   </aside>
+   <div class="strip js"><button type="button" class="copy">複製這題網址</button><button type="button" class="print">列印解法</button><a href="#repoint-offset" data-next>換一題 →</a></div>
+   <span class="flash" role="status"></span>
+   <div class="printid">https://a88132100.github.io/RowReceipt/help/#repoint-lost　·　RowReceipt × OpenAI Codex</div>
+  </article>
+  <article id="repoint-offset" data-group="repoint" data-correct="1">
+   <div class="folio"><span>影片練習　/　改到哪</span><b>03 <i>of</i> 15</b></div>
+   <h2 tabindex="-1">片頭剪短，全部留言都往前移？</h2>
+   <p class="story">「找到了！」提前了 1.75 秒。番茄落地也能減掉 1.75 秒嗎？</p>
+   <section class="answer-tools js" aria-label="試選一個處理方式">
+    <div class="opts"><button type="button" data-answer="0" aria-pressed="false"><b>A</b><span>每一則都減 1.75 秒</span></button><button type="button" data-answer="1" aria-pressed="false"><b>B</b><span>在新版分別找兩個動作</span></button></div>
+    <div class="bar"><span role="status" class="note">試選一個做法，或直接看步驟。</span><button type="button" class="reveal" aria-expanded="false" aria-controls="result-repoint-offset">直接看步驟 ↓</button></div>
+   </section>
+   <section class="result" aria-label="操作與核對" id="result-repoint-offset">
+    <div class="metric"><strong>−1.75 s　≠　−6.25 s</strong><span>中間又剪了一段，兩次偏移不同</span></div>
+    <ol><li>範例的「找到了！」從 00:09.375 移到 00:07.625。</li><li>番茄落地卻從 00:15.625 移到 00:09.375。分別確認畫面，再把新版時間寫進清單。</li><li>檢查聲音時另開有聲原片。這項工具只核對畫面，採用時間也不代表已經改完。</li></ol>
+    <div class="buttons"><a class="primary" href="../repoint/" target="_blank" rel="noreferrer noopener">分別核對兩個動作 ↗</a><a class="more" href="https://github.com/a88132100/RowReceipt/tree/main/docs/repoint" target="_blank" rel="noreferrer noopener">範例與使用限制 ↗</a></div>
+   </section>
+   <aside class="request">
+    <div><b>還沒解決？</b> <a class="" href="https://github.com/a88132100/RowReceipt/issues/new?template=tool-help.yml&amp;title=%5B%E6%94%B9%E5%88%B0%E5%93%AA%2003%5D%20%E7%89%87%E9%A0%AD%E5%89%AA%E7%9F%AD%EF%BC%8C%E5%85%A8%E9%83%A8%E7%95%99%E8%A8%80%E9%83%BD%E5%BE%80%E5%89%8D%E7%A7%BB%EF%BC%9F" target="_blank" rel="noreferrer noopener">到 GitHub 公開詢問 ↗</a></div>
+    <p>登入後只需選項。送出後，帳號、標題和選項都會公開。請勿傳檔、貼客戶資料或留聯絡方式。詢問免費，回覆可能使用 AI。</p>
+   </aside>
+   <div class="strip js"><button type="button" class="copy">複製這題網址</button><button type="button" class="print">列印解法</button><a href="#repoint-twice" data-next>換一題 →</a></div>
+   <span class="flash" role="status"></span>
+   <div class="printid">https://a88132100.github.io/RowReceipt/help/#repoint-offset　·　RowReceipt × OpenAI Codex</div>
+  </article>
+  <article id="cuebento-late" data-group="cuebento" data-correct="1">
+   <div class="folio"><span>字幕練習　/　字卡便當</span><b>04 <i>of</i> 15</b></div>
+   <h2 tabindex="-1">第一句在 94 秒，要剪哪段？</h2>
+   <p class="story">原片的五句字幕從 01:34.000 才開始。只想試前三句。</p>
+   <section class="answer-tools js" aria-label="試選一個處理方式">
+    <div class="opts"><button type="button" data-answer="0" aria-pressed="false"><b>A</b><span>從原片零秒開始，多留空白</span></button><button type="button" data-answer="1" aria-pressed="false"><b>B</b><span>把首句歸零，再疊回原片第 94 秒</span></button></div>
+    <div class="bar"><span role="status" class="note">試選一個做法，或直接看步驟。</span><button type="button" class="reveal" aria-expanded="false" aria-controls="result-cuebento-late">直接看步驟 ↓</button></div>
+   </section>
+   <section class="result" aria-label="操作與核對" id="result-cuebento-late">
+    <div class="metric"><strong>94.0 s ＋ 5.9 s</strong><span>從 01:34.000 到 01:39.900</span></div>
+    <ol><li>在「字幕檢查」按「用 5 句範例試試」。先看試剪前三句的起點和終點。</li><li>先另存目前專案，再勾選首句對齊 0 秒，取代目前字幕。把 5.9 秒的成品疊到原片 01:34.000。</li><li>五句歸零後共 10.1 秒。兩版都不能原樣保留超出 90 秒的結尾。若字幕重疊，還要先分軌或調整。</li></ol>
+    <div class="buttons"><a class="primary" href="../cuebento/#fit" target="_blank" rel="noreferrer noopener">用五句範例試試 ↗</a><a class="more" href="https://github.com/a88132100/RowReceipt/tree/main/media/cuebento" target="_blank" rel="noreferrer noopener">範例與使用限制 ↗</a></div>
+   </section>
+   <aside class="request">
+    <div><b>還沒解決？</b> <a class="" href="https://github.com/a88132100/RowReceipt/issues/new?template=tool-help.yml&amp;title=%5B%E5%AD%97%E5%8D%A1%E4%BE%BF%E7%95%B6%2004%5D%20%E7%AC%AC%E4%B8%80%E5%8F%A5%E5%9C%A8%2094%20%E7%A7%92%EF%BC%8C%E8%A6%81%E5%89%AA%E5%93%AA%E6%AE%B5%EF%BC%9F" target="_blank" rel="noreferrer noopener">到 GitHub 公開詢問 ↗</a></div>
+    <p>登入後只需選項。送出後，帳號、標題和選項都會公開。請勿傳檔、貼客戶資料或留聯絡方式。詢問免費，回覆可能使用 AI。</p>
+   </aside>
+   <div class="strip js"><button type="button" class="copy">複製這題網址</button><button type="button" class="print">列印解法</button><a href="#cuebento-static" data-next>換一題 →</a></div>
+   <span class="flash" role="status"></span>
+   <div class="printid">https://a88132100.github.io/RowReceipt/help/#cuebento-late　·　RowReceipt × OpenAI Codex</div>
+  </article>
+  <article id="cuebento-static" data-group="cuebento" data-correct="0">
+   <div class="folio"><span>字幕練習　/　字卡便當</span><b>05 <i>of</i> 15</b></div>
+   <h2 tabindex="-1">下載 SRT，動畫和聲音怎麼不見了？</h2>
+   <p class="story">選好的三款字卡都能試聽，打開字幕檔卻只有文字和時間。</p>
+   <section class="answer-tools js" aria-label="試選一個處理方式">
+    <div class="opts"><button type="button" data-answer="0" aria-pressed="false"><b>A</b><span>要留款式，請另存對應版本的專案</span></button><button type="button" data-answer="1" aria-pressed="false"><b>B</b><span>把 SRT 再匯入一次就會有聲音</span></button></div>
+    <div class="bar"><span role="status" class="note">試選一個做法，或直接看步驟。</span><button type="button" class="reveal" aria-expanded="false" aria-controls="result-cuebento-static">直接看步驟 ↓</button></div>
+   </section>
+   <section class="result" aria-label="操作與核對" id="result-cuebento-static">
+    <div class="metric"><strong>SRT　／　JSON</strong><span>交接時間和接著編輯，用不同格式</span></div>
+    <ol><li>SRT 只放文字和相對時間。若還要改字和款式，先從試聽頁下載適合手邊版本的 JSON。</li><li>進編輯器，先另存進行中的工作，再按「開啟」載入剛才的 JSON。試聽頁會標出哪些款式做了替換。</li><li>免費版可改 01 和 02 兩款。若要疊到影片上，需從編輯器輸出畫面與聲音，或先試下面說明裡的試剪包。</li></ol>
+    <div class="buttons"><a class="primary" href="../cuebento/listen/#set=4-9-10" target="_blank" rel="noreferrer noopener">比較三款與免費替代 ↗</a><a class="more" href="https://github.com/a88132100/RowReceipt/tree/main/media/cuebento" target="_blank" rel="noreferrer noopener">範例與使用限制 ↗</a></div>
+   </section>
+   <aside class="request">
+    <div><b>還沒解決？</b> <a class="" href="https://github.com/a88132100/RowReceipt/issues/new?template=tool-help.yml&amp;title=%5B%E5%AD%97%E5%8D%A1%E4%BE%BF%E7%95%B6%2005%5D%20%E4%B8%8B%E8%BC%89%20SRT%EF%BC%8C%E5%8B%95%E7%95%AB%E5%92%8C%E8%81%B2%E9%9F%B3%E6%80%8E%E9%BA%BC%E4%B8%8D%E8%A6%8B%E4%BA%86%EF%BC%9F" target="_blank" rel="noreferrer noopener">到 GitHub 公開詢問 ↗</a></div>
+    <p>登入後只需選項。送出後，帳號、標題和選項都會公開。請勿傳檔、貼客戶資料或留聯絡方式。詢問免費，回覆可能使用 AI。</p>
+   </aside>
+   <div class="strip js"><button type="button" class="copy">複製這題網址</button><button type="button" class="print">列印解法</button><a href="#cuebento-black" data-next>換一題 →</a></div>
+   <span class="flash" role="status"></span>
+   <div class="printid">https://a88132100.github.io/RowReceipt/help/#cuebento-static　·　RowReceipt × OpenAI Codex</div>
+  </article>
+  <article id="cuebento-black" data-group="cuebento" data-correct="1">
+   <div class="folio"><span>字幕練習　/　字卡便當</span><b>06 <i>of</i> 15</b></div>
+   <h2 tabindex="-1">字卡疊上去，四周一片黑？</h2>
+   <p class="story">單獨打開試剪包的 01_Cards.mov，播放器顯示黑底。</p>
+   <section class="answer-tools js" aria-label="試選一個處理方式">
+    <div class="opts"><button type="button" data-answer="0" aria-pressed="false"><b>A</b><span>直接把所有黑色去掉</span></button><button type="button" data-answer="1" aria-pressed="false"><b>B</b><span>先疊在底片上，檢查透明通道</span></button></div>
+    <div class="bar"><span role="status" class="note">試選一個做法，或直接看步驟。</span><button type="button" class="reveal" aria-expanded="false" aria-controls="result-cuebento-black">直接看步驟 ↓</button></div>
+   </section>
+   <section class="result" aria-label="操作與核對" id="result-cuebento-black">
+    <div class="metric"><strong>MP4 ＋ MOV ＋ WAV</strong><span>三條軌道都從零開始</span></div>
+    <ol><li>先用 24 fps 的 4.5 秒範例。底層放 02-Footage.mp4，上方放 01_Cards.mov，透明模式先試 Straight。</li><li>音軌放 02_Hits.wav，三個開頭對齊。對照 04-Result.mp4，約 1.54 秒出現「開飯倒數」。</li><li>若不支援 QuickTime Animation，改試綠幕、藍幕或透明 PNG。請先在自己的剪輯軟體測試。</li></ol>
+    <div class="buttons"><a class="primary" href="https://github.com/a88132100/RowReceipt/tree/main/media/cuebento" target="_blank" rel="noreferrer noopener">找試剪包與對照影片 ↗</a><a class="more" href="../cuebento/" target="_blank" rel="noreferrer noopener">開啟免費版 ↗</a></div>
+   </section>
+   <aside class="request">
+    <div><b>還沒解決？</b> <a class="" href="https://github.com/a88132100/RowReceipt/issues/new?template=tool-help.yml&amp;title=%5B%E5%AD%97%E5%8D%A1%E4%BE%BF%E7%95%B6%2006%5D%20%E5%AD%97%E5%8D%A1%E7%96%8A%E4%B8%8A%E5%8E%BB%EF%BC%8C%E5%9B%9B%E5%91%A8%E4%B8%80%E7%89%87%E9%BB%91%EF%BC%9F" target="_blank" rel="noreferrer noopener">到 GitHub 公開詢問 ↗</a></div>
+    <p>登入後只需選項。送出後，帳號、標題和選項都會公開。請勿傳檔、貼客戶資料或留聯絡方式。詢問免費，回覆可能使用 AI。</p>
+   </aside>
+   <div class="strip js"><button type="button" class="copy">複製這題網址</button><button type="button" class="print">列印解法</button><a href="#cuebento-late" data-next>換一題 →</a></div>
+   <span class="flash" role="status"></span>
+   <div class="printid">https://a88132100.github.io/RowReceipt/help/#cuebento-black　·　RowReceipt × OpenAI Codex</div>
+  </article>
+  <article id="bupai-missing" data-group="bupai" data-correct="0">
+   <div class="folio"><span>照片練習　/　補拍簿</span><b>07 <i>of</i> 15</b></div>
+   <h2 tabindex="-1">48 張放進來，怎麼只排到 46 格？</h2>
+   <p class="story">八層樓、兩座樓梯、每處要三張。收到的張數剛好等於格數。</p>
+   <section class="answer-tools js" aria-label="試選一個處理方式">
+    <div class="opts"><button type="button" data-answer="0" aria-pressed="false"><b>A</b><span>先查待分配，再查重複照片</span></button><button type="button" data-answer="1" aria-pressed="false"><b>B</b><span>剩下兩張各補一格就能交件</span></button></div>
+    <div class="bar"><span role="status" class="note">試選一個做法，或直接看步驟。</span><button type="button" class="reveal" aria-expanded="false" aria-controls="result-bupai-missing">直接看步驟 ↓</button></div>
+   </section>
+   <section class="result" aria-label="操作與核對" id="result-bupai-missing">
+    <div class="metric"><strong>48 = 46 ＋ 2</strong><span>已放入 46 張，待分配 2 張</span></div>
+    <ol><li>用 48 張練習。W07、W08 都缺施工後。先核對 IMG_4002 的內容，確認後只放進 W07。</li><li>E02 的施工中重用了同一張照片。把它移出，還缺 E02 施工中和 W08 施工後。</li><li>後來分別從兩個資料夾補回兩張同名照片。最後共收到 50 張，保留 48 張。多出的重複圖和別案照片留在報告外。</li></ol>
+    <div class="buttons"><a class="primary" href="../bupai/48/" target="_blank" rel="noreferrer noopener">練習分配 48 張 ↗</a><a class="more" href="https://github.com/a88132100/RowReceipt/tree/main/media/bupai" target="_blank" rel="noreferrer noopener">範例與使用限制 ↗</a></div>
+   </section>
+   <aside class="request">
+    <div><b>還沒解決？</b> <a class="" href="https://github.com/a88132100/RowReceipt/issues/new?template=tool-help.yml&amp;title=%5B%E8%A3%9C%E6%8B%8D%E7%B0%BF%2007%5D%2048%20%E5%BC%B5%E6%94%BE%E9%80%B2%E4%BE%86%EF%BC%8C%E6%80%8E%E9%BA%BC%E5%8F%AA%E6%8E%92%E5%88%B0%2046%20%E6%A0%BC%EF%BC%9F" target="_blank" rel="noreferrer noopener">到 GitHub 公開詢問 ↗</a></div>
+    <p>登入後只需選項。送出後，帳號、標題和選項都會公開。請勿傳檔、貼客戶資料或留聯絡方式。詢問免費，回覆可能使用 AI。</p>
+   </aside>
+   <div class="strip js"><button type="button" class="copy">複製這題網址</button><button type="button" class="print">列印解法</button><a href="#bupai-repeat" data-next>換一題 →</a></div>
+   <span class="flash" role="status"></span>
+   <div class="printid">https://a88132100.github.io/RowReceipt/help/#bupai-missing　·　RowReceipt × OpenAI Codex</div>
+  </article>
+  <article id="bupai-repeat" data-group="bupai" data-correct="1">
+   <div class="folio"><span>照片練習　/　補拍簿</span><b>08 <i>of</i> 15</b></div>
+   <h2 tabindex="-1">標示日期不同，照片卻一樣？</h2>
+   <p class="story">窗台 A02 的施工前和施工中看起來十分相似。</p>
+   <section class="answer-tools js" aria-label="試選一個處理方式">
+    <div class="opts"><button type="button" data-answer="0" aria-pressed="false"><b>A</b><span>看日期不同就可以交件</span></button><button type="button" data-answer="1" aria-pressed="false"><b>B</b><span>並排看畫面，再核對兩份原檔</span></button></div>
+    <div class="bar"><span role="status" class="note">試選一個做法，或直接看步驟。</span><button type="button" class="reveal" aria-expanded="false" aria-controls="result-bupai-repeat">直接看步驟 ↓</button></div>
+   </section>
+   <section class="result" aria-label="操作與核對" id="result-bupai-repeat">
+    <div class="metric"><strong>A02　前　＝　中</strong><span>同一張照片被使用了兩次</span></div>
+    <ol><li>在三點位範例找到 A02，按「並排看」。前、中兩張雖然標示日期不同，畫面完全相同。</li><li>翻回原始資料夾核對來源和階段。找不到正確原圖，請把缺口列在交接單上。</li><li>重新壓縮過或角度相近的照片仍可能漏掉。無法重現的施工階段要如實說明，別用其他階段的照片填補。</li></ol>
+    <div class="buttons"><a class="primary" href="../bupai/" target="_blank" rel="noreferrer noopener">並排看 A02 ↗</a><a class="more" href="https://github.com/a88132100/RowReceipt/tree/main/media/bupai" target="_blank" rel="noreferrer noopener">範例與使用限制 ↗</a></div>
+   </section>
+   <aside class="request">
+    <div><b>還沒解決？</b> <a class="" href="https://github.com/a88132100/RowReceipt/issues/new?template=tool-help.yml&amp;title=%5B%E8%A3%9C%E6%8B%8D%E7%B0%BF%2008%5D%20%E6%A8%99%E7%A4%BA%E6%97%A5%E6%9C%9F%E4%B8%8D%E5%90%8C%EF%BC%8C%E7%85%A7%E7%89%87%E5%8D%BB%E4%B8%80%E6%A8%A3%EF%BC%9F" target="_blank" rel="noreferrer noopener">到 GitHub 公開詢問 ↗</a></div>
+    <p>登入後只需選項。送出後，帳號、標題和選項都會公開。請勿傳檔、貼客戶資料或留聯絡方式。詢問免費，回覆可能使用 AI。</p>
+   </aside>
+   <div class="strip js"><button type="button" class="copy">複製這題網址</button><button type="button" class="print">列印解法</button><a href="#bupai-zero" data-next>換一題 →</a></div>
+   <span class="flash" role="status"></span>
+   <div class="printid">https://a88132100.github.io/RowReceipt/help/#bupai-repeat　·　RowReceipt × OpenAI Codex</div>
+  </article>
+  <article id="bupai-zero" data-group="bupai" data-correct="0">
+   <div class="folio"><span>照片練習　/　補拍簿</span><b>09 <i>of</i> 15</b></div>
+   <h2 tabindex="-1">整個點位沒拍，清單怎麼抓？</h2>
+   <p class="story">中庭長椅 B01 一張也沒收到。現有檔案全都分好了。</p>
+   <section class="answer-tools js" aria-label="試選一個處理方式">
+    <div class="opts"><button type="button" data-answer="0" aria-pressed="false"><b>A</b><span>先列出每個必拍點位與階段</span></button><button type="button" data-answer="1" aria-pressed="false"><b>B</b><span>只要看待分配區有沒有剩圖</span></button></div>
+    <div class="bar"><span role="status" class="note">試選一個做法，或直接看步驟。</span><button type="button" class="reveal" aria-expanded="false" aria-controls="result-bupai-zero">直接看步驟 ↓</button></div>
+   </section>
+   <section class="result" aria-label="操作與核對" id="result-bupai-zero">
+    <div class="metric"><strong>B01　□ 前　□ 後</strong><span>即使沒有檔案，也要保留兩個缺口</span></div>
+    <ol><li>依預定點位建立表格。最後一欄填 2 代表前、後，填 3 再加過程。多角度可另編點位。</li><li>在範例把 IMG_0372.jpg 放進 A01 施工中，缺照從 3 格降到 2 格。剩下兩格正好都在 B01。</li><li>先找原始檔，再匯出待辦。要交 Word 文件時，請先用樣張檢查版面，尚未在桌面 Word 實測。</li></ol>
+    <div class="buttons"><a class="primary" href="../bupai/" target="_blank" rel="noreferrer noopener">找出 B01 的兩個缺口 ↗</a><a class="more" href="https://github.com/a88132100/RowReceipt/tree/main/media/bupai" target="_blank" rel="noreferrer noopener">範例與使用限制 ↗</a></div>
+   </section>
+   <aside class="request">
+    <div><b>還沒解決？</b> <a class="" href="https://github.com/a88132100/RowReceipt/issues/new?template=tool-help.yml&amp;title=%5B%E8%A3%9C%E6%8B%8D%E7%B0%BF%2009%5D%20%E6%95%B4%E5%80%8B%E9%BB%9E%E4%BD%8D%E6%B2%92%E6%8B%8D%EF%BC%8C%E6%B8%85%E5%96%AE%E6%80%8E%E9%BA%BC%E6%8A%93%EF%BC%9F" target="_blank" rel="noreferrer noopener">到 GitHub 公開詢問 ↗</a></div>
+    <p>登入後只需選項。送出後，帳號、標題和選項都會公開。請勿傳檔、貼客戶資料或留聯絡方式。詢問免費，回覆可能使用 AI。</p>
+   </aside>
+   <div class="strip js"><button type="button" class="copy">複製這題網址</button><button type="button" class="print">列印解法</button><a href="#bupai-missing" data-next>換一題 →</a></div>
+   <span class="flash" role="status"></span>
+   <div class="printid">https://a88132100.github.io/RowReceipt/help/#bupai-zero　·　RowReceipt × OpenAI Codex</div>
+  </article>
+  <article id="steam-pop-sound" data-group="steam-pop" data-correct="1">
+   <div class="folio"><span>動畫練習　/　開蓋快報</span><b>10 <i>of</i> 15</b></div>
+   <h2 tabindex="-1">MP4 有畫面，聽不到開蓋聲？</h2>
+   <p class="story">看得到小籠包跳出來，下載的影片仍然沒有聲音。</p>
+   <section class="answer-tools js" aria-label="試選一個處理方式">
+    <div class="opts"><button type="button" data-answer="0" aria-pressed="false"><b>A</b><span>只要改成直式就會有聲音</span></button><button type="button" data-answer="1" aria-pressed="false"><b>B</b><span>檢查音效開關和 AAC 支援</span></button></div>
+    <div class="bar"><span role="status" class="note">試選一個做法，或直接看步驟。</span><button type="button" class="reveal" aria-expanded="false" aria-controls="result-steam-pop-sound">直接看步驟 ↓</button></div>
+   </section>
+   <section class="result" aria-label="操作與核對" id="result-steam-pop-sound">
+    <div class="metric"><strong>5 秒　／　2 次開蓋</strong><span>一則五秒公告，蓋子會打開兩次</span></div>
+    <ol><li>先用內建小籠包，打開下載音效，再確認播放器沒有靜音。可用桌面版 Chrome 或 Edge。</li><li>瀏覽器若缺少 AAC 編碼器，可能只能輸出無聲 MP4。可把聲音另外疊進剪輯軟體。</li><li>缺少影片編碼器時，先存 PNG 作公告。換成其他素材無法補足瀏覽器的編碼功能。</li></ol>
+    <div class="buttons"><a class="primary" href="../steam-pop/" target="_blank" rel="noreferrer noopener">用小籠包試播 ↗</a><a class="more" href="https://github.com/a88132100/RowReceipt/tree/main/media/night-market" target="_blank" rel="noreferrer noopener">範例與使用限制 ↗</a></div>
+   </section>
+   <aside class="request">
+    <div><b>還沒解決？</b> <a class="" href="https://github.com/a88132100/RowReceipt/issues/new?template=tool-help.yml&amp;title=%5B%E9%96%8B%E8%93%8B%E5%BF%AB%E5%A0%B1%2010%5D%20MP4%20%E6%9C%89%E7%95%AB%E9%9D%A2%EF%BC%8C%E8%81%BD%E4%B8%8D%E5%88%B0%E9%96%8B%E8%93%8B%E8%81%B2%EF%BC%9F" target="_blank" rel="noreferrer noopener">到 GitHub 公開詢問 ↗</a></div>
+    <p>登入後只需選項。送出後，帳號、標題和選項都會公開。請勿傳檔、貼客戶資料或留聯絡方式。詢問免費，回覆可能使用 AI。</p>
+   </aside>
+   <div class="strip js"><button type="button" class="copy">複製這題網址</button><button type="button" class="print">列印解法</button><a href="#steam-pop-still" data-next>換一題 →</a></div>
+   <span class="flash" role="status"></span>
+   <div class="printid">https://a88132100.github.io/RowReceipt/help/#steam-pop-sound　·　RowReceipt × OpenAI Codex</div>
+  </article>
+  <article id="steam-pop-still" data-group="steam-pop" data-correct="0">
+   <div class="folio"><span>動畫練習　/　開蓋快報</span><b>11 <i>of</i> 15</b></div>
+   <h2 tabindex="-1">想存開蓋那一刻，結果又從頭播？</h2>
+   <p class="story">要一張直式公告，剛好停在小籠包出現的那一格。</p>
+   <section class="answer-tools js" aria-label="試選一個處理方式">
+    <div class="opts"><button type="button" data-answer="0" aria-pressed="false"><b>A</b><span>停在想要的畫面，再存 PNG</span></button><button type="button" data-answer="1" aria-pressed="false"><b>B</b><span>停好再輸出 MP4 就只剩那一格</span></button></div>
+    <div class="bar"><span role="status" class="note">試選一個做法，或直接看步驟。</span><button type="button" class="reveal" aria-expanded="false" aria-controls="result-steam-pop-still">直接看步驟 ↓</button></div>
+   </section>
+   <section class="result" aria-label="操作與核對" id="result-steam-pop-still">
+    <div class="metric"><strong>9∶16　／　4∶5</strong><span>寬度都是 1080 像素</span></div>
+    <ol><li>限時動態可用 9∶16，貼文可試 4∶5。先選好版型，再確認店名和消息沒有被裁掉。</li><li>把時間停在要用的畫面，再存 PNG。MP4 每次都會從頭製作完整五秒。</li><li>下載後檢視成品，確認文字、日期和版面再發布。重新整理會清除在頁面上填的內容。</li></ol>
+    <div class="buttons"><a class="primary" href="../steam-pop/" target="_blank" rel="noreferrer noopener">挑一張公告畫面 ↗</a><a class="more" href="https://github.com/a88132100/RowReceipt/tree/main/media/night-market" target="_blank" rel="noreferrer noopener">範例與使用限制 ↗</a></div>
+   </section>
+   <aside class="request">
+    <div><b>還沒解決？</b> <a class="" href="https://github.com/a88132100/RowReceipt/issues/new?template=tool-help.yml&amp;title=%5B%E9%96%8B%E8%93%8B%E5%BF%AB%E5%A0%B1%2011%5D%20%E6%83%B3%E5%AD%98%E9%96%8B%E8%93%8B%E9%82%A3%E4%B8%80%E5%88%BB%EF%BC%8C%E7%B5%90%E6%9E%9C%E5%8F%88%E5%BE%9E%E9%A0%AD%E6%92%AD%EF%BC%9F" target="_blank" rel="noreferrer noopener">到 GitHub 公開詢問 ↗</a></div>
+    <p>登入後只需選項。送出後，帳號、標題和選項都會公開。請勿傳檔、貼客戶資料或留聯絡方式。詢問免費，回覆可能使用 AI。</p>
+   </aside>
+   <div class="strip js"><button type="button" class="copy">複製這題網址</button><button type="button" class="print">列印解法</button><a href="#steam-pop-echo" data-next>換一題 →</a></div>
+   <span class="flash" role="status"></span>
+   <div class="printid">https://a88132100.github.io/RowReceipt/help/#steam-pop-still　·　RowReceipt × OpenAI Codex</div>
+  </article>
+  <article id="steam-pop-echo" data-group="steam-pop" data-correct="1">
+   <div class="folio"><span>動畫練習　/　開蓋快報</span><b>12 <i>of</i> 15</b></div>
+   <h2 tabindex="-1">音效好像打了兩下？</h2>
+   <p class="story">在剪輯軟體裡把小籠包原素材 MOV 和 WAV 都疊上去了。</p>
+   <section class="answer-tools js" aria-label="試選一個處理方式">
+    <div class="opts"><button type="button" data-answer="0" aria-pressed="false"><b>A</b><span>兩條聲音都留著，調小音量</span></button><button type="button" data-answer="1" aria-pressed="false"><b>B</b><span>只留一條聲音，另一條先靜音</span></button></div>
+    <div class="bar"><span role="status" class="note">試選一個做法，或直接看步驟。</span><button type="button" class="reveal" aria-expanded="false" aria-controls="result-steam-pop-echo">直接看步驟 ↓</button></div>
+   </section>
+   <section class="result" aria-label="操作與核對" id="result-steam-pop-echo">
+    <div class="metric"><strong>只開 MOV 原音</strong><span>原素材的 MOV 已含聲音</span></div>
+    <ol><li>先單獨播放 01_MOV 裡的 02-Steamer.mov。它本身有音效，若音量合適就不必再疊 WAV。</li><li>若要分開調聲音，把 MOV 靜音，將 04_WAV 的同名檔對齊影片開頭再調音量。</li><li>在公告工具中換款時，從 05_WebP 選動圖、04_WAV 選同名音效。這和直接剪含聲 MOV 的做法不同。</li></ol>
+    <div class="buttons"><a class="primary" href="https://github.com/a88132100/RowReceipt/tree/main/media/night-market" target="_blank" rel="noreferrer noopener">看素材對照與試剪步驟 ↗</a><a class="more" href="../steam-pop/" target="_blank" rel="noreferrer noopener">開啟免費版 ↗</a></div>
+   </section>
+   <aside class="request">
+    <div><b>還沒解決？</b> <a class="" href="https://github.com/a88132100/RowReceipt/issues/new?template=tool-help.yml&amp;title=%5B%E9%96%8B%E8%93%8B%E5%BF%AB%E5%A0%B1%2012%5D%20%E9%9F%B3%E6%95%88%E5%A5%BD%E5%83%8F%E6%89%93%E4%BA%86%E5%85%A9%E4%B8%8B%EF%BC%9F" target="_blank" rel="noreferrer noopener">到 GitHub 公開詢問 ↗</a></div>
+    <p>登入後只需選項。送出後，帳號、標題和選項都會公開。請勿傳檔、貼客戶資料或留聯絡方式。詢問免費，回覆可能使用 AI。</p>
+   </aside>
+   <div class="strip js"><button type="button" class="copy">複製這題網址</button><button type="button" class="print">列印解法</button><a href="#steam-pop-sound" data-next>換一題 →</a></div>
+   <span class="flash" role="status"></span>
+   <div class="printid">https://a88132100.github.io/RowReceipt/help/#steam-pop-echo　·　RowReceipt × OpenAI Codex</div>
+  </article>
+  <article id="boxday-reserve" data-group="boxday" data-correct="0">
+   <div class="folio"><span>訂單練習　/　裝盒日</span><b>13 <i>of</i> 15</b></div>
+   <h2 tabindex="-1">預留 5%，為什麼要做 78 顆？</h2>
+   <p class="story">五張單、十二盒，合計 72 顆。將 72 乘 1.05 再進位只要 76 顆。</p>
+   <section class="answer-tools js" aria-label="試選一個處理方式">
+    <div class="opts"><button type="button" data-answer="0" aria-pressed="false"><b>A</b><span>各種口味分開進位</span></button><button type="button" data-answer="1" aria-pressed="false"><b>B</b><span>把整批總量進位一次</span></button></div>
+    <div class="bar"><span role="status" class="note">試選一個做法，或直接看步驟。</span><button type="button" class="reveal" aria-expanded="false" aria-controls="result-boxday-reserve">直接看步驟 ↓</button></div>
+   </section>
+   <section class="result" aria-label="操作與核對" id="result-boxday-reserve">
+    <div class="metric"><strong>24 + 21 + 15 + 12</strong><span>各加 2、2、1、1 顆，共 78 顆</span></div>
+    <ol><li>在範例按「填寫已備」，把預留比例調成 5%。奶油 21 顆，多抓 1.05 顆要進位成 2 顆。</li><li>奶油應備 23 顆，已烤 16 顆，還要做 7 顆。其餘同樣逐味扣除。</li><li>可可 14、奶油 7、莓果 10、抹茶 1，合計還要烤 32 顆。客人訂購的仍是 72 顆。</li></ol>
+    <div class="buttons"><a class="primary" href="../boxday/" target="_blank" rel="noreferrer noopener">用五張訂單試算 ↗</a><a class="more" href="https://github.com/a88132100/RowReceipt/tree/main/docs/boxday" target="_blank" rel="noreferrer noopener">範例與使用限制 ↗</a></div>
+   </section>
+   <aside class="request">
+    <div><b>還沒解決？</b> <a class="" href="https://github.com/a88132100/RowReceipt/issues/new?template=tool-help.yml&amp;title=%5B%E8%A3%9D%E7%9B%92%E6%97%A5%2013%5D%20%E9%A0%90%E7%95%99%205%25%EF%BC%8C%E7%82%BA%E4%BB%80%E9%BA%BC%E8%A6%81%E5%81%9A%2078%20%E9%A1%86%EF%BC%9F" target="_blank" rel="noreferrer noopener">到 GitHub 公開詢問 ↗</a></div>
+    <p>登入後只需選項。送出後，帳號、標題和選項都會公開。請勿傳檔、貼客戶資料或留聯絡方式。詢問免費，回覆可能使用 AI。</p>
+   </aside>
+   <div class="strip js"><button type="button" class="copy">複製這題網址</button><button type="button" class="print">列印解法</button><a href="#boxday-balance" data-next>換一題 →</a></div>
+   <span class="flash" role="status"></span>
+   <div class="printid">https://a88132100.github.io/RowReceipt/help/#boxday-reserve　·　RowReceipt × OpenAI Codex</div>
+  </article>
+  <article id="boxday-balance" data-group="boxday" data-correct="1">
+   <div class="folio"><span>訂單練習　/　裝盒日</span><b>14 <i>of</i> 15</b></div>
+   <h2 tabindex="-1">已經取貨，為什麼還有 820 元？</h2>
+   <p class="story">A03 訂三盒經典、一盒雙味，合計 NT$1,820，先收 NT$1,000。</p>
+   <section class="answer-tools js" aria-label="試選一個處理方式">
+    <div class="opts"><button type="button" data-answer="0" aria-pressed="false"><b>A</b><span>取貨就把尾款改成零</span></button><button type="button" data-answer="1" aria-pressed="false"><b>B</b><span>確認收到尾款才更新已收金額</span></button></div>
+    <div class="bar"><span role="status" class="note">試選一個做法，或直接看步驟。</span><button type="button" class="reveal" aria-expanded="false" aria-controls="result-boxday-balance">直接看步驟 ↓</button></div>
+   </section>
+   <section class="result" aria-label="操作與核對" id="result-boxday-balance">
+    <div class="metric"><strong>1,820 − 1,000 = 820</strong><span>取貨和收款分別記錄</span></div>
+    <ol><li>打開範例 A03，分別看取貨狀態和已收金額。只改成已取貨並保留尾款，仍會顯示待收 820 元。</li><li>用虛構範例將已收改成 1,820。這單待收歸零，整批待收會從 2,540 降到 1,720。</li><li>工具只記錄數字，請用實際收款紀錄核對。別把收據、訂購人資訊或銀行資料放在公開討論區。</li></ol>
+    <div class="buttons"><a class="primary" href="../boxday/" target="_blank" rel="noreferrer noopener">打開 A03 看尾款 ↗</a><a class="more" href="https://github.com/a88132100/RowReceipt/tree/main/docs/boxday" target="_blank" rel="noreferrer noopener">範例與使用限制 ↗</a></div>
+   </section>
+   <aside class="request">
+    <div><b>還沒解決？</b> <a class="" href="https://github.com/a88132100/RowReceipt/issues/new?template=tool-help.yml&amp;title=%5B%E8%A3%9D%E7%9B%92%E6%97%A5%2014%5D%20%E5%B7%B2%E7%B6%93%E5%8F%96%E8%B2%A8%EF%BC%8C%E7%82%BA%E4%BB%80%E9%BA%BC%E9%82%84%E6%9C%89%20820%20%E5%85%83%EF%BC%9F" target="_blank" rel="noreferrer noopener">到 GitHub 公開詢問 ↗</a></div>
+    <p>登入後只需選項。送出後，帳號、標題和選項都會公開。請勿傳檔、貼客戶資料或留聯絡方式。詢問免費，回覆可能使用 AI。</p>
+   </aside>
+   <div class="strip js"><button type="button" class="copy">複製這題網址</button><button type="button" class="print">列印解法</button><a href="#boxday-excel" data-next>換一題 →</a></div>
+   <span class="flash" role="status"></span>
+   <div class="printid">https://a88132100.github.io/RowReceipt/help/#boxday-balance　·　RowReceipt × OpenAI Codex</div>
+  </article>
+  <article id="boxday-excel" data-group="boxday" data-correct="0">
+   <div class="folio"><span>訂單練習　/　裝盒日</span><b>15 <i>of</i> 15</b></div>
+   <h2 tabindex="-1">從 Excel 貼過來，金額和盒數對不上？</h2>
+   <p class="story">想把八張訂單貼到工具裡，旁邊還有試算金額與備註。</p>
+   <section class="answer-tools js" aria-label="試選一個處理方式">
+    <div class="opts"><button type="button" data-answer="0" aria-pressed="false"><b>A</b><span>清除篩選，連標題複製 B8 到 J16</span></button><button type="button" data-answer="1" aria-pressed="false"><b>B</b><span>整張含價格與試算欄一次貼上</span></button></div>
+    <div class="bar"><span role="status" class="note">試選一個做法，或直接看步驟。</span><button type="button" class="reveal" aria-expanded="false" aria-controls="result-boxday-excel">直接看步驟 ↓</button></div>
+   </section>
+   <section class="result" aria-label="操作與核對" id="result-boxday-excel">
+    <div class="metric"><strong>B8　→　J16</strong><span>一列標題，最多八張訂單</span></div>
+    <ol><li>先備份目前的 JSON。這個範圍只適用裝盒日的預購範本。確認第 6 列單價與第 8 列 F 至 H 欄的盒款。</li><li>清掉篩選後複製 B8:J16，保留第一行標題。右側金額留在 Excel，請在工具核對單價、盒數和已收金額。</li><li>先比對一筆範例 A03，應為三盒經典加一盒雙味。更動單價會影響整批，請在使用自己的訂單之前試一次。</li></ol>
+    <div class="buttons"><a class="primary" href="https://github.com/a88132100/RowReceipt/tree/main/docs/boxday#餅乾禮盒預購單-excel-範本" target="_blank" rel="noreferrer noopener">查看預購範本 ↗</a><a class="more" href="../boxday/" target="_blank" rel="noreferrer noopener">開啟免費版 ↗</a></div>
+   </section>
+   <aside class="request">
+    <div><b>還沒解決？</b> <a class="" href="https://github.com/a88132100/RowReceipt/issues/new?template=tool-help.yml&amp;title=%5B%E8%A3%9D%E7%9B%92%E6%97%A5%2015%5D%20%E5%BE%9E%20Excel%20%E8%B2%BC%E9%81%8E%E4%BE%86%EF%BC%8C%E9%87%91%E9%A1%8D%E5%92%8C%E7%9B%92%E6%95%B8%E5%B0%8D%E4%B8%8D%E4%B8%8A%EF%BC%9F" target="_blank" rel="noreferrer noopener">到 GitHub 公開詢問 ↗</a></div>
+    <p>登入後只需選項。送出後，帳號、標題和選項都會公開。請勿傳檔、貼客戶資料或留聯絡方式。詢問免費，回覆可能使用 AI。</p>
+   </aside>
+   <div class="strip js"><button type="button" class="copy">複製這題網址</button><button type="button" class="print">列印解法</button><a href="#boxday-reserve" data-next>換一題 →</a></div>
+   <span class="flash" role="status"></span>
+   <div class="printid">https://a88132100.github.io/RowReceipt/help/#boxday-excel　·　RowReceipt × OpenAI Codex</div>
+  </article></div>
+</div></main>
+<footer><span>RowReceipt × OpenAI Codex 協作製作</span><a href="../studio/">看工具範例與版本差異 ↗</a></footer>
+</div></body></html>

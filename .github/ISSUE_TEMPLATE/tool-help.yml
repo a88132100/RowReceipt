@@ -1,0 +1,61 @@
+name: "工具練習 · 操作問題與需求建議"
+description: "改到哪、字卡便當、補拍簿、開蓋快報或裝盒日。只填選項，不需上傳檔案。"
+title: "[操作詢問] 想確認使用方式或適用範圍"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **公開討論，請保留預設標題。** GitHub 帳號、選項及標題都會公開。不要留下客戶資料、姓名、聯絡方式、檔案或訂單。以下選項用來了解你的需求。詢問免費，可能由 OpenAI Codex 協助回覆。送出不會下單、預約或授權使用任何素材。
+
+        [先拿 15 題虛構範例練習](https://a88132100.github.io/RowReceipt/help/)
+  - type: dropdown
+    id: product
+    attributes:
+      label: "你在使用哪項工具？"
+      options:
+        - "改到哪 · 影片重剪後核對留言"
+        - "字卡便當 · 字幕、字卡與音效"
+        - "補拍簿 · 施工照片與報告"
+        - "開蓋快報 · 公告與夜市有戲素材"
+        - "裝盒日 · 禮盒預購與備貨"
+        - "涉及一種以上工具或還不確定"
+    validations:
+      required: true
+  - type: dropdown
+    id: need
+    attributes:
+      label: "希望我們協助哪一件事？"
+      options:
+        - "想確認操作步驟"
+        - "照著示範做，結果不同"
+        - "想確認免費版是否夠用"
+        - "想確認版本差異與使用範圍"
+        - "想提出新功能建議"
+        - "現有工具無法完成，想評估客製的可行性"
+    validations:
+      required: true
+  - type: dropdown
+    id: step
+    attributes:
+      label: "卡在哪個步驟？"
+      options:
+        - "開啟工具或試用內建範例"
+        - "準備、貼上或讀入資料"
+        - "核對畫面、數字或標示"
+        - "保留進度或換下一個版本"
+        - "匯出、列印或用其他軟體開啟"
+        - "交接給客戶或同事"
+        - "還沒開始使用"
+    validations:
+      required: true
+  - type: dropdown
+    id: device
+    attributes:
+      label: "使用環境（選填）"
+      options:
+        - "電腦 Chrome"
+        - "電腦 Edge"
+        - "電腦其他瀏覽器"
+        - "手機或平板"
+        - "剪輯工具或文書軟體"
+        - "紙本或不適用"
