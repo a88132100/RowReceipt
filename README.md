@@ -8,7 +8,7 @@
 
 [霧港末班車 · 第 0 站](https://a88132100.github.io/RowReceipt/fog-train/)　尾牙沒投影機也能玩。每桌一張 A4，剪下四張舉牌，一起找出誰掉了鑰匙。免費試當主持人，估算 6、9 或 12 題需要幾分鐘、印幾張紙。
 
-[補拍簿](https://a88132100.github.io/RowReceipt/bupai/)　先列要拍的地方，再找漏拍的施工前、中、後照片。免費整理三個點位，下載可編輯 Word 和補拍單。照片在本機處理。[48 張還少哪兩張？34 秒示範與照片判讀練習](https://a88132100.github.io/RowReceipt/bupai/48/) · [輸出樣本](media/bupai/) · [工作版 NT$249，批次收圖與 100 點位](https://portaly.cc/wunbai__0407/product/2od8fjKlWMVKai52D49n)
+[補拍簿](https://a88132100.github.io/RowReceipt/bupai/)　先列要拍的地方，再找漏拍的施工前、中、後照片。免費整理三個點位，下載可編輯 Word 和補拍單。照片在本機處理。[兩份 Word 有沒有貼到同一張原圖？免費查重圖](https://a88132100.github.io/RowReceipt/bupai/repeat/) · [48 張還少哪兩張？34 秒示範與照片判讀練習](https://a88132100.github.io/RowReceipt/bupai/48/) · [輸出樣本](media/bupai/) · [工作版 NT$249，批次收圖與 100 點位](https://portaly.cc/wunbai__0407/product/2od8fjKlWMVKai52D49n)
 
 [一剪燈花](https://a88132100.github.io/RowReceipt/snip-light/?lang=zh) · [晚茶會剪一盞燈、寫張賀卡](https://a88132100.github.io/RowReceipt/lantern-workshop/#zh) · [Lantern Workshop](https://a88132100.github.io/RowReceipt/lantern-workshop/#en)　掃桌牌進入虛構活動，玩一關就能下載窗花賀卡。[26 秒示範與檢查紀錄](media/lantern-workshop/) · [單一主辦活動版授權（NT$249）](https://portaly.cc/wunbai__0407/product/01rNHBal561xWadc6nus)
 
