@@ -30,6 +30,7 @@ body:
         - "Compare subtitle timing across two SRT files · 核對兩份字幕的時間"
         - "Break down mixed gift boxes by flavor · 裝盒日禮盒備貨與口味核對"
         - "Branch orders and warehouse stock · 一籃到店分店叫貨及分倉庫存"
+        - "Ticket and stub serials · 對號再印雙聯票券"
         - "Other RowReceipt use · 其他相關用途"
     validations:
       required: true
