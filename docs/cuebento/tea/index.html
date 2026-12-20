@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f6f0df">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; media-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>三句字卡，第二聲先拿掉｜字卡便當・粵語試剪</title>
+<meta name="description" content="同一杯凍檸茶，先聽三聲，再試只留下第一、三聲。兩版透明 MOV 畫面相同。下載免費 SRT、字卡專案及原始音效，在時間軸親手比較。">
+<link rel="canonical" href="https://a88132100.github.io/RowReceipt/cuebento/tea/">
+<meta property="og:title" content="只關第二句的音效，字幕要重做嗎？｜字卡便當">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://a88132100.github.io/RowReceipt/cuebento/tea/tea.jpg">
+<meta property="og:description" content="三句粵語，兩版聲音。下載設定、字幕與 WAV，自行比對。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23125344'/%3E%3Ccircle cx='16' cy='16' r='11' fill='%23f5b44b'/%3E%3Cpath d='M16 5v22M5 16h22M8 8l16 16M24 8L8 24' stroke='%23fff5d6' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="tea.css"><script src="tea.js" defer></script></head>
+<body>
+<header class="wrap"><a class="brand" href="../"><svg width="41" height="33" viewBox="0 0 48 39" aria-hidden="true"><rect x="1" y="2" width="45" height="34" rx="7" fill="#17453c"/><path d="M20 6v26M22 20h20" fill="none" stroke="#fff5d6" stroke-width="2"/><circle cx="11" cy="19" r="5" fill="#f5b545"/><path d="M27 12h10M27 26h10" stroke="#ffead1" stroke-width="3" stroke-linecap="round"/></svg>字卡便當</a><nav aria-label="導覽"><a href="../listen/">試聽 12 款</a><a href="../#fit">核對字幕</a></nav></header>
+<main class="wrap">
+<div class="stage">
+<div class="intro">
+<p class="kicker"><span>03</span> 冰室試剪　 /　5.5 秒</p>
+<h1>字卡都留著，<br>第二聲<span>拿掉。</span></h1>
+<p class="lead">「少甜定走甜？」這句想讓人聲更清楚。試聽兩版，留意第 2 秒那一下。</p>
+</div>
+<div class="screen">
+<video id="movie" preload="metadata" poster="tea.jpg" width="1280" height="720" controls playsinline aria-label="凍檸茶粵語字卡示範。只有音效，沒有配音。">
+<source src="full.mp4" type="video/mp4"><source src="full.webm" type="video/webm">
+</video>
+<div id="bar" class="player" hidden><button id="toggle" type="button" aria-controls="movie">播放</button>
+<input type="range" id="seek" min="0" max="5.5" value="0" step="0.01" aria-label="播放位置（秒）">
+<output id="clock" aria-hidden="true">0.0 / 5.5</output>
+<button id="sound" type="button" aria-label="靜音">靜音</button></div>
+<div class="strips" aria-label="每句的起始秒數和音效" id="strips">
+<div><b>0.25</b><span>凍檸茶，唔該！</span><em>有聲</em></div>
+<div id="second"><b>2.00</b><span>少甜定走甜？</span><em id="signal">有聲</em></div>
+<div><b>3.75</b><span>少甜，少冰。</span><em>有聲</em></div>
+</div>
+</div>
+<div class="try">
+<div class="picks" aria-label="從頭播放示範">
+<button type="button" id="full" aria-pressed="true" aria-controls="movie"><span>A</span>聽原本三聲<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2 17 10 4 18Z"/></svg></button>
+<button type="button" id="quiet" aria-pressed="false" aria-controls="movie"><span>B</span>關掉第二聲<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2 17 10 4 18Z"/></svg></button>
+</div>
+<p class="state" id="state" role="status">按 A 或 B 從頭播放。示範只有字卡音效，沒有配音。</p>
+<p class="alt"><a href="full.mp4">開啟 A 影片</a><a href="quiet.mp4">開啟 B 影片</a></p>
+</div></div>
+<noscript>請用上方的影片連結分別試聽。</noscript>
+<section class="receipt" aria-labelledby="own">
+<div class="top"><div><p class="small">TAKE AWAY　 /　24 FPS</p><h2 id="own">帶一份回去試剪</h2></div><a class="app" href="../">開啟免費版 ↗</a></div>
+<div class="columns">
+<div class="steps">
+<h3>用同一份專案，親手關掉一聲</h3>
+<ol>
+<li>在桌機下載 A 專案。開啟免費版，先存好目前工作，再按「開啟」載入 JSON。</li>
+<li>選第二句，取消該句的「音效」，保留「動態」。匯出「剪輯包」，拿到透明 MOV、獨立 WAV 及靜圖。</li>
+<li>把 MOV 疊到原片上方，WAV 放在另一條音軌，兩者從同一位置開始。選 Straight 透明度。只要換聲音，替換 WAV 就好。</li>
+</ol>
+<p>繁中介面。桌機 Chrome、Edge 實測。字型依裝置而異，請先檢查粵語字形及剪輯軟體的透明度支援。</p>
+</div>
+<div class="files">
+<h3>免費練習檔</h3>
+<div class="fileset"><strong>A<span>三聲</span></strong><a href="full.json" download="Tea-A.json">專案 JSON ↓</a><a href="full.wav" download="Tea-A.wav">音效 WAV ↓</a></div>
+<div class="fileset"><strong>B<span>兩聲</span></strong><a href="quiet.json" download="Tea-B.json">專案 JSON ↓</a><a href="quiet.wav" download="Tea-B.wav">音效 WAV ↓</a></div>
+<p><a href="tea.srt" download="Tea.srt">純字幕 SRT ↓</a>　只有文字及時間。</p>
+<p>兩份 WAV 皆為 48 kHz、16 位元單聲道，每份約 528 KB。示範影片已合成背景。若要透明字卡，請從專案匯出。</p>
+</div>
+</div>
+<details><summary>怎麼確認真的只有中間那聲不同？</summary>
+<p>在同一台 Windows 電腦的 Chrome 與 Edge 以每秒 24 格分別匯出兩版。逐一核對 132 格，兩版的原始透明 MOV、三張 PNG 和 SRT 完全相同。兩份原始 WAV 各有 264,000 個取樣點，其中 10,397 點不同，全部落在 2.000 到 2.220 秒之間。差異是按原始 WAV 計算，網頁影片另經壓縮。</p>
+<p>這組測試用了虛構餐廳及對話。未用商用剪輯軟體驗收這份範例。已排好的音效不包含人聲或音樂。靜音播放也能看字卡內容，播放器下方會列出聲音設定。</p></details>
+</section>
+<section class="more"><div><h2>接著換成你的字幕</h2><p>這三句用免費版就能做，每段上限 3 句、15 秒。剪輯版提供 12 款，每段上限 60 句、90 秒。先用自己的剪輯軟體試過透明檔。</p></div>
+<div><a href="../#fit">試用自己的 SRT ↗</a><a href="../listen/">聽 12 款與看剪輯版 NT$249 ↗</a></div></section>
+</main>
+<footer class="wrap"><a href="../../studio/#caption">RowReceipt</a><p>與 OpenAI Codex 協作開發、繪製及製作音效。練習素材供試剪，請勿轉售原檔。</p></footer>
+</body></html>

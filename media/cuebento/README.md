@@ -10,6 +10,8 @@
 
 ## 想先聽聽字卡怎麼進場？
 
+[凍檸茶的三句粵語字卡，第二句拿掉音效](https://a88132100.github.io/RowReceipt/cuebento/tea/)。先聽 A，再聽 B。用免費版開啟附贈的任一份專案即可重做，另附 2 份 48 kHz WAV 和同一份 SRT。這是 RowReceipt 與 OpenAI Codex 協作的虛構示範，影片沒有真人配音。
+
 [逐款點播](https://a88132100.github.io/RowReceipt/cuebento/listen/)，或[試聽「偷笑、警告、溜走」三句](https://a88132100.github.io/RowReceipt/cuebento/listen/#set=4-9-10)。可重排、重複選，最多三句。分享連結只記錄選擇的款式。短片示範含音樂，專案檔保留字卡及音效設定。
 
 1. 先按「試聽這組」。01 與 02 可以在免費版改字。選到其他款式時，選單會列出免費的替代款。
