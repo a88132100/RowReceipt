@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="canonical" href="https://a88132100.github.io/RowReceipt/cuebento/"><meta property="og:title" content="字卡便當｜SRT 動態字卡與音效"><meta property="og:description" content="做 3 句動態字卡，匯出透明 MOV、PNG、色鍵 MP4 與獨立音效。免登入，用自己的字幕試剪。"><meta property="og:image" content="https://a88132100.github.io/RowReceipt/cuebento/Trial.jpg"><meta property="og:url" content="https://a88132100.github.io/RowReceipt/cuebento/"><meta name="twitter:card" content="summary_large_image"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light">
 <meta name="theme-color" content="#fffaf1">
-<meta name="description" content="把 SRT、WebVTT 做成透明動態字卡。可對照原片、設定重點字，輸出 QuickTime Animation MOV、音效 WAV 與透明 PNG。所有檔案在這台電腦處理。">
+<meta name="description" content="先檢查 SRT 或 WebVTT 的句數、時長、重疊與影格，再挑 3 句做成透明動態字卡。可對照原片、設定重點字，輸出 QuickTime Animation MOV、音效 WAV 與透明 PNG。所有檔案在這台電腦處理。">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; font-src blob: data:; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>字卡便當｜離線動態字幕與音效 · CueBento 體驗版</title>
 <style>*{box-sizing:border-box}
@@ -224,6 +224,47 @@ body.wideview{overflow:hidden}
 @media(max-width:480px){.playfill h3,.tinyguide strong{font-size:12px}.swatch button{height:27px}}
 
 .links{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:8px;font:700 12px/1.6 "Microsoft JhengHei",sans-serif}.links a{letter-spacing:0;color:#a13622;text-underline-offset:3px}.links a:focus-visible{outline:2px solid #a13622;outline-offset:3px}
+
+/* The complete-file verdict is separate from the selected trial rows. */
+#sheet:has(.fit-file){width:min(559px,calc(100% - 24px))}
+#sheet .fit-file{--accent:#17634c;--wash:#edf6ee;--edge:#c2dfcf;background:var(--wash);border:1px solid var(--edge);padding:15px 17px;border-radius:13px;margin:0 0 16px;color:var(--ink);line-height:1.48}
+#sheet .fit-file[data-result=editor]{--accent:#365491;--wash:#edf3ff;--edge:#c6d6f1}
+#sheet .fit-file[data-result=split]{--accent:#884b09;--wash:#fff3db;--edge:#eed9ad}
+#sheet .fit-file[data-result=repair]{--accent:#9d3022;--wash:#fff1e9;--edge:#f3ccb8}
+#sheet .fit-stats{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;color:var(--accent);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+#sheet .fit-stats b{padding:3px 9px;border-radius:6px;color:#fff;background:var(--accent);letter-spacing:.05em}
+#sheet .fit-file h3{font-size:19px;line-height:1.4;margin:10px 0 4px;text-wrap:balance}
+#sheet .fit-file p{font-size:14px;overflow-wrap:anywhere}
+#sheet .fit-file details{font-size:13px;border-top:1px solid var(--edge);padding-top:8px;margin-top:11px}
+#sheet .fit-file summary{color:var(--accent);cursor:pointer;font-weight:700}
+#sheet .fit-file summary:focus-visible{outline:3px solid #2870ce;outline-offset:3px}
+#sheet .fit-file ul{margin:9px 0;padding-inline-start:19px}
+#sheet .fit-file .fit-tip{font-size:12px;line-height:1.6;color:#50545a;margin:7px 0}
+#sheet .fit-file a{display:inline-block;color:var(--accent);font-weight:700;padding:5px 0;text-decoration:underline}
+#sheet .pick-title{display:flex;align-items:center;justify-content:space-between;gap:5px 10px;flex-wrap:wrap;margin-bottom:7px}
+#sheet .pick-title h3{margin:0;font-size:16px}
+#sheet .pick-title button,#sheet .fit-demo{font-size:13px;color:#a73319;font-weight:700;min-height:33px;padding:5px 6px;text-decoration:underline;text-underline-offset:3px}
+#sheet .drow label{flex:1;min-width:0;font-size:13px}
+#sheet #lines{overflow-wrap:anywhere;margin-block:10px;line-height:1.5}
+#sheet #lines.error{background:#fff0ec;color:#982412}
+#sheet #lines strong{display:block;font-weight:700;color:#282932;line-height:1.7;font-variant-numeric:tabular-nums}
+#sheet .pick-help{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;margin-block:9px}
+#sheet .pick-help label{display:flex;gap:6px;align-items:center}
+#sheet .pick-help button{background:#f1eee7;border:1px solid #d9d3c8;border-radius:7px;min-height:34px;padding:6px 10px;color:#33333c;font-size:13px;font-weight:700}
+#sheet .pick-help button:hover{background:#e7e2d9}
+#sheet .fit-muted{font-size:12.5px;line-height:1.6;color:#565961}
+#sheet .fit-input{padding:10px 12px;border-radius:10px;background:#f3efe6;margin:0 0 12px;text-wrap:pretty}
+#sheet .fit-files{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+#sheet #modalFeedback:empty{margin:0}
+#sheet #dcontent:has(.fit-file) .drow input{font-variant-numeric:tabular-nums}
+@media(max-width:520px){
+ #sheet:has(.fit-file) #dcontent,#sheet:has(.fit-input) #dcontent{padding:12px 14px}
+ #sheet .fit-file{padding:13px;margin-bottom:10px}
+ #sheet .fit-file h3{font-size:17px}
+ #sheet .fit-file p{font-size:13px}
+ #sheet:has(.fit-file) #dfoot,#sheet:has(.fit-input) #dfoot{flex-wrap:wrap;padding:9px 13px;gap:7px}
+ #sheet .fit-input{font-size:13px}
+}
 </style></head>
 <body>
 <header class="bar">
@@ -342,7 +383,7 @@ const Track=(()=>{
  const cue=(t,a,b,s=0)=>({t,a,b,s,fx:true,move:true,y:74,size:100,tint:''});
  function parse(body){
    body=body.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').trim();
-   if(!body||body.length>300000)fail('FILE');
+   if(!body)fail('FILE');if(body.length>300000)fail('CHARS');
    let out=[],k=0,blocks=body.split(/\n[ \t]*\n+/),vtt=/^WEBVTT(?:$|\s)/.test(body);
    for(let b of blocks){
      k++;b=b.trim();if(vtt&&/^(?:NOTE|STYLE|REGION|WEBVTT)(?:\s|$)/.test(b)&&!b.includes('-->'))continue;
@@ -1011,7 +1052,7 @@ const Bento=(()=>{
    COUNT:'此版可放 '+POLICY.count+' 句。請先縮短字幕或選取部分匯入。',LONG:'最後一個出點需在 '+POLICY.seconds+' 秒內。請縮短片段或整軌移時。',
    H264:'這台電腦暫時無法完整編碼 H.264。可重試短段，或改選透明 MOV 或 PNG。',
    LIMIT:'檔案接近處理上限，請減少字幕或改用透明圖包。',CANCEL:'已取消，沒有產生下載。',LENGTH:'單句 PNG 序列限 5 秒，請縮短這句或選 MOV。',
-   BIG:'文字檔上限 1 MB。',TYPE:'請選擇 .srt、.vtt、.txt 或 .json。',FONT:'無法使用這份字型，請換一份本機 TTF、OTF 或 WOFF 檔。',
+   CHARS:'一次最多讀取 30 萬字元，請分檔後再試。',MANY:'一次最多檢查 1,500 句，請分檔後再試。',BIG:'文字檔上限 1 MB。',TYPE:'請選擇 .srt、.vtt、.txt 或 .json。',FONT:'無法使用這份字型，請換一份本機 TTF、OTF 或 WOFF 檔。',
    VIDEO:'原片無法在此瀏覽器播放，請試試 H.264 MP4。',MISSING:'找不到可用的字幕或檔案。',NOCONTENT:'找不到可匯入的文字。'
  };
  const why=(e,n)=>((n||e.line)?'第 '+(n||e.line)+' 段 · ':'')+(errs[e.message||e]||'無法完成，請確認檔案格式與大小。');
@@ -1179,7 +1220,7 @@ const Bento=(()=>{
        help.append(make('strong','','第一次試剪？'),make('p','','1　換成自己的字幕，挑上方款式。'),make('p','','2　播放聽音效，檢查斷行與時間。'),make('p','','3　匯出剪輯包，疊在原片上。'));
        const demo=make('button','textbtn','如何匯入剪輯軟體 →');demo.onclick=guide;help.append(demo);
        const links=make('div','links');
-       for(const [t,l] of [['試剪包 ↗','https://github.com/a88132100/RowReceipt/releases/download/editor-samples-2026.12/CueBento-Trial.zip'],['30 秒示範 ↗','https://a88132100.github.io/RowReceipt/cuebento/Demo.mp4'],['款式與說明 ↗','https://github.com/a88132100/RowReceipt/tree/main/media/cuebento']]){
+       for(const [t,l] of [['試剪包 ↗','https://github.com/a88132100/RowReceipt/releases/download/editor-samples-2026.12/CueBento-Trial.zip'],['30 秒示範 ↗','https://a88132100.github.io/RowReceipt/cuebento/Demo.mp4'],['款式與說明 ↗','https://github.com/a88132100/RowReceipt/tree/main/media/cuebento'],['兩版差異 ↗','https://a88132100.github.io/RowReceipt/studio/#caption']]){
          let a=make('a','',t);a.href=l;a.target='_blank';a.rel='noopener noreferrer';links.append(a)
        }
        help.append(links);menu.append(help,make('p','feedback','體驗版提供 2 款樣式、3 句、15 秒。'));el('styles').append(menu)
@@ -1294,23 +1335,82 @@ const Bento=(()=>{
  }
 
 
+
+ // Editor 1.0 uses this same Track.issues function. Check both timestamps
+ // because aligning the first cue to zero can change rounding at the frame edge.
+ const EDITOR_LIMITS=Object.freeze({count:60,seconds:90,styles:12});
+ function fitFile(all,fps){
+   const origin=all[0].a, end=Track.end({rows:all});
+   function check(align){
+     const candidate={rows:all,fps};
+     if(align){
+       candidate.rows=all.map(r=>({...r}));
+       try{ Track.slide(candidate,-origin) }catch(e){return {align,trial:[[0,'SHIFT']],editor:[[0,'SHIFT']]}}
+     }
+     return {align,trial:Track.issues(candidate,POLICY),editor:Track.issues(candidate,EDITOR_LIMITS)}
+   }
+   const modes=[check(false)];if(origin>0)modes.push(check(true));
+   const free=modes.find(q=>!q.trial.length),paid=modes.find(q=>!q.editor.length);
+   const count=all.length,span=end-origin;
+   if(free)return {code:'trial',align:free.align,headline:free.align?'首句對齊 0 秒，體驗版就夠':'體驗版能匯入完整字幕',
+     detail:free.align?'選整份並勾選對齊，片段長度為 '+strTime(span)+'。請把影片起點也對齊第一句。':'保留原始時間即可。可以先試剪，再看是否需要其他款式。'};
+   if(paid)return {code:'editor',align:paid.align,headline:paid.align?'首句歸零後，剪輯版可整份匯入':'剪輯版可整份匯入',
+     detail:(count>POLICY.count?'體驗版一次只能匯入 '+POLICY.count+' 句。':'最後一句超過體驗版的 '+POLICY.seconds+' 秒。')+
+       (paid.align?'剪輯版可從 '+strTime(origin)+' 起算，這段共 '+strTime(span)+'。':'剪輯版可保留原始時間。')+'你仍可在下方免費試剪一段。'};
+   const hard=x=>x.editor.filter(([,type])=>type!=='COUNT'&&type!=='LONG');
+   const validStructure=modes.find(m=>hard(m).length===0);
+   if(!validStructure){
+     const initial=hard(modes[0]),[n,kind]=initial[0];
+     const detail=why(kind,n)+' 先檢查原檔，再重新讀取。'+(count>60||span>90000?'修正後也要確認是否需要分段。':'');
+     return {code:'repair',headline:'兩個版本都要先修字幕',detail,errors:initial}
+   }
+   const long=all.findIndex(c=>c.b-c.a>90000);
+   if(long>=0)return {code:'split',headline:'第 '+(long+1)+' 句需先拆短',detail:'單句超過 90 秒，兩個版本都無法直接匯入。拆短後，請再檢查時間與句數。'};
+   const limits=[];
+   if(count>60)limits.push(count+' 句超過 60 句');
+   if(span>90000)limits.push('從首句算起共 '+strTime(span));
+   return {code:'split',headline:'剪輯版也需要分段',detail:(limits.length?limits.join('，')+'。':'原始時碼或歸零後的影格長度不符。')+'每段最多 60 句、90 秒，分段後請重新對齊影片。'};
+ }
+ function drawFit(all,fps){
+   const info=fitFile(all,fps),panel=el('fitFile');
+   panel.dataset.result=info.code;
+   const stats=make('div','fit-stats');
+   stats.append(make('b','','整份檔案'),make('span','',all.length+' 句'),make('span','','出點 '+strTime(Track.end({rows:all}))),make('span','',fps+' fps'));
+   panel.append(stats,make('h3','',info.headline),make('p','',info.detail));
+   const more=make('details'),list=make('ul');
+   const errs=info.errors||[];
+   more.append(make('summary','',errs.length?'看原始時間的問題與版本上限':'比較兩版的匯入上限'));
+   for(let [n,k] of errs.slice(0,4))list.append(make('li','',why(k,n)));
+   if(errs.length>4)list.append(make('li','','還有 '+(errs.length-4)+' 項。修改後再讀取一次。'));
+   list.append(make('li','','體驗版免費　3 句、15 秒、2 款字卡'),make('li','','剪輯版 NT$249　60 句、90 秒、12 款字卡'));
+   const link=make('a','','看兩版範例、相容性與授權 ↗');
+   link.href='https://a88132100.github.io/RowReceipt/studio/#caption';link.target='_blank';link.rel='noopener noreferrer';
+   more.append(list,make('div','fit-tip','按目前的每秒影格檢查原始及首句歸零後的時間。兩版都限單軌、不能重疊，每句至少 3 格。這裡只檢查字幕匯入，沒有測試你的電腦能否輸出影片。'),link);
+   panel.append(more);
+   return info
+ }
+ function exampleFive(){
+   return Track.srt(['今天的飯盒','加一顆溏心蛋','先戳開蛋黃','拌進白飯','最後再配一口茶'].map((t,i)=>Track.cue(t,94000+i*2100,95700+i*2100)))
+ }
+
  function ingest(text){
-   const all=Track.parse(text);if(all.length>1500)Track.fail('BIG');
-   const maxStart=POLICY.count;
-   modal('選擇要做成字卡的段落','<p id="importN"></p><div class="drow"><label>從第幾句<input type="number" min="1" id="first" value="1"></label><label>到第幾句<input id="last" min="1" type="number"></label></div><p id="lines" class="note"></p><p><label><input id="zero" type="checkbox"> 把選取的第一句對齊 0 秒</label></p><p>不勾選會保留原始時間。匯入會取代目前字幕，可用復原返回。</p>',
-   [['取消',close],['取代目前字幕',()=>{
-     try{let next=portion();close();replace(next);toast('已匯入 '+next.rows.length+' 句，請確認時間與換行。')}catch(e){displayIssue(e)}
-   },'primary']]);
-   let first=el('first'),lastRow=el('last'),zero=el('zero');
-   el('importN').textContent='解析到 '+all.length+' 句。此版最多 '+POLICY.count+' 句，出點上限 '+POLICY.seconds+' 秒。';
+   const all=Track.parse(text);if(all.length>1500)Track.fail('MANY');
+   modal('檢查字幕與選段',
+     '<section class="fit-file" id="fitFile" aria-label="整份字幕的檢查結果"></section>'+
+     '<div class="pick-title"><h3>選一段試剪</h3><button class="textbtn" id="readAnother">換一份字幕</button></div>'+
+     '<div class="drow"><label>從第幾句<input type="number" min="1" id="first" value="1"></label><label>到第幾句<input id="last" min="1" type="number"></label></div>'+
+     '<div class="pick-help"><button id="pickClip">從這句選最多 3 句</button><label><input id="zero" type="checkbox"> 首句對齊 0 秒</label></div>'+
+     '<p id="lines" class="note" aria-live="polite"></p><p class="fit-muted">體驗版每段最多 3 句，出點在 15 秒內。原始檔不變。按「取代目前字幕」才會修改專案，可復原。</p>',
+     [['取消',close],['取代目前字幕',()=>{
+       try{let next=portion();close();replace(next);toast('已匯入 '+next.rows.length+' 句，請確認時間與換行。')}catch(e){displayIssue(e)}
+     },'primary']]);
+   const first=el('first'),lastRow=el('last'),zero=el('zero'),commit=el('dfoot').lastElementChild;
    first.max=lastRow.max=all.length;
-   let n=all.findIndex(c=>c.b-all[0].a>1000*POLICY.seconds);
-   lastRow.value=Math.min(maxStart,all.length,n>0?n:maxStart);
-   function portion(){
-     let a=+first.value,b=+lastRow.value;
+   drawFit(all,p.fps);
+   function portion(a=+first.value,b=+lastRow.value,align=zero.checked){
      if(!Number.isInteger(a)||!Number.isInteger(b)||a<1||b>all.length||a>b)Track.fail('MISSING');
      const slice=all.slice(a-1,b).map(r=>({...r})),next={...p,rows:slice};
-     if(zero.checked)Track.slide(next,-slice[0].a);
+     if(align)Track.slide(next,-slice[0].a);
      const bad=Track.issues(next,POLICY)[0];
      if(bad)Track.fail(bad[1],bad[0]?bad[0]+a-1:0);
      return next
@@ -1318,17 +1418,41 @@ const Bento=(()=>{
    function note(){
      const line=el('lines');el('modalFeedback').textContent='';
      try{
-       let j=portion();line.className='note';
-       line.textContent='匯入 '+j.rows.length+' 句  ·  '+strTime(j.rows[0].a)+' → '+strTime(Track.end(j))+'　「'+j.rows[0].t.slice(0,48)+'」'
-     }catch(e){line.textContent=why(e);line.className='note error'}
+       const j=portion();line.className='note';commit.disabled=false;
+       const start=all[+first.value-1].a,originalEnd=Track.end(j)+(zero.checked?start:0);
+       line.replaceChildren(make('strong','','試剪 '+j.rows.length+' 句　'+strTime(j.rows[0].a)+' → '+strTime(Track.end(j))));
+       if(zero.checked&&start>0)line.append(make('span','','已選首句歸零。請剪出原片 '+strTime(start)+' 至 '+strTime(originalEnd)+'。'),make('br'));
+       const snippet=Track.chars(j.rows[0].t);
+       line.append(make('span','','首句「'+snippet.slice(0,38).join('')+(snippet.length>38?'…':'')+'」'))
+     }catch(e){commit.disabled=true;line.textContent=why(e);line.className='note error'}
    }
+   function chooseClip(){
+     const a=+first.value;
+     if(Number.isInteger(a)&&a>=1&&a<=all.length){
+       for(let b=Math.min(a+POLICY.count-1,all.length);b>=a;--b){
+         for(const align of [false,true]){
+           try{portion(a,b,align)}catch(e){continue}
+           lastRow.value=b;zero.checked=align;note();return
+         }
+       }
+       lastRow.value=a;zero.checked=all[a-1].a>=POLICY.seconds*1000;
+     }
+     note()
+   }
+   el('readAnother').onclick=importer;el('pickClip').onclick=()=>chooseClip();
    for(let k of [first,lastRow,zero])k.oninput=note;
-   note()
+   chooseClip();el('dcontent').scrollTop=0;el('readAnother').focus({preventScroll:true})
  }
  function importer(){
-   modal('匯入字幕','<p>選擇本機的 UTF-8 或含 BOM 的 UTF-16 字幕。也可以直接貼上有時間碼的內容。</p><button class="ink" id="pick">選擇 SRT 或 VTT 檔</button><textarea id="raw" aria-label="字幕原文" maxlength="300000" placeholder="1&#10;00:00:00,200 --> 00:00:02,000&#10;今天吃什麼？"></textarea><p>每組字幕之間保留一行空白。單軌字幕請依序排列，時間不要重疊。基本格式標籤會移除。</p>',
-   [['取消',close],['讀取貼上的字幕',()=>{try{ingest(el('raw').value)}catch(e){displayIssue(e)}},'primary']]);
-   el('pick').onclick=()=>el('srtfile').click()
+   modal('匯入字幕',
+     '<p class="fit-input"><strong>先看整份字幕放不放得下</strong><br>字幕留在這台裝置。檢查整份的時間、句數和重疊，再挑一段試剪。</p>'+
+     '<div class="fit-files"><button class="ink" id="pick">選擇 SRT 或 VTT 檔</button><button class="textbtn fit-demo" id="demoFive">用 5 句範例試試 →</button></div>'+
+     '<textarea id="raw" aria-label="字幕原文" placeholder="或貼上字幕，每組之間空一行&#10;&#10;1&#10;00:00:00,200 --> 00:00:02,000&#10;今天吃什麼？"></textarea>'+
+     '<p class="fit-muted">使用 UTF-8 或含 BOM 的 UTF-16 檔，最多 1 MB、1,500 句及 30 萬字元。依序排列，時間不要重疊。基本格式標籤會移除。</p>',
+     [['取消',close],['讀取貼上的字幕',()=>{try{ingest(el('raw').value)}catch(e){displayIssue(e)}},'primary']]);
+   el('pick').onclick=()=>el('srtfile').click();
+   el('demoFive').onclick=()=>ingest(exampleFive());
+   el('pick').focus({preventScroll:true})
  }
  async function readTextFile(file,kind){
     if(!file)return;
@@ -1437,6 +1561,7 @@ const Bento=(()=>{
  function rights(){
    modal('使用範圍與相容性',
    '<p><strong>字卡便當 '+POLICY.label+' 1.0</strong>　RowReceipt 與 OpenAI Codex 協作製作。</p>'+
+   '<p>體驗版最多 3 句、15 秒，剪輯版最多 60 句、90 秒。<a href="https://a88132100.github.io/RowReceipt/studio/#caption" target="_blank" rel="noopener noreferrer">看範例和版本差異 ↗</a></p>'+
    '<h3>適用範圍</h3><p>'+POLICY.license+'</p><p>請自行核對影片、商標、文字與自選字型的使用權。工具不會替素材取得授權。</p>'+
    '<h3>檔案都留在本機</h3><p>輸入內容和對位影片不會傳到伺服器。輸出包中的 SRT、PNG、JSON 與影片會含有你輸入的文字，檔案未加密，交付前請先檢查。</p>'+
    '<h3>輸出規格</h3><p>1920 × 1080、1080 × 1920 或 1080 × 1350。支援固定 24、25、30 fps。每句最短 3 格，入點及出點取最近一格。字幕樣式標籤不會保留。特殊字形、顏文字和直排語言請先檢查視覺結果。</p>'+
@@ -1493,6 +1618,7 @@ const Bento=(()=>{
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)stop()});
  window.addEventListener('beforeunload',e=>{if(!didSave||busy){e.preventDefault();e.returnValue=''}});
  buildStyles();renderAll();showBg();
+ if(location.hash==='#fit')importer();
 })();
 
 </script></body></html>

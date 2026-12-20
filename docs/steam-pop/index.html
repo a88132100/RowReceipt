@@ -64,7 +64,7 @@ details p{font-size:14px;margin:0 0 9px;color:#625d4d;line-height:1.55}.actions{
 #notice{font-size:13px;color:#635f55;line-height:1.4;margin-top:15px;min-height:2.6em}#notice.is-error{color:#972609;font-weight:700}#again{margin-left:9px;color:#075949;font-weight:800}
 #back{display:none}
 footer{font-size:13px;gap:16px;padding:18px 0 22px;border-top:1px solid var(--line);color:#5d5d4f}
-footer a{color:#2d5248;font-weight:800;text-underline-offset:4px;text-decoration-thickness:1px}
+details a,footer a{color:#2d5248;font-weight:800;text-underline-offset:4px;text-decoration-thickness:1px}
 dialog{max-width:min(92vw,540px);padding:28px 32px;background:var(--paper);color:var(--ink);border:1px solid #494f40;border-radius:18px;box-shadow:0 10px 70px #3424132a;max-height:89svh;font-size:15px;line-height:1.58}
 dialog::backdrop{background:#19251688}dialog ol{padding-left:1.3em}dialog li{margin:9px 0}dialog h2{font-size:25px;margin:0 0 13px}dialog h3{font-size:17px;margin:17px 0 4px}dialog p{margin:0}dialog button{width:100%;margin-top:21px}
 html[lang="en"] h1{font-size:clamp(30px,3vw,42px);letter-spacing:-.045em}html[lang="en"] .kicker{font-size:12px;letter-spacing:.1em}
@@ -149,6 +149,7 @@ html[lang="en"] .form label>span{width:77px}html[lang="en"] .swatches>span{width
    <details id="custom">
     <summary><span data-t="asset">小吃動畫</span><b id="item"></b><em data-t="change">換素材</em></summary>
     <p data-t="switch">內建小籠包可以直接用。已有「夜市有戲」檔案時，可從解壓後的 05_WebP 換成其他款，再從 04_WAV 加入同名音效。</p>
+    <p><a href="https://a88132100.github.io/RowReceipt/studio/#pop" target="_blank" rel="noreferrer noopener" data-t="compareKit">比較小籠包與 12 款包的檔案 ↗</a></p>
     <div class="actions">
      <button id="find" data-t="chooseP">選 WebP 動畫</button><button id="addSfx" data-t="chooseW" disabled>配對 WAV</button><button id="restore" data-t="restore" disabled>回到小籠包</button>
     </div>
@@ -523,6 +524,7 @@ const SteamPoster=(()=>{
  local:['在裝置裡處理，不上傳文字或檔案','Your text and files stay in your browser.'],kicker:['五秒動畫　／　無浮水印','5-SECOND CLIP   /   NO WATERMARK'],ask:['今天要公告什麼？','What’s on today?'],
  sold:['今日完售','Sold out'],new:['新品上架','New item'],break:['公休通知','Day off'],order:['開放預購','Preorders'],
  brand:['店名','Shop'],head:['大標題','Headline'],note:['重點','Highlight'],extra:['小叮嚀','Last line'],ink:['配色','Color'],
+ compareKit:['比較小籠包與 12 款包的檔案 ↗','Compare the dumpling and the 12-pack (中文) ↗'],
  asset:['小吃動畫','Animation'],change:['換素材','Change'],switch:['內建小籠包可以直接用。如果有「夜市有戲」，可從解壓後的 05_WebP 資料夾選一個動圖，再從 04_WAV 加入同名音效。','The dumpling is included. If you have the Night Market pack, unzip it and select one animation from 05_WebP, then the matching sound from 04_WAV.'],
  chooseP:['選 WebP 動畫','Pick WebP'],chooseW:['配對 WAV','Add WAV'],restore:['回到小籠包','Use dumpling'],
  sfx:['加入音效','Sound effects'],film:['下載 MP4','Save MP4'],still:['下載 PNG','Save PNG'],cancel:['取消','Cancel'],again:['再次下載','Save again'],review:['回到預覽 ↑','Back to preview ↑'],

@@ -894,7 +894,7 @@ function printView(r){
      button('paper',icon('print')+'列印或存成 PDF','primary','daily',r.jobs.length?'':'disabled')+
      button('listCSV',icon('dow')+'整日對帳 CSV','','',r.jobs.length?'':'disabled')+
      '</div></section>'+
-     '<p class="explain"><a class="about" href="https://github.com/a88132100/RowReceipt/blob/main/media/boxday/Boxday-A4.pdf" target="_blank" rel="noreferrer noopener">看 5 張虛構訂單的 A4 樣張 ↗</a>　PDF 第 2 頁是每日工作單，第 3 至 5 頁是工作室版的每單裝盒核對單和逐盒小卡。</p>';
+     '<p class="explain"><a class="about" href="https://github.com/a88132100/RowReceipt/blob/main/media/boxday/Boxday-A4.pdf" target="_blank" rel="noreferrer noopener">看 5 張虛構訂單的 A4 樣張 ↗</a>　PDF 第 2 頁是每日工作單，第 3 至 5 頁是工作室版的每單裝盒核對單和逐盒小卡。　<a class="about" href="https://a88132100.github.io/RowReceipt/studio/#box" target="_blank" rel="noreferrer noopener">比較單量、盒款和列印頁面 ↗</a></p>';
  }
  function daily(r) {
    const row=(data,h='td')=>`<tr>${data.map(x=>`<${h}>${x}</${h}>`).join('')}</tr>`;
