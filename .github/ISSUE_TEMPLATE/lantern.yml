@@ -5,9 +5,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        **公開討論。** 帳號、標題和選項人人可見。請保留預設標題，不放姓名、聯絡資料、檔案或網址。詢問免費，雙方確認前不成立訂單。回覆由 AI 協助。
+        **公開討論。** 帳號、標題和選項人人可見。請保留預設標題，不放姓名、聯絡資料、學生資料、檔案或網址。詢問免費，雙方確認前不成立訂單。回覆由 AI 協助。
 
-        **Public discussion.** Your GitHub profile, title and choices will be visible. Keep the default title. No names, files, links or contact details. Asking is free and creates no order. Replies use AI assistance.
+        **Public discussion.** Your GitHub profile, title and choices will be visible. Keep the default title. No names, files, links, student information or contact details. Asking is free and creates no order. Replies use AI assistance.
   - type: dropdown
     id: purpose
     attributes:
@@ -17,6 +17,7 @@ body:
         - "活動版客製估價 · Event customization estimate"
         - "自行製作活動 · Offline workshop editor"
         - "非獨家網頁授權 · Non-exclusive HTML5 licensing"
+        - "教學版網頁授權 · Classroom WebGL licensing"
         - "回報操作問題 · Trouble using the demo"
     validations:
       required: true
