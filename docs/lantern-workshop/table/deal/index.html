@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#073c38">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iGuA9j/gyCL5LK99ze+scQOfrcaC8DMCBh0FmE0STfU='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; img-src data:">
+<title>合桌點燈｜線索卡</title>
+<meta name="description" content="手機發 A、B、C、D 四張卡，主持人分享六盞燈。各讀一句線索，找出唯一的答案。A four-clue game to play around a table or on a call.">
+<meta property="og:title" content="合桌點燈 · Lantern Table">
+<meta property="og:description" content="每人拿一張，聽主持人說回合，再讀那一行。Read only the line your host calls out.">
+<link rel="icon" href="data:,">
+<link rel="canonical" href="https://a88132100.github.io/RowReceipt/lantern-workshop/table/deal/">
+<style>*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#42261b;--wine:#782719;--cream:#fff3cd;--gold:#ffda84;--head:"Iowan Old Style","Palatino Linotype","Noto Serif TC","Songti TC","PMingLiU",serif;color:var(--cream);font:16px/1.5 "Segoe UI","Microsoft JhengHei",system-ui,sans-serif;background:#073c38;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100svh;position:relative;background:radial-gradient(ellipse at 50% 41%,#135244,#073332 68%,#002027);overflow-wrap:anywhere;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+body:before,body:after{position:absolute;content:"";height:8px;left:0;right:0;top:0;background:linear-gradient(135deg,#ffce715c 22%,transparent 22%) 9px 0/18px 9px,linear-gradient(225deg,#ffce715c 22%,transparent 22%) 8px 0/18px 9px;opacity:.7}
+body:after{top:auto;bottom:0;transform:rotate(180deg)}
+p,h1,h2,ol{margin:0}
+button,a,input{font:inherit;color:inherit;touch-action:manipulation;text-underline-offset:.2em}
+button,a{cursor:pointer;font-weight:700;-webkit-tap-highlight-color:transparent}
+button{background:none;border:none;padding:0;min-height:44px}
+:focus-visible{outline:3px solid #ffde89;outline-offset:4px}
+.hand :focus-visible{outline-color:#0b6556;outline-offset:1px}
+header,.brand,.head,.play,.clue,.hand h2,.copy,.plain,.start{display:flex;align-items:center}
+header{max-width:1190px;margin:auto;padding:max(18px,env(safe-area-inset-top)) max(4vw,15px) 8px;justify-content:space-between}
+.brand{gap:10px;font:900 23px/1.2 var(--head);letter-spacing:.08em}
+.brand svg{width:32px;height:38px}
+#lang{border:1px solid #ffda8490;border-radius:30px;padding:4px 19px;font-size:15px}
+main{margin:0 auto;width:min(94vw,1060px);text-align:center}
+h1,h2{font-family:var(--head);font-weight:900;line-height:1.24;text-wrap:balance}
+.dealer h1{font-size:clamp(28px,3.55vw,48px);letter-spacing:.08em;margin:0 auto 10px}
+.dealer .intro{max-width:36em;padding:0 6px;text-wrap:balance;margin:0 auto 25px;color:#ffebbd;font-size:clamp(16px,1.35vw,20px);font-weight:600}
+.hands{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.9vw,32px);align-items:start}
+.hand,.player{color:var(--ink);border:1px solid #f1c683;border-radius:10px;background:linear-gradient(125deg,#fff8de,#ffedcd 52%,#ffe4ac);box-shadow:0 12px 28px #001c1b77,inset 0 0 0 5px #fff0c7,inset 0 0 0 6px #bd804980;position:relative}
+.hand:before,.hand:after,.player:before,.player:after{content:"";position:absolute;width:9px;height:9px;top:5px;transform:rotate(45deg);background:#ac371b;box-shadow:0 0 0 1px #ffd78a,inset 0 0 0 2px #812716}
+.hand:before,.player:before{left:5px}.hand:after,.player:after{right:5px}
+.hand{padding:16px 17px 14px}
+.hand h2{justify-content:center;font-size:20px;gap:11px;margin:0 auto 11px;color:var(--wine)}
+.seal{font:700 27px/1 Georgia,serif;display:inline-grid;place-content:center;background:linear-gradient(#a7391d,#852519);width:1.49em;height:1.49em;flex-shrink:0;border-radius:7px;color:var(--cream);border:1px solid #7d2017;box-shadow:inset 0 0 0 2px #e89557}
+.code,.code svg{display:block;width:100%;height:auto;border-radius:6px}
+.code{max-width:204px;margin:0 auto 14px;background:white;box-shadow:0 0 0 1px #ac8058}
+.copy,.start{border:1px solid #762111;background:linear-gradient(#ba421d,#952916);box-shadow:inset 0 0 0 2px #ffce7959,0 3px #792212;color:#fffbdf;border-radius:8px;justify-content:center;width:100%;font-size:16px;min-height:44px;font-weight:800}
+.copy.ok{background:#095342;border-color:#043d31;box-shadow:0 2px #033}
+.plain{margin:4px auto 0;min-height:42px;justify-content:center;color:var(--wine);font-size:15px}
+.raw{width:100%;border:1px solid var(--ink);background:white;color:#174d46;min-height:44px;border-radius:5px;padding:4px 6px;font-size:16px;color-scheme:light}
+.notice{font-size:15px;color:#0c5b46;font-weight:700}
+.notice:not(:empty){margin:2px 0 5px}
+.play{justify-content:center;gap:22px;margin:clamp(18px,3vw,37px) auto 15px}
+.start{background:linear-gradient(120deg,#fff8d6,#ffce75);color:#5e2715;box-shadow:0 3px #a95421;min-height:52px;text-decoration:none;width:auto;padding:0 25px;font-size:18px;flex-shrink:0}
+.play p{max-width:31em;text-align:left;font-size:16px;line-height:1.55}
+.help{max-width:60em;margin:16px auto 0;font-size:15px;color:#ffebc2;text-wrap:balance}
+.help a{display:inline-flex;align-items:center;min-height:44px}
+footer{text-align:center;font-size:14px;color:#ecdfc7;padding:12px 12px 18px}
+.reader header{max-width:540px;padding-inline:23px}
+.reader main{width:min(92vw,476px);margin-top:clamp(8px,3.6vh,42px)}
+.player{padding:clamp(18px,3.8vw,33px);text-align:left}
+.head{gap:18px;padding:7px 0 21px}
+.head .seal{font-size:48px}
+.head h1{font-size:clamp(25px,5.75vw,33px);letter-spacing:.06em;color:var(--wine)}
+.head p{font-size:17px;font-weight:650;margin-top:6px}
+ol{list-style:none;padding:0;border-block:1.5px solid #9f542d}
+.clue{min-height:clamp(88px,13.4vh,121px);padding:10px 0;font-weight:700;gap:clamp(11px,3.8vw,21px)}
+.clue+.clue{border-top:1px dashed #bd8054}
+.rd{display:flex;flex-direction:column;align-items:center;min-width:37px;color:var(--wine);font-size:14px;line-height:1.22}
+.rd b{font:700 35px/1 Georgia,serif}
+.stamp{display:flex;align-items:center;justify-content:center;width:70px;flex-shrink:0;gap:4px;position:relative;color:var(--wine)}
+.stamp .symbol{width:44px;height:44px}
+.stamp .symbol:not(:only-child){width:33px;height:33px}
+.stamp.no:after{content:"";position:absolute;width:52px;height:3px;background:#892715;transform:rotate(-45deg);box-shadow:0 0 0 1px #ffedc8}
+.text{font-size:clamp(21px,5vw,24px);line-height:1.37}
+.text:lang(en){font-size:21px}
+.text small{font-size:16px;font-weight:600;margin-top:4px;display:block;line-height:1.3;color:#704332}
+.read{margin-top:18px;font-size:16px;line-height:1.6;font-weight:550}
+:lang(en) h1,:lang(en) .brand{letter-spacing:normal}
+@media(max-width:840px){
+ .hands{grid-template-columns:repeat(2,1fr);max-width:540px;margin:auto}
+ .play{flex-direction:column;gap:16px;margin-top:24px}
+ .play p,.help{text-align:center;max-width:33em;text-wrap:balance}
+ .dealer .intro{margin-bottom:16px}
+ .dealer h1{margin-top:6px}
+}
+@media(max-width:480px){
+ header{padding-bottom:8px}
+ .brand{font-size:21px}
+ .brand svg{width:27px}
+ .hand{padding:13px 12px 8px}
+ .hand h2{font-size:16px;gap:7px;margin-bottom:9px}
+ .hand h2 .seal{font-size:21px}
+ .code{margin-bottom:10px}
+ .copy,.plain{font-size:14px}
+ .plain{min-height:42px;margin-top:2px}
+ .intro{line-height:1.4}
+ .dealer h1{letter-spacing:.01em;font-size:clamp(23px,5.7vw,27px)}
+ .head .seal{font-size:39px}
+ .head p,.read{font-size:15px}
+ .head{padding-bottom:14px;gap:13px}
+ .text,.text:lang(en){font-size:18px}
+ .stamp{width:57px;gap:2px}
+ .stamp .symbol{width:39px;height:39px}
+ .stamp .symbol:not(:only-child){width:27px;height:27px}
+ .text small{font-size:15px}
+ .read{margin-top:14px}
+ .clue{gap:12px;min-height:clamp(82px,12vh,113px)}
+ .rd{min-width:31px}
+}
+@media(max-width:359px){
+ .hands{gap:10px}
+ .copy{padding:0 3px}
+ .player{padding:16px 15px}
+ .head .seal{font-size:34px}
+ .head h1{font-size:23px}
+ .clue{gap:9px}
+ .stamp{width:44px}
+ .stamp .symbol{width:33px;height:33px}
+ .stamp .symbol:not(:only-child){width:21px;height:21px}
+ .stamp.no:after{width:39px}
+ .text,.text:lang(en){font-size:17px}
+}
+@media (orientation:landscape) and (min-width:841px) and (max-height:780px){
+ header{padding-block:12px 4px}
+ .dealer h1{font-size:32px;margin-bottom:6px}
+ .dealer .intro{max-width:53em;margin-bottom:15px}
+ .hand{padding:13px 16px 8px}.code{max-width:176px}
+ .play{margin:20px auto 9px}
+ .help{margin:7px auto}
+}
+@media(hover:hover){button:hover,.start:hover{filter:brightness(1.1)}.plain:hover,.help a:hover{text-decoration-thickness:2px}}
+</style></head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 38 44" aria-hidden="true"><path d="M19 0v6M11 5h16M11 31h16M19 30v12m-4-7v6m8-6v6" fill="none" stroke="#ffd587" stroke-width="2.6" stroke-linecap="round"/><rect x="2" y="7" width="34" height="22" rx="10" fill="#ea592f"/><path d="M14 8q-10 12 0 20m10 0q10-10 0-20M19 9v18" stroke="#ffda83" stroke-width="2.1" fill="none"/></svg><b id="brand"></b></div><button type="button" id="lang"></button></header>
+<main id="main"></main>
+<footer><span id="credit"></span></footer>
+<noscript>請啟用 JavaScript，或<a href="https://a88132100.github.io/RowReceipt/lantern-workshop/table/lantern-table.pdf">開啟紙本卡</a>。 Enable JavaScript, or use the print kit.</noscript>
+<script>'use strict';
+const LanternArt=(()=>{
+const glyphs={
+ m:'<path d="M41.8 4.3C21 -2 3 14 4.9 34 7.4 61 42 70 57.6 46.2 32.8 52.5 18.8 21.5 41.8 4.3Z"/>',
+ s:'<path d="M32 2l9.1 18.5L62 23.4 46.9 38l3.7 21L32 49l-18.5 10 3.6-21L2 23.4l20.9-2.9z"/>',
+ l:'<path fill-rule="evenodd" d="M59 4C28 7 12 12 11 34q0 6 3 12L3 56.5q-3 4 2 5l13-12Q55 65 59 4ZM17 44q4-14 33-31L21 46Z"/><path d="M25 36l-3-14 6 10m4 2 13 3-16 2" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>',
+ f:'<path fill-rule="evenodd" d="M2 32Q13 15 31 17l-5-8q14 .8 17 14l5 5 14-11q-2 13-2 15t2 15L48 36q-5 5-9 7l-12 12 2-9Q12 47 2 32Zm11-3a3.1 3.1 0 1 0 6.2 0 3.1 3.1 0 1 0-6.2 0ZM23 21q5 9 0 21 12-10 0-21Z"/>',
+ p:'<path fill-rule="evenodd" d="M32 9C48-5 61 12 53 24 73 34 59 54 46 48 43 66 21 66 18 48 2 54-6 33 11 24 2 9 20-4 32 9Zm0 13a10 10 0 1 0 .01 20A10 10 0 0 0 32 22Z"/><circle cx="32" cy="32" r="4.5"/>',
+ h:'<path fill-rule="evenodd" d="M2 54L26 7l13 23 8-12 16 36H2Zm16-20 9-6 9 6-10-18Z"/>',
+ c:'<path fill-rule="evenodd" d="M6 22h46v5q12-2 11 7Q63 46 48 45q-3 7-12 7H22Q7 51 6 22Zm44 17q8-1 8-5 0-3-6-2Z"/><path d="M7 55h45l-6 5H13ZM18 19c-13-9 6-12 1-17 13 8-4 11-1 17Zm16 0C21 10 40 7 35 1c13 9-4 12-1 18Z"/>',
+ u:'<path d="M3 33Q6 11 29 10V6a3 3 0 0 1 6 0v4q23 1 26 23-11-6-19 1-9-6-20 0-8-7-19-1Zm26 4v15a4 4 0 0 1-8 0h-6a10 10 0 0 0 20 0V37Z"/>'
+};
+const sym=(c,x,y,w)=>'<svg x="'+x+'" y="'+y+'" width="'+w+'" height="'+w+'" viewBox="0 0 64 64" fill="currentColor" overflow="visible">'+glyphs[c]+'</svg>';
+const icon=(c,cl='')=>'<svg class="symbol '+cl+'" viewBox="0 0 64 64" fill="currentColor" focusable="false" aria-hidden="true">'+glyphs[c]+'</svg>';
+return {icon};})();
+(()=>{
+'use strict';
+const content={"url":"https://a88132100.github.io/RowReceipt/lantern-workshop/table/","rounds":[{"cards":[["tl","m","月在左上","Moon at top left"],["tr","l","葉在右上","Leaf at top right"],["bl","f","魚在左下","Fish at bottom left"],["br","p","花在右下","Flower at bottom right"]]},{"cards":[["yes","c","有茶杯","Has a cup"],["no","m","沒有月","No moon"],["yes","f","有魚","Has a fish"],["no","h","沒有山","No peak"]]},{"cards":[["top","p","花在上排","Flower in top row"],["right","m","月在右邊","Moon in right column"],["row","fm","魚和月同一排","Fish and moon in one row"],["opp","sf","星和魚斜對角","Star and fish diagonally opposite"]]}]},qr={"en":["<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 45 45\" shape-rendering=\"crispEdges\"><path fill=\"#ffffff\" d=\"M0 0h45v45H0z\"/><path stroke=\"#111111\" d=\"M4 4.5h7m3 0h2m1 0h1m2 0h4m2 0h1m1 0h1m3 0h1m1 0h7M4 5.5h1m5 0h1m7 0h5m1 0h1m6 0h2m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m1 0h1m2 0h2m2 0h1m3 0h1m1 0h4m1 0h1m3 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m5 0h1m2 0h7m1 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m2 0h2m2 0h1m1 0h3m2 0h1m3 0h1m1 0h1m1 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h4m1 0h1m1 0h4m1 0h2m3 0h1m2 0h1m1 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h2m1 0h2m6 0h1m2 0h3m1 0h2M4 12.5h1m1 0h5m2 0h2m1 0h1m2 0h3m1 0h1m2 0h1m2 0h1m1 0h2m1 0h5M4 13.5h1m1 0h1m1 0h2m1 0h1m4 0h1m1 0h2m1 0h1m1 0h2m2 0h1m3 0h1m2 0h2m1 0h1m1 0h1M5 14.5h1m4 0h6m1 0h1m1 0h7m1 0h1m1 0h1m1 0h2m1 0h3m2 0h2M6 15.5h1m4 0h3m5 0h1m1 0h1m3 0h2m1 0h1m1 0h1m2 0h2m1 0h1m3 0h1M10 16.5h1m2 0h1m2 0h1m1 0h2m2 0h3m1 0h2m1 0h1m4 0h1m1 0h5M4 17.5h1m1 0h2m1 0h1m5 0h2m5 0h1m3 0h2m1 0h2m2 0h3m3 0h1M4 18.5h1m1 0h1m3 0h1m2 0h2m5 0h1m1 0h1m1 0h1m6 0h1m2 0h4m1 0h2M4 19.5h1m2 0h1m6 0h1m1 0h1m1 0h1m3 0h2m1 0h1m2 0h1m1 0h2m1 0h1m1 0h2m2 0h1M5 20.5h4m1 0h1m1 0h2m3 0h3m2 0h4m3 0h3m1 0h3m2 0h1m1 0h1M6 21.5h4m1 0h2m1 0h7m1 0h2m3 0h1m1 0h3m1 0h1m2 0h4M6 22.5h1m1 0h3m1 0h3m1 0h2m3 0h2m1 0h1m4 0h1m1 0h2m1 0h3m1 0h3M5 23.5h2m5 0h1m1 0h1m1 0h1m3 0h2m1 0h1m4 0h1m1 0h1m3 0h1m1 0h3m1 0h1M5 24.5h1m1 0h1m1 0h6m1 0h1m3 0h3m2 0h1m4 0h2m2 0h1m1 0h1m1 0h1M4 25.5h1m6 0h1m4 0h1m3 0h4m2 0h1m1 0h2m1 0h2m4 0h1m1 0h2M7 26.5h1m2 0h2m1 0h1m3 0h1m1 0h3m2 0h2m3 0h1m1 0h1m3 0h3M8 27.5h1m4 0h1m2 0h1m1 0h1m2 0h3m1 0h4m1 0h2m1 0h1m1 0h2m2 0h1M4 28.5h1m1 0h2m2 0h1m1 0h2m6 0h1m3 0h1m2 0h3m1 0h1m3 0h1m2 0h1M4 29.5h2m2 0h2m2 0h3m4 0h1m2 0h6m1 0h1m4 0h2m1 0h2M4 30.5h1m3 0h1m1 0h2m1 0h3m2 0h3m1 0h1m1 0h1m4 0h1m2 0h1m1 0h3m1 0h3M4 31.5h1m1 0h1m1 0h2m1 0h1m1 0h1m2 0h4m3 0h1m1 0h6m2 0h1m5 0h2M4 32.5h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h2m1 0h1m1 0h2m1 0h4m2 0h5m1 0h1M12 33.5h2m1 0h5m5 0h4m3 0h1m3 0h2M4 34.5h7m6 0h1m1 0h2m1 0h2m3 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1M4 35.5h1m5 0h1m1 0h1m1 0h1m1 0h1m6 0h1m1 0h4m1 0h1m1 0h1m3 0h2m1 0h1M4 36.5h1m1 0h3m1 0h1m1 0h2m2 0h1m2 0h1m2 0h2m2 0h1m1 0h2m1 0h6m1 0h1m1 0h1M4 37.5h1m1 0h3m1 0h1m1 0h1m3 0h2m1 0h3m6 0h1m4 0h2m1 0h3m1 0h1M4 38.5h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h1m2 0h2m1 0h1m4 0h1m1 0h1m1 0h1m4 0h1m1 0h1M4 39.5h1m5 0h1m2 0h2m3 0h1m1 0h1m2 0h1m2 0h3m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M4 40.5h7m1 0h1m1 0h2m1 0h2m2 0h1m2 0h1m2 0h2m1 0h1m2 0h2m1 0h1m2 0h2\"/></svg>","<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 45 45\" shape-rendering=\"crispEdges\"><path fill=\"#ffffff\" d=\"M0 0h45v45H0z\"/><path stroke=\"#111111\" d=\"M4 4.5h7m5 0h2m3 0h3m2 0h1m1 0h1m3 0h1m1 0h7M4 5.5h1m5 0h1m7 0h2m1 0h2m1 0h1m6 0h2m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m1 0h1m2 0h1m3 0h1m3 0h1m1 0h4m1 0h1m3 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m3 0h1m2 0h7m1 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m2 0h3m1 0h1m1 0h3m2 0h1m3 0h1m1 0h1m1 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h2m1 0h1m1 0h6m1 0h2m3 0h1m2 0h1m1 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h1m1 0h3m1 0h1m4 0h1m2 0h3m1 0h2M4 12.5h1m1 0h5m5 0h1m1 0h4m1 0h1m2 0h1m2 0h1m1 0h2m1 0h5M4 13.5h3m1 0h1m2 0h2m1 0h3m2 0h1m1 0h1m1 0h2m2 0h1m3 0h1m2 0h2m1 0h1m1 0h1M5 14.5h1m1 0h1m2 0h1m2 0h2m1 0h2m1 0h7m1 0h1m1 0h1m1 0h2m1 0h3m2 0h2M7 15.5h1m4 0h2m1 0h1m3 0h1m1 0h1m3 0h2m1 0h1m1 0h1m2 0h2m1 0h1m3 0h1M10 16.5h1m2 0h1m2 0h1m1 0h2m2 0h3m1 0h2m1 0h1m4 0h1m1 0h5M6 17.5h4m5 0h3m4 0h1m3 0h2m1 0h2m2 0h3m3 0h1M5 18.5h2m1 0h3m2 0h1m4 0h1m1 0h1m1 0h1m1 0h1m6 0h1m2 0h4m1 0h2M4 19.5h1m2 0h1m1 0h1m6 0h2m4 0h2m1 0h1m2 0h1m1 0h2m1 0h1m1 0h2m2 0h1M6 20.5h2m1 0h2m1 0h3m2 0h1m1 0h1m2 0h4m3 0h3m1 0h3m2 0h1m1 0h1M8 21.5h2m4 0h1m2 0h1m1 0h2m1 0h2m2 0h2m1 0h3m1 0h1m2 0h4M8 22.5h8m1 0h1m3 0h2m1 0h1m4 0h1m1 0h2m1 0h3m1 0h3M5 23.5h1m1 0h1m3 0h2m1 0h3m3 0h2m1 0h1m4 0h1m1 0h1m3 0h1m1 0h3m1 0h1M5 24.5h1m1 0h1m1 0h2m1 0h5m3 0h3m2 0h1m4 0h2m2 0h1m1 0h1m1 0h1M8 25.5h1m2 0h1m1 0h1m2 0h1m3 0h4m1 0h2m1 0h2m1 0h2m4 0h1m1 0h2M4 26.5h1m2 0h1m1 0h3m7 0h3m2 0h2m3 0h1m1 0h1m3 0h3M8 27.5h1m4 0h2m1 0h1m1 0h1m2 0h3m1 0h4m1 0h2m1 0h1m1 0h2m2 0h1M5 28.5h2m2 0h2m2 0h1m2 0h1m3 0h1m3 0h1m2 0h3m1 0h1m3 0h1m2 0h1M4 29.5h2m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1m2 0h6m1 0h1m4 0h2m1 0h2M4 30.5h1m1 0h3m1 0h1m1 0h3m3 0h3m1 0h1m1 0h1m4 0h1m2 0h1m1 0h3m1 0h3M4 31.5h1m1 0h4m1 0h3m2 0h4m3 0h1m1 0h6m2 0h1m5 0h2M4 32.5h1m3 0h1m1 0h3m1 0h3m1 0h2m1 0h1m1 0h2m1 0h4m2 0h5m1 0h1M12 33.5h2m1 0h2m1 0h2m5 0h4m3 0h1m3 0h2M4 34.5h7m2 0h2m2 0h1m1 0h2m1 0h2m3 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1M4 35.5h1m5 0h1m1 0h1m1 0h1m1 0h2m5 0h1m1 0h4m1 0h1m1 0h1m3 0h2m1 0h1M4 36.5h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h2m2 0h2m2 0h1m1 0h2m1 0h6m1 0h1m1 0h1M4 37.5h1m1 0h3m1 0h1m1 0h1m4 0h5m6 0h1m4 0h2m1 0h3m1 0h1M4 38.5h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h1m2 0h2m1 0h1m4 0h1m1 0h1m1 0h1m4 0h1m1 0h1M4 39.5h1m5 0h1m2 0h2m1 0h1m1 0h1m1 0h1m2 0h1m2 0h3m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M4 40.5h7m1 0h1m1 0h2m1 0h2m2 0h1m2 0h1m2 0h2m1 0h1m2 0h2m1 0h1m2 0h2\"/></svg>","<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 45 45\" shape-rendering=\"crispEdges\"><path fill=\"#ffffff\" d=\"M0 0h45v45H0z\"/><path stroke=\"#111111\" d=\"M4 4.5h7m6 0h1m3 0h3m2 0h1m1 0h1m3 0h1m1 0h7M4 5.5h1m5 0h1m7 0h5m1 0h1m6 0h2m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m1 0h1m2 0h2m3 0h1m2 0h1m1 0h4m1 0h1m3 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m3 0h1m2 0h7m1 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m2 0h2m2 0h1m1 0h3m2 0h1m3 0h1m1 0h1m1 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h4m1 0h6m1 0h2m3 0h1m2 0h1m1 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h1m1 0h3m1 0h1m4 0h1m2 0h3m1 0h2M4 12.5h1m1 0h5m2 0h1m4 0h4m1 0h1m2 0h1m2 0h1m1 0h2m1 0h5M4 13.5h1m2 0h2m2 0h1m2 0h1m4 0h1m1 0h1m1 0h2m2 0h1m3 0h1m2 0h2m1 0h1m1 0h1M5 14.5h2m3 0h6m1 0h1m1 0h7m1 0h1m1 0h1m1 0h2m1 0h3m2 0h2M6 15.5h1m4 0h1m1 0h1m1 0h2m2 0h1m1 0h1m3 0h2m1 0h1m1 0h1m2 0h2m1 0h1m3 0h1M10 16.5h1m2 0h1m2 0h1m1 0h2m2 0h3m1 0h2m1 0h1m4 0h1m1 0h5M6 17.5h4m3 0h1m1 0h3m4 0h1m3 0h2m1 0h2m2 0h3m3 0h1M4 18.5h3m3 0h1m2 0h2m5 0h1m1 0h1m1 0h1m6 0h1m2 0h4m1 0h2M4 19.5h1m2 0h3m3 0h2m1 0h1m5 0h2m1 0h1m2 0h1m1 0h2m1 0h1m1 0h2m2 0h1M5 20.5h2m1 0h1m1 0h1m5 0h4m2 0h4m3 0h3m1 0h3m2 0h1m1 0h1M6 21.5h4m4 0h1m1 0h2m1 0h2m1 0h2m2 0h2m1 0h3m1 0h1m2 0h4M6 22.5h5m1 0h4m1 0h1m3 0h2m1 0h1m4 0h1m1 0h2m1 0h3m1 0h3M5 23.5h1m1 0h1m3 0h1m2 0h1m5 0h2m1 0h1m4 0h1m1 0h1m3 0h1m1 0h3m1 0h1M5 24.5h3m1 0h8m3 0h3m2 0h1m4 0h2m2 0h1m1 0h1m1 0h1M11 25.5h1m4 0h2m2 0h4m2 0h1m1 0h2m1 0h2m4 0h1m1 0h2M5 26.5h1m1 0h2m1 0h2m1 0h2m2 0h1m1 0h3m2 0h2m3 0h1m1 0h1m3 0h3M9 27.5h1m6 0h3m2 0h3m1 0h4m1 0h2m1 0h1m1 0h2m2 0h1M6 28.5h3m1 0h1m1 0h3m1 0h1m3 0h1m3 0h1m2 0h3m1 0h1m3 0h1m2 0h1M4 29.5h1m1 0h3m3 0h2m1 0h2m2 0h1m2 0h6m1 0h1m4 0h2m1 0h2M4 30.5h1m1 0h1m1 0h1m1 0h5m1 0h1m1 0h3m1 0h1m1 0h1m4 0h1m2 0h1m1 0h3m1 0h3M4 31.5h1m1 0h4m3 0h1m1 0h1m1 0h3m3 0h1m1 0h6m2 0h1m5 0h2M4 32.5h1m1 0h1m1 0h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m1 0h2m1 0h4m2 0h5m1 0h1M12 33.5h2m1 0h2m1 0h2m5 0h4m3 0h1m3 0h2M4 34.5h7m2 0h2m2 0h1m1 0h2m1 0h2m3 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1M4 35.5h1m5 0h1m1 0h3m1 0h1m6 0h1m1 0h4m1 0h1m1 0h1m3 0h2m1 0h1M4 36.5h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h3m2 0h2m2 0h1m1 0h2m1 0h6m1 0h1m1 0h1M4 37.5h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m1 0h3m6 0h1m4 0h2m1 0h3m1 0h1M4 38.5h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h1m2 0h2m1 0h1m4 0h1m1 0h1m1 0h1m4 0h1m1 0h1M4 39.5h1m5 0h1m2 0h2m1 0h1m1 0h1m1 0h1m2 0h1m2 0h3m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M4 40.5h7m1 0h1m1 0h1m2 0h2m2 0h1m2 0h1m2 0h2m1 0h1m2 0h2m1 0h1m2 0h2\"/></svg>","<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 45 45\" shape-rendering=\"crispEdges\"><path fill=\"#ffffff\" d=\"M0 0h45v45H0z\"/><path stroke=\"#111111\" d=\"M4 4.5h7m1 0h2m2 0h1m2 0h1m1 0h2m1 0h3m1 0h5m1 0h7M4 5.5h1m5 0h1m2 0h1m1 0h3m2 0h4m1 0h1m3 0h2m1 0h1m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m3 0h1m1 0h1m3 0h4m1 0h1m4 0h1m1 0h1m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h1m3 0h2m1 0h5m5 0h3m2 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h2m1 0h4m2 0h2m1 0h3m2 0h1m1 0h2m1 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h2m1 0h1m1 0h2m1 0h4m6 0h3m1 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h1m4 0h1m2 0h4m6 0h3M4 12.5h1m3 0h1m1 0h3m1 0h1m3 0h1m1 0h2m2 0h3m3 0h1m1 0h6m2 0h1M4 13.5h1m1 0h4m1 0h1m1 0h1m3 0h1m3 0h1m3 0h1m1 0h1m1 0h2m3 0h1m1 0h1m2 0h1M4 14.5h2m2 0h3m2 0h1m3 0h1m1 0h1m3 0h4m1 0h2m1 0h1m1 0h1m1 0h2m1 0h1M4 15.5h1m2 0h3m3 0h4m2 0h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m3 0h1m1 0h2M5 16.5h3m2 0h1m1 0h1m2 0h3m4 0h1m2 0h3m2 0h2m2 0h2m2 0h3M5 17.5h1m3 0h1m1 0h2m2 0h5m2 0h6m3 0h1m1 0h2m1 0h2m1 0h1M4 18.5h1m1 0h1m1 0h1m1 0h1m2 0h6m2 0h1m2 0h1m1 0h3m2 0h3m1 0h4M4 19.5h2m1 0h3m4 0h2m4 0h2m1 0h1m1 0h3m2 0h3m1 0h3m1 0h1m1 0h1M10 20.5h5m2 0h1m4 0h1m2 0h1m7 0h2m1 0h3m1 0h1M8 21.5h1m2 0h3m4 0h1m1 0h1m1 0h1m1 0h2m1 0h1m5 0h1m1 0h1m2 0h2M4 22.5h1m1 0h1m3 0h1m1 0h2m3 0h1m2 0h1m3 0h1m1 0h4m1 0h1m1 0h1m1 0h2M4 23.5h2m1 0h3m2 0h1m2 0h2m5 0h2m2 0h2m2 0h1m1 0h2m2 0h2m1 0h1M6 24.5h1m2 0h2m3 0h11m4 0h1m4 0h2m1 0h2M5 25.5h4m3 0h2m2 0h1m1 0h5m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h2m2 0h2M5 26.5h1m1 0h5m3 0h2m2 0h1m2 0h1m1 0h6m1 0h10M5 27.5h1m2 0h2m3 0h3m2 0h1m1 0h1m2 0h1m1 0h1m4 0h3m1 0h3m1 0h1m1 0h1M7 28.5h1m2 0h2m1 0h2m1 0h2m1 0h2m2 0h1m1 0h1m1 0h2m1 0h1m5 0h3M4 29.5h1m3 0h1m5 0h2m1 0h1m4 0h1m3 0h2m2 0h2m2 0h1m1 0h1m1 0h1M6 30.5h1m2 0h5m4 0h2m1 0h1m2 0h1m1 0h4m3 0h1m1 0h2M6 31.5h1m4 0h1m1 0h3m1 0h7m1 0h1m3 0h2m1 0h1m1 0h1m3 0h1M4 32.5h2m1 0h2m1 0h2m1 0h5m3 0h1m3 0h4m1 0h9M12 33.5h2m1 0h2m6 0h2m1 0h7m3 0h1M4 34.5h7m1 0h1m2 0h3m1 0h1m1 0h1m1 0h1m2 0h1m1 0h2m1 0h2m1 0h1m1 0h1m2 0h1M4 35.5h1m5 0h1m3 0h2m1 0h2m1 0h4m1 0h1m4 0h1m1 0h1m3 0h3m1 0h1M4 36.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h3m1 0h1m1 0h1m1 0h7m1 0h1M4 37.5h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h1m1 0h2m1 0h3m2 0h4m1 0h3m2 0h1m1 0h1M4 38.5h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h1m1 0h1m3 0h1m1 0h4m1 0h2m1 0h1m4 0h1M4 39.5h1m5 0h1m2 0h1m2 0h1m1 0h1m2 0h3m6 0h1m2 0h1m2 0h2m1 0h1M4 40.5h7m1 0h4m3 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h2\"/></svg>"],"zh":["<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 45 45\" shape-rendering=\"crispEdges\"><path fill=\"#ffffff\" d=\"M0 0h45v45H0z\"/><path stroke=\"#111111\" d=\"M4 4.5h7m2 0h1m2 0h2m2 0h2m3 0h1m2 0h1m1 0h2m2 0h7M4 5.5h1m5 0h1m1 0h1m2 0h5m4 0h1m2 0h3m1 0h2m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m2 0h4m1 0h2m3 0h2m2 0h2m2 0h2m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m3 0h1m1 0h1m4 0h2m3 0h1m3 0h3m1 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h7m1 0h1m1 0h4m5 0h1m2 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m2 0h1m2 0h2m1 0h2m2 0h3m1 0h2m3 0h1m1 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M18 11.5h1m2 0h2m3 0h1m2 0h3M4 12.5h1m1 0h1m1 0h1m1 0h1m3 0h1m3 0h1m4 0h3m3 0h2m5 0h1m2 0h1M5 13.5h4m3 0h1m1 0h2m1 0h1m1 0h1m4 0h1m3 0h2m1 0h1m1 0h1m3 0h1m2 0h1M5 14.5h2m1 0h1m1 0h1m1 0h1m2 0h4m2 0h3m2 0h2m1 0h2m3 0h2m1 0h4M4 15.5h2m3 0h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h2m1 0h3m1 0h2m4 0h2m2 0h1M6 16.5h3m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h2m1 0h1m1 0h1m1 0h4m1 0h1m4 0h2M4 17.5h4m3 0h1m5 0h1m3 0h1m1 0h1m2 0h1m1 0h1m1 0h1m9 0h1M5 18.5h1m1 0h1m1 0h2m1 0h1m1 0h1m4 0h1m2 0h1m2 0h2m3 0h1m1 0h1m1 0h2m2 0h3M4 19.5h1m2 0h1m3 0h1m1 0h1m1 0h1m5 0h1m3 0h1m1 0h1m1 0h3m2 0h1m1 0h1m3 0h1M7 20.5h2m1 0h1m1 0h1m3 0h2m2 0h1m1 0h2m2 0h1m2 0h1m2 0h6m2 0h1M4 21.5h5m3 0h1m1 0h1m4 0h3m6 0h1m1 0h2m2 0h5m1 0h1M9 22.5h4m4 0h6m2 0h2m2 0h2m3 0h2m1 0h1m1 0h2M4 23.5h1m2 0h1m1 0h1m1 0h1m2 0h2m1 0h1m2 0h1m1 0h1m4 0h1m1 0h2m2 0h1m1 0h5M5 24.5h2m1 0h3m4 0h2m1 0h2m1 0h2m1 0h1m1 0h1m5 0h1m1 0h1m2 0h1M5 25.5h1m2 0h2m5 0h1m1 0h1m2 0h1m5 0h2m3 0h5m1 0h1M4 26.5h1m1 0h1m2 0h6m3 0h1m2 0h1m4 0h1m2 0h2m1 0h1m2 0h1m2 0h1M4 27.5h1m3 0h1m2 0h1m3 0h1m2 0h1m6 0h2m2 0h3m2 0h1m1 0h1m3 0h1M4 28.5h2m2 0h1m1 0h1m1 0h3m2 0h1m1 0h1m5 0h6m1 0h1m2 0h3M5 29.5h2m1 0h1m2 0h4m1 0h4m1 0h1m2 0h3m1 0h1m4 0h1m3 0h4M4 30.5h1m2 0h1m2 0h3m9 0h1m2 0h2m2 0h3m2 0h2m1 0h1m1 0h2M5 31.5h1m2 0h1m3 0h2m4 0h2m1 0h2m2 0h2m3 0h1m3 0h2M4 32.5h1m1 0h2m2 0h2m1 0h1m2 0h1m3 0h2m1 0h1m1 0h1m1 0h11M12 33.5h1m4 0h3m1 0h3m1 0h2m2 0h1m2 0h1m3 0h2m1 0h2M4 34.5h7m6 0h1m4 0h6m1 0h2m1 0h1m1 0h1m1 0h2m2 0h1M4 35.5h1m5 0h1m2 0h3m2 0h1m2 0h2m2 0h2m2 0h2m1 0h1m3 0h2m2 0h1M4 36.5h1m1 0h3m1 0h1m1 0h2m2 0h2m2 0h1m1 0h4m2 0h3m1 0h6m2 0h1M4 37.5h1m1 0h3m1 0h1m3 0h1m4 0h2m1 0h2m3 0h1m1 0h1m5 0h5M4 38.5h1m1 0h3m1 0h1m1 0h1m1 0h3m2 0h4m2 0h2m2 0h2m1 0h2m2 0h2m2 0h1M4 39.5h1m5 0h1m2 0h3m1 0h2m1 0h3m3 0h1m2 0h2m1 0h2m1 0h5M4 40.5h7m1 0h2m1 0h1m1 0h1m1 0h3m3 0h4m2 0h4m2 0h4\"/></svg>","<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 45 45\" shape-rendering=\"crispEdges\"><path fill=\"#ffffff\" d=\"M0 0h45v45H0z\"/><path stroke=\"#111111\" d=\"M4 4.5h7m4 0h1m1 0h5m2 0h1m1 0h1m1 0h1m3 0h1m1 0h7M4 5.5h1m5 0h1m7 0h7m6 0h2m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m1 0h1m2 0h1m4 0h1m2 0h1m1 0h4m1 0h1m3 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m3 0h1m2 0h7m1 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m2 0h2m2 0h1m2 0h2m2 0h1m3 0h1m1 0h1m1 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h4m2 0h5m1 0h2m3 0h1m2 0h1m1 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h6m5 0h1m2 0h3m1 0h2M4 12.5h1m1 0h5m3 0h1m3 0h3m2 0h1m2 0h1m2 0h1m1 0h2m1 0h5M4 13.5h5m2 0h1m3 0h2m1 0h2m1 0h4m2 0h1m3 0h1m2 0h2m1 0h1m1 0h1M5 14.5h1m4 0h5m2 0h1m1 0h7m1 0h1m1 0h1m1 0h2m1 0h3m2 0h2M6 15.5h2m3 0h3m1 0h2m2 0h1m1 0h1m3 0h2m1 0h1m1 0h1m2 0h2m1 0h1m3 0h1M10 16.5h1m2 0h1m2 0h1m1 0h2m2 0h3m1 0h2m1 0h1m4 0h1m1 0h5M4 17.5h1m1 0h4m5 0h3m4 0h1m3 0h2m1 0h2m2 0h3m3 0h1M4 18.5h1m1 0h1m3 0h1m2 0h2m5 0h1m1 0h1m1 0h1m6 0h1m2 0h4m1 0h2M5 19.5h1m1 0h1m5 0h2m1 0h1m1 0h1m3 0h2m1 0h1m2 0h1m1 0h2m1 0h1m1 0h2m2 0h1M5 20.5h2m1 0h3m2 0h1m2 0h2m1 0h1m2 0h4m3 0h3m1 0h3m2 0h1m1 0h1M8 21.5h2m4 0h1m2 0h4m1 0h2m2 0h2m1 0h3m1 0h1m2 0h4M7 22.5h4m2 0h5m3 0h2m1 0h1m4 0h1m1 0h2m1 0h3m1 0h3M5 23.5h2m4 0h1m2 0h3m3 0h2m1 0h1m4 0h1m1 0h1m3 0h1m1 0h3m1 0h1M5 24.5h1m1 0h1m1 0h6m1 0h1m3 0h3m2 0h1m4 0h2m2 0h1m1 0h1m1 0h1M11 25.5h1m1 0h1m2 0h1m3 0h4m1 0h2m1 0h2m1 0h2m4 0h1m1 0h2M7 26.5h2m1 0h2m1 0h1m3 0h1m1 0h3m2 0h2m3 0h1m1 0h1m3 0h3M5 27.5h1m2 0h2m4 0h1m1 0h3m2 0h3m1 0h4m1 0h2m1 0h1m1 0h2m2 0h1M6 28.5h1m2 0h2m1 0h1m3 0h3m1 0h1m3 0h1m2 0h3m1 0h1m3 0h1m2 0h1M4 29.5h1m1 0h4m1 0h1m1 0h1m2 0h1m1 0h2m2 0h6m1 0h1m4 0h2m1 0h2M4 30.5h1m2 0h2m1 0h1m1 0h4m2 0h3m1 0h1m1 0h1m4 0h1m2 0h1m1 0h3m1 0h3M4 31.5h1m2 0h3m1 0h1m1 0h1m1 0h5m3 0h1m1 0h6m2 0h1m5 0h2M4 32.5h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h2m1 0h4m2 0h5m1 0h1M12 33.5h1m2 0h5m5 0h4m3 0h1m3 0h2M4 34.5h7m6 0h4m1 0h2m3 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1M4 35.5h1m5 0h1m1 0h3m1 0h1m1 0h1m4 0h1m1 0h4m1 0h1m1 0h1m3 0h2m1 0h1M4 36.5h1m1 0h3m1 0h1m1 0h1m3 0h2m1 0h1m2 0h2m2 0h1m1 0h2m1 0h6m1 0h1m1 0h1M4 37.5h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h5m6 0h1m4 0h2m1 0h3m1 0h1M4 38.5h1m1 0h3m1 0h1m1 0h2m4 0h1m2 0h2m1 0h1m4 0h1m1 0h1m1 0h1m4 0h1m1 0h1M4 39.5h1m5 0h1m2 0h2m3 0h1m1 0h1m2 0h1m2 0h3m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M4 40.5h7m1 0h1m1 0h2m1 0h2m2 0h1m2 0h1m2 0h2m1 0h1m2 0h2m1 0h1m2 0h2\"/></svg>","<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 45 45\" shape-rendering=\"crispEdges\"><path fill=\"#ffffff\" d=\"M0 0h45v45H0z\"/><path stroke=\"#111111\" d=\"M4 4.5h7m1 0h2m1 0h2m3 0h2m1 0h1m1 0h2m1 0h5m1 0h7M4 5.5h1m5 0h1m2 0h1m3 0h1m3 0h2m2 0h1m3 0h2m1 0h1m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m3 0h1m4 0h5m1 0h1m4 0h1m1 0h1m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h1m2 0h3m1 0h5m5 0h3m2 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h1m3 0h1m1 0h3m2 0h1m1 0h2m1 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h1m2 0h1m1 0h1m2 0h4m6 0h3m1 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h2m3 0h1m2 0h4m6 0h3M4 12.5h1m3 0h1m1 0h3m1 0h1m1 0h2m2 0h1m3 0h3m3 0h1m1 0h6m2 0h1M4 13.5h5m4 0h1m3 0h1m3 0h2m2 0h1m1 0h1m1 0h2m3 0h1m1 0h1m2 0h1M4 14.5h7m2 0h1m3 0h1m1 0h1m3 0h4m1 0h2m1 0h1m1 0h1m1 0h2m1 0h1M4 15.5h1m3 0h2m3 0h2m1 0h1m2 0h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m3 0h1m1 0h2M5 16.5h3m2 0h3m3 0h2m4 0h1m2 0h3m2 0h2m2 0h2m2 0h3M4 17.5h2m2 0h2m1 0h2m2 0h2m1 0h2m2 0h6m3 0h1m1 0h2m1 0h2m1 0h1M4 18.5h1m1 0h1m3 0h1m2 0h4m1 0h1m2 0h1m2 0h1m1 0h3m2 0h3m1 0h4M4 19.5h2m1 0h1m1 0h1m4 0h2m1 0h2m1 0h2m1 0h1m1 0h3m2 0h3m1 0h3m1 0h1m1 0h1M5 20.5h1m4 0h2m1 0h2m7 0h1m10 0h2m1 0h3m1 0h1M5 21.5h1m2 0h2m1 0h4m1 0h1m3 0h1m1 0h1m1 0h4m5 0h1m1 0h1m2 0h2M4 22.5h1m1 0h1m3 0h2m1 0h1m3 0h1m2 0h1m3 0h1m1 0h4m1 0h1m1 0h1m1 0h2M4 23.5h3m1 0h2m1 0h2m2 0h2m5 0h2m2 0h2m2 0h1m1 0h2m2 0h2m1 0h1M9 24.5h3m2 0h1m1 0h9m4 0h1m4 0h2m1 0h2M5 25.5h4m3 0h2m2 0h1m1 0h5m1 0h3m1 0h1m1 0h1m1 0h1m2 0h2m2 0h2M5 26.5h1m1 0h2m1 0h2m3 0h2m2 0h1m2 0h1m1 0h6m1 0h10M4 27.5h2m2 0h2m3 0h3m2 0h1m1 0h1m2 0h1m1 0h1m4 0h3m1 0h3m1 0h1m1 0h1M8 28.5h1m1 0h5m1 0h1m2 0h2m2 0h1m1 0h1m1 0h2m1 0h1m5 0h3M4 29.5h1m1 0h1m1 0h1m2 0h1m4 0h2m4 0h1m3 0h2m2 0h2m2 0h1m1 0h1m1 0h1M9 30.5h5m4 0h2m1 0h1m2 0h1m1 0h4m3 0h1m1 0h2M7 31.5h1m4 0h12m1 0h1m3 0h2m1 0h1m1 0h1m3 0h1M4 32.5h5m1 0h2m1 0h5m3 0h1m3 0h4m1 0h9M12 33.5h2m1 0h2m6 0h2m1 0h7m3 0h1M4 34.5h7m1 0h1m1 0h6m1 0h1m1 0h1m2 0h1m1 0h2m1 0h2m1 0h1m1 0h1m2 0h1M4 35.5h1m5 0h1m4 0h1m1 0h2m1 0h4m1 0h1m4 0h1m1 0h1m3 0h3m1 0h1M4 36.5h1m1 0h3m1 0h1m1 0h1m4 0h2m3 0h1m1 0h3m1 0h1m1 0h1m1 0h7m1 0h1M4 37.5h1m1 0h3m1 0h1m2 0h1m4 0h1m1 0h2m1 0h3m2 0h4m1 0h3m2 0h1m1 0h1M4 38.5h1m1 0h3m1 0h1m2 0h4m1 0h1m1 0h1m3 0h1m1 0h4m1 0h2m1 0h1m4 0h1M4 39.5h1m5 0h1m2 0h1m1 0h2m1 0h1m2 0h3m6 0h1m2 0h1m2 0h2m1 0h1M4 40.5h7m1 0h3m4 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h2\"/></svg>","<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 45 45\" shape-rendering=\"crispEdges\"><path fill=\"#ffffff\" d=\"M0 0h45v45H0z\"/><path stroke=\"#111111\" d=\"M4 4.5h7m1 0h2m1 0h1m2 0h1m1 0h2m1 0h1m1 0h2m1 0h5m1 0h7M4 5.5h1m5 0h1m2 0h1m1 0h3m3 0h2m2 0h1m3 0h2m1 0h1m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m3 0h1m1 0h1m2 0h1m1 0h3m1 0h1m4 0h1m1 0h1m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h1m2 0h3m1 0h5m5 0h3m2 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h1m3 0h1m1 0h3m2 0h1m1 0h2m1 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h4m2 0h1m1 0h4m6 0h3m1 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h2m4 0h1m1 0h4m6 0h3M4 12.5h1m3 0h1m1 0h3m3 0h1m1 0h1m1 0h1m3 0h3m3 0h1m1 0h6m2 0h1M4 13.5h1m1 0h1m1 0h2m1 0h4m2 0h2m2 0h2m2 0h1m1 0h1m1 0h2m3 0h1m1 0h1m2 0h1M4 14.5h2m1 0h7m2 0h2m1 0h1m3 0h4m1 0h2m1 0h1m1 0h1m1 0h2m1 0h1M4 15.5h1m1 0h4m1 0h1m1 0h3m3 0h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m3 0h1m1 0h2M5 16.5h3m2 0h1m1 0h1m2 0h3m4 0h1m2 0h3m2 0h2m2 0h2m2 0h3M4 17.5h2m3 0h1m1 0h2m2 0h5m2 0h6m3 0h1m1 0h2m1 0h2m1 0h1M5 18.5h2m2 0h2m2 0h1m1 0h3m3 0h1m2 0h1m1 0h3m2 0h3m1 0h4M7 19.5h2m4 0h1m1 0h1m1 0h2m1 0h2m1 0h1m1 0h3m2 0h3m1 0h3m1 0h1m1 0h1M5 20.5h1m1 0h2m1 0h2m1 0h1m2 0h2m4 0h1m2 0h1m7 0h2m1 0h3m1 0h1M8 21.5h1m2 0h3m6 0h1m1 0h1m1 0h2m1 0h1m5 0h1m1 0h1m2 0h2M4 22.5h1m1 0h2m2 0h2m1 0h1m2 0h2m2 0h1m3 0h1m1 0h4m1 0h1m1 0h1m1 0h2M4 23.5h3m1 0h2m5 0h2m5 0h2m2 0h2m2 0h1m1 0h2m2 0h2m1 0h1M6 24.5h1m2 0h3m2 0h1m1 0h9m4 0h1m4 0h2m1 0h2M5 25.5h3m4 0h2m2 0h1m1 0h5m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h2m2 0h2M4 26.5h2m1 0h1m2 0h2m1 0h1m1 0h3m1 0h1m2 0h1m1 0h6m1 0h10M8 27.5h1m5 0h2m1 0h2m1 0h1m2 0h1m1 0h1m4 0h3m1 0h3m1 0h1m1 0h1M5 28.5h1m1 0h1m2 0h3m1 0h1m1 0h1m1 0h3m2 0h1m1 0h1m1 0h2m1 0h1m5 0h3M4 29.5h3m1 0h1m5 0h1m2 0h2m3 0h1m3 0h2m2 0h2m2 0h1m1 0h1m1 0h1M9 30.5h5m1 0h1m2 0h2m1 0h1m2 0h1m1 0h4m3 0h1m1 0h2M11 31.5h4m2 0h7m1 0h1m3 0h2m1 0h1m1 0h1m3 0h1M4 32.5h5m1 0h1m2 0h2m1 0h2m3 0h1m3 0h4m1 0h9M12 33.5h1m2 0h3m5 0h2m1 0h7m3 0h1M4 34.5h7m1 0h8m1 0h1m1 0h1m2 0h1m1 0h2m1 0h2m1 0h1m1 0h1m2 0h1M4 35.5h1m5 0h1m2 0h3m4 0h4m1 0h1m4 0h1m1 0h1m3 0h3m1 0h1M4 36.5h1m1 0h3m1 0h1m1 0h2m2 0h2m4 0h1m1 0h3m1 0h1m1 0h1m1 0h7m1 0h1M4 37.5h1m1 0h3m1 0h1m2 0h1m1 0h2m1 0h1m1 0h2m1 0h3m2 0h4m1 0h3m2 0h1m1 0h1M4 38.5h1m1 0h3m1 0h1m2 0h2m3 0h1m1 0h1m3 0h1m1 0h4m1 0h2m1 0h1m4 0h1M4 39.5h1m5 0h1m2 0h1m4 0h1m2 0h3m6 0h1m2 0h1m2 0h2m1 0h1M4 40.5h7m1 0h4m3 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h2\"/></svg>"]},base=content.url;
+const {icon}=LanternArt, E=id=>document.getElementById(id);
+const args=new URLSearchParams(location.search),code=args.get('c')||'';
+const role=/^[A-D]$/.test(code)?'ABCD'.indexOf(code):-1;
+let en=args.get('lang')==='en';
+const t=(z,e)=>en?e:z,lang=()=>t('zh','en');
+const cardURL=k=>base+'deal/?c='+k+'&lang='+lang();
+const both=(z,e)=>en?e+'<small lang="zh-Hant">'+z+'</small>':z+'<small lang="en">'+e+'</small>';
+const newTab=(url,txt,cls='')=>'<a href="'+url.replace(/&/g,'&amp;')+'" rel="noopener noreferrer" target="_blank" class="'+cls+'">'+txt+'</a>';
+const intro=(h,d)=>'<h1>'+h+'</h1><p class="intro">'+d+'</p>';
+function player(){
+ const body=content.rounds.map((round,i)=>{
+  const [type,parts,z,en]=round.cards[role];
+  return '<li class="clue"><div class="rd"><span>'+t('回合','Round')+'</span><b>'+(i+1)+'</b></div><div class="stamp '+type+'">'+[...parts].map(x=>icon(x)).join('')+'</div><div class="text">'+both(z,en)+'</div></li>';
+ }).join('');
+ E('main').innerHTML='<article class="player"><div class="head"><b class="seal">'+code+'</b><div><h1>'+t('你的線索卡','Your clue card')+'</h1><p>'+t('一回合只念一行','Read one line per round')+'</p></div></div><ol>'+body+'</ol><p class="read">'+t('聽主持人說第幾回合，輪到 '+code+' 時才念。把畫面留給自己，最後一起報出燈號。','Wait for the host to call the round. When it’s '+code+'’s turn, read that line. Keep the card to yourself and agree on a lantern together.')+'</p></article><p class="help">'+t('不用按任何鍵，三回合都拿這一張。','Keep this card for all three rounds. No taps needed.')+'</p>';
+}
+function hand(k,i){
+ const url=cardURL(k);
+ return '<article class="hand"><h2><b class="seal">'+k+'</b><span>'+t('線索卡','Clue card')+'</span></h2>'+newTab(url,qr[lang()][i], 'code')+'<button class="copy" id="copy'+k+'" type="button">'+t('複製 '+k+' 卡連結','Copy link '+k)+'</button>'+newTab(url,t('開啟 '+k+' 卡 ↗','Open card '+k+' ↗'),'plain')+'<p class="notice" id="note'+k+'" role="status"></p><input class="raw" type="text" hidden id="url'+k+'" aria-label="'+t('卡片連結 ','Link for card ')+k+'" readonly></article>'
+}
+async function copy(k,btn){
+ const link=cardURL(k),note=E('note'+k),raw=E('url'+k),l=lang();
+ raw.value=link;
+ try{
+  if(!window.isSecureContext||!navigator.clipboard?.writeText)throw Error();
+  await navigator.clipboard.writeText(link);
+  if(!btn.isConnected||lang()!==l)return;
+  note.textContent=t(k+' 卡已複製','Copied '+k);
+  btn.classList.add('ok');
+  if(raw.isConnected)raw.hidden=true;
+ }catch{
+  if(!btn.isConnected||lang()!==l)return;
+  raw.hidden=false;note.textContent=t('請手動複製下方網址','Copy the address below.');
+  raw.focus();raw.select();raw.setSelectionRange(0,link.length)
+ }
+}
+function host(){
+ const names=[...'ABCD'];
+ let cards=names.map(hand).join('');
+ E('main').innerHTML=intro(t('一人一張，四張合起來點燈','Four cards. One lantern.'),t('當面玩，請四組各掃不同的碼。視訊玩，分別把連結貼給四組。每組 1–2 人，主持人只分享燈板。','In person, each group scans a different code. On a call, send one link to each group privately. Seat one or two per card. The host shares only the board.'))+
+ '<section class="hands" aria-label="'+t('分配四張卡','Deal all four cards')+'">'+cards+'</section>'+
+ '<div class="play">'+newTab(base+'?mode=cast&lang='+lang(),t('另開主持燈板 ↗','Open host board ↗'),'start')+
+ '<p>'+t('每回合從 A 念到 D，選同一盞燈兩次就能核對。各裝置不會同步，不需要開房。','Call a round and read A to D. Tap the same lantern twice to check. Devices do not sync. No room code.')+'</p></div>'+
+ '<p class="help">'+t('四個連結固定，請每回合用同一張卡。網站不代你傳訊。','The four links stay the same. Keep each card for all three rounds. This page sends no messages.')+' '+
+ newTab(base+'lantern-table.pdf',t('紙本卡與解答 ↗','Print kit and answers ↗'))+'</p>';
+ names.forEach(k=>{
+  const btn=E('copy'+k);btn.onclick=()=>copy(k,btn);
+  const a=btn.previousElementSibling;
+  a.setAttribute('aria-label',t('開啟線索卡 '+k,'Open card '+k));
+ })
+}
+function render(){
+ document.documentElement.lang=t('zh-Hant','en');
+ document.title=(role<0?t('發四張卡','Deal four cards'):t('線索卡 ','Card ')+code)+' · '+t('合桌點燈','Lantern Table');
+ document.body.className=role<0?'dealer':'reader';
+ E('brand').textContent=t('合桌點燈','Lantern Table');
+ E('lang').textContent=t('English','繁中');E('lang').lang=t('en','zh-Hant');
+ E('credit').textContent=t('RowReceipt 與 OpenAI Codex 協作','RowReceipt · Made with OpenAI Codex');
+ if(role<0)host();else player()
+}
+E('lang').onclick=()=>{
+ en=!en;
+ try{history.replaceState(null,'','?'+(role<0?'':'c='+code+'&')+'lang='+lang())}catch{}
+ render()
+};
+render()
+})();</script>
+</body></html>

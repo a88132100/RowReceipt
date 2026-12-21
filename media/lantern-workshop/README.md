@@ -15,16 +15,17 @@
 | 現場條件 | 每桌準備 |
 |---|---|
 | 完全不印 | 共用一支手機，直接看螢幕上的四張卡 |
+| 視訊或手機拿卡 | [免印發卡](https://a88132100.github.io/RowReceipt/lantern-workshop/table/deal/) 把 A 到 D 分給四組，主持人只分享燈板，玩家按主持人口令聽同一回合 |
 | 共用投影 | 把第 1 頁剪成四張卡，主持人投影一份燈板 |
 | 不用網路 | 單面印第 1、2 頁，或事前按「存離線版」，用電腦瀏覽器打開下載的網頁 |
 
-第 3 頁含答案，主持人自己留一份即可。每回合聽 A 到 D 的線索再作答，少聽任何一張都會剩兩盞可以選。投影可按 1 到 6 再按 Enter，或連選同一盞兩次。60 秒計時可暫停，時間到仍可回答。各桌沒有連線、排名或資料回傳。線上開啟和掃碼需要網路。
+第 3 頁含答案，主持人自己留一份即可。每回合聽 A 到 D 的線索再作答，少聽任何一張都會剩兩盞可以選。投影可按 1 到 6 再按 Enter，或連選同一盞兩次。60 秒計時可暫停，時間到仍可回答。各桌沒有連線、排名或資料回傳。線上開啟和掃碼需要網路。發卡頁提供四個固定公開網址，請分別傳給各組，網站不代發。
 
 《合桌點燈》的三回合都免費，無須購買。《燈花工房》活動版用來製作另一款遊戲《一剪燈花》的賀卡活動，無法替《合桌點燈》換標誌或出新題。
 
 [Lantern Table in English](https://a88132100.github.io/RowReceipt/lantern-workshop/table/?lang=en) · [Project the board](https://a88132100.github.io/RowReceipt/lantern-workshop/table/?mode=cast&lang=en) · [Bilingual print kit](https://a88132100.github.io/RowReceipt/lantern-workshop/table/lantern-table.pdf)
 
-Read one clue from each card. Can your table agree on the only lantern that fits? Seat four to eight. Share one screen, or print page 1 for each table and use a projector. For an entirely paper game, print pages 1 and 2 single-sided. Keep the answer key on page 3 with the host. Devices work independently. All three rounds are free. The paid Workshop edition is for **A Snip of Light**, a separate greeting card game.
+On a video call, [deal four different links](https://a88132100.github.io/RowReceipt/lantern-workshop/table/deal/?lang=en) and share just the host board. Players read their own card when called. These are fixed links without private rooms or automatic messages. Read one clue from each card. Can your table agree on the only lantern that fits? Seat four to eight. Share one screen, or print page 1 for each table and use a projector. For an entirely paper game, print pages 1 and 2 single-sided. Keep the answer key on page 3 with the host. Devices work independently. All three rounds are free. The paid Workshop edition is for **A Snip of Light**, a separate greeting card game.
 
 由 RowReceipt 與 OpenAI Codex 協作。網頁背景沿用原作的 OpenAI 生成插圖。已驗算三回合共 48 種持卡組合，測試電腦 Chrome、Edge、Firefox 與 Windows WebKit 的模擬觸控及不同畫面。WebKit 測試環境沒有音效功能，可靜音玩。紙本以兩種解析度檢查方碼，仍請在活動前用實際印表機、手機和投影設備試一次。
 

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#082f2e">
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/EzJbSXhtaPjJ5m4kIra27wDT+Vu+azT19a85hEmxP0='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Gz33b2diy2Ku74Z9ShgPx+Yhu+KgbD2U/invytX0EQM='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'none'">
 <title>合桌點燈｜4 張線索卡、3 回合，坐著玩的尾牙與元宵暖場遊戲</title>
 <meta name="description" content="不必上台，四張線索卡一起找一盞燈。每桌 4–8 人，共用手機或投影，亦可全紙本。免費 A4 線索卡、燈板和主持稿，中英對照，免登入。">
 <link rel="canonical" href="https://a88132100.github.io/RowReceipt/lantern-workshop/table/">
@@ -333,6 +333,7 @@ footer small{display:block;font-size:13px;color:#f2ead5;letter-spacing:.02em;mar
   <button id="peek" type="button" data-en="Clues">看線索</button>
   <button id="reveal" type="button" data-en="Reveal">揭曉</button>
   <button id="another" type="button" data-en="Next table" hidden>換一桌</button>
+  <button id="dealControl" type="button" data-en="Deal cards">發卡</button>
   <button id="screen" type="button" data-en="Full screen">全螢幕</button>
  </section>
  <div id="castFeedback" role="status" hidden></div>
@@ -342,6 +343,7 @@ footer small{display:block;font-size:13px;color:#f2ead5;letter-spacing:.02em;mar
   <button id="restart" type="button" class="link" data-en="Start over">重新玩</button>
   <a href="./index.html" id="download" download="Lantern-Table.html" data-en="Save offline">存離線版</a>
   <a class="host" href="https://a88132100.github.io/RowReceipt/lantern-workshop/table/lantern-table.pdf" target="_blank" rel="noreferrer" data-en="Printable game">全紙本玩法</a>
+  <a class="host" id="deal" href="https://a88132100.github.io/RowReceipt/lantern-workshop/table/deal/?lang=zh" target="_blank" rel="noreferrer" data-en="Deal on a call ↗">免印發卡 ↗</a>
   <a class="host" id="home" href="https://a88132100.github.io/RowReceipt/lantern-workshop/#zh" target="_blank" rel="noreferrer" data-en="Next game · Lantern Workshop ↗">加映一剪燈花 ↗</a>
  </div>
  <small data-en="RowReceipt · Made with OpenAI Codex and OpenAI illustration. No scores or names collected.">RowReceipt 與 OpenAI Codex 協作，背景由 OpenAI 圖像模型繪製。遊戲不收姓名或分數。</small>
@@ -734,6 +736,7 @@ function paint(){
  E('close').setAttribute('aria-label',T('關閉','Close'));
  E('lang').textContent=T('EN','中文');E('lang').lang=T('en','zh-Hant');
  E('home').href=workshop();
+ E('deal').href=game.url+'deal/?lang='+T('zh','en');
  E('download').hidden=location.protocol==='file:';
  E('mode').textContent=cast?T('桌卡模式','Table view'):T('投影模式','Project');
  on('mode',cast);E('controls').hidden=E('castFeedback').hidden=!cast;
@@ -790,10 +793,12 @@ function how(){
  let eg='<ol><li><b>Seat 4–8 per table.</b> Give cards A–D to four people or pairs. Solo players can see all clues.</li><li><b>Share one phone per table.</b> Or project one board for everyone, with paper clues per table. Devices do not sync.</li><li><b>Read this round’s line in order.</b> Agree on the lantern matching all four cards. Pick, then light. Complete three rounds.</li><li><b>Projector.</b> Press 1–6 then Enter, or tap twice. The optional minute never locks play. Opening a dialog pauses it.</li></ol>';
  let print='<p>'+link(game.url+'lantern-table.pdf',T('A4 卡片、燈板與主持稿 ↗','A4 cards, board and host notes ↗'))+'<br>'+T('第 1 頁剪四張卡，第 2 頁給無螢幕桌，第 3 頁含解答，主持人留用。','Cut page 1 into quarters. Use page 2 for no screens. Keep page 3 with the host for answers.')+'</p>';
  let legend='<div class="legend">'+Object.entries(game.legend).map(([k,n])=>'<span>'+icon(k)+pair(n)+'</span>').join('')+'</div>';
- dialog('guide',T('一起找一盞燈','Light one together'),T(zh,eg)+legend+print,T('回到遊戲','Back to game'))
+ dialog('guide',T('一起找一盞燈','Light one together'),T(zh,eg)+legend+dealLine()+print,T('回到遊戲','Back to game'))
 }
 click('light',()=>verify());
 click('peek',()=>dialog('read',short(round)+' · '+title(now()),'<div class="list">'+cards(now())+'</div>',T('收起線索','Hide clues')));
+function dealLine(){return '<p>'+link(game.url+'deal/?lang='+T('zh','en'),T('開啟四張卡與 QR 碼 ↗','Get all four links and QR codes ↗'))+'<br>'+T('當面玩請四組各掃一個碼，視訊玩請分別傳給各組。主持人只分享燈板。發卡需連網，連結固定，不會同步。','In person, scan one code per group. On a call, send each group a different link. Share only the board. The links require internet and never sync.')+'</p>'}
+click('dealControl',()=>dialog('read',T('不用印，手機拿卡','Deal without printing'),dealLine(),T('回到燈板','Back to the board')));
 click('guide',how);
 click('lang',()=>{en=!en;paint()});
 click('hide',()=>{paper=true;paint();E('show').focus({preventScroll:true})});
