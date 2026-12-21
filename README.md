@@ -16,7 +16,7 @@
 
 [合桌點燈](https://a88132100.github.io/RowReceipt/lantern-workshop/table/) · [Lantern Table](https://a88132100.github.io/RowReceipt/lantern-workshop/table/?lang=en) · [黑白線索卡和主持稿](https://a88132100.github.io/RowReceipt/lantern-workshop/table/lantern-table.pdf)　每桌 4–8 人。聽完四句話，找出六盞燈裡唯一符合的那盞。可用手機、投影或全紙本。三回合免費，與剪紙賀卡分開。
 
-[每日一燈](https://a88132100.github.io/RowReceipt/snip-light/daily/?lang=zh) · [A Snip of Light Daily](https://a88132100.github.io/RowReceipt/snip-light/daily/)　台灣每天早上 8 點換題，照摺法剪 4 到 6 次，存下當天的燈花。免費免登入。[中英玩法與 AI 分工](docs/snip-light/daily/README.md)。
+[每日一燈](https://a88132100.github.io/RowReceipt/snip-light/daily/?lang=zh) · [A Snip of Light Daily](https://a88132100.github.io/RowReceipt/snip-light/daily/)　台灣每天早上 8 點換題，照摺法剪 4 到 6 次，存下當天的燈花。免費免登入。[中英玩法與 AI 分工](docs/snip-light/daily/README.md)。 [三選一練習紙](https://a88132100.github.io/RowReceipt/snip-light/daily/first-cut.html?lang=zh) · [Strategy](https://a88132100.github.io/RowReceipt/snip-light/daily/first-cut.html?lang=en)
 
 [一剪燈花](https://a88132100.github.io/RowReceipt/snip-light/?lang=zh) · [晚茶會剪一盞燈、寫張賀卡](https://a88132100.github.io/RowReceipt/lantern-workshop/#zh) · [Lantern Workshop](https://a88132100.github.io/RowReceipt/lantern-workshop/#en)　掃桌牌進入虛構活動，玩一關就能下載窗花賀卡。[26 秒示範與檢查紀錄](media/lantern-workshop/) · [單一主辦活動版授權（NT$249）](https://portaly.cc/wunbai__0407/product/01rNHBal561xWadc6nus)
 

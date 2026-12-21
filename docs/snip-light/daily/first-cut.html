@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Test three first cuts on a practice lantern. A spoiler-free, measured strategy guide to A Snip of Light Daily.">
+<title>Which pair goes first? · A Snip of Light Daily</title>
+<link rel="stylesheet" href="daily.css">
+<style>
+html{background:#032322}body{background-color:transparent}body:before{z-index:0;mask-image:linear-gradient(black 65%,transparent 100%);pointer-events:none;filter:brightness(.57);background-position:center 42%}
+article{position:relative;max-width:1096px;margin:auto;padding:0 clamp(16px,4vw,42px) 42px;isolation:isolate}
+header,footer,.heading,.rows,.face,.options,.play{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{height:auto;min-height:74px;border-bottom:1px solid #ffdc944f;padding:14px 0}
+a,button{font-weight:670}
+button{border:1px solid #ffdc94a6;background:#062f2c;color:var(--parch);min-width:44px;min-height:44px;border-radius:10px;padding:6px 13px}
+button:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:4px}
+button:hover{border-color:#ffe9b8}
+button[aria-pressed=true],.play{background:linear-gradient(#ffe6ae,#ffbf63);color:#382008;text-shadow:none;box-shadow:0 3px #bc5b2c}
+.headlink{display:flex;align-items:center;gap:.65em;text-decoration:none;font:500 clamp(18px,3vw,24px)/1.35 var(--display)}
+.headlink i{font:20px system-ui;font-style:normal;width:33px;height:33px;display:grid;place-items:center;background:#8b2319;border:1px solid var(--gold);border-radius:50%}
+.face{padding:38px 0;gap:clamp(20px,4vw,60px);justify-content:space-between}
+aside{width:45%;flex-shrink:0}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.13em;color:var(--gold);text-transform:uppercase}
+h1{font-size:clamp(34px,4.65vw,55px);margin:10px 0 18px}
+h2{font-size:clamp(28px,3.7vw,40px)}
+p{line-height:1.65;max-width:64ch;text-wrap:pretty}
+.frame{position:relative;width:100%;aspect-ratio:1}
+#mat{display:block;position:static;width:100%;height:auto}
+#plate{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.shelf{position:absolute;inset:4.8%;display:grid;grid-template:repeat(6,1fr)/repeat(6,1fr);gap:0}
+.shelf button{min-width:0;min-height:0;font-size:0;background:transparent;border:0;box-shadow:none;border-radius:8%;padding:0}
+.shelf button:focus-visible,.shelf button:hover{outline:3px solid white;outline-offset:-3px}
+#caption{font-size:14px;text-align:center;margin:9px auto 0;color:#ffe7bc}
+.rows{gap:4px;justify-content:space-evenly;flex-wrap:nowrap;margin:0 auto 13px}
+.rows span{display:inline-flex;align-items:center;flex-direction:column;gap:4px;color:#fff1d4;font-weight:640;font-size:13px}
+.rows svg{width:23px;height:23px;color:var(--gold)}
+.rows em{font-style:normal;color:var(--gold)}
+.options{gap:9px;margin-top:19px}
+.options button{display:flex;align-items:center;justify-content:center;gap:8px;flex:1;line-height:1.3;white-space:nowrap;min-height:51px;padding-inline:7px}
+.options strong{font:700 20px/1 var(--display)}
+.options small{font-size:14px}
+#reading{padding:17px 0 0;min-height:188px}
+#verdict{font-size:19px;color:var(--gold);font-weight:700;line-height:1.4;padding-bottom:6px}
+#meaning{font-size:16px}
+#experiment{border-top:1px solid #f8da8875;border-bottom:1px solid #f8da8875;padding:34px 0;display:grid;grid-template-columns:1fr 1fr;gap:38px}
+#experiment p{margin:16px auto 0}
+#experiment .eyebrow{margin:0 0 15px}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45}
+th,td{padding:11px 2px;text-align:left;vertical-align:top;border-bottom:1px solid #fff4cf50}
+th:last-child,td:last-child{text-align:right;padding-left:12px;font-variant-numeric:tabular-nums}
+tbody tr:last-child{font-weight:bold;color:var(--gold)}
+#numbers{font-size:14px;color:#fae9c8}
+.play{min-height:48px;justify-content:center;width:fit-content;text-decoration:none;padding:10px 25px;border-radius:10px;margin-top:24px}
+footer{margin-top:24px;align-items:flex-start}
+footer p{font-size:13px;color:#eddabb}
+footer a{font-size:14px}
+#restart{margin-top:12px;font-size:14px;min-height:36px;padding-block:4px}
+@media(max-width:794px){
+  article{max-width:580px}
+  .face{display:flex;flex-direction:column;padding:20px 0 22px;gap:0}
+  .words{display:contents}
+  .lead{order:0;width:100%}
+  aside{order:1;width:min(100%,380px,44svh);min-width:min(100%,296px);margin-top:17px}
+  .lesson{order:2;width:100%}
+  h1{margin:6px 0 9px}
+  header{min-height:59px;padding:9px 0}
+  .rows{margin:0 auto 10px;gap:6px}
+  .rows svg{width:21px;height:21px}
+  .rows span{font-size:12px}
+  .options{margin-top:15px}
+  #reading{min-height:0;padding:14px 0}
+  #experiment{grid-template-columns:1fr;gap:21px}
+  #caption{margin-top:4px}
+}
+@media(max-width:370px){.options small{font-size:13px}.options button{gap:4px}.rows span{font-size:11px}.rows{gap:3px}.headlink{font-size:16px}.headlink i{display:none}p{font-size:15px}}
+</style>
+<script src="paper.js" defer></script>
+</head>
+<body>
+<article>
+<header><a class="headlink" id="top" href="./?lang=en"><i>✂</i><span id="name">A Snip of Light Daily</span></a><button id="lang" type="button">繁中</button></header>
+<div class="face">
+<aside>
+<div class="rows" id="foldKey"></div>
+<div class="frame">
+<canvas id="mat" width="1080" height="1080" aria-hidden="true"></canvas>
+<svg id="plate" viewBox="0 0 1000 1000" aria-hidden="true"></svg>
+<div class="shelf" id="shelf" role="group" aria-label="A B C"></div>
+</div>
+<p id="caption"></p>
+</aside>
+<div class="words">
+<div class="lead">
+<p class="eyebrow" id="intro"></p>
+<h1 id="title">Which pair goes first?</h1>
+<p id="ask"></p>
+</div>
+<div class="lesson">
+<div role="group" id="options" class="options"></div>
+<div id="reading">
+<div role="status" aria-live="polite" aria-atomic="true"><p id="verdict"></p><p id="meaning"></p></div>
+<button type="button" id="restart" hidden></button>
+</div>
+</div>
+</div>
+</div>
+<section id="experiment">
+<div>
+<p class="eyebrow" id="source"></p>
+<h2 id="subtitle"></h2>
+<p id="answer"></p>
+<a class="play" id="play" href="./?lang=en">Play today's puzzle →</a>
+</div>
+<div>
+<table>
+<thead><tr><th scope="col" id="test"></th><th scope="col" id="unique"></th></tr></thead>
+<tbody id="counts"></tbody>
+</table>
+<p id="numbers"></p>
+</div>
+</section>
+<footer><p id="credits"></p><a id="check" href="https://github.com/a88132100/RowReceipt/blob/main/docs/snip-light/daily/first-cut.cjs"></a></footer>
+</article>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+'use strict'
+const $=id=>document.getElementById(id)
+const L={n:6,order:'HVOD',mask:'147aboty'}, groups=Folds.moves(L,[])
+let lang=new URL(location.href).searchParams.get('lang')
+if(!['zh','en'].includes(lang))lang=/^zh/i.test(navigator.language)?'zh':'en'
+let current=-1
+const t=(en,zh)=>lang==='zh'?zh:en
+const put=(id,en,zh)=>$(id).textContent=t(en,zh)
+const textRow=(i)=>t('Row '+[1,2,5][i],'第 '+[1,2,5][i]+' 列')
+const letter=i=>'ABC'[i]
+function choose(i){current=i;draw();if(i<0)$('options').firstElementChild.focus({preventScroll:true})}
+function lesson(){
+ document.documentElement.lang=t('en','zh-Hant')
+ put('lang','繁中','EN')
+ put('name','A Snip of Light Daily','一剪燈花・每日一燈')
+ put('title','Which pair goes first?','第一刀，剪哪一對？')
+ document.title=$('title').textContent+' · '+$('name').textContent
+ put('intro','Practice sheet  /  No daily spoilers','練習紙　／　不含每日題解')
+ put('ask','Fold left to right. Three pairs line up, but only one leaves a way to cut all eight diamonds. Try A, B or C.','第一摺是左右對摺。三對都能剪，只有一對能讓八顆菱形全部剪完。點 A、B 或 C 試試。')
+ $('foldKey').replaceChildren()
+ const names=t(['Left–right','Top–bottom','Half turn','Diagonal'],['左右對摺','上下對摺','轉半圈','對角摺'])
+ ;[...L.order].forEach((k,i)=>{
+   if(i){let a=document.createElement('em');a.textContent='›';$('foldKey').append(a)}
+   let b=document.createElement('span');b.innerHTML=foldIcon(k);b.append(names[i]);$('foldKey').append(b)
+ })
+ $('options').replaceChildren();$('shelf').replaceChildren()
+ $('options').setAttribute('aria-label',t('Choose a pair','選擇第一刀的位置'))
+ groups.forEach((g,i)=>{
+   let b=document.createElement('button');b.type='button'
+   b.innerHTML='<strong>'+letter(i)+'</strong> <small>'+textRow(i)+'</small>'
+   b.onclick=()=>choose(i)
+   $('options').append(b)
+   g.slice(0,1).forEach(n=>{
+    let cell=document.createElement('button');cell.tabIndex=-1;cell.type='button'
+    cell.style.gridColumn=(n%6+1)+' / '+(g[1]%6+2);cell.style.gridRow=1+Math.floor(n/6);cell.textContent=letter(i)+' '+textRow(i)
+    cell.onclick=()=>{choose(i);$('options').children[i].focus({preventScroll:true})};$('shelf').append(cell)
+   })
+ })
+ put('restart','Show the uncut paper','看還沒剪的圖')
+ put('source','Field notes  /  3,654 puzzles','題庫實測　／　3,654 題')
+ put('subtitle','Look beyond the next fold.','把後面幾摺一起看。')
+ put('answer','Check every future fold for at least one complete group. Then check each remaining diamond for at least one such group it could belong to. These two tests narrow the first cut to one choice on 3,550 sheets. On the other 104, two groups may need the same diamond. Try a cut and undo if needed.','先確認每種還沒用的摺法至少留有一組，再逐顆檢查，看剩下的菱形還能不能湊進其中一組。兩關都過，3,550 題只剩一個選擇。其餘 104 題還有多種可能，因為兩組可能搶同一顆。試剪後可以復原。')
+ put('test','Check after a possible first cut','試剪第一刀後的檢查')
+ put('unique','Sheets with one choice','只剩一種剪法的題數')
+ const rows=t(['Next fold has a group','Every future fold has a group','Each diamond belongs to a future group','Both of the last two checks'],['下一摺還有組合','每種後續摺法都留有組合','每顆菱形都能參與後續某組','後兩項同時成立'])
+ $('counts').replaceChildren()
+ rows.forEach((name,i)=>{let el=document.createElement('tr');el.innerHTML='<td>'+name+'</td><td>'+['288','2,649','3,207','3,550'][i]+'</td>';$('counts').append(el)})
+ put('numbers','We checked all 11,366 distinct opening groups and verified the surviving solution on each sheet. These are separate tests of puzzle positions. They do not measure player success.','我們檢查了 11,366 組合法起手，並逐題驗證正解都保留。各列分開計算，題數不能相加。這裡沒有統計玩家通關率。')
+ put('check','Reproduce the counts ↗','查看重算方式 ↗')
+ put('play','Play today’s puzzle →','去剪今天的燈花 →')
+ $('play').href=$('top').href='./?lang='+lang
+ put('credits','RowReceipt with OpenAI Codex · Code, text and paper art made with AI assistance. Village artwork by an OpenAI image model.','RowReceipt 與 OpenAI Codex 協作，含程式、文字與紙藝圖案。村落背景由 OpenAI 影像模型生成。')
+ draw()
+}
+function draw(){
+ const picked=current<0?[]:[groups[current]]
+ Craft.board($('mat'),L,picked,0)
+ let parts=[]
+ const point=n=>Craft.point(6,n)
+ const connect=(g,col,dash='')=>{
+   let [x,y]=point(g[0]),[u,v]=point(g[1])
+   if(y===v){x+=26;u-=26}
+   parts.push('<path d="M'+x+' '+y+' L'+u+' '+v+'" fill="none" stroke="#430620" stroke-width="20"/><path d="M'+x+' '+y+' L'+u+' '+v+'" fill="none" stroke="'+col+'" stroke-linecap="round" stroke-width="9" stroke-dasharray="'+dash+'"/>')
+ }
+ const badge=(x,y,v,fill='#ffdb91',ink='#461a10')=>{
+   parts.push('<circle cx="'+x+'" cy="'+y+'" r="39" fill="'+fill+'" stroke="#47101a" stroke-width="5"/><text x="'+x+'" y="'+(y+18)+'" fill="'+ink+'" text-anchor="middle" font-family="system-ui,sans-serif" font-size="51" font-weight="800">'+v+'</text>')
+ }
+ groups.forEach((g,i)=>{
+   if(current===i||current<0){
+     connect(g,'#ffd78f','14 18')
+     badge(500,point(g[0])[1],letter(i))
+   }
+   $('options').children[i].setAttribute('aria-pressed',current===i?'true':'false')
+ })
+ $('restart').hidden=current<0
+ if(current<0){
+   put('caption','Read the four folds from left to right.','按上方順序，從左到右剪四次。')
+   put('verdict','Before you snip','下刀之前')
+   put('meaning','Picture removing one pair. Can each later fold still make a cut? Can every diamond left on the paper find a partner in a later fold?','想像拿掉一對菱形。後面的每種摺法都還能剪嗎？每顆剩下的菱形，都還能在某一摺找到搭檔嗎？')
+ }else if(current===1){
+   ;[[11,29],[1,34],[4,24]].forEach((g,i)=>{
+     connect(g,['#afffdf','#fff4b4','#c9deff'][i],['','20 20','4 14'][i])
+     for(let n of g)badge(...point(n),i+2,['#afffdf','#fff4b4','#c9deff'][i])
+   })
+   put('caption','Matching numbers show the next three cuts.','相同的數字要一起剪，依序剪 2、3、4。')
+   put('verdict','B keeps all three pairs.','B　後面三刀都有著落。')
+   put('meaning','Fold top to bottom for the rightmost pair (2). Turn halfway for the pair on opposite edges (3). Fold along the diagonal ↘ for the last pair (4). Every diamond is used once.','先上下對摺，剪最右邊的兩顆 2。旋轉半圈，剪上緣和下緣的 3。最後沿 ↘ 對摺，收掉兩顆 4。每顆菱形剛好用一次。')
+ }else{
+   ;(current===0?[7,10]:[7,10,11]).forEach(n=>badge(...point(n),'×','#fff5df','#89211a'))
+   put('caption','A cross marks a diamond with no future partner.','打叉的菱形在後面幾摺都找不到搭檔。')
+   if(current===0){
+     put('verdict','A leaves two diamonds stranded.','A　留下兩顆落單的菱形。')
+     put('meaning','You can still find a pair for each fold. But the two crosses in row 2 only match left to right, and you have already used that fold. Try another pair.','剩下三種摺法各自都找得到一對。可是第二列打叉的兩顆只能左右成對，第一摺已經用掉了。換一對試試。')
+   }else{
+     put('verdict','C removes the only diagonal pair.','C　把唯一一對斜摺拆散了。')
+     put('meaning','The bottom-left diamond in row 5 was needed to match the right-hand diamond in row 1 across the ↘ fold. Without it you can make the next cut, but never the last one.','第 5 列最左邊那顆，本來能和第 1 列靠右的菱形沿 ↘ 對摺。先把它剪走，下一刀還能剪，最後一摺卻一定會卡住。')
+   }
+ }
+ $('plate').innerHTML=parts.join('')
+}
+$('lang').onclick=()=>{lang=lang==='zh'?'en':'zh';lesson();try{history.replaceState(null,'','?lang='+lang)}catch{}}
+$('restart').onclick=()=>choose(-1)
+lesson()
+})
+</script>
+</body>
+</html>
