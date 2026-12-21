@@ -1,0 +1,42 @@
+name: "Yuzu Dip · 水豚藏橘子"
+description: "Ask about a round, an event or web licensing. 詢問遊戲、活動或授權。"
+title: "[Yuzu Dip] Game question · 遊戲詢問"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **公開留言。** 請保留預設標題，只選下方選項。別貼姓名、公司、聯絡資料、網址或檔案。詢問不收費，不成立訂單。RowReceipt 用 AI 協助整理需求。
+
+        **Public post.** Your account, title and choices will be visible. Keep the default title. No names, links, files or contact details. Questions are free and create no order. RowReceipt uses AI assistance.
+  - type: dropdown
+    id: topic
+    attributes:
+      label: "問題類型 · Topic"
+      options:
+        - "遊戲操作 · Playing the game"
+        - "畫面或音效 · Display or sound"
+        - "活動使用 · Event use"
+        - "單站非獨家授權 · Non-exclusive site license"
+    validations:
+      required: true
+  - type: dropdown
+    id: setup
+    attributes:
+      label: "使用情境 · Setting"
+      options:
+        - "桌上電腦 · Desktop browser"
+        - "手機或平板 · Phone or tablet"
+        - "單機投影 · One-screen event"
+        - "遊戲平台 · Games portal"
+        - "未定 · Still deciding"
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: "回覆語言 · Reply in"
+      options:
+        - "繁體中文"
+        - "English"
+    validations:
+      required: true

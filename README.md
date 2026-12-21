@@ -16,6 +16,8 @@
 
 [補拍簿](https://a88132100.github.io/RowReceipt/bupai/)　先列要拍的地方，再找漏拍的施工前、中、後照片。免費整理三個點位，下載可編輯 Word 和補拍單。照片在本機處理。[兩支手機分拍，怎麼交回同一案？](https://a88132100.github.io/RowReceipt/bupai/relay/) · [兩份 Word 有沒有貼到同一張原圖？免費查重圖](https://a88132100.github.io/RowReceipt/bupai/repeat/) · [48 張還少哪兩張？34 秒示範與照片判讀練習](https://a88132100.github.io/RowReceipt/bupai/48/) · [輸出樣本](media/bupai/) · [工作版 NT$249，批次收圖與 100 點位](https://portaly.cc/wunbai__0407/product/2od8fjKlWMVKai52D49n)
 
+[水豚藏橘子](https://a88132100.github.io/RowReceipt/yuzu-dip/?lang=zh) · [Yuzu Dip](https://a88132100.github.io/RowReceipt/yuzu-dip/?lang=en)　開始前先找出頭上有橘子的水豚。雪把木桶蓋住後，跟著它換位。可以自己玩，也能全場用手指比號碼。揭曉後按 R，跟橘子半速重看。[30 秒示範、操作與測試範圍](docs/yuzu-dip/)
+
 [合桌點燈](https://a88132100.github.io/RowReceipt/lantern-workshop/table/) · [Lantern Table](https://a88132100.github.io/RowReceipt/lantern-workshop/table/?lang=en) · [黑白線索卡和主持稿](https://a88132100.github.io/RowReceipt/lantern-workshop/table/lantern-table.pdf)　每桌 4–8 人。聽完四句話，找出六盞燈裡唯一符合的那盞。可用手機、投影或全紙本。三回合免費，與剪紙賀卡分開。
 
 [每日一燈](https://a88132100.github.io/RowReceipt/snip-light/daily/?lang=zh) · [A Snip of Light Daily](https://a88132100.github.io/RowReceipt/snip-light/daily/)　台灣每天早上 8 點換題，照摺法剪 4 到 6 次，存下當天的燈花。免費免登入。[中英玩法與 AI 分工](docs/snip-light/daily/README.md)。 [三選一練習紙](https://a88132100.github.io/RowReceipt/snip-light/daily/first-cut.html?lang=zh) · [Strategy](https://a88132100.github.io/RowReceipt/snip-light/daily/first-cut.html?lang=en)
