@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="The paper rabbit holding a lit lantern on the game’s title screen">
 <meta name="theme-color" content="#042d30">
 <link rel="icon" type="image/png" href="Icon-512.png">
-<link rel="stylesheet" href="folio.css">
+<link rel="stylesheet" href="folio.css?v=story1">
 <script defer src="cut.js"></script>
 </head>
 <body id="top">
@@ -33,7 +33,7 @@
  <h1>A Snip of Light</h1>
  <h2>One cut lights the first lantern.</h2><p class="lead">Hold a gold diamond to see its mirror. Release to cut both. Later, the paper turns between cuts and a perfectly legal move can leave you stuck.</p>
  <div class="links"><a class="primary" href="../?lang=en">Play all 24 levels <span aria-hidden="true">↗</span></a><a lang="zh-Hant" href="../?lang=zh">繁中試玩</a></div>
- <p><a href="../classroom/">Classroom puzzles &amp; printable worksheet →</a></p>
+ <p class="more"><a href="../classroom/">Classroom puzzles &amp; printable worksheet →</a><a href="#story">Story edition under 1 MB ↓</a></p>
  </div>
  <a class="banner" href="../?lang=en" aria-label="Play A Snip of Light in English"><img src="A-Snip-of-Light-1600.png" width="1600" height="900" alt="The paper rabbit holding a lit lantern on the game’s title screen" fetchpriority="high"></a>
 </section>
@@ -74,8 +74,18 @@
 <details><summary>Test coverage</summary><p>All 24 puzzles were solved in automated Windows checks using Chrome, Edge and Playwright’s Firefox and WebKit. Touch was simulated. Physical phones, Safari and Chromebooks remain untested. Frame rate varies by device.</p></details>
 <details><summary>How it was made</summary><p>RowReceipt worked with OpenAI Codex on game design, logic, text, procedural papercuts, synthesized music, testing and this page. OpenAI’s image model generated the rabbit and landscape. Font subsets of Fraunces and Noto Serif TC are credited under SIL OFL 1.1 inside the game.</p></details></div>
 </section>
+<section id="story" class="bound" aria-labelledby="story-title">
+<div><p class="eyebrow">Story edition · The Walk Home</p><h2 id="story-title">A trail of tiny tracks</h2>
+<p>A rabbit lifts a lantern. A second set of footprints appears on the path. Who went ahead? Each of the 24 puzzles opens one page of the story in English and Traditional Chinese.</p>
+<p>The public game saves progress when storage is available and lets players write a card. The story edition runs from one HTML file (980,885 bytes) with no text entry, card export or external requests. Progress resets on reload.</p>
+<p class="dm">All 24 levels passed automated tests on Windows, including in a restricted frame. Touch was simulated. Physical phones and publisher integrations remain untested.</p>
+<p><a href="#license">See licensing options ↓</a></p></div>
+<figure><a href="Story-en-844.webp"><picture>
+<source media="(max-width:540px)" width="390" height="844" srcset="Story-en-390.webp">
+<img src="Story-en-844.webp" width="844" height="390" loading="lazy" decoding="async" alt="First Light, the rabbit’s first story page with a red and gold flower lantern"></picture></a><figcaption>Page 01 · First Light. Open the landscape screenshot for review.</figcaption></figure>
+</section>
 <section class="warm" id="license"><div class="deal bound">
-<div><p class="eyebrow">For game publishers</p><h2>Bring the lanterns to your site</h2><p>Interested in a paid, non-exclusive HTML5 license? We can discuss the host, branding and a version with preset greetings. Any hosting, usage rights and fee require a separate agreement.</p>
+<div><p class="eyebrow">For game publishers</p><h2>Bring the lanterns to your site</h2><p>Interested in a paid, non-exclusive HTML5 license? Let us know whether you prefer the greeting cards or the story for your site. Any hosting, usage rights and fee require a separate agreement.</p>
 <a class="primary" rel="noopener noreferrer" href="https://github.com/a88132100/RowReceipt/issues/new?template=lantern.yml">Ask about licensing <span aria-hidden="true">↗</span></a><small>Opens a public GitHub form. Choose “Non-exclusive HTML5 licensing”. Leave out private details. An inquiry is free and creates no order.</small></div>
 <aside><h3>Running your own event?</h3><p>The event edition works for one organizer’s own events. Game portal distribution is separate.</p><a href="../../lantern-workshop/#en">See Lantern Workshop ↗</a></aside>
 </div></section>

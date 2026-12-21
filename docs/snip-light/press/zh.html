@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="遊戲英文首頁，紙兔捧著一盞點亮的窗花">
 <meta name="theme-color" content="#042d30">
 <link rel="icon" type="image/png" href="Icon-512.png">
-<link rel="stylesheet" href="folio.css">
+<link rel="stylesheet" href="folio.css?v=story1">
 <script defer src="cut.js"></script>
 </head>
 <body id="top">
@@ -33,7 +33,7 @@
  <h1>一剪燈花</h1>
  <h2>第一盞燈，只要一刀。</h2><p class="lead">按住一個金色菱形，先看另一邊會剪到哪裡。鬆手，兩邊一起亮起。後面的摺法會變，這一刀剪得下去，下一刀卻可能無路可走。</p>
  <div class="links"><a class="primary" href="../?lang=zh">玩完整 24 關 <span aria-hidden="true">↗</span></a><a lang="en" href="../?lang=en">Play in English</a></div>
- <p><a href="../classroom/zh.html">玩教學版燈謎、印一頁練習單 →</a></p>
+ <p class="more"><a href="../classroom/zh.html">玩教學版燈謎、印一頁練習單 →</a><a href="#story">不到 1 MB 的故事版 ↓</a></p>
  </div>
  <a class="banner" href="../?lang=zh" aria-label="打開繁中版一剪燈花"><img src="A-Snip-of-Light-1600.png" width="1600" height="900" alt="遊戲英文首頁，紙兔捧著一盞點亮的窗花" fetchpriority="high"></a>
 </section>
@@ -74,8 +74,18 @@
 <details><summary>測試範圍</summary><p>已在 Windows 的 Chrome、Edge 和 Playwright 測試版 Firefox、WebKit 自動解完 24 關。觸控為模擬，尚未測過實體手機、Safari 或 Chromebook。更新頻率依裝置而異。</p></details>
 <details><summary>製作與字型</summary><p>RowReceipt 與 OpenAI Codex 協作遊戲設計、邏輯、文字、程式剪紙圖樣、合成音樂、測試和本頁。紙兔與山城為 OpenAI 圖像模型生成。遊戲製作名單附 Fraunces 和 Noto Serif TC 子集的 SIL OFL 1.1 授權。</p></details></div>
 </section>
+<section id="story" class="bound" aria-labelledby="story-title">
+<div><p class="eyebrow">故事版　／　小兔歸途</p><h2 id="story-title">跟著小腳印回家</h2>
+<p>小兔舉高花燈，發現前面多了一串腳印。誰先走過這條路？解開一盞燈，讀一頁故事。共 24 關，隨時可切換繁中和英文。</p>
+<p>公開試玩版可寫祝福卡，在瀏覽器允許儲存時會保留進度。故事版只有一個 HTML 檔（980,885 位元組），無須輸入文字，不下載卡片、不連外。重整後進度歸零。</p>
+<p class="dm">Windows 自動測試已走完 24 關，含受限框架環境。觸控為模擬，尚未測過實體手機和發行商平台。</p>
+<p><a href="#license">洽談遊戲授權 ↓</a></p></div>
+<figure><a href="Story-zh-844.webp"><picture>
+<source media="(max-width:540px)" width="390" height="844" srcset="Story-zh-390.webp">
+<img src="Story-zh-844.webp" width="844" height="390" loading="lazy" decoding="async" alt="初燈的紅金花燈和小兔舉高燈籠後看見腳印的第一段故事"></picture></a><figcaption>第 01 頁〈初燈〉。點圖查看橫式原始畫面，僅供審閱。</figcaption></figure>
+</section>
 <section class="warm" id="license"><div class="deal bound">
-<div><p class="eyebrow">遊戲平台合作</p><h2>把花燈帶到你的網站</h2><p>可洽談 HTML5 付費非獨家授權，包括刊登平台、品牌露出和固定祝福語版本。代管、使用範圍和費用都需另行議定。</p>
+<div><p class="eyebrow">遊戲平台合作</p><h2>把花燈帶到你的網站</h2><p>HTML5 付費非獨家授權可選祝福卡版或《小兔歸途》故事版。代管、使用範圍和費用都需另行議定。</p>
 <a class="primary" rel="noopener noreferrer" href="https://github.com/a88132100/RowReceipt/issues/new?template=lantern.yml">詢問遊戲授權 <span aria-hidden="true">↗</span></a><small>會開啟 GitHub 公開表單。選擇「非獨家網頁授權」，請勿填寫私人資料。詢問免費，不會成立訂單。</small></div>
 <aside><h3>想在自己的活動現場用？</h3><p>活動版限同一主辦單位的自辦活動，遊戲平台發行另議。</p><a href="../../lantern-workshop/#zh">看看燈花工房 ↗</a></aside>
 </div></section>
