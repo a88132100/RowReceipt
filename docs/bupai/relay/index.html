@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-T47GsTGDfGv3eekYd6xW2Zh8y2LSe7zf+sDIeKWBtSc='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f5ec">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>補拍接力｜不同手機分拍施工前後照，按點位打包 ZIP・補拍簿</title>
+<meta name="description" content="同事用不同手機拍施工前中後照，怎麼放回同一份紀錄？開啟收圖單，按點位選圖，把有拍到的 JPEG 副本依資料夾打包成 ZIP。免費、免登入、照片留在裝置內，附三格插畫練習。">
+<link rel="canonical" href="https://a88132100.github.io/RowReceipt/bupai/relay/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="補拍接力｜兩支手機分拍，照點位交圖">
+<meta property="og:description" content="工地收圖免改檔名。選好自己負責的格子，下載 JPEG 副本和回傳單。">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:url" content="https://a88132100.github.io/RowReceipt/bupai/relay/">
+<meta property="og:image" content="https://a88132100.github.io/RowReceipt/bupai/relay/share.jpg">
+<meta property="og:image:alt" content="補拍接力的手機收圖頁與中庭長椅施工前後插畫">
+<style>:root{--paper:#f6f5ec;--fg:#163d39;--soft:#496562;--sea:#076251;--pine:#103f39;--lime:#dcf287;--rust:#a43d20;--rule:#ced8ca;--warm:#fffefa;--amber:#ffd174;font:16px/1.58 "Segoe UI","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--fg);background:var(--paper);color-scheme:light;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}body,h1,h2,h3,p,figure,ol{margin:0}body{min-width:0}button,input,textarea{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer;appearance:none;touch-action:manipulation}button:disabled{opacity:.55;cursor:default}button,a{line-height:1.4;-webkit-tap-highlight-color:#0f736b24}a{color:var(--sea);font-weight:750;text-decoration-thickness:1.4px;text-underline-offset:4px;text-decoration-color:#7fac9b}button:hover:not(:disabled),a:hover{filter:brightness(.93)}button:active:not(:disabled){transform:translateY(1px)}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ae501e;outline-offset:3px}h1,h2,h3{line-height:1.27;text-wrap:balance}p{line-height:1.75}p,b,h2,span{overflow-wrap:anywhere}
+[hidden]{display:none!important}.i{display:inline-block;flex:none;vertical-align:-.22em;width:1.15em;height:1.15em;stroke:currentColor;stroke-width:1.85;fill:none;stroke-linecap:round;stroke-linejoin:round}.defs{width:0;height:0;position:absolute}.frame{width:min(1100px,92%);margin:auto}.site,.mark,.arthead,figcaption,.lead,.counter,.dialog-top,footer,.dock>div{display:flex;justify-content:space-between;align-items:center;gap:12px}.site{height:80px;border-bottom:1px solid var(--rule)}.mark{justify-content:flex-start;font-size:21px;letter-spacing:.05em}.mark>.i{width:39px;height:39px;color:var(--lime);padding:7px;background:var(--pine);border-radius:12px}.subname,.sub,.limit{font-size:14px;color:var(--soft);font-weight:450;line-height:1.65}.subname{border-left:1px solid #acbeb4;padding-left:15px;margin-left:3px}.plain,.under,.textact{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:710;min-height:44px}.under{color:var(--sea);font-size:15px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#8aafa0}.plain:hover,.under:hover,.textact:hover{color:#9a421b}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,6vw,92px);align-items:center;padding:clamp(42px,5vw,72px) 1.2% 44px}.flag{display:inline-flex;align-items:center;gap:9px;color:var(--sea);font-size:14px;font-weight:bold;letter-spacing:.06em}.flag i{display:inline-block;background:#138468;width:9px;height:9px;border-radius:50%;box-shadow:0 0 0 4px #d8eacc}.hero h1{font-weight:900;font-size:clamp(42px,4.6vw,63px);letter-spacing:-.047em;margin:19px 0 17px;line-height:1.18}.hero h1 em{color:#08705f;font-style:normal;text-decoration:underline var(--amber) 8px;text-underline-offset:-.01em;text-decoration-skip-ink:none}.intro{font-size:18px;color:#385856;max-width:24em;line-height:1.78}.main-actions,.toggles,#bottom{display:flex;align-items:center;gap:12px}.main-actions{margin:27px 0 9px}.act{min-height:51px;display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;gap:10px;border-radius:13px;font-size:16px;font-weight:bold;text-decoration:none;border:1px solid transparent;min-width:0}.solid{background:var(--pine);color:white;box-shadow:0 2px 0 #082c2733}.solid:hover:not(:disabled){background:#136655}.paper{background:var(--warm);border-color:#a7bcad}.main-actions>.act{font-size:17px;min-height:56px}.main-actions .solid{padding-inline:26px}.solid>.i{color:var(--lime)}.pitch .under{margin-top:7px}
+.postcard{isolation:isolate;position:relative;background:var(--warm);border:1px solid #b4c5b9;border-radius:24px;box-shadow:0 16px 34px -20px #2d564b41,0 4px 0 #cfdbc9;overflow:hidden;min-width:0}.postcard:before{content:"";display:block;height:9px;background:repeating-linear-gradient(-55deg,#dee998 0 15px,#115546 15px 30px)}.arthead{justify-content:flex-start;padding:19px 22px;font-size:19px;font-weight:bold}.code{background:var(--pine);color:white;border-radius:7px;display:inline-block;font:700 17px/1.15 Consolas,"Courier New",monospace;letter-spacing:.035em;padding:6px 10px;max-width:100%}.mini{color:#586b64;margin-left:auto;font-size:13px;font-weight:500}.art{margin:0 18px;background-color:#f5f2de;border-radius:12px;overflow:hidden;aspect-ratio:3/2}.art canvas{display:block;width:100%;height:auto}figcaption{padding:17px 19px 20px}.switch{display:flex;align-items:center;gap:3px;border-radius:12px;padding:4px;background:#ebeee5}.switch button,.filter{font-size:15px;font-weight:680;min-height:42px;padding:0 14px;border-radius:9px;white-space:nowrap}.switch button[aria-pressed=true]{background:#fff;box-shadow:0 2px 4px #20362b20;color:#035448}.artdesc{font-size:14px;color:var(--soft)}.privacy{display:flex;align-items:flex-start;gap:12px;background:#e8eddd;border:1px solid #d7dfc9;border-radius:15px;padding:18px 22px;font-size:15px;line-height:1.7}.privacy .i{width:22px;height:22px;color:var(--sea);margin-top:1px}
+.split{display:grid;grid-template-columns:1.1fr 1fr;gap:8%;margin:58px 0;padding:0 1.2%}.split h2{font-size:27px}.steps ol{list-style:none;padding:0;counter-reset:n;margin:28px 0 0}.steps li{padding:0 0 24px 46px;position:relative;counter-increment:n}.steps li:before{content:counter(n);font:700 17px/32px Consolas,monospace;text-align:center;position:absolute;left:0;top:0;display:block;width:32px;height:32px;border:1px solid #b8c7b6;background:var(--warm);border-radius:50%}.steps li b{font-size:18px}.steps li p,.pro p{font-size:16px;color:#415d58;margin-top:6px}.pro{padding:clamp(22px,3.1vw,38px);background:#e4eece;border:1px solid #d1dfbd;border-radius:22px;align-self:start}.tag{display:inline-block;font-size:14px;font-weight:720;color:var(--sea);letter-spacing:.04em;margin-bottom:10px}.pro p{margin-top:16px}.pro p.limit{font-size:14px}.case{display:block;max-width:max-content;margin-top:20px}.sale{margin-top:23px}.sale .i{margin-left:10px}footer{border-top:1px solid var(--rule);padding:24px 0 35px;color:var(--soft);font-size:14px;justify-content:flex-start;flex-wrap:wrap}footer a{margin-left:auto}
+#board{max-width:810px;margin:auto;padding:12px 0 122px}.lead{margin-bottom:14px}.lead .plain{font-size:15px;color:var(--sea)}#practice,.band{background:#fff1cc;color:#764117;border-radius:12px;padding:12px 16px;font-size:14px;margin-bottom:18px}.counter h1{font-size:30px;outline:0}.counter p{font-size:14px;margin-top:6px;color:var(--soft)}.score{white-space:nowrap;color:#44645b}.score b{font:750 44px/1.2 Consolas,"Courier New",monospace;color:var(--sea)}.meter{height:8px;display:flex;gap:0;overflow:hidden;border-radius:12px;background:#dfe4d6;margin:16px 0 18px}.meter i{display:block}#done{background:#08705f}#miss{background:#e4a646}#filters{display:flex;flex-wrap:wrap;gap:8px}.filter{background:var(--warm);border:1px solid #becabf;padding:0 16px}.filter[aria-pressed=true]{background:var(--pine);color:#fff;border-color:var(--pine)}.find{display:flex;align-items:center;gap:9px;padding-left:15px;border:1px solid #a2b7aa;background:#fff;border-radius:13px;margin-top:14px}.find input{border-radius:13px;min-height:44px;min-width:0;flex:1;border:none}.tip,.board-end{color:var(--soft);font-size:14px;margin:16px 0}.board-end{text-align:center;margin-top:23px}
+#jobs{display:grid;gap:12px}.row{padding:18px;background:var(--warm);border:1px solid #c3d1c6;border-radius:18px;display:grid;grid-template-columns:112px 1fr auto;align-items:center;gap:20px;min-width:0;scroll-margin-block:12px 110px}.face{background:#eaf0e8;aspect-ratio:1.12;border-radius:12px;display:grid;place-items:center;align-self:start;justify-self:stretch;position:relative;border:1px dashed #90a89b;overflow:hidden}.face img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}.face .i{width:31px;height:31px;color:#4d7667}.job{min-width:0}.jobtitle{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:19px}.jobnote{line-height:1.55;margin-top:6px;white-space:pre-wrap;color:#47605c}.state{font-size:14px;font-weight:bold;color:#735227;display:inline-flex;align-items:center;gap:6px;margin-top:5px}.state:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}.filled{border-color:#91bdab}.filled .face{background:#173c37;border:0}.filled .face .i{position:absolute;bottom:5px;right:5px;width:26px;height:26px;padding:4px;color:white;background:#12342de6;border-radius:7px}.filled .state{color:var(--sea)}.muted .face{background:#fff2d5;border-color:#c8b880}.muted .state{color:#90431a}.rowacts{display:flex;align-items:center;gap:18px}.mini-act{min-height:46px;padding:10px 16px}.pick{background:var(--lime);color:#183f35;border-color:#c0d677}.textact{color:var(--soft);font-size:15px}.empty{padding:40px 12px;text-align:center;background:var(--warm);border-radius:15px}
+.dock{position:fixed;bottom:0;z-index:2;left:0;right:0;background:var(--warm);border-top:1px solid #cad4c4;padding:13px 0 calc(13px + env(safe-area-inset-bottom));box-shadow:0 -5px 24px #1d382112}.dock>div{max-width:min(810px,92%);margin:auto}.summary b,.summary span{display:block}.summary b{font-size:18px}.summary span{font-size:13px;color:var(--soft)}.dock .act{min-width:190px}
+dialog{width:min(500px,94%);max-width:94%;max-height:90vh;max-height:90dvh;overflow:hidden;border-radius:22px;padding:0;border:1px solid #aac4b3;color:var(--fg);background:#fffefa;box-shadow:0 22px 66px #102d2c44}dialog[open]{display:flex;flex-direction:column}body:has(dialog[open]){overflow:hidden}dialog::backdrop{background:#102f2cc2}.dialog-top{padding:15px 18px 11px 23px;border-bottom:1px solid #dce5d7}.dialog-top h2{font-size:20px;overflow-wrap:anywhere;flex:1}.icon-button{display:grid;flex:none;place-items:center;background:#eef0e5;border-radius:50%;width:44px;height:44px}#inside{min-height:0;overflow:auto;overscroll-behavior:contain;padding:19px 23px}#inside>*+*{margin-top:14px}#inside h3{font-size:18px}#inside h3:not(:first-child){margin-top:23px}#inside>a{display:block}.lab{display:block;font-weight:700}textarea{width:100%;padding:12px 14px;background:white;resize:vertical;border:1px solid #879e8e;border-radius:10px;line-height:1.4;font-size:18px}.toggles{gap:8px;flex-wrap:wrap}.toggles label{display:flex;gap:6px;align-items:center;font-weight:bold;min-height:44px;background:#eef2e6;padding:5px 12px 5px 8px;border-radius:10px}.toggles input{width:19px;height:19px;accent-color:var(--sea)}.issue{color:var(--rust);font-size:14px}.issue:empty{display:none}#bottom{border-top:1px solid #dce5d7;padding:15px 22px 18px;justify-content:flex-end;flex-wrap:wrap}#bottom .act{min-height:46px}#bottom .solid{min-width:128px}.danger{background:#943517;color:white}.choices{display:grid;gap:8px}.option{display:flex;align-items:center;border:1px solid #c6d6ca;border-radius:12px;min-height:50px;padding:10px 16px;background:#f4f7f0;font-weight:600;gap:12px;text-align:left}.zoom{width:min(780px,94%)}.enlarge{display:block;max-height:55vh;max-width:100%;margin:auto;object-fit:contain}.ledger{display:grid}.ledger-row{display:grid;align-items:center;grid-template-columns:62px minmax(0,1fr) auto auto;gap:12px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:14px}.ledger-row img,.ledger-row i{background:#e9eee5;text-align:center;display:block;height:46px;width:100%;line-height:46px;object-fit:contain;border-radius:6px}.ledger-row b{font-family:Consolas,monospace}.ledger-row strong{min-width:4em;color:#805321}.ledger-row .yes{color:var(--sea)}.veil{display:grid;position:fixed;inset:0;z-index:9;place-content:center;background:#113b35ee;color:white;font-size:19px;font-weight:700}#toast{z-index:4;position:fixed;bottom:calc(94px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;border-radius:18px;background:#123e36f5;color:#fff;padding:12px 20px;box-shadow:0 6px 22px #123b3533;pointer-events:none;font-size:15px}
+@media(max-width:900px){.hero{grid-template-columns:1.05fr 1fr;gap:24px;padding:38px 0}.intro{font-size:17px}.main-actions .act{font-size:16px;padding-inline:14px}.hero h1{font-size:clamp(36px,4.75vw,44px)}.arthead{padding:15px}.art{margin:0 12px}figcaption{padding:12px;gap:8px}.artdesc{font-size:13px}.switch button{padding:0 11px;font-size:14px}.split{gap:5%;padding:0}.row{grid-template-columns:92px 1fr auto;gap:15px}.rowacts{gap:12px}.jobtitle{font-size:18px}.mini-act{padding:9px 12px}}
+@media(max-width:740px){.frame{max-width:560px}.site{height:67px}.mark{font-size:19px;gap:9px}.mark>.i{height:35px;width:35px}.subname{display:none}.plain{font-size:15px}.hero{grid-template-columns:1fr;gap:24px;padding:28px 0}.hero h1{font-size:clamp(35px,8.9vw,46px);margin:14px 0;line-height:1.23}.intro{font-size:16px;max-width:28em}.main-actions{margin-top:21px;gap:10px}.main-actions .act{font-size:16px;padding-inline:8px;flex:1;min-height:52px;gap:7px}.main-actions .solid{flex:1.24}.pitch .under{margin-top:3px}.postcard{border-radius:19px}.split{grid-template-columns:1fr;gap:37px;margin:37px 0}.split h2{font-size:23px}.privacy{padding:16px;font-size:14px}.artdesc{font-size:14px}.score b{font-size:36px}.counter h1{font-size:25px}.sub{font-size:13px}footer{display:grid;gap:7px}footer a{margin:5px 0}.steps li p,.pro p{font-size:15px}.row{grid-template-columns:86px minmax(0,1fr);padding:14px;gap:12px}.face{aspect-ratio:1/1}.jobnote{font-size:15px}.rowacts{grid-column:1/-1;gap:9px}.mini-act{flex:1}.textact{flex:.78}.dock .act{min-width:0}.lead{margin-bottom:7px}#board{padding-top:4px}.jobtitle .code{font-size:16px}.tip{line-height:1.55;margin:13px 0}.filter{padding:0 10px}#filters{gap:6px}.counter p{font-size:13px}.summary span{font-size:12px}#toast{font-size:14px}.dock .act{padding-inline:14px}.mark strong{font-size:19px}.ledger-row{gap:8px}.dialog-top{padding:10px 12px 10px 17px}#inside{padding:16px 17px}#bottom{padding:13px 17px}#bottom .solid{min-width:0}}
+@media(max-width:475px){.hero{gap:16px}.switch button,.filter{padding-inline:9px;font-size:14px}.switch button{min-width:64px}.arthead{font-size:17px}.frame{width:91%}.counter{gap:5px;align-items:flex-start}.counter h1{font-size:24px}.counter p{font-size:13px}.score{font-size:14px}.score b{font-size:32px}.meter{margin:12px 0 14px}.ledger-row{grid-template-columns:46px minmax(0,1fr) auto auto;font-size:13px;gap:7px}#filters{gap:5px}.filter{flex:1;padding-inline:4px;min-height:44px}.toggles{gap:6px}.toggles label{font-size:14px;padding:4px 7px;gap:3px}.toggles input{margin:0 3px 0 0}.sub{font-size:14px}.pitch .sub{font-size:13px}.jobtitle{font-size:17px}.dock>div{max-width:91%}.summary b{font-size:16px}}
+@media(max-width:359px){.hero h1{font-size:32px}.main-actions .act{padding-inline:5px;font-size:15px;gap:4px}.privacy{padding:12px;gap:7px}.artdesc{font-size:12px}.switch button{min-width:0;padding-inline:7px}.arthead{gap:8px;padding:14px 12px}.act{padding-inline:12px}.under{font-size:14px}.filter{font-size:13px;padding-inline:2px}.row{grid-template-columns:70px minmax(0,1fr);gap:10px;padding:12px}.dock .act{padding-inline:12px;font-size:15px;gap:5px}#bottom{gap:8px}.dialog-top h2{font-size:18px}figcaption{flex-wrap:wrap}.score{font-size:13px}.score b{font-size:28px}}
+@media(max-height:475px) and (orientation:landscape){.dock{padding-block:6px}.dock .act{min-height:42px}.site{height:52px}.hero{padding-top:22px}.dialog-top{padding-block:4px}#inside{padding-block:12px}#bottom{padding-block:7px}#bottom .act{min-height:40px;padding-block:8px}.row{scroll-margin-bottom:65px}.counter p{margin-top:3px}}
+@media(forced-colors:active){button,a{border:1px solid ButtonText}.filter[aria-pressed=true],.switch button[aria-pressed=true]{outline:2px solid Highlight}}
+.sheetlink{display:flex;gap:26px;align-items:center;margin:28px 0 0;padding:16px 22px;border:1px solid var(--rule);background:var(--warm);border-radius:20px}.sheetlink img{border:1px solid #d6dfcd;background:white;border-radius:13px;image-rendering:pixelated}.sheetlink h2{font-size:21px}.sheetlink p{margin:7px 0 5px;color:var(--soft)}.carddl{display:inline-flex;align-items:center;gap:7px;min-height:44px}.sheetlink+ .split{margin-top:43px}footer a+a{margin-left:11px}
+@media(max-width:740px){.sheetlink{padding:18px;display:block;margin-top:18px}.sheetlink img{display:none}.sheetlink h2{font-size:20px}.sheetlink p{font-size:15px}.carddl{font-size:15px}footer a+a{margin:6px 0 0}}
+@media print{.sheetlink img{display:block}.sheetlink{display:flex}.dock,button{display:none!important}}
+</style>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><symbol id="i-badge" viewBox="0 0 24 24"><path d="M4 4h6l2 3h8v13H4z M8 14l3 3 5-6"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M2 7V4h7l2 3h9v3 M2 7v12a1 1 0 0 0 1 1h16l3-10H6L3 20"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol><symbol id="i-out" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M9 9a3 3 0 0 1 6 0c0 3-3 2-3 5m0 3h.01"/></symbol><symbol id="i-add" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 1.5 21h21L12 3ZM12 10v4m0 3h.01"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><path d="M6 10h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2ZM8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol><symbol id="i-paper" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM9 11h6m-6 5h6M14 3v5h5"/></symbol><symbol id="i-find" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol><symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol><symbol id="i-photo" viewBox="0 0 24 24"><path d="M4 7h4l2-3h4l2 3h4a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2ZM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></symbol><symbol id="i-dots" viewBox="0 0 24 24"><path d="M5 12h.25m6.75 0h.25m6.75 0h.25" stroke-width="3"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M15 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM4 20a8 6 0 0 1 16 0"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 5 3 11l6 6m-5-6h10a6 6 0 0 1 6 6v2"/></symbol></defs></svg>
+<div class="frame">
+<header class="site"><div class="mark"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-badge"></use></svg><strong>補拍接力</strong><span class="subname">補拍簿 · 手機收圖</span></div>
+<button id="how" class="plain"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-help"></use></svg> 怎麼交圖</button></header>
+<noscript>請使用可執行 JavaScript 的瀏覽器。若在通訊軟體內打不開，請改用手機的系統瀏覽器。</noscript>
+<main>
+<section id="welcome">
+ <div class="hero">
+  <div class="pitch">
+   <span class="flag"><i></i> 現場收圖工具　免費</span>
+   <h1>兩支手機分拍，<br><em>照點位</em>交圖。</h1>
+   <p class="intro">你拍施工前，同事拍施工後。各自打開同一張清單，放好負責的照片，分別下載 ZIP 交回。</p>
+   <div class="main-actions">
+    <button class="act solid" id="open"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-folder"></use></svg> 開啟收圖單</button>
+    <button class="act paper" id="try"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"></use></svg> 試交 3 格</button>
+   </div>
+   <p class="sub">收補拍簿的空白 ZIP 或收圖清單 TXT。試交只用插畫。</p>
+   <button id="manual" class="under"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-add"></use></svg> 沒有清單？自己列 1 至 3 個點位</button>
+  </div>
+  <figure class="postcard">
+   <div class="arthead"><span class="code">B01</span><span>中庭長椅</span><span class="mini">插畫練習</span></div>
+   <div class="art" id="scene" aria-hidden="true"></div>
+   <figcaption>
+    <div class="switch" role="group" aria-label="切換中庭長椅插畫"><button data-art="0" aria-pressed="true">施工前</button><button data-art="2" aria-pressed="false">施工後</button></div>
+    <span class="artdesc" id="explain" aria-live="polite">甲拍下破損處</span>
+   </figcaption>
+  </figure>
+ </div>
+ <aside class="privacy"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-lock"></use></svg><div><strong>照片只在這裡整理。</strong>不登入、不上傳。關閉或重整就會清空，離開前先下載。交回的是 JPEG 副本，請另存原檔。</div></aside>
+ <section class="sheetlink"><img alt="用另一台裝置掃碼開啟補拍接力，網址不含案件資料" width="144" height="144" src="data:image/png;base64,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"><div><h2>帶到手機，分給同事</h2><p>掃碼只會開啟工具。要帶去現場，可把一張 A4 剪成兩張交接卡，填好代碼交給兩人。</p><a class="carddl" href="field-cards.pdf" target="_blank" rel="noopener noreferrer" download="補拍接力-施工照片交接卡.pdf"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down"></use></svg> 下載雙人交接卡 · A4 PDF</a></div></section>
+ <div class="split">
+  <section class="steps">
+   <h2>同一個點位，分兩次交</h2>
+   <ol>
+    <li><b>先約好編號</b><p>例如「B01 中庭長椅」。兩人都開同一份收圖單，先口頭確認是同一個工程、同一個角度。</p></li>
+    <li><b>一人交一包</b><p>甲放 B01 的施工前，乙放施工後。沒拍到就註明，別用完工照補前面的格子。</p></li>
+    <li><b>電腦分開解壓縮</b><p>兩包不要互相覆蓋。開啟原本的補拍簿專案，按「整個資料夾」，依序選兩個「回收區」。有衝突時保留原照，人工確認。</p></li>
+   </ol>
+   <a href="https://a88132100.github.io/RowReceipt/bupai/" target="_blank" rel="noopener noreferrer">試用電腦版 · 免費 3 處 <svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"></use></svg></a>
+  </section>
+  <section class="pro">
+   <span class="tag">給整理照片的人</span>
+   <h2>整棟樓，缺哪幾張？</h2>
+   <p>補拍簿工作版可在電腦整理 100 處，按缺照或重拍項目建立空白收圖包，最後輸出 Word 照片表。現場同事只用這個免費頁面。</p>
+   <p class="limit">單人使用 · Windows 電腦 Chrome 或 Edge。不能把付費程式轉傳給同事。請先用免費版試做並檢查 Word 版面。</p>
+   <a class="case" href="https://a88132100.github.io/RowReceipt/bupai/48/" target="_blank" rel="noopener noreferrer">看 48 張查漏示範與 Word 樣張 <svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"></use></svg></a>
+   <a class="act solid sale" href="https://portaly.cc/wunbai__0407/product/2od8fjKlWMVKai52D49n" target="_blank" rel="noopener noreferrer">看工作版　NT$249 <svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"></use></svg></a>
+  </section>
+ </div>
+</section>
+<section id="board" hidden>
+ <div class="lead"><button id="leave" class="plain"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-back"></use></svg> 換清單</button><button id="give" class="plain"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-paper"></use></svg> 空白單</button></div>
+ <div id="practice" hidden>插畫練習 · 不能放入實拍照，練習檔不可當現場紀錄</div>
+ <div class="counter"><div><h1 id="caption" tabindex="-1">這次交哪些？</h1><p id="stats" aria-live="polite"></p></div><div class="score"><b id="have">0</b><span id="target"></span></div></div>
+ <div class="meter" aria-hidden="true"><i id="done"></i><i id="miss"></i></div>
+ <div id="filters" role="group" aria-label="篩選要看的格子"></div>
+ <div class="find" id="finder" hidden><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-find"></use></svg><input id="search" inputmode="text" type="search" autocomplete="off" placeholder="找編號或位置" maxlength="50" aria-label="找編號或位置"></div>
+ <p class="tip" id="tip"></p>
+ <div id="jobs"></div>
+ <p class="sub board-end">只選本次要交的格子。每包最多 24 張或 32 MB 副本。清單只留在這個分頁，切換程式前請先存檔。</p>
+ <div class="dock"><div><div class="summary"><b id="packcount">本次 0 張</b><span id="size"></span></div><button class="act solid" id="check" disabled>核對與下載 <svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-next"></use></svg></button></div></div>
+</section>
+</main>
+<footer id="foot"><b>RowReceipt</b><span>與 OpenAI Codex 協作 · 示範情境皆為虛構</span><a href="https://a88132100.github.io/RowReceipt/bupai/repeat/" target="_blank" rel="noopener noreferrer">Word 查重圖 <svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"></use></svg></a><a href="https://github.com/a88132100/RowReceipt/issues/new?template=tool-help.yml" target="_blank" rel="noopener noreferrer">公開提問 · 勿附檔案與個資 <svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"></use></svg></a></footer>
+</div>
+<input type="file" id="request" hidden accept=".txt,.zip,application/zip,text/plain">
+<input type="file" id="picture" hidden accept="image/jpeg,image/png,image/webp,.jpeg,.jpg,.png,.webp">
+<dialog id="pop" aria-labelledby="heading"><div class="dialog-top"><h2 id="heading"></h2><button class="icon-button" id="x" aria-label="關閉"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"></use></svg></button></div>
+<div id="inside"></div><div id="bottom"></div></dialog>
+<div class="veil" id="loading" role="status" hidden>正在處理副本…</div><div id="toast" role="status" aria-live="polite" hidden></div>
+<script>
+(function(){
+'use strict';
+const RelayIO=(()=>{
+ const phases=['施工前','施工中','施工後'];
+ const maxCount=300, cap=524288;
+ const enc=new TextEncoder(),decode=a=>new TextDecoder('utf-8',{fatal:true}).decode(a);
+ const isDevice=/^(?:CON|PRN|NUL|AUX|LPT\d|COM\d)$/;
+ const idRule=/^(?:[A-Z0-9]|[A-Z0-9][A-Z0-9-]{0,13}[A-Z0-9])$/;
+ function need(ok,reason){if(!ok)throw Error(reason||'這份檔案不符合收圖包格式，請向整理人索取未重壓的原始 ZIP。')}
+ function checkId(id){
+  need(idRule.test(id)&&!/^(?:BEFORE|DURING|AFTER|PRE|MID|POST|\d{8})$/.test(id),'點位編號限 1 至 15 個英文字母、數字或中間短橫。不能是階段英文或 8 位純數字。');
+  return id;
+ }
+ const safe=id=>isDevice.test(id)?'_'+id:id;
+ function job(id,p,note=''){
+  checkId(id);need(Number.isInteger(p)&&p>=0&&p<3);
+  return {id,p,note,dir:'回收區/'+safe(id)+'/'+phases[p]+'/'};
+ }
+ function manual(value,indices) {
+  const ids=value.normalize('NFKC').trim().toUpperCase().split(/[,\n、]+/).map(x=>x.trim()).filter(Boolean);
+  need(ids.length&&ids.length<=3,'請填 1 至 3 個點位，一行填一個編號。');
+  need(new Set(ids).size===ids.length,'編號重複了。每個點位填一次就好。');
+  need(indices.length&&indices.length<=3&&new Set(indices).size===indices.length,'請選擇要收的階段。');
+  return ids.flatMap(id=>indices.map(p=>job(id,p)));
+ }
+ function requestText(rows,demo=false) {
+  return ['\uFEFF'+(demo?'【插畫範例】':'')+'收圖清單','','手機開啟「補拍接力」後，按「開啟收圖單」選這份 TXT。','https://a88132100.github.io/RowReceipt/bupai/relay/','只選自己負責的照片，未拍的階段請留空。不要用後來的畫面冒充先前狀態。','','共 '+rows.length+' 格','',...rows.map(t=>'□ '+t.dir),'','請私下交回 ZIP，原始照片另外保留。'].join('\r\n');
+ }
+ function parseText(s) {
+  const lines=s.replace(/^\uFEFF/,'').split(/\r?\n/);
+  need(lines.length<=500&&/收圖清單$/.test(lines[0]),'請選原始收圖包，或其中的「請先讀我.txt」。');
+  const counts=lines.filter(l=>/^共 \d+ 格$/.test(l));
+  need(counts.length===1,'清單缺少格數。請交由整理人重做。');
+  const rows=[],dirs=new Set();
+  for (const l of lines) {
+   if (!l.startsWith('□'))continue;
+   const m=l.match(/^□ 回收區\/(_?[A-Z0-9-]{1,15})\/(施工前|施工中|施工後)\/(?:　(.*))?$/u);
+   need(m,'有一列的編號或階段格式錯誤。請重傳收圖單。');
+   const id=m[1].replace(/^_/,'');
+   const note=m[3]||'';
+   need(m[1]===safe(id)&&note.length<=700&&!/[\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/u.test(note));
+   const t=job(id,phases.indexOf(m[2]),note);
+   need(!dirs.has(t.dir),'同一格出現兩次，請檢查收圖單。');
+   dirs.add(t.dir);rows.push(t);
+  }
+  need(rows.length>=1&&rows.length<=maxCount&&new Set(rows.map(x=>x.id)).size<=100&&counts[0]==='共 '+rows.length+' 格','格數不符或超過 100 個點位，請重做收圖單。');
+  return {rows,practice:lines[0].startsWith('【插畫範例】')};
+ }
+ const table=Uint32Array.from({length:256},(_,i)=>{
+   let n=i;for(let k=0;k<8;k++)n=n&1?(n>>>1)^0xedb88320:n>>>1;return n>>>0;
+ });
+ function crc(bytes){let n=0xffffffff;for(const b of bytes)n=(n>>>8)^table[(n^b)&255];return (~n)>>>0}
+ function same(a,b){return a.length===b.length&&a.every((x,i)=>x===b[i])}
+ // Read only the stored, UTF-8, empty-folder packets created by 補拍簿.
+ // No extraction to disk, path propagation, arbitrary archive support or decompression.
+ function packet(u) {
+  need(u.length>0&&u.length<=cap,'請選 512 KB 以內的空白收圖包 ZIP 或收圖清單 TXT。');
+  const view=new DataView(u.buffer,u.byteOffset,u.byteLength);
+  const word=i=>view.getUint16(i,true),dword=i=>view.getUint32(i,true);
+  if (u.length<4||dword(0)!==0x04034b50)return parseText(decode(u));
+  const end=u.length-22;
+  need(end>0&&dword(end)===0x06054b50&&dword(end+4)===0&&word(end+20)===0);
+  const n=word(end+10),cd=dword(end+16);
+  need(n>1&&n<=maxCount+1&&n===word(end+8)&&cd+dword(end+12)===end);
+  let at=0,dir=cd,rows=null;
+  const names=[];
+  for(let i=0;i<n;i++){
+   need(at+30<=cd&&dir+46<=end&&dword(at)===0x04034b50&&dword(dir)===0x02014b50);
+   const k=word(at+26),len=dword(at+18),start=at+30+k;
+   need(word(at+6)===2048&&word(at+8)===0&&word(at+28)===0&&len===dword(at+22));
+   need(k>0&&k<145&&start+len<=cd&&dir+46+k<=end&&dword(dir+42)===at);
+   need(!word(dir+30)&&!word(dir+32)&&!word(dir+34));
+   need(same(u.subarray(at+4,at+30),u.subarray(dir+6,dir+32)));
+   const name=u.subarray(at+30,start);need(same(name,u.subarray(dir+46,dir+46+k)));
+   const item=decode(name),body=u.subarray(start,start+len);
+   need(crc(body)===dword(at+14),'收圖包可能在傳送時損壞，請重新取得。');
+   if(i===n-1){need(item==='請先讀我.txt'&&len>0);rows=parseText(decode(body))}
+   else {need(!len&&item.endsWith('/'),'請選整理人給的空白收圖包，不能讀取已放照片的 ZIP。');names.push(item)}
+   at=start+len;dir+=46+k;
+  }
+  need(rows&&at===cd&&dir===end&&rows.rows.length===names.length&&rows.rows.every((t,i)=>t.dir===names[i]),'資料夾和清單對不上，請重新取得收圖包。');
+  return rows;
+ }
+ function header(n){
+  const bytes=new Uint8Array(n),v=new DataView(bytes.buffer);
+  return {bytes,s(i,x){v.setUint16(i,x,true)},l(i,x){v.setUint32(i,x,true)}};
+ }
+ function archive(items) {
+  const out=[],center=[];let pos=0,csize=0;
+  need(items.length>=1&&items.length<=maxCount+1);
+  const seen=new Set();
+  for(const [path,bytes] of items){
+   need(typeof path==='string'&&!path.startsWith('/')&&!path.includes('..')&&!/[\\:\x00-\x1f]/.test(path)&&!seen.has(path)&&bytes instanceof Uint8Array);
+   seen.add(path);
+   const name=enc.encode(path),front=header(30),back=header(46);
+   const hash=crc(bytes);
+   front.l(0,0x04034b50);front.s(4,20);front.s(6,2048);front.s(12,33);
+   front.l(14,hash);front.l(18,bytes.length);front.l(22,bytes.length);front.s(26,name.length);
+   back.l(0,0x02014b50);back.s(4,20);back.bytes.set(front.bytes.subarray(4),6);back.l(42,pos);
+   if(path.endsWith('/'))back.l(38,16);
+   out.push(front.bytes,name,bytes);center.push(back.bytes,name);
+   pos+=30+name.length+bytes.length;csize+=46+name.length;
+  }
+  const end=header(22);end.l(0,0x06054b50);end.s(8,items.length);end.s(10,items.length);end.l(12,csize);end.l(16,pos);
+  return new Blob([...out,...center,end.bytes],{type:'application/zip'});
+ }
+ function response(rows,practice=false,mark=''){
+  need(/^[A-F0-9]{6}$/.test(mark));
+  const items=[],used=rows.filter(t=>t.pic),pending=rows.filter(t=>!t.pic);
+  const lines=['\uFEFF'+(practice?'【插畫練習，禁止當作現場紀錄】':'')+'補拍接力　回傳單　'+mark,'',
+   '本包 '+used.length+' 格／清單 '+rows.length+' 格。其他格可能由同事處理，請和原清單核對。',
+   used.length?'回收區只含 JPEG 副本，長邊最多 1440 px。未保留原檔名、拍攝日期與定位資料。':'本包只有回傳單，沒有照片與回收區。',
+   '壓縮檔的固定時間不是拍攝時間。請索取原檔核對日期、點位、階段和內容。','',
+   used.length?'請先解壓縮。用補拍簿開啟原專案，按「整個資料夾」選「回收區」。有衝突的格子請人工確認。':'請在原本的專案人工核對回報。','',
+   '本包附圖'];
+  for(const t of used){
+   const file=t.dir+t.id+'_'+phases[t.p]+'.jpg';
+   items.push([file,t.pic.bytes]);lines.push('■ '+file);
+  }
+  if(pending.length)lines.push('','本包未附圖',...pending.map(t=>'□ '+t.id+'　'+phases[t.p]+'　'+(t.absent?'現場回報未拍到':t.other?'同事負責':'未處理，本次未交')));
+  items.push(['本次回傳單.txt',enc.encode(lines.join('\r\n'))]);
+  return archive(items);
+ }
+ return {phases,job,manual,packet,response,requestText,same,archive,cap,need};
+})();
+
+'use strict';
+const RelayPhoto=(()=>{
+ const ensure=RelayIO.need,MAX_PIXELS=48000000;
+ const ascii=(b,k,n)=>String.fromCharCode(...b.subarray(k,k+n));
+   function header(b,saved=false){
+    const v=new DataView(b.buffer,b.byteOffset,b.byteLength);
+    const no='請選一般 JPEG、PNG 或 WebP 靜態照片';
+    let w=0,h=0,type='';
+    ensure(b.length>=24,no);
+    if(b[0]===255&&b[1]===216){
+      type='image/jpeg';
+      for(let i=2;i+4<=b.length;){
+        if(b[i]!==255)break;
+        while(b[i]===255)i++;
+        const tag=b[i++];
+        if(tag===0xd9||tag===0xda)break;
+        if(tag===1||tag>=0xd0&&tag<=0xd7)continue;
+        if(i+2>b.length)break;
+        const len=v.getUint16(i);
+        if(len<2||i+len>b.length)break;
+        if(saved)ensure(!(tag>=0xe1&&tag<=0xef&&tag!==0xe2)&&tag!==0xfe);
+        if([0xc0,0xc1,0xc2].includes(tag)&&len>=8){h=v.getUint16(i+3);w=v.getUint16(i+5)}
+        i+=len
+      }
+    }else if(b[0]===137&&ascii(b,1,7)==='PNG\r\n\x1a\n'&&ascii(b,12,4)==='IHDR'){
+      type='image/png';w=v.getUint32(16);h=v.getUint32(20);
+      for(let i=8;i+12<=b.length;){
+        const tag=ascii(b,i+4,4);if(tag==='IDAT'||tag==='IEND')break;
+        ensure(tag!=='acTL','不支援動畫 PNG');i+=12+v.getUint32(i)
+      }
+    }else if(ascii(b,0,4)==='RIFF'&&ascii(b,8,4)==='WEBP'&&b.length>=30){
+      type='image/webp';
+      const u24=k=>b[k]+256*b[k+1]+65536*b[k+2];
+      const tag=ascii(b,12,4);
+      if(tag==='VP8X'){
+        ensure(!(b[20]&2),'不支援動畫 WebP');w=1+u24(24);h=1+u24(27)
+      }else if(tag==='VP8L'&&b[20]===0x2f){
+        const a=v.getUint32(21,true);w=(a&16383)+1;h=((a>>>14)&16383)+1
+      }else if(tag==='VP8 '){
+        w=v.getUint16(26,true)&16383;h=v.getUint16(28,true)&16383
+      }
+    }
+    ensure(type&&w&&h,no);
+    ensure(w*h<=MAX_PIXELS&&Math.max(w,h)<=16000,'照片上限 4,800 萬像素，單邊最多 16,000 px');
+    return {w,h,type}
+  }
+ // Only re-encoded renderings from an empty canvas can leave this module.
+ async function materialize(c){
+  const blob=await new Promise((ok,fail)=>c.toBlob(x=>x?ok(x):fail(Error('無法建立副本。請試較小的相片。')),'image/jpeg',0.91));
+  const bytes=new Uint8Array(await blob.arrayBuffer());
+  const check=header(bytes,true);
+  ensure(check.type==='image/jpeg'&&check.w===c.width&&check.h===c.height,'這個瀏覽器無法輸出普通的 JPEG 副本。');
+  return {bytes,width:c.width,height:c.height};
+ }
+ async function render(file){
+  ensure(file.size>0&&file.size<=24*1024*1024,'空檔或超過單張 24 MB，請換一張相片。');
+  const info=header(new Uint8Array(await file.arrayBuffer()));
+  const url=URL.createObjectURL(file.slice(0,file.size,info.type));
+  const img=new Image(),canvas=document.createElement('canvas');
+  try{
+   await new Promise((ok,fail)=>{img.onload=ok;img.onerror=()=>fail(Error('讀不到圖片。請先在相簿另存為 JPEG。'));img.src=url});
+   const w=img.naturalWidth,h=img.naturalHeight;
+   ensure(w>0&&h>0&&w*h<=MAX_PIXELS&&Math.max(w,h)<=16000,'請選單邊 16,000 像素內的一般相片。');
+   const r=Math.min(1,1440/Math.max(w,h));
+   canvas.width=Math.max(1,Math.round(w*r));canvas.height=Math.max(1,Math.round(h*r));
+   const ctx=canvas.getContext('2d',{alpha:false});
+   ensure(ctx,'空間不足。請先下載這批，再重開收圖單。');
+   ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+   ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+   ctx.drawImage(img,0,0,canvas.width,canvas.height);
+   return await materialize(canvas);
+  }finally{URL.revokeObjectURL(url);img.removeAttribute('src');canvas.width=canvas.height=1}
+ }
+   const ink='#243F46',cream='#fff3d8',light='#fff9e7',stone='#d9d4be';
+  const colors=['#b35c40','#95aabb','#157266'];
+  const accent=['#633a30','#59707b','#0b4a4e'];
+  const outline=['#814032','#798e95','#105c5b'];
+  function draw(i,p){
+    const canvas=document.createElement('canvas');
+    canvas.width=1080;canvas.height=720;
+    const g=canvas.getContext('2d');
+    g.scale(2,2);
+    const rect=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
+    function poly(a,c,weight=0,stroke=ink){
+      g.beginPath();
+      a.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();
+      g.fillStyle=c;g.fill();if(weight){g.lineWidth=weight;g.strokeStyle=stroke;g.stroke()}
+    }
+    function line(a,c=ink,w=1){
+      g.beginPath();a.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.lineWidth=w;g.strokeStyle=c;g.lineJoin='round';g.lineCap='round';g.stroke()
+    }
+    const dot=(x,y,r,c,sy=r,ang=0)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,r,sy,ang,0,2*Math.PI);g.fill()};
+    const text=(t,x,y,size,c=ink,font='bold')=>{g.font=font+' '+size+'px "Microsoft JhengHei", sans-serif';g.fillStyle=c;g.fillText(t,x,y)};
+    const box=(x,y,w,h,c,edge=ink,b=2)=>{rect(x,y,w,h,edge);rect(x+b,y+b,w-2*b,h-2*b,c)};
+    const col=colors[p],dark=accent[p],trim=outline[p];
+    function bush(x,y,f=1,pot=false){
+      g.save();g.translate(x,y);g.scale(f,f);
+      dot(8,0,37,'#25372934',6);
+      for(let j=0;j<12;j++){
+        const a=Math.cos(5*j)*33,b=40+Math.sin(j*3)*18;
+        line([[0,-10],[a*.6,-b]],'#306359',2);
+        dot(a*.76,-b-4,9,['#366857','#6d9158','#9ead60','#41785a'][j%4],19,Math.sin(j*7)*1.1)
+      }
+      if(pot){
+        poly([[-25,-31],[25,-31],[18,0],[-18,0]],'#c16b3e',1);
+        poly([[7,-31],[25,-31],[18,0],[2,0]],'#8d442b');
+        box(-27,-35,54,9,'#e4854a',ink,1)
+      }g.restore()
+    }
+    function can(x,y,f=1){
+      g.save();g.translate(x,y);g.scale(f,f);dot(12,0,36,'#25372935',6);
+      box(-20,-37,40,36,'#fffcf0');rect(-18,-25,36,17,'#dd7839');line([[-19,-30],[0,-17],[18,-30]],ink,1);dot(0,-36,21,ink,4);dot(0,-36,19,'#157266',3);line([[0,-38],[17,-67]],ink,4);line([[1,-38],[15,-61]],'#f3ce7a',2);g.restore()
+    }
+    function cone(x,y){
+      dot(x+12,y,32,'#2537292b',5);rect(x-19,y-6,38,6,ink);
+      poly([[x-14,y-6],[x-2,y-45],[x+2,y-45],[x+14,y-6]],'#f57833',1);
+      poly([[x-10,y-17],[x-7,y-26],[x+7,y-26],[x+10,y-17]],light)
+    }
+    function brickwall(x,y,w,h){
+      rect(x,y,w,h,'#e0ac7c');
+      g.save();g.beginPath();g.rect(x,y,w,h);g.clip();
+      for(let r=0;r<h/13;r++)for(let j=-1;j<w/39+1;j++){
+        rect(x+j*39+(r%2)*19,y+r*13,37,11,['#c67750','#cf8558','#b56747','#d39262'][(r*7+j*11+40)%4])
+      }g.restore()
+    }
+    function glass(x,y,w,h){
+      const sky=g.createLinearGradient(0,y,0,y+h);
+      sky.addColorStop(0,'#226276');sky.addColorStop(1,'#80b4b1');
+      box(x,y,w,h,sky,dark,3);
+      g.save();g.beginPath();g.rect(x+3,y+3,w-6,h-6);g.clip();
+      for(let j=0;j<4;j++){
+        const z=j===1?23:6;
+        const a=x+w*.8-j*34;
+        poly([[a,y-1],[a+z,y-1],[a+z-h*.45,y+h],[a-h*.45,y+h]],'#e5fbff38')
+      }
+      poly([[x,y],[x+w,y],[x+w,y+8],[x+10,y+8],[x+10,y+h],[x,y+h]],'#112b404a');g.restore()
+    }
+    function panel(x,y,w,h){
+      rect(x,y,w,h,col);line([[x,y+h],[x,y],[x+w,y]],dark,3);line([[x,y+h],[x+w,y+h],[x+w,y]],'#ffffff80',2)
+    }
+    function holes(x,y,w,h,t=0){
+      for(let n=1;n<26;n++){
+        const a=x+(n*41.83)%w,b=y+(n*23.1)%h;
+        const z=Math.cos(n)*3+5;
+        poly([[a-z,b],[a,b-z/2],[a+z,b-1],[a+1,b+z/1.6]],t?'#54372994':'#f3bd825b')
+      }
+    }
+    function ladder(x,y,f=1){
+      g.save();g.translate(x,y);g.scale(f,f);
+      dot(11,0,65,'#2537292b',7);
+      line([[13,0],[0,-160],[49,-160],[61,0]],'#934f20',8);
+      for(let i=0;i<6;i++)line([[-5*i-23,-23-i*24],[23-i*5,-23-i*24]],ink,6);
+      for(let n of [-27,23]){
+        line([[n,0],[n-32,-164]],ink,9);line([[n,0],[n-32,-164]],'#eba848',6)
+      }
+      line([[-61,-165],[18,-165]],ink,11);line([[-61,-165],[18,-165]],'#fcbd53',7);g.restore()
+    }
+    const sun=g.createLinearGradient(0,0,500,370);
+    sun.addColorStop(0,'#fff0ce');sun.addColorStop(1,'#e6c59e');
+    rect(0,0,540,360,sun);
+    rect(0,259,540,105,'#d1ccba');
+    for(let j=0;j<3;j++)line([[0,263+(j**2)*18],[540,263+(j**2)*18]],'#adae9e',1);
+    for(let j=0;j<=12;j++)line([[j*57-72,259],[j*86-246,360]],'#b3b1a1',1);
+    if(i===0){
+      brickwall(0,0,540,260);
+      rect(0,230,540,31,'#969e92');
+      box(119,8,302,268,'#d9c6a3',ink,2);rect(130,19,280,255,ink);
+      rect(139,22,262,243,col);
+      for(let j=0;j<4;j++)glass(146+j*63,28,59,34);
+      for(let j=0;j<2;j++){
+        const x=j*126+146;
+        box(x,68,122,196,col,dark,2);
+        glass(x+11,79,100,113);panel(x+12,205,98,44);
+        const k=x+(j?7:108);
+        line([[k,150],[k,187]],ink,7);line([[k,150],[k,187]],'#f6c270',4);
+        if(p===0){holes(x+19,213,81,28,1);holes(x+1,248,112,13);holes(x+5,73,100,4)}
+      }
+      line([[269,71],[269,262]],dark,3);
+      box(107,263,326,16,'#e5dcbe',ink,2);box(92,278,356,16,'#b1b4a1',ink,2);
+      rect(92,280,356,4,light);
+      box(57,83,38,48,'#f1d590',ink,2);text('18',64,114,23);
+      rect(0,0,540,10,ink);poly([[0,10],[540,10],[540,27],[0,27]],'#253d432f');
+      poly([[130,21],[410,21],[410,46],[163,46],[163,262],[130,262]],'#0e263340');
+      bush(482,273,1.42,true);bush(42,279,1.31,true);bush(9,282,.7);
+      if(p===1){can(348,307);ladder(179,305,1.04);cone(421,314)}
+      if(!p){line([[135,232],[130,244],[134,252],[128,261]],'#784128',3);dot(314,255,8,'#6b4236',5)}
+    }else if(i===1){
+      rect(0,217,540,46,'#aba994');rect(0,215,540,4,cream);
+      for(let x of [0,485])brickwall(x,0,55,263);
+      box(73,21,394,170,'#f3e6c8',ink,2);
+      box(86,31,368,145,'#32605a',ink,3);
+      for(let j=0;j<4;j++){
+        const a=95+j*89;
+        glass(a,41,83,122);
+        rect(a+1,87,81,5,'#f4dbab');
+        line([[a+2,158],[a+78,158]],'#122e37',2)
+      }
+      rect(75,26,10,146,'#3d3d3e31');
+      poly([[62,184],[479,184],[512,208],[95,208]],'#28393835');
+      box(60,165,420,23,p===0?'#be8a6b':p===1?'#9ba59a':'#358474',ink,2);
+      rect(62,166,416,4,light);
+      line([[69,181],[471,181]],dark,3);
+      if(p===0){
+        holes(67,170,400,10,1);
+        for(let x of [123,381,421]){
+          poly([[x,188],[x+22,188],[x+12,241],[x+6,232]],'#7e513945');
+          line([[x,156],[x+6,171],[x,178],[x+9,193],[x+3,215]],'#784128',2)
+        }
+      }
+      if(p===1){
+        for(let k=0;k<26;k++)line([[69+k*16,156],[73+k*16,170]],'#edbf42',6);
+        can(366,280,.83);cone(435,297);ladder(121,294,.9)
+      }
+      if(p===2)line([[89,162],[450,162]],'#ffffff',4);
+      bush(3,277,1.33);bush(511,270,1.35,true);bush(553,280,1.04)
+    }else{
+      rect(0,0,540,238,'#b3d9dd');
+      dot(404,66,32,'#ffe6a1');dot(201,54,36,'#ffffffb9',12);dot(169,52,20,'#fffdf5',18);
+      for(let j=0;j<18;j++)rect(j*37,75+(j*27)%44,36,177,j%2?'#749f98':'#91b4a9');
+      for(let j=0;j<20;j++)dot(j*29,165,21+(j*13)%45,j%2?'#4c7554':'#659261');
+      for(let x of [30,509]){
+        line([[x,213],[x+4,90],[x-12,16]],'#6e4d35',16);
+        line([[x,115],[x+43,49]],'#6e4d35',9);
+        for(let n=0;n<6;n++)dot(x+Math.sin(n*2)*59,28+Math.cos(n)*27,47,n%2?'#6a8f42':'#84a548')
+      }
+      brickwall(0,189,540,71);box(-3,172,548,20,'#e2cdb0',ink,2);
+      bush(40,267,1.25);bush(515,265,1.05);
+      dot(275,274,197,'#25372939',18);
+      for(let x of [132,393]){
+        line([[x,274],[x+16,207],[x+5,126]],ink,12);
+        line([[x-16,272],[x+9,222]],ink,11)
+      }
+      for(let n=0;n<5;n++){
+        const q=n<3?n*27+121:205+(n-3)*17;
+        box(99,q,342,n<3?23:15,p===0?'#966144':'#d38945',ink,2);
+        line([[103,q+2],[435,q+2]],'#ffe295',2);
+        if(p===0){holes(102,q+5,326,n<3?11:6);line([[242,q+4],[266,q+7],[248,q+12],[312,q+10]],'#65482f',2)}
+        for(let x of [135,401])dot(x,q+8,2,ink);
+      }
+    }
+    poly([[0,0],[34,0],[0,122]],'#2438391a');
+    rect(0,319,540,41,ink);
+    text('插畫示意  /  非現場照片',16,346,16,light);
+    text(['A01','A02','B01'][i]+'    '+RelayIO.phases[p],412,346,16,'#ffe6a1');
+    return canvas
+  }
+
+ async function illustrate(row){
+  const c=draw(row.id==='A01'?0:2,row.p);
+  try{return await materialize(c)}
+  finally{c.width=c.height=1}
+ }
+ return {render,illustrate,draw};
+})();
+
+'use strict';
+(()=>{
+const $=id=>document.getElementById(id),I=RelayIO,F=RelayPhoto,base='https://a88132100.github.io/RowReceipt/bupai/';
+let rows=[],practice=false,example=false,active=0,search='',dirty=false,busy=false,timer=0,next=null;
+const phase=I.phases, MiB=1024*1024;
+const size=n=>n>=MiB?(n/MiB).toFixed(1)+' MB':Math.max(1,Math.ceil(n/1024))+' KB';
+const total=()=>rows.reduce((v,t)=>v+(t.pic?.bytes.length||0),0);
+const tally=()=>[rows.filter(t=>t.pic).length,rows.filter(t=>t.absent).length,rows.filter(t=>t.other).length];
+function dom(tag,cl='',text=''){const e=document.createElement(tag);if(cl)e.className=cl;if(text)e.textContent=text;return e}
+function icon(name){
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg'),use=document.createElementNS(svg.namespaceURI,'use');
+ svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');svg.classList.add('i');
+ use.setAttribute('href','#i-'+name);svg.append(use);return svg;
+}
+function btn(s,kind,fn,mark=''){
+ const b=dom('button',kind);b.type='button';b.onclick=fn;if(mark)b.append(icon(mark));b.append(s);return b;
+}
+function safeLink(label,path,cl=''){
+ const a=dom('a',cl,label+' ');a.append(icon('out'));a.href=path;a.target='_blank';a.rel='noopener noreferrer';return a;
+}
+function toast(s){clearTimeout(timer);$('toast').textContent=s;$('toast').hidden=false;timer=setTimeout(()=>{$('toast').hidden=true},3200)}
+function mask(on,message='正在整理照片…'){$('loading').textContent=message;$('loading').hidden=!on;busy=on}
+function dismiss(){if($('pop').open)$('pop').close();}
+function dialog(title,children,buttons,cls=''){
+ dismiss();$('pop').className=cls;$('heading').textContent=title;$('inside').replaceChildren(...children);$('bottom').replaceChildren(...buttons);
+ $('pop').showModal();$('inside').scrollTop=0;$('x').focus({preventScroll:true});
+}
+$('x').onclick=dismiss;$('pop').addEventListener('cancel',e=>{e.preventDefault();dismiss()});
+const para=t=>dom('p','',t),sub=t=>dom('p','sub',t);
+const ok=(s,f,i='')=>btn(s,'act solid',f,i),back=()=>btn('返回','act paper',dismiss);
+function warn(message){dialog('還差一步',[para(message)],[ok('我知道了',dismiss)])}
+function err(e,fallback){return e instanceof Error&&e.name==='Error'&&/[\u4e00-\u9fff]/.test(e.message)?e.message:fallback}
+function showGuide(){
+ dialog('怎麼交圖？',[
+  dom('h3','','1　先看編號，再選照片'),
+  para('同事傳來補拍簿空白收圖包 ZIP，或收圖清單 TXT。用系統瀏覽器開本頁，按「開啟收圖單」。不用解開原始 ZIP。請勿上傳到公開空間。'),
+  para('沒有收圖單，可在首頁手動列 1 至 3 個點位，再按「空白單」下載純文字清單給同事。只傳點位和階段，不附案名、備註或相片。'),
+  dom('h3','','2　同一張單，可分批交'),
+  para('在你負責的格子選一張一般 JPEG、PNG 或靜態 WebP。單張上限 24 MB、4,800 萬像素、單邊 16,000 像素。HEIC 請先轉成 JPEG。放錯可以換圖或移除。'),
+  para('每包最多 24 張、32 MB 圖片副本。下載後先確認檔案，再換單分批。不會自動合併、備份或傳給同事。'),
+  dom('h3','','3　原圖另外留著'),
+  para('ZIP 內是長邊最多 1440 像素的 JPEG 副本。原檔名、拍攝日期和定位欄位不會帶入。畫面裡的門牌、人臉、浮水印仍會保留。原始檔與日期請另外核對。'),
+  para('請在傳送前檢查每一格。關掉或重載本頁會清空，手機切換程式也可能回收記憶體。這裡不會自動找回進度。'),
+  dom('h3','','4　電腦怎麼收'),
+  para('每包分開解壓縮。開啟原本的補拍簿專案，按「整個資料夾」選「回收區」。逐格核對後另存新版專案。若同一格有人傳兩張，請人工比對。'),
+  sub('瀏覽器本機整理，沒有帳號或伺服器備份。以桌面瀏覽器和模擬觸控測試，未用實體手機驗證。建議先拿一張非敏感相片試存。'),
+  safeLink('看完整電腦操作範例',base+'48/')
+ ],[ok('知道了',dismiss)]);
+}
+$('how').onclick=showGuide;
+function art(p){
+ const c=F.draw(2,p);$('scene').replaceChildren(c);
+ document.querySelectorAll('[data-art]').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.art===p)));
+ $('explain').textContent=p===0?'甲拍下破損處':'乙拍下修好的木條';
+}
+document.querySelectorAll('[data-art]').forEach(x=>x.onclick=()=>art(+x.dataset.art));art(0);
+function drop(t){if(t.pic)URL.revokeObjectURL(t.pic.url);t.pic=null}
+function start(list,flags={}){
+ dismiss();rows.forEach(drop);rows=list;practice=!!flags.practice;example=!!flags.example;dirty=false;next=null;
+ active=0;search='';$('search').value='';$('finder').hidden=rows.length<7;
+ $('practice').hidden=!practice;
+ $('practice').textContent=example?'插畫練習 · 不能放入實拍照，練習檔不可當現場紀錄':'這張清單來自插畫範例，輸出將標示為練習。';
+ $('give').hidden=practice;
+ $('welcome').hidden=true;$('board').hidden=false;$('foot').hidden=true;
+ $('tip').textContent=example?'點「放入插畫」試交。甲放施工前，乙可另開同一張單交施工後。':'JPEG、PNG 或 WebP。用你負責的格子即可。僅輸出副本，關掉本頁前先存檔。';
+ paint();window.scrollTo(0,0);$('caption').focus({preventScroll:true});
+}
+function reset(){
+ dismiss();rows.forEach(drop);rows=[];dirty=false;next=null;practice=false;example=false;
+ $('picture').value='';$('request').value='';$('jobs').replaceChildren();$('search').value='';
+ $('board').hidden=true;$('welcome').hidden=false;$('foot').hidden=false;
+ $('inside').replaceChildren();$('bottom').replaceChildren();window.scrollTo(0,0);$('open').focus({preventScroll:true});
+}
+$('leave').onclick=()=>{
+ if(busy)return;
+ if(!rows.some(t=>t.pic||t.absent||t.other))return reset();
+ dialog('清空這一批？',[para('換單會清掉本頁的照片副本和回報。請先檢查下載資料夾，已儲存的 ZIP 不受影響。')],[back(),btn('清空並換單','act danger',reset)]);
+};
+$('try').onclick=()=>start([I.job('A01',1,'一樓大門／門框除鏽補漆'),I.job('B01',0,'中庭長椅／木面整修'),I.job('B01',2,'中庭長椅／木面整修')],{practice:true,example:true});
+$('open').onclick=()=>{if(!busy){$('request').value='';$('request').click()}};
+$('request').onchange=async()=>{
+ const f=$('request').files[0];$('request').value='';if(!f||busy)return;
+ mask(true,'正在讀取收圖單…');
+ try{
+  I.need(f.size>0&&f.size<=I.cap,'請選 512 KB 以內的空白收圖包 ZIP 或清單 TXT。');
+  const pack=I.packet(new Uint8Array(await f.arrayBuffer()));
+  start(pack.rows,{practice:pack.practice});
+ }catch(e){warn(err(e,'讀不到清單。請用補拍簿建立的空白 ZIP 或原始 TXT。'))}
+ finally{mask(false)}
+};
+$('manual').onclick=()=>{
+ const a=dom('textarea');a.rows=3;a.placeholder='A01\nB01';a.maxLength=63;a.spellcheck=false;a.autocomplete='off';a.id='codes';a.autocapitalize='characters';
+ const lab=dom('label','lab','點位編號 · 每行一個，最多三個');lab.htmlFor=a.id;
+ const stages=dom('div','toggles');
+ const cbs=phase.map((p,i)=>{const cb=dom('input');cb.type='checkbox';cb.checked=i!==1;
+  const e=dom('label');e.append(cb,p);stages.append(e);return cb});
+ const issue=dom('p','issue');issue.setAttribute('role','alert');
+ dialog('自己列收圖單',[lab,a,sub('請和電腦上的編號一致，例如 A01。只填代號，不填住址或姓名。'),dom('b','lab','每個點位要收哪些階段？'),stages,issue],
+  [back(),ok('建立清單',()=>{try{start(I.manual(a.value,cbs.flatMap((cb,i)=>cb.checked?[i]:[])))}catch(e){issue.textContent=e.message}})]);
+};
+function download(file,name){
+ const a=dom('a');a.href=URL.createObjectURL(file);a.download=name;a.hidden=true;document.body.append(a);
+ try{a.click()}finally{const u=a.href;a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}
+}
+$('give').onclick=()=>{
+ dialog('把同一張單給同事',[para('只含 '+rows.length+' 格的編號與階段，不附相片、案名或備註。請先確認編號可供對方查看。'),para('下載後，將 TXT 私下交給同事。對方在本頁按「開啟收圖單」選這個檔案即可。')],
+ [back(),ok('下載空白單 TXT',()=>{download(new Blob([I.requestText(rows)],{type:'text/plain;charset=utf-8'}),'空白收圖單-'+rows.length+'格.txt');dismiss();toast('請到下載資料夾確認 TXT。')},'down')]);
+};
+function paint(focusIndex=null){
+ const [have,abs,others]=tally(),left=rows.length-have-abs-others,n=rows.length;
+ $('have').textContent=String(have);$('target').textContent=' / '+n+' 格';
+ $('stats').textContent='沒拍到 '+abs+'　同事負責 '+others+'　未處理 '+left;
+ $('done').style.width=(have/n*100)+'%';$('miss').style.width=((abs+others)/n*100)+'%';
+ $('packcount').textContent='本次 '+have+' 張';$('size').textContent=(have?size(total())+' · ':'')+'另附回傳單';
+ $('check').disabled=!(have||abs||others);
+ const opts=[['全部',t=>true],['待處理',t=>!t.pic&&!t.absent&&!t.other],...phase.map((p,i)=>[p,t=>t.p===i])];
+ $('filters').replaceChildren();
+ opts.forEach(([k,f],i)=>{
+  if(i>1&&!rows.some(f))return;
+  const b=btn(k,'filter',()=>{active=i;paint();$('filters').querySelector('[aria-pressed=true]').focus({preventScroll:true})});b.setAttribute('aria-pressed',String(i===active));$('filters').append(b);
+ });
+ const box=$('jobs');box.replaceChildren();
+ for(const [i,t] of rows.entries()){
+  if(!opts[active][1](t)||search&&!(t.id+' '+phase[t.p]+' '+t.note).normalize('NFKC').toUpperCase().includes(search))continue;
+  const key=t.id+' '+phase[t.p],card=dom('article','row'+(t.pic?' filled':'')+(t.absent||t.other?' muted':''));
+  card.dataset.index=String(i);card.setAttribute('aria-label',key);
+  const body=dom('div','job'),title=dom('h2','jobtitle');
+  title.append(dom('span','code',t.id),dom('span','stage',phase[t.p]));
+  body.append(title);
+  if(t.note)body.append(dom('p','jobnote',t.note));
+  const st=dom('span','state',t.pic?'已選副本':t.absent?'沒拍到':t.other?'同事負責':'待處理');body.append(st);
+  const face=btn('','face',()=>t.pic?preview(t,i):pick(t,i));face.setAttribute('aria-label',key+(t.pic?' 放大檢查':' '+(example?'放入插畫':'選一張照片')));
+  if(t.pic){const img=dom('img');img.src=t.pic.url;img.alt=key+' 副本';face.append(img,icon('expand'))}else face.append(icon(t.absent||t.other?'paper':'photo'));
+  const a=dom('div','rowacts');
+  const choose=btn(t.pic?'看圖':example?'放入插畫':'選照片',t.pic?'act mini-act paper':'act mini-act pick',()=>t.pic?preview(t,i):pick(t,i),t.pic?'expand':example?'play':'add');
+  choose.setAttribute('aria-label',key+' '+choose.textContent);
+  const more=btn(t.pic?'修改':t.absent||t.other?'更改':'沒附圖','textact',()=>options(t,i),'dots');
+  more.setAttribute('aria-label',key+' '+more.textContent);a.append(choose,more);
+  card.append(face,body,a);box.append(card);
+ }
+ if(!box.children.length){
+  const clear=btn('顯示全部','under',()=>{active=0;search='';$('search').value='';paint()});
+  const empty=dom('section','empty');empty.append(para(search?'找不到符合的格子。':'這組都處理過了。'),clear);box.append(empty);
+ }
+ if(focusIndex!==null){
+  const card=box.querySelector('[data-index="'+focusIndex+'"]')||box.querySelector('.row');
+  if(card){card.querySelector('.mini-act').focus({preventScroll:true});card.scrollIntoView({block:'nearest'})}
+ }
+}
+$('search').oninput=e=>{search=e.target.value.normalize('NFKC').toUpperCase().trim();paint()};
+function options(t,i){
+ const choices=dom('div','choices');
+ function change(status){
+  drop(t);t.absent=status===1;t.other=status===2;dirty=true;dismiss();paint(i);toast(t.id+' '+phase[t.p]+' · '+['已清空','沒拍到','同事負責'][status]);
+ }
+ if(t.pic&&!example)choices.append(btn('換照片','option',()=>{dismiss();pick(t,i)},'photo'));
+ choices.append(btn('沒拍到，寫在回傳單','option',()=>change(1),'alert'),btn('同事負責，本次不交','option',()=>change(2),'user'));
+ if(t.pic||t.absent||t.other)choices.append(btn(t.pic?'移除副本，回到待處理':'回到待處理','option',()=>change(0),'undo'));
+ dialog(t.id+' '+phase[t.p],[para(t.pic?'改為沒附圖會移除這格的副本，原圖不受影響。':'沒拍到就據實註明。回傳單會把這兩種情況分開。'),choices],[back()]);
+}
+function preview(t,i){
+ const pic=dom('img','enlarge');pic.src=t.pic.url;pic.alt=t.id+' '+phase[t.p]+' 副本';
+ const btns=[btn('修改','act paper',()=>options(t,i)),ok('看好了',dismiss)];
+ dialog(t.id+' '+phase[t.p],[pic,sub(t.pic.width+' × '+t.pic.height+' px · '+size(t.pic.bytes.length)+' · JPEG 副本'),...(t.note?[para(t.note)]:[])],btns,'zoom');
+}
+function pick(t,i){
+ if(busy)return;
+ if(!t.pic&&tally()[0]>=24)return warn('這批已有 24 張。請先下載，檢查後再換單繼續。');
+ if(example){put(t,i,null);return}
+ next={t,i};$('picture').value='';$('picture').click();
+}
+$('picture').onchange=()=>{
+ const file=$('picture').files[0],choice=next;next=null;$('picture').value='';
+ if(!choice||!file||busy||choice.t!==rows[choice.i])return;
+ put(choice.t,choice.i,file);
+};
+async function put(t,i,file){
+ mask(true);
+ try{
+  const pic=example?await F.illustrate(t):await F.render(file);
+  const conflict=rows.find(x=>x!==t&&x.pic&&I.same(x.pic.bytes,pic.bytes));
+  if(conflict)throw Error('副本和 '+conflict.id+' 的'+phase[conflict.p]+'完全一樣。請核對點位或選另一張。');
+  I.need(total()-(t.pic?.bytes.length||0)+pic.bytes.length<=32*MiB,'加上這張將超過 32 MB。請先下載這一批，再換單繼續。');
+  pic.url=URL.createObjectURL(new Blob([pic.bytes],{type:'image/jpeg'}));
+  drop(t);t.pic=pic;t.absent=false;t.other=false;dirty=true;paint(i);toast(t.id+' '+phase[t.p]+' 已放入，請放大核對。');
+ }catch(e){warn(err(e,'這張沒放入。請選一般 JPEG、PNG 或 WebP 照片。'))}
+ finally{mask(false)}
+}
+$('check').onclick=()=>{
+ const [n,miss,other]=tally(),blank=rows.length-n-miss-other;
+ if(!(n||miss||other))return;
+ const items=dom('div','ledger');
+ for(const t of rows){
+  const line=dom('div','ledger-row');const c=dom('b','',t.id);
+  if(t.pic){const img=dom('img');img.src=t.pic.url;img.alt='';line.append(img)}else line.append(dom('i','','—'));
+  line.append(c,dom('span','',phase[t.p]),dom('strong',t.pic?'yes':'',t.pic?'附圖':t.absent?'沒拍到':t.other?'同事負責':'未處理'));items.append(line);
+ }
+ const stats=dom('p','band',n+' 張副本　沒拍到 '+miss+'　同事負責 '+other+'　未處理 '+blank);
+ const blurb=para(practice?'這是練習包，請勿當成施工紀錄。':n?'只打包本次選的副本和回傳單。請看清縮圖，確認畫面和編號可以交給對方。':'這包沒有照片，只含文字回傳單。');
+ const help=sub('下載後先檢查，再私下交給整理人。這裡不會代你送出。');
+ const save=ok('下載 ZIP',()=>{
+  try{
+   const mark=Array.from(crypto.getRandomValues(new Uint8Array(3)),v=>v.toString(16).padStart(2,'0')).join('').toUpperCase();
+   const packet=I.response(rows,practice,mark);
+   download(packet,(practice?'插畫練習-':'')+'回傳-'+n+'張-'+rows.length+'格-'+mark+'.zip');
+   dirty=false;
+   const list=[dom('b','code','包號 '+mark),para('先到下載資料夾或「檔案」確認 ZIP 能開啟。檔名末六碼和回傳單一致才是這一包。請私下交檔。')];
+   if(n)list.push(para('整理人要分開解壓縮每一包，在原本的補拍簿專案選「整個資料夾」→「回收區」。時間與位置以原始檔核對。'));
+   else list.push(para('這次只附一份文字回傳單，沒有「回收區」資料夾。'));
+   if(practice)list.push(safeLink('到電腦版看三點位範例',base),safeLink('看 100 處工作版 · NT$249','https://portaly.cc/wunbai__0407/product/2od8fjKlWMVKai52D49n'));
+   dialog('已請瀏覽器下載',list,[ok('回到清單',dismiss)]);
+  }catch{warn('這包暫時無法產生。請保留此頁，先試較小一批。')}
+ },'down');
+ dialog('這包要交什麼？',[stats,items,blurb,help],[back(),save],'review');
+};
+window.addEventListener('beforeunload',e=>{if(dirty&&!practice){e.preventDefault();e.returnValue=''}});
+})();
+
+})();
+</script>
+</body></html>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'sha256-k6POKeHY69I9I6aH1AFu0sEjZ42VTXfDDFfsiTzHjeA='; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'sha256-6CZJ/MbQ45D7YrmVz6RmxhbzFJNP9YE5VbIoDfG0HaQ='; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>補拍簿 體驗版｜按點位整理施工前中後照片和待辦單</title>
 <meta name="description" content="從點位清單找出施工前、中、後缺了哪些照片，列印補拍單、下載可編輯 Word，照片只在本機瀏覽器處理。">
 <meta property="og:title" content="補拍簿｜現場漏了哪一張？">
@@ -1387,7 +1387,7 @@ const PrintOut=(()=>{
     if(selected&&!getPhoto(selected))selected='';
     const before=$('.traylist')?.scrollTop;
     root.innerHTML=topBar()+`<div class="wrap page">${banner()}${score()}<div class="split">${board()}${side()}</div>
-    <footer class="foot"><div><b>RowReceipt</b> · 補拍簿 1.0　${CFG.trial?'體驗版':'工作版'}　每案 ${CFG.rows} 處 / ${CFG.images} 張內</div><div>${CFG.trial?btn('editions','工作版差異','','link mini'):''}<a class="" href="https://a88132100.github.io/RowReceipt/bupai/repeat/" target="_blank" rel="noreferrer noopener" style="color:var(--green);text-underline-offset:3px;padding:6px;font-weight:700">Word 查重圖 ↗</a><a class="" href="https://a88132100.github.io/RowReceipt/help/#bupai-missing" target="_blank" rel="noreferrer noopener" style="color:var(--green);text-underline-offset:3px;padding:6px;font-weight:700">排錯練習 ↗</a>${btn('help','操作與限制','','link mini')}${btn('about','授權與 AI 協作','','link mini')}</div></footer></div>`;
+    <footer class="foot"><div><b>RowReceipt</b> · 補拍簿 1.0　${CFG.trial?'體驗版':'工作版'}　每案 ${CFG.rows} 處 / ${CFG.images} 張內</div><div>${CFG.trial?btn('editions','工作版差異','','link mini'):''}<a class="" href="https://a88132100.github.io/RowReceipt/bupai/relay/" target="_blank" rel="noreferrer noopener" style="color:var(--green);text-underline-offset:3px;padding:6px;font-weight:700">手機收圖 ↗</a><a class="" href="https://a88132100.github.io/RowReceipt/bupai/repeat/" target="_blank" rel="noreferrer noopener" style="color:var(--green);text-underline-offset:3px;padding:6px;font-weight:700">Word 查重圖 ↗</a><a class="" href="https://a88132100.github.io/RowReceipt/help/#bupai-missing" target="_blank" rel="noreferrer noopener" style="color:var(--green);text-underline-offset:3px;padding:6px;font-weight:700">排錯練習 ↗</a>${btn('help','操作與限制','','link mini')}${btn('about','授權與 AI 協作','','link mini')}</div></footer></div>`;
     if(before&&$('.traylist'))$('.traylist').scrollTop=before;
     cleanup()
   }
