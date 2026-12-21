@@ -2,6 +2,8 @@
 
 [小店工具試用室](https://a88132100.github.io/RowReceipt/studio/)　想做掃碼活動、五秒公告、短片動態字幕或禮盒工作單？先試做，再依你的用途比較免費版與付費版。附可下載範例、單件價格和使用範圍。
 
+[標單對照簿](https://a88132100.github.io/RowReceipt/boq-review/)　有一筆複價算對，數量卻從 28.5 變成 25.8。用[九筆虛構工項](docs/boq-review/)試找四處提醒。可選兩張 XLSX 工作表或貼上範圍，列印核對單，也能整理一份無報價數字的文字清單。
+
 [板價簿](https://a88132100.github.io/RowReceipt/cut-quote/)　同樣 20 片白樺夾板，報價日換一天，為什麼總額多了 480 元？在線試算，或下載[無巨集 XLSX 範本](https://github.com/a88132100/RowReceipt/releases/download/platebook-demo-v1/Platebook-1.0.xlsx)練習。附 10 題驗算、[客戶報價單](docs/cut-quote/customer.pdf)與[內部費率留底](docs/cut-quote/internal.pdf)。客製詢問請用[公開選單](https://github.com/a88132100/RowReceipt/issues/new?template=data-check.yml)選「裁板報價與費率」，請勿附上原始資料。
 
 [卡在哪？15 題排錯練習](https://a88132100.github.io/RowReceipt/help/)　五種工具各有三題。比對重複畫面、字幕時間、施工照、影片音效或備貨數字。先自己試，再列印處理步驟。公開詢問只需選項，請勿提供真實資料。

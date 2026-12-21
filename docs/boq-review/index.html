@@ -1,0 +1,1488 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>標單對照簿｜工程詳細價目表比對、漏填與複價檢查 · RowReceipt</title>
+<meta name="description" content="在本機對照兩張工程價目表，找出改過的數量、漏填的價格、複價差額與同區重號。讀取 XLSX 或從 Excel 貼上，自選工作表與欄位，列印核對紀錄。">
+<style>*{box-sizing:border-box} [hidden]{display:none!important}
+:root{--ink:#152c2a;--muted:#536660;--line:#d7dfda;--soft:#f0f4f0;--mint:#dff2e9;--sea:#0b594c;--rust:#ad3a1e;--gold:#935208;--white:#fff;--navy:#143932;--round:12px;color-scheme:light}
+body{margin:0;color:var(--ink);font:15px/1.6 system-ui,"Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums;background:#f4f5f1}
+input,button,select,textarea{font:inherit;color:inherit}
+input,textarea,select{border:1px solid #bccbc5;border-radius:7px;padding:8px 11px;background:#fff;max-width:100%;min-width:0}
+input,textarea{width:100%}input[type=radio],input[type=checkbox]{width:auto;accent-color:var(--sea)}
+input::placeholder,textarea::placeholder{color:#697873;opacity:1}
+textarea{resize:vertical;display:block}button,.btn{border-radius:8px;color:var(--navy);background:#fff;border:1px solid #b7c9c2;padding:8px 14px;font-size:14px;font-weight:650;min-height:40px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;vertical-align:middle;text-decoration:none;touch-action:manipulation}
+button.quiet{background:transparent;border-color:transparent;padding:7px 9px}
+button.plain{border:0;padding:5px;color:var(--sea);background:none;text-decoration:underline;text-underline-offset:5px}
+a{color:var(--sea)}
+button:hover:not(:disabled),.btn:hover{background:#e6f1ea;border-color:#8dae9e}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.5;cursor:default}
+button.prime{background:var(--sea);border-color:var(--sea);color:#fff;box-shadow:0 1px 2px #142c2610}
+button.prime:hover:not(:disabled){background:#093f37;border-color:#093f37}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #337eae;outline-offset:3px}
+.defs{position:absolute;width:0;height:0;overflow:hidden}.ico{display:inline-block;vertical-align:middle;width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round}
+.jump{position:absolute;left:12px;top:-180px;padding:10px;background:#fff}.jump:focus{top:8px;z-index:60}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,2.6vw,34px);letter-spacing:.015em;line-height:1.25;overflow-wrap:anywhere}h2{font-size:21px;line-height:1.34}h3{font-size:17px;line-height:1.45}small{font-size:13px;color:var(--muted);font-weight:500}
+.wrap{width:min(100% - 76px,1260px);margin-inline:auto}
+.line,.identity,.tools,.mast,.eyebrow,.privacy,.selectline,.find,.cardhead,.fine,footer,.after,.dialogHead,.base,.entry,.canopy,.tally{display:flex;align-items:center}
+.line,.mast,.find,.cardhead,.fine,footer,.after,.dialogHead,.canopy,.tally{justify-content:space-between;gap:16px}
+.tools{gap:9px;flex-wrap:wrap}
+.appHead{background:#fff;border-bottom:1px solid var(--line)}
+.line{min-height:77px;padding-block:11px}
+.identity{gap:10px;white-space:nowrap}
+.identity b{display:block;font-size:21px;letter-spacing:.065em;line-height:1.32}
+.brand{color:var(--muted);font-size:10px;letter-spacing:.115em;font-weight:720}
+.mast{margin:25px 0 17px;align-items:flex-end}
+.mast .tools{justify-content:flex-end;flex-shrink:0}
+.eyebrow{gap:11px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:7px;font-weight:600}
+.example{background:#fbe6bd;color:#764004;padding:1px 8px;border-radius:4px;letter-spacing:.04em}
+.privacy{gap:4px}.privacy .ico{width:14px;height:14px}
+.selectline{gap:7px;font-size:14px;color:var(--muted)}
+.selectline select{font-weight:600;color:var(--ink)}
+.pair{display:grid;grid-template-columns:1fr auto 1fr auto;background:#fff;border:1px solid var(--line);padding:10px 14px;align-items:center;gap:18px;border-radius:var(--round)}
+.pair>div{display:flex;align-items:center;gap:10px;min-width:0;padding:4px 2px;font-weight:650}
+.pair>div span{overflow-wrap:anywhere}
+.pair .arr{color:#758c80}
+.pair small{white-space:nowrap}
+.symbol{display:inline-grid;place-content:center;background:#eef3ef;border:1px solid #cbd9d0;border-radius:6px;width:30px;height:30px;font-size:14px;flex-shrink:0}
+.symbol.dark{background:var(--navy);color:#fff;border-color:var(--navy)}
+#sources{font-size:13px;text-decoration:underline;text-underline-offset:4px}
+#caution,.alert{color:#714109;background:#fff3d5;border-radius:8px;padding:9px 13px;margin-top:10px;font-size:14px;overflow-wrap:anywhere}
+#bar{margin:22px 0 15px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.tally{justify-content:flex-start;gap:13px}#totals{font-size:19px}
+#totals b{font-size:26px;color:var(--rust);letter-spacing:-.02em;margin-right:6px}#totals small{margin-left:9px}
+#meter{width:108px;height:7px;display:flex;gap:2px;border-radius:15px;overflow:hidden}
+#meter span{background:#bdcac4;border-radius:2px;flex-grow:1}#meter .wait{background:#c3593d}#meter .done{background:#13816a}
+#filters{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+#filters button{background:transparent;border-color:transparent;font-size:14px;gap:6px;padding:6px 10px;min-height:37px}
+#filters button:hover{background:#e8ede9}
+#filters button[aria-pressed="true"]{background:var(--navy);color:#fff}
+#filters button span{font-size:13px;opacity:.88;font-weight:500}
+.desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(410px,.86fr);align-items:start;gap:18px}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;box-shadow:0 3px 9px #17352b04;outline:0;scroll-margin-top:10px;min-width:0}
+.find{padding:14px 16px;border-bottom:1px solid var(--line)}
+.find label{flex:1;max-width:365px;position:relative}
+.find .ico{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:#566b62}
+.find input{font-size:14px;line-height:22px;padding:7px 12px 7px 37px;border-color:#ccd7d1;background:#f7f9f6}
+#nshow,.canopy{font-size:13px;color:var(--muted);white-space:nowrap}
+#results{min-height:190px}
+.row{display:grid;text-align:left;width:100%;border:none;border-bottom:1px solid #e3e9e4;border-radius:0;grid-template-columns:64px minmax(0,1fr) minmax(96px,auto) 18px;align-items:center;font-size:15px;gap:13px;padding:15px 18px 15px 18px;position:relative}
+.row[aria-pressed="true"]{background:#e5f2eb;box-shadow:inset 4px 0 var(--sea)}
+.row:hover:not(:disabled){border-color:#c4d8cd}
+.row:focus-visible{outline-offset:-4px}
+.row .ico{width:16px;height:16px}
+.num{font-family:ui-monospace,Consolas,monospace;font-weight:bold;color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+.row[aria-pressed=true] .num{color:var(--sea)}
+.row b,.row small,.xfile,.prose,.entrySource{overflow-wrap:anywhere}
+.row b{display:block;font-size:16px;font-weight:680}
+.row small{display:block;margin-top:2px;color:var(--muted)}
+.badge{display:inline-flex;align-items:center;justify-content:center;justify-self:end;gap:3px;font-size:13px;padding:4px 9px;line-height:1.45;font-weight:700;border-radius:6px;overflow-wrap:anywhere}
+.badge.math{background:#ffdfd7;color:#913013}
+.badge.shape{background:#e4edf9;color:#23558d}
+.badge.gap{background:#ffeed0;color:#8d4b0f}
+.badge.manual{background:#efe8fa;color:#694393}
+.badge.clean{background:#eef2ef;color:#496159}
+.badge.ok{color:var(--sea);background:#d4efe1}
+.canopy{padding:7px 13px;gap:6px}
+.blank{padding:35px 25px;text-align:center;max-width:670px;margin:25px auto}
+.blank p{margin:10px 0 22px;color:var(--muted)}
+.blank .tools{justify-content:center}
+#detail{padding:20px 22px}
+#detail h2{overflow-wrap:anywhere;color:var(--navy);font-size:22px;margin:5px 0 0}
+.cardhead{align-items:flex-start;margin-bottom:13px}
+.cap{font-size:13px;color:var(--muted);font-weight:650;letter-spacing:.015em;overflow-wrap:anywhere}
+.return{font-size:14px;display:none;white-space:nowrap}
+#detailContent{overflow-wrap:anywhere}
+.amount{background:#123f37;color:#fff;border-radius:10px;padding:15px 18px;position:relative;overflow:hidden;margin-bottom:14px}
+.amount::after{content:"";position:absolute;inset:0 0 0 51%;background:repeating-linear-gradient(120deg,transparent 0 10px,#ebedd408 10px 11px);pointer-events:none}
+.amount .sub{font-weight:500;color:#c7e8db;margin:0 0 3px;font-size:13px}
+.amount .big{font-size:clamp(20px,2vw,28px);font-weight:680;line-height:1.3;letter-spacing:.01em}
+.amount strong{color:#ffdf9b}
+.amount .calc{font-size:14px;color:#e4f6ec;margin-top:5px}
+.remarks{margin-bottom:14px;border:1px solid #d4e0d9;background:#f5f8f6;padding:10px;border-radius:8px}
+.remarks li,.analysisLine{font-size:14px;color:#3c544e;line-height:1.58;margin-top:5px}
+.remarks ul{margin:6px 0 0;padding-inline-start:19px}
+.remarks .badge{margin:2px}
+.diff{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}
+.diff th,.diff td{text-align:left;vertical-align:top;line-height:1.45;border-bottom:1px solid #e2e8e4;padding:8px 7px;overflow-wrap:anywhere}
+.diff thead th{background:#f3f6f3;color:var(--muted);font-size:13px}
+.diff tr th:first-child{width:23%}
+.diff tbody th{font-weight:570;color:var(--muted)}
+.diff .changed{font-weight:bold;background:#fff2df;color:#83381b}
+.diff td small{font-size:11px;vertical-align:middle;color:#4e675e;background:#edf2ed;border-radius:4px;margin-left:6px;padding:1px 4px;display:inline-block}
+.footnote{margin-top:14px}
+.footnote>label{display:flex;gap:10px;justify-content:space-between;align-items:center;font-size:14px;font-weight:650;margin-bottom:6px}
+.footnote small{font-size:12px;text-align:right}
+.footnote textarea{font-size:14px;min-height:46px;line-height:1.4}
+.footnote .tools{justify-content:space-between;margin-top:11px}
+#mark[aria-pressed=true]{background:var(--mint);border-color:#9fc3b0;color:var(--sea)}
+.fine{margin:9px 2px 23px;font-size:13px;color:var(--muted)}
+.fine button{min-width:max-content}
+.after{border-top:1px solid #d9e0dc;padding:17px 2px}
+.after h2{font-size:17px;margin-bottom:3px}.after p{font-size:14px;color:var(--muted)}
+.after a{white-space:nowrap}
+footer{padding:19px 0 30px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+footer button{flex-shrink:0}
+dialog{border:0;border-radius:16px;box-shadow:0 30px 80px #172b2930;max-width:min(96vw,690px);width:calc(100% - 24px);max-height:92vh;max-height:92dvh;color:var(--ink);padding:0;overflow:auto;overscroll-behavior:contain}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#12262288;backdrop-filter:blur(2px)}
+dialog .dialogHead,dialog .base{padding:14px 21px;flex:none;background:white;z-index:2}
+dialog .dialogHead{border-bottom:1px solid var(--line)}
+.x{padding:0;min-width:38px;min-height:38px;border-color:var(--line)}
+.pad{padding:20px 22px;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.base{justify-content:flex-end;gap:10px;border-top:1px solid var(--line)}
+#importer{max-width:min(96vw,980px)}
+.tabs{display:inline-flex;gap:2px;background:var(--soft);padding:4px;border-radius:9px}
+.tabs button{background:none;border-color:transparent;min-height:38px}
+.tabs button[aria-pressed=true]{background:#fff;box-shadow:0 2px 5px #17362e1a;color:var(--sea)}
+.sub,.helptext{font-size:14px;color:var(--muted);margin-top:9px}
+.entry{margin:15px 0;gap:11px}
+.entry label{flex-shrink:0;font-weight:600}
+.entry input{max-width:480px}
+#uploads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;align-items:start}
+.src{padding:16px;background:#f7f9f7;border:1px solid #d5dfd8;border-radius:10px;min-width:0;position:relative}
+.src h3{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+.src h3 small{color:var(--muted);font-size:13px;font-weight:500}
+.src.pick{border-color:var(--sea);background:#ecf7f1}
+.src .pickBtn{width:100%;border:1.5px dashed #659783;min-height:66px;font-weight:600;margin-bottom:10px;color:var(--sea)}
+.src .textlab{font-weight:600;font-size:14px;display:block;margin:8px 0 6px}
+.src textarea{font-size:14px;white-space:pre;font-family:ui-monospace,monospace}
+.src .error{margin-top:8px}
+.src input[type=file]{display:none}
+.optionsRow{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:7px 10px;margin-top:7px}
+.optionsRow label{font-size:14px;max-width:120px;overflow-wrap:anywhere;color:var(--muted)}
+.optionsRow select{font-size:14px;min-width:0;width:100%;contain:paint;text-overflow:ellipsis}
+.src h3 .symbol{width:auto;min-width:43px;padding:0 6px;white-space:nowrap}
+.src h3{column-gap:8px}
+.entrySource{font-size:14px;overflow-wrap:anywhere;margin-bottom:10px}
+.entrySource b{display:block;line-height:1.45;margin:4px 0}
+.src details{margin-top:10px}
+.src details[open]{padding-bottom:8px}
+.src .hint{padding:9px 0;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.src footer{padding:7px 0 0;margin-top:9px}
+summary{font-size:14px;font-weight:650;cursor:pointer;color:var(--sea);padding:5px 0}
+#exampleRows{margin-top:10px}
+#copySample{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#copySample textarea{font-size:13px;white-space:pre;display:block}
+#copySample button{margin-top:9px}
+.error{padding:10px;background:#ffebe4;color:#842c13;border-left:3px solid #b73a13;font-size:14px;overflow-wrap:anywhere}
+.prose p,.radio{margin:9px 0;line-height:1.72;display:block}
+.prose h3{margin:21px 0 8px;color:var(--navy)}
+.prose h3:first-child{margin-top:0}
+.prose li{padding-bottom:5px}
+#rangeBody .scroll{max-height:300px;overflow:auto}
+#rangeBody .diff th:first-child{width:14%}
+#rangeBody .diff th:nth-child(2){width:24%}
+#reportSummary{padding:9px 12px;background:var(--soft);border-radius:8px;color:var(--navy);font-size:14px}
+#status{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:3;padding:11px 18px;background:#123a32;color:white;border-radius:8px;max-width:92vw;min-width:min(280px,90vw);text-align:center;box-shadow:0 5px 28px #0003;pointer-events:none}
+#paper{display:none}
+.makeText{border-top:1px solid var(--line);padding:17px 19px;background:#f2f7f4;border-radius:0 0 14px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.makeText strong{font-size:15px;color:var(--sea)}
+.makeText p,#questions .mini{font-size:13px;line-height:1.6;color:var(--muted);margin:3px 0 0}
+#questions .pad>p:first-child{margin-top:0}
+#textDraft{background:#f5f8f6;font-size:15px;line-height:1.68;min-height:142px;max-height:50vh;margin:9px 0;overflow-wrap:anywhere}
+#askCount{margin-right:auto;font-weight:650;flex-shrink:0}
+@media(max-width:1080px){
+ .wrap{width:calc(100% - 38px)}
+ #bar{gap:9px}
+ .row{grid-template-columns:47px minmax(0,1fr) minmax(90px,auto) 15px;gap:8px;padding:14px}
+ .row b{font-size:15px}
+ .pair{gap:9px}
+ .pair .ico{width:14px}
+ .mast{align-items:center}
+ .mast .tools{flex-shrink:1}
+ #detail{padding:16px}
+}
+@media(max-width:883px){
+ .wrap{max-width:722px}
+ .desk{display:block}
+ #detail{margin-top:15px}
+ .return{display:block}
+ .mast{align-items:flex-start;flex-direction:column;gap:13px;margin:22px 0 15px}
+ .row{grid-template-columns:65px minmax(0,1fr) minmax(90px,auto) 17px}
+ .mast .tools{justify-content:flex-start}
+ .pair{grid-template-columns:1fr 1fr}
+ .pair .arr{display:none}
+ #sources{grid-column:1/-1;justify-self:start;min-height:28px;padding:1px}
+ .pair>div{gap:7px}
+ .fine{flex-wrap:wrap}
+ .tools{gap:6px}
+ .tally{justify-content:space-between;width:100%}
+ #bar{margin:19px 0 12px}
+ #filters button{padding:5px 9px}
+}
+@media(max-width:686px){
+ #uploads,#copySample{grid-template-columns:minmax(0,1fr)}
+ .wrap{width:calc(100% - 28px)}
+ .line{min-height:65px;gap:9px}
+ .appHead .tools{justify-content:flex-end}
+ .appHead .quiet{font-size:13px;padding:6px}
+ .appHead .prime{padding:7px 10px}
+ .appHead .ico{display:none}
+ .identity{gap:7px}.identity b{font-size:19px}
+ .identity svg{width:30px;height:34px}.brand{font-size:9px}
+ .pair{grid-template-columns:1fr;gap:1px;padding:10px 12px}
+ .pair>div{justify-content:flex-start}
+ .symbol{width:26px;height:26px}
+ .pair small{margin-left:auto}
+ #sources{margin:3px 0}
+ .pad{padding:14px}
+ .src{padding:14px}
+ dialog .dialogHead,dialog .base{padding:11px 16px}
+ .find{padding:11px 12px;gap:10px}
+ .find label{max-width:none}
+ .find input,input,select,textarea,.src textarea,.footnote textarea{font-size:16px}
+ #filters{gap:2px}
+ .selectline{font-size:14px;gap:6px}.selectline select{font-size:14px;padding:7px 4px}
+ .mast .tools button{padding-inline:9px}
+ .row{grid-template-columns:42px minmax(0,1fr) minmax(76px,auto);padding:13px 12px;gap:8px}
+ .row>.ico{display:none}.row .num{font-size:12px}.badge{font-size:12px;padding:3px 6px}
+ .fine,footer,.after{display:block}
+ .fine button{display:block}.after a{margin-top:9px}
+ #detail{padding:16px}
+ #detail h2{font-size:20px}
+ .footnote .tools button{padding:8px 10px}
+ .diff th,.diff td{font-size:14px;padding:8px 5px}
+ .diff td small{margin-left:4px}
+ .return{font-size:13px}
+ .canopy{padding:6px 9px}
+ .after{margin-top:16px}
+}
+@media(max-width:524px){
+ .appHead .tools{display:grid;grid-template-columns:auto auto;gap:1px 4px}
+ .appHead .prime{grid-column:1/-1;grid-row:1;min-height:37px}
+ .appHead .quiet{min-height:28px;padding:3px 4px}
+ .line{padding:7px 0 4px}
+ .eyebrow{gap:7px;font-size:12px}
+ .mast{margin:17px 0 12px}
+ .mast .tools{gap:6px}
+ #report .ico{display:none}
+ #filters button{font-size:13px;gap:4px;padding-inline:8px}
+ #totals{font-size:17px}
+ #meter{max-width:25%}
+}
+@media(max-width:524px){
+.makeText{padding:12px 13px;gap:9px}
+.makeText strong{font-size:14px}.makeText p{display:none}
+#askButton{font-size:13px;padding:8px 10px}
+#textDraft{font-size:16px}
+}
+@media(max-width:371px){
+ .wrap{width:calc(100% - 20px)}
+ .row{grid-template-columns:34px minmax(0,1fr) minmax(71px,auto);gap:6px;padding-inline:9px}
+ .selectline{gap:3px}
+ #clear{min-height:32px}
+ #detail{padding:12px}
+ .footnote .tools button{padding-inline:7px;font-size:13px}
+ #filters button{padding-inline:6px}
+ .identity b{font-size:18px}
+ .diff td small{margin-left:0}
+ .pad{padding:12px}.src{padding:11px}
+}
+@page{size:A4 portrait;margin:14mm 13mm 15mm}
+@media print{
+ html,body{background:#fff!important;font-size:10pt;color:#162d26}
+ body>*{display:none!important}
+ #paper{display:block!important;overflow-wrap:anywhere}
+ #paper h1{font-size:18pt;padding-bottom:3mm;border-bottom:1.4pt solid #143e36}
+ #paper h2{font-size:13pt;margin:5mm 0 2mm;break-after:avoid}
+ #paper h3{font-size:11pt;margin:4mm 0 1mm;break-after:avoid}
+ #paper p{margin:1.2mm 0;line-height:1.45}
+ #paper .mini{font-size:9pt;color:#2c413a}
+ #paper .cover{padding:2mm 0;border-bottom:.7pt solid #9aafa3}
+ #paper section{padding:2.7mm 0;border-bottom:.8pt solid #9aafa3;break-inside:avoid}
+ #paper section.long{break-inside:auto}
+ #paper table{width:100%;border-collapse:collapse;font-size:9pt;table-layout:fixed}
+ #paper th,#paper td{text-align:left;border:.6pt solid #b7c6bc;padding:1.2mm 1.9mm;vertical-align:top;line-height:1.45}
+ #paper tr{break-inside:avoid}
+ #paper th{width:21%}
+ #paper .total{font-size:11pt;font-weight:650}
+ #paper .small{font-size:9pt;line-height:1.4}
+}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="papers" viewBox="0 0 24 24"><path d="M8 3h9l4 4v13H8zM17 3v5h4M4 6v16h13M11 12h7M11 16h5"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 6L20 6"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="glass" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5M12 7.5v.3"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></symbol>
+</defs></svg>
+<a class="jump" href="#records">跳到工項</a>
+<header class="appHead"><div class="wrap line">
+<div class="identity">
+<svg role="img" aria-label="標單對照簿" viewBox="0 0 42 46" width="39" height="43"><rect x="1" y="4" width="29" height="40" rx="4" fill="#84a99c"/><rect x="9" y="2" width="31" height="38" rx="4" fill="#07584a" stroke="#fafaf7" stroke-width="2"/><path d="M15 12h18M15 18h13" stroke="#d3efdf" stroke-width="2"/><path d="m16 27 5 5 11-11" stroke="#f7d38a" stroke-width="3" fill="none"/></svg>
+<div><b>標單對照簿</b><div class="brand">ROWRECEIPT　/　工程文件</div></div></div>
+<div class="tools"><button data-act="help" class="quiet"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#info"></use></svg>說明</button><button id="save" class="quiet"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#down"></use></svg>存離線版</button><button data-act="open" class="prime"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#plus"></use></svg>開啟兩張表</button></div>
+</div></header>
+<noscript>請在有支援 JavaScript 的瀏覽器中開啟這個工具。檔案只會在本機讀取。</noscript>
+<main class="wrap" id="main">
+<section id="vacant" hidden><div class="blank"><div class="cap">已清除資料</div><h1>開始新一輪核對</h1><p>從資料夾選兩份 XLSX，或把試算表連同欄名貼上。</p><div class="tools"><button class="prime" data-act="open">開啟兩張表</button><button data-act="demo">重看練習</button></div></div></section>
+<div id="board">
+<div class="mast">
+<div><div class="eyebrow"><span class="example" id="example">虛構範例</span><span id="smallmode">填價核對</span><span class="privacy"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#lock"></use></svg> 檔案留在這部裝置</span></div>
+<h1 id="caseTitle">閱讀區整修</h1></div>
+<div class="tools">
+<label class="selectline" id="precisionLabel">複價取位<select id="precision" aria-label="每列試算複價取位"><option value="0">四捨五入至元</option><option value="1">至小數 1 位</option><option value="2">至小數 2 位</option><option value="3">至小數 3 位</option><option value="4">至小數 4 位</option><option value="exact">不取位</option></select></label>
+<button id="report"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#print"></use></svg>核對單</button>
+<button id="clear" class="quiet">清除</button></div>
+</div>
+<div class="pair">
+<div><b class="symbol">左</b><span id="leftTitle"></span><small id="leftRows"></small></div>
+<div class="arr" aria-hidden="true"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#arrow"></use></svg></div>
+<div><b class="symbol dark">右</b><span id="rightTitle"></span><small id="rightRows"></small></div>
+<button class="quiet" id="sources">範圍與表外列</button>
+</div>
+<div id="caution" hidden></div>
+<div id="bar">
+<div class="tally"><h2 id="totals"></h2><div id="meter"></div></div>
+<div id="filters" role="group" aria-label="篩選工項"></div>
+</div>
+<div class="desk">
+<section id="records" class="panel" tabindex="-1" aria-label="工項清單">
+<div class="find"><label><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#glass"></use></svg><input id="query" type="search" autocomplete="off" maxlength="160" placeholder="找工區、項次或工作內容" aria-label="搜尋工區、項次、項目或編碼"></label><span id="nshow" aria-live="polite"></span></div>
+<div id="results"></div>
+<div class="canopy"><button id="prev" class="quiet">‹ 上一頁</button><span id="page"></span><button id="next" class="quiet">下一頁 ›</button></div>
+<div class="makeText" id="makeText"><div><strong>和同事一起核對</strong><p>僅列格位與提醒，省去逐項打字。</p></div><button id="askButton">整理文字清單</button></div>
+</section>
+<section id="detail" class="panel" tabindex="-1" aria-label="單筆對照">
+<div class="cardhead"><div class="heading"><span class="cap" id="where"></span><h2 id="item"></h2></div><a href="#records" class="return">回清單 ↑</a></div>
+<div id="detailContent"></div>
+<div class="footnote" id="review">
+<label for="memo">複核備註 <small>只在本頁保留，會印在核對單上</small></label>
+<textarea rows="2" id="memo" placeholder="待確認的事項或已核對的依據" autocomplete="off" maxlength="260" spellcheck="false"></textarea>
+<div class="tools"><button id="mark"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#check"></use></svg><span id="markText">標記已看</span></button><button id="forward" class="prime">下一筆待看 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#arrow"></use></svg></button></div>
+</div>
+</section>
+</div>
+<div class="fine">
+ <span id="tailInfo"></span><button id="goDemo" class="plain" data-act="demo">重看虛構範例</button>
+</div>
+</div>
+<section class="after"><div><h2>現場文件也要交？</h2><p>用補拍簿找缺照，整理照片表。兩邊的檔案互不共用。</p></div><a class="btn" href="https://a88132100.github.io/RowReceipt/bupai/" target="_blank" rel="noopener noreferrer">試用補拍簿 ↗</a></section>
+</main>
+<footer class="wrap">
+<div><b>RowReceipt</b> 與 OpenAI Codex 協作開發　·　免費版 1.0<br>只協助找出可能的差異。請依原表與專案規則人工複核。本工具不代送件、提供估價建議或認證標單。</div>
+<button data-act="help" class="plain">使用限制與詢問客製</button>
+</footer>
+
+<dialog id="importer" aria-labelledby="importTitle">
+<div class="dialogHead"><h2 id="importTitle">開啟兩張表</h2><button data-dismiss class="x" aria-label="關閉"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#cross"></use></svg></button></div>
+<div class="pad">
+<div class="tabs" role="group" aria-label="核對方式"><button id="pickFill">填價核對</button><button id="pickCompare">兩版比對</button></div>
+<p id="prompt" class="sub"></p>
+<div class="entry"><label for="caseName">核對單名稱</label><input type="text" maxlength="65" id="caseName" placeholder="例如 1 樓工程第二次填價" autocomplete="off"></div>
+<div id="uploads"></div>
+<p class="helptext">每側最多 120 筆明細，XLSX 每份上限 12 MB。只比對選定的工作表，欄名須在同一列。貼上請從試算表複製，連同欄名和章節。貼上模式以第一列為起點，無法知道原表列號、公式與隱藏狀態。</p>
+<details id="exampleRows"><summary>看可貼上的範例和欄位</summary><p>到 Excel 複製資料格，或把以下兩組範例分別貼到左、右兩邊。可改數字再試。</p><div id="copySample"></div></details>
+<div id="err" class="error" role="alert" hidden></div>
+</div>
+<div class="base"><button data-dismiss>取消</button><button id="begin" class="prime">核對兩張表 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#arrow"></use></svg></button></div>
+</dialog>
+
+<dialog id="explain" aria-labelledby="why">
+<div class="dialogHead"><h2 id="why">使用說明</h2><button data-dismiss class="x" aria-label="關閉說明"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#cross"></use></svg></button></div>
+<div class="pad prose">
+<h3>從原表找到工項</h3>
+<p>按「開啟兩張表」。左側放原表，右側放要看的版本。可從同一個 XLSX 選不同工作表。貼上時請連欄名一起複製，以 Tab 分欄。請確認表頭位置、欄位及工作表。只有一列表頭才能自動辨識，若名稱不同可手動改選。</p>
+<h3>選哪一種方式？</h3>
+<p><b>填價核對</b> 會檢查項次、項目、單位、數量與兩邊都有的編碼或備註。右表另查漏填，依右表數量乘右表單價逐列檢查複價。預設四捨五入至元，負數遇半也向遠離零取位。可改至小數 1 至 4 位，或不取位。差額一律為右表減試算值。零和負數照值計算，另提醒確認。沒有檢查左側價格或合計。</p>
+<p><b>兩版比對</b> 檢查兩邊都有的欄位，含可選的單價和複價。比較原始值，數字不取位，不檢查漏價或乘積。兩種方式都不會改寫原檔。</p>
+<h3>同一張表有兩個第 1 項？</h3>
+<p>先以章節及項次配對。章節從「壹、一、(一)」這類沒有數量和價格的標題列推定。項次忽略空白、英文字母大小寫、全半形和尾端的句點或頓號，原值不同仍提醒。說明等文字合併連續空白。若章節改動，但項次、說明、單位的組合在兩邊各出現一次，會暫列一起請你確認。同區重號不自行配對。既未比較排列順序，也無法推斷兩份相同文字是否真是同一項。</p>
+<h3>哪些一定要回原表看？</h3>
+<p>核對後請看「範圍與表外列」。表頭之前不比對，章節、小計等另列，格式不規則時可能分錯。合併格只讀左上角。隱藏資料列也讀取。頁面不會重算原檔的公式、展開外部資料或還原自訂顯示格式。公式只取上次儲存的數值，可能已過時。請先在試算表軟體重算並另存。數字以檔案裡的原值為準。含四捨五入、百分比、日期、前導零、混合幣別、合計或分攤時，請再看原表。數量、單價採十進位處理，不做幣別或單位轉換。</p>
+<p>每側最多 120 筆明細。每檔 XLSX 上限 12 MB，每張表上限 6,500 個有值列、150 欄、87,000 個儲存格。壓縮內部的檔案太大亦會拒讀。請使用未加密、無巨集 XLSX 或貼上。無法產生或匯入 PCCES XML，也不核定任何標單。</p>
+<h3>資料與備註留在哪裡？</h3>
+<p>核對在瀏覽器本機完成。網頁沒有分析追蹤，不主動傳送選取的檔案，也不儲存進度。內容只保留到換表、清除或離開。備註與檔名會出現在列印預覽，送給別人之前請先檢查。選「存離線版」可取回一份不含你資料的工具，在電腦離線開啟。建議用新版桌面 Chrome 或 Edge 開啟。若在其他瀏覽器離線讀檔失敗，可從試算表貼上。</p>
+<h3>客製與回報</h3>
+<p>若有多層標單、特殊欄位或大量比對需求，可以在 GitHub 用選項描述範圍，另行洽談估價。公開表單會顯示你的帳號及所選項目。請勿上傳檔案、真實數字、個資、聯絡方式或未公開標案。送出詢問不會成立訂單。</p>
+<a class="btn" href="https://github.com/a88132100/RowReceipt/issues/new?template=data-check.yml" target="_blank" rel="noopener noreferrer">開啟公開詢問表 ↗</a>
+</div>
+<div class="base"><button class="prime" data-dismiss>了解</button></div>
+</dialog>
+<dialog id="ranges" aria-labelledby="rangesTitle"><div class="dialogHead"><h2 id="rangesTitle">範圍與表外列</h2><button data-dismiss class="x" aria-label="關閉範圍"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#cross"></use></svg></button></div><div class="pad prose" id="rangeBody"></div><div class="base"><button data-dismiss>關閉</button></div></dialog>
+<dialog id="confirm" aria-labelledby="askTitle"><div class="dialogHead"><h2 id="askTitle">清除本頁？</h2></div><div class="pad"><p id="askMsg"></p></div><div class="base"><button data-dismiss>取消</button><button class="prime" id="agree">繼續</button></div></dialog>
+<dialog id="questions" aria-labelledby="textTitle">
+<div class="dialogHead"><h2 id="textTitle">整理待確認清單</h2><button data-dismiss class="x" aria-label="關閉清單"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#cross"></use></svg></button></div>
+<div class="pad">
+<p>只列左右表的格位與提醒，不帶案名、檔名、項目文字、金額和個人備註。範圍包括所有頁，不受搜尋影響。</p>
+<label class="radio"><input type="checkbox" id="onlyUnread"> 略過已看的工項</label>
+<textarea id="textDraft" rows="9" aria-label="待確認清單文字" readonly autocomplete="off" spellcheck="false"></textarea>
+<p id="textEmpty" hidden>目前沒有待看的工項。取消勾選即可列出已看的提醒。</p>
+<p class="mini">可自行複製給負責核對的人。請確認格位和內容適合分享，工具不會代你傳送。</p></div>
+<div class="base"><span id="askCount" aria-live="polite"></span><button data-dismiss>關閉</button><button class="prime" id="chooseText">選取全文</button></div>
+</dialog>
+<dialog id="printSheet" aria-labelledby="printTitle"><div class="dialogHead"><h2 id="printTitle">列印核對單</h2><button data-dismiss class="x" aria-label="關閉列印"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#cross"></use></svg></button></div>
+<div class="pad"><p>核對單會列出檔名、來源位置與備註，包含已看的工項。螢幕的搜尋與篩選不影響列印。請確認要帶出的內容。</p>
+<label class="radio"><input type="radio" name="scope" value="flag" checked> 只列有提醒的工項</label>
+<label class="radio"><input type="radio" name="scope" value="all"> 列出全部明細</label>
+<label class="radio"><input type="checkbox" id="includeExtra"> 附上表外列清冊</label>
+<div id="reportSummary"></div></div>
+<div class="base"><button data-dismiss>取消</button><button class="prime" id="actualPrint"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#print"></use></svg>列印或存 PDF</button></div></dialog>
+<div role="status" id="status" hidden></div>
+<div id="paper"></div>
+<script>(()=>{
+"use strict";
+const LIMIT=120;
+/* Only XLSX XML parts selected by the user are read. No Office code is executed. */
+const KiB=1024, MiB=1024*KiB;
+const stop=key=>{const e=new Error(key);e.codeName=key;throw e};
+const check=(cond,code="bad")=>{if(!cond)stop(code)};
+const utf=new TextDecoder("utf-8",{fatal:true});
+function decode(raw) {
+  try{
+    if(raw[0]===0xff&&raw[1]===0xfe)return new TextDecoder('utf-16le',{fatal:true}).decode(raw);
+    if(raw[0]===0xfe&&raw[1]===0xff)return new TextDecoder('utf-16be',{fatal:true}).decode(raw);
+    return utf.decode(raw);
+  }catch{stop("bad")}
+}
+const zipCRC=(()=>{
+  const table=new Uint32Array(256);
+  for(let i=0;i<256;i++){
+    let v=i;
+    for(let j=0;j<8;j++)v=(v>>>1)^((v&1)?0xedb88320:0);
+    table[i]=v;
+  }
+  return bytes=>{
+    let c=0xffffffff;
+    for(let i=0;i<bytes.length;i++)c=table[(c^bytes[i])&255]^(c>>>8);
+    return (~c)>>>0;
+  }
+})();
+function isEqual(a,b){
+  if(a.length!==b.length)return false;
+  for(let i=0;i<a.length;i++)if(a[i]!==b[i])return false;
+  return true;
+}
+async function inflate(raw,n){
+  let ds;
+  try{ds=new DecompressionStream("deflate-raw")}catch{stop("browser")}
+  const reader=new Blob([raw]).stream().pipeThrough(ds).getReader();
+  const result=new Uint8Array(n);
+  let written=0;
+  try{
+    while(true){
+      const {done,value}=await reader.read();
+      if(done)break;
+      if(written+value.length>n){await reader.cancel();stop("bad")}
+      result.set(value,written);
+      written+=value.length;
+    }
+  }catch{stop("bad")}
+  check(written===n);
+  return result;
+}
+async function zipParts(file,budget){
+  const span=async(at,n)=>{
+    check(at>=0&&n>=0&&at+n<=file.size);
+    let a;try{a=new Uint8Array(await file.slice(at,at+n).arrayBuffer())}catch{stop("reading")}
+    check(a.length===n);
+    return a;
+  };
+  const le=b=>{
+    const v=new DataView(b.buffer,b.byteOffset,b.byteLength);
+    return [j=>v.getUint16(j,true),j=>v.getUint32(j,true)];
+  };
+  const size=file.size,end=Math.min(size,65557);
+  check(end>=22);
+  const tail=await span(size-end,end),[u,s]=le(tail);
+  let e=end-22;
+  while(e>=0&&(s(e)!==0x06054b50||e+22+u(e+20)!==end))e--;
+  check(e>=0&&u(e+4)===0&&u(e+6)===0&&u(e+8)===u(e+10));
+  const count=u(e+10),csize=s(e+12),cpos=s(e+16);
+  check(count<=5000&&csize<=3*MiB,"big");
+  check(cpos+csize===size-end+e);
+  const central=await span(cpos,csize),[h,d]=le(central),parts=new Map();
+  let off=0;
+  for(let i=0;i<count;i++){
+    check(off+46<=central.length&&d(off)===0x02014b50&&h(off+34)===0);
+    const flags=h(off+8),how=h(off+10),crc=d(off+16),bytes=d(off+20),length=d(off+24);
+    const nl=h(off+28),total=nl+h(off+30)+h(off+32),pos=d(off+42);
+    check(nl>0&&nl<2048&&off+46+total<=csize&&pos+30<=cpos&&!(flags&1));
+    const name=decode(central.subarray(off+46,off+46+nl));
+    check(!parts.has(name)&&!/[\u0000-\u001f\\]/.test(name)&&!name.startsWith('/')&&!/(^|\/)\.\.?(\/|$)/.test(name));
+    check(!/(^|\/)vbaProject\.bin$/i.test(name),"format");
+    parts.set(name,{pos,flags,how,crc,bytes,length,nl});
+    off+=46+total;
+  }
+  check(off===csize);
+  async function get(name,max=6*MiB){
+    const p=parts.get(name);
+    check(p);
+    const {pos,flags,how,crc,bytes,length,nl}=p;
+    check(length<=max&&bytes<=max+65536&&(budget.left-=length)>=0,'big');
+    check(how===0||how===8);
+    const [r,w]=le(await span(pos,30));
+    check(w(0)===0x04034b50&&r(6)===flags&&r(8)===how&&r(26)===nl);
+    check(decode(await span(pos+30,nl))===name);
+    const start=pos+30+nl+r(28);
+    check(start+bytes<=cpos);
+    const data=await span(start,bytes);
+    const b=how===0?data:await inflate(data,length);
+    check(b.length===length&&zipCRC(b)===crc);
+    return b;
+  }
+  check(parts.has('[Content_Types].xml')&&parts.has('xl/workbook.xml'),'format');
+  const types=decode(await get('[Content_Types].xml',MiB));
+  check(!/macroEnabled|vbaProject|macrosheet/i.test(types)&&types.includes('spreadsheetml.sheet.main+xml'),'format');
+  return {get,has:key=>parts.has(key)};
+}
+const R=['http://schemas.openxmlformats.org/officeDocument/2006/relationships','http://purl.oclc.org/ooxml/officeDocument/relationships'];
+function attr(n,k){return R.map(ns=>n.getAttributeNS(ns,k)).find(Boolean)||""}
+const clean=v=>v.replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g,' ').replace(/\s+/g,' ').trim();
+function xml(data){
+  const str=decode(data);
+  check(!/<!DOCTYPE|<!ENTITY|<\?xml-stylesheet/i.test(str));
+  let tags=0;for(let pos=0;(pos=str.indexOf("<",pos))!==-1;pos++)check(++tags<300000,'big');
+  const tree=new DOMParser().parseFromString(str,'application/xml');
+  check(tree.documentElement&&tree.getElementsByTagNameNS('*','parsererror').length===0);
+  return tree.documentElement;
+}
+
+// Read only spreadsheet cells, preserving the original row / column address.
+// No formulas or links are followed. Calculation uses the stored raw number.
+const sheetNS=['http://schemas.openxmlformats.org/spreadsheetml/2006/main','http://purl.oclc.org/ooxml/spreadsheetml/main'];
+const okRoot=(x,name)=>check(x.localName===name&&sheetNS.includes(x.namespaceURI),'format');
+const nodes=(x,k)=>Array.from(x.getElementsByTagNameNS(x.namespaceURI,k));
+const kids=(x,k)=>Array.from(x.children).filter(t=>t.localName===k&&x.namespaceURI===t.namespaceURI);
+const boundedInt=(s,min,max)=>{check(/^\d{1,8}$/.test(s??''));const n=Number(s);check(n>=min&&n<=max);return n};
+const tag=(x,k)=>x.getAttribute(k)||'';
+const textOf=x=>{
+ const parts=[];
+ for(const n of x.children){
+  if(n.localName==='t')parts.push(n.textContent)
+  if(n.localName==='r')for(const t of kids(n,'t'))parts.push(t.textContent);
+ }
+ const s=parts.join('').replace(/_x([0-9A-Fa-f]{4})_/g,(_,n)=>String.fromCharCode(parseInt(n,16)));
+ check(s.length<=32000,'big');return s;
+};
+function bookPath(s){
+ const v=s.startsWith('/xl/')?s.slice(1):'xl/'+s;
+ check(/^xl\/[\w.-]+(\/[\w.-]+)*$/.test(v)&&v.indexOf('..')<0&&/\.xml$/.test(v),'format');return v;
+}
+const blankRow=(n,c=[])=>({n,c,f:[],error:[],unsafe:[],missing:[],hidden:false});
+async function openBook(file){
+ check(file.size>0&&file.size<=12*MiB,'size');
+ check(/\.xlsx$/i.test(file.name),'suffix');
+ const zip=await zipParts(file,{left:36*MiB});
+ const book=xml(await zip.get('xl/workbook.xml',MiB));okRoot(book,'workbook');
+ const rel=xml(await zip.get('xl/_rels/workbook.xml.rels',MiB));
+ check(rel.localName==='Relationships','format');
+ const pathById=new Map();
+ for(const r of rel.children){
+   if(tag(r,'TargetMode').toLowerCase()==='external')continue;
+   const id=tag(r,'Id'),type=tag(r,'Type').split('/').pop();
+   if(!['worksheet','sharedStrings','styles'].includes(type))continue;
+   check(id&&!pathById.has(id));
+   pathById.set(id,{type,path:bookPath(tag(r,'Target'))});
+ }
+ const sheets=[];
+ for(const n of nodes(book,'sheet')){
+   const ref=pathById.get(attr(n,'id'));if(!ref||ref.type!=='worksheet')continue;
+   const name=clean(tag(n,'name'));check(!!name&&name.length<=128);
+   sheets.push({name,path:ref.path,hidden:['hidden','veryHidden'].includes(tag(n,'state'))});
+ }
+ check(sheets.length>0&&sheets.length<=80,'sheets');
+ const shared=[],formats=['regular'];
+ let formatting=[],external=nodes(book,'externalReference').length;
+ let manual=nodes(book,'calcPr').some(n=>tag(n,'calcMode')==='manual'||tag(n,'calcCompleted')==='0');
+ for(const part of pathById.values()){
+   if(part.type==='sharedStrings'){
+      const root=xml(await zip.get(part.path,10*MiB));okRoot(root,'sst');
+      for(const si of kids(root,'si')){check(shared.length<80000,'big');shared.push(textOf(si))}
+   }
+   if(part.type==='styles'){
+      const styles=xml(await zip.get(part.path,3*MiB));okRoot(styles,'styleSheet');
+      const numFmt=new Map(nodes(styles,'numFmt').map(n=>[tag(n,'numFmtId'),tag(n,'formatCode')]));
+      const xf=nodes(styles,'cellXfs')[0];
+      if(xf)formatting=kids(xf,'xf').map(x=>{
+         const id=tag(x,'numFmtId')||'0',n=Number(id),code=(numFmt.get(id)||'').replace(/"[^"]*"|\\./g,'');
+         const special=n===9||n===10||(n>=14&&n<=22)||(n>=27&&n<=36)||(n>=45&&n<=47)||(n>=50&&n<=58)||/[%年月日時分秒]|(?:^|[^A-Za-z])(?:yy|dd|hh|mm|ss)|\[[hms]\]/i.test(code);
+         return special?'special':/0{2,}/.test(code.split('.')[0])?'padded':'regular'
+      });
+   }
+ }
+ async function sheet(index){
+   const ref=sheets[index];check(ref&&!ref.hidden,'hidden');
+   // A fresh budget on every explicit worksheet switch. No book-wide cache of cell values.
+   const pack=await zipParts(file,{left:19*MiB});
+   const root=xml(await pack.get(ref.path,17*MiB));okRoot(root,'worksheet');
+   const data=nodes(root,'sheetData');check(data.length===1,'format');
+   const rows=[];let prev=0,cellCount=0,chars=0;
+   for(const tr of kids(data[0],'row')){
+     const row=blankRow(boundedInt(tag(tr,'r')||String(prev+1),1,1048576));
+     check(row.n>prev,'order');prev=row.n;
+     row.hidden=['1','true'].includes(tag(tr,'hidden'));
+     let last=-1;
+     for(const c of kids(tr,'c')){
+       check(++cellCount<=87000,'big');
+       const m=/^([A-Z]{1,3})([1-9]\d{0,6})$/.exec(tag(c,'r'));
+       check(m&&+m[2]===row.n,'address');
+       const j=[...m[1]].reduce((a,k)=>a*26+k.charCodeAt(0)-64,0)-1;
+       check(j>last&&j<16384,'order');last=j;
+       const t=tag(c,'t'),v=kids(c,'v')[0],f=kids(c,'f')[0];
+       let raw=v?v.textContent:'';
+       if(t==='s'&&raw!=='')raw=shared[boundedInt(raw,0,shared.length-1)];
+       if(t==='inlineStr'){const inline=kids(c,'is')[0];raw=inline?textOf(inline):''}
+       if(raw===''&&!f)continue;
+       check(j<150&&raw.length<=32000&&(chars+=raw.length)<=3000000,'big');
+       if(f){row.f.push(j);if(!v||!raw)row.missing.push(j)}
+       if(t==='e'||!['','n','s','str','inlineStr','b','d','e'].includes(t))row.error.push(j);
+       const style=tag(c,'s')===''?0:boundedInt(tag(c,'s'),0,70000);
+       const category=formatting[style]||formats[0];
+       if(t==='d'||t==='b'||((t===''||t==='n')&&(category!=='regular'||style>0&&!formatting[style])))row.unsafe.push(j);
+       row.c[j]=raw;
+     }
+     if(row.c.length||row.f.length){check(rows.length<6500,'big');rows.push(row)}
+   }
+   return {rows,name:ref.name,origin:'xlsx',manual,external,merged:nodes(root,'mergeCell').length,colsHidden:nodes(root,'col').some(c=>['true','1'].includes(tag(c,'hidden')))};
+ }
+ return {sheets,sheet,manual,external};
+}
+// Excel copies ranges as tab-separated text, with quotes only when needed.
+function pasteSheet(text){
+ check(text.length<=2600000,'big');
+ const rows=[];let line=[],v='',inside=false,quoted=false,saw=false;
+ const push=()=>{check(line.length<150&&v.length<=32000,'big');line.push(v);v='';quoted=false};
+ let n=1;
+ const send=()=>{push();if(line.some(a=>a.trim()))rows.push(blankRow(n,line));line=[];check(rows.length<=6500,'big');n++};
+ text=text.replace(/^\ufeff/,'').replace(/\r\n?/g,'\n');
+ for(let i=0;i<text.length;i++){
+   const c=text[i];
+   if(inside){
+     if(c!=='"')v+=c;
+     else if(text[i+1]==='"'){i++;v+='"'}
+     else{inside=false;quoted=true}
+   }else if(c==='\t'){push();saw=true}
+   else if(c==='\n')send();
+   else if(quoted)stop('quotes');
+   else if(c==='"'&&!v)inside=true;
+   else v+=c;
+ }
+ check(!inside,'quotes');if(v||line.length||quoted)send();check(saw&&rows.length>1,'tab');
+ return {rows,name:'貼上範圍',origin:'text',merged:0,external:0,manual:false,colsHidden:false};
+}
+
+/* Numbers remain decimal. Never use binary floating point for a price comparison. */
+const money=(()=>{
+ const ten=e=>10n**BigInt(e);
+ const width=x=>String(x??'').replace(/[！-～]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/−/g,'-').trim();
+ function tidy(n,s){
+   if(s<0){n*=ten(-s);s=0}
+   while(s>0&&n%10n===0n){n/=10n;s--}
+   return {n,s}
+ }
+ const neg=a=>({n:-a.n,s:a.s});
+ function parse(raw,price=false){
+   let s=width(raw);
+   if(s.length>80||!s)return null;
+   const brackets=/^\(.+\)$/.test(s);if(brackets)s=s.slice(1,-1).trim();
+   if(price)s=s.replace(/^(NT\s*\$|NTD|TWD|\$)\s*/i,'');
+   if(!s||brackets&&/^[+-]/.test(s))return null;
+   s=s.replace(/^([+-]?)\.(?=\d)/,'$10.');
+   const m=/^([+-]?)([0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)(?:\.([0-9]*))?(?:[eE]([+-]?\d{1,2}))?$/.exec(s);
+   if(!m)return null;
+   const dec=m[3]||'',digits=m[2].replace(/,/g,'')+dec,ex=Number(m[4]||0);
+   if(digits.length>30||Math.abs(ex)>24)return null;
+   return tidy(BigInt(digits)*(m[1]==='-'||brackets?-1n:1n),dec.length-ex)
+ }
+ function sub(a,b){let s=Math.max(a.s,b.s);return tidy(a.n*ten(s-a.s)-b.n*ten(s-b.s),s)}
+ const mul=(a,b)=>tidy(a.n*b.n,a.s+b.s);
+ function round(a,s){
+   if(s==='exact'||a.s<=Number(s))return a;
+   const n=Number(s),base=ten(a.s-n),v=a.n<0n?-a.n:a.n;
+   return tidy(((v+base/2n)/base)*(a.n<0n?-1n:1n),n);
+ }
+ function fmt(a,plus=false){
+   if(!a)return '—';
+   const raw=String(a.n<0n?-a.n:a.n).padStart(1+a.s,'0'),j=raw.length-a.s;
+   return (a.n<0n?'-':plus&&a.n>0n?'+':'')+raw.slice(0,j).replace(/\B(?=(\d{3})+(?!\d))/g,',')+(a.s?'.'+raw.slice(j):'')
+ }
+ return {width,parse,sub,mul,round,fmt,neg}
+})();
+const fields=['id','desc','u','q','p','amount','code'];
+const labels={id:'項次',desc:'項目及說明',u:'單位',q:'數量',p:'單價',amount:'複價',code:'編碼／備註'};
+const aliases={
+ id:['項次','編號','序號','項目編號','項目編','工項編號','項號','項序','項目次序','項次編號','No','No.','Item No','Item No.','Item ID','序'],
+ desc:['項目及說明','項目與說明','項目及規格說明','項目及規格','項目說明','工項名稱','工程項目','工作項目','項目名稱','工程名稱及規格','品名及規格','名稱及規格','品名規格','名稱規格','品項名稱','品名','項目','工料名稱','工作項目及說明','項目及說明(規格)','工項','Description','Item Description','Item'],
+ u:['單位','計價單位','單位名稱','Unit','UOM'],
+ q:['數量','預估數量','工程數量','契約數量','標單數量','招標數量','預算數量','數量(A)','Quantity','Qty','Qty.'],
+ p:['單價','契約單價','報價單價','單價(元)','單價(新臺幣)','單價(NT$)','單價(B)','Unit Price','Rate'],
+ amount:['複價','金額','總金額','複價(元)','複價(C)','複價(A*B)','合價','複價(新臺幣)','複價(NT$)','總價','總計金額','小計','Amount','Line total','Total Price'],
+ code:['工項代碼','工項編碼','編碼','編碼(備註)','編碼／備註','編碼(或備註)','編碼備註','PCCES編碼','品項代碼','Code','Item code','備註']
+};
+const fold=v=>money.width(clean(String(v??''))).replace(/\s+/g,'').toLowerCase();
+const aliasMap=new Map(fields.flatMap(k=>aliases[k].map(v=>[fold(v),k])));
+const keyOf=v=>aliasMap.get(fold(v));
+function colName(i){let a='';for(i++;i>0;i=Math.floor((i-1)/26))a=String.fromCharCode(65+(i-1)%26)+a;return a}
+function probeHeader(row){
+ const index={},ambiguous=new Set();
+ row.c.forEach((s,i)=>{if(!s)return;const k=keyOf(s);if(!k)return;if(k in index)ambiguous.add(k);else index[k]=i});
+ return {index,ambiguous,score:fields.slice(0,4).filter(k=>k in index).length}
+}
+function locateHeader(sheet){
+ check(sheet.rows.length>0,'empty');
+ let best={score:-1};
+ for(let i=0;i<Math.min(sheet.rows.length,80);i++){
+   const h=probeHeader(sheet.rows[i]);
+   if(h.score>best.score)best={...h,i};
+   if(h.score===4)break
+ }
+ const at=best.score>1?best.i:0;
+ return {at,map:probeHeader(sheet.rows[at]).index,dups:[...probeHeader(sheet.rows[at]).ambiguous]}
+}
+function selectedRows(sheet,config,priceMode){
+ const {at,map,dups}=config;
+ check(sheet.rows[at]&&Number.isInteger(at),'header');
+ check(!dups||!dups.length,'ambiguous');
+ const required=fields.slice(0,priceMode?6:4);
+ check(required.every(k=>Number.isInteger(map[k])&&map[k]>=0),'missing');
+ const cols=fields.filter(k=>Number.isInteger(map[k])&&map[k]>=0);
+ check(new Set(cols.map(k=>map[k])).size===cols.length,'duplicate');
+ const list=[],outside=[];
+ let area='',top='',mid='',hidden=0,formula=0,repeat=0;
+ const values=(row)=>Object.fromEntries(fields.map(k=>[k,clean(String(row.c[map[k]]??''))]));
+ for(let index=at+1;index<sheet.rows.length;index++){
+    let row=sheet.rows[index],v=values(row);
+    if(row.hidden)hidden++;
+    if(cols.some(k=>row.f.includes(map[k])))formula++;
+    const valAt=k=>colName(map[k])+row.n;
+    const obj={n:row.n,v,id:v.id,scope:area,cell:valAt,hidden:row.hidden,formula:row.f.length>0,
+      marks:keys=>cols.filter(k=>row[keys].includes(map[k])),hasF:k=>row.f.includes(map[k]),
+      addr:k=>cols.includes(k)?valAt(k):'',cols,kind:'detail',position:index};
+    const h=probeHeader(row);
+    if(h.score>=3&&h.index.id!==undefined&&h.index.desc!==undefined){
+       check(cols.every(k=>h.index[k]===map[k]&&!h.ambiguous.has(k)),'moved');
+       repeat++;outside.push({...obj,kind:'header'});continue
+    }
+    const id=fold(v.id).replace(/[.、,]$/,'');
+    const isSummary=/^(?:小計|合計|總計|總價|總合計|本頁小計|本頁合計|本項小計|累計|以下空白|承前頁|前頁累計)(?:$|[(（:：、，,]|[元整])/u;
+    const only=['u','q','p'].every(k=>v[k]===''||/^[-–—]$/.test(v[k]));
+    const sec=!!v.desc&&only&&(!id||/^[壹貳參肆伍陸柒捌玖拾佰一二三四五六七八九十百]+$|^[（(][一二三四五六七八九十]+[）)]$|^[a-z]$/.test(id))&&!cols.some(k=>row.f.includes(map[k]))&&(!v.amount||/^[-–—]$/.test(v.amount));
+    if(!cols.some(k=>v[k])&&!cols.some(k=>row.f.includes(map[k]))){
+       outside.push({...obj,kind:'other'});continue
+    }
+    if(isSummary.test(fold(v.desc))||isSummary.test(fold(v.id))||/^(?:備註|附註|說明|註)[:：]?$/.test(fold(v.id))){
+       outside.push({...obj,kind:'summary'});continue
+    }
+    if(sec){
+       const name=([v.id,v.desc].filter(Boolean)).join(' ');
+       if(/^[壹貳參肆伍陸柒捌玖拾佰]+$/.test(id)){top=name;mid='';area=name}
+       else if(/^[一二三四五六七八九十百]+$/.test(id)){mid=name;area=[top,name].filter(Boolean).join(' › ')}
+       else if(/^\([一二三四五六七八九十]+\)$/.test(id))area=[top,mid,name].filter(Boolean).join(' › ');
+       else{top='';mid='';area=name}
+       check(area.length<=1030,'cell');
+       outside.push({...obj,kind:'section'});continue
+    }
+    check(fields.every(k=>v[k].length<=1800),'cell');
+    obj.ident=id;obj.section=area;list.push(obj);
+ }
+ check(list.length>0,'empty');
+ check(list.length<=LIMIT,'count');
+ return {list,outside,hidden,repeat,formula,header:sheet.rows[at].n,skip:at,origin:sheet.origin,name:sheet.name,merged:sheet.merged,manual:sheet.manual,external:sheet.external,colsHidden:sheet.colsHidden,cols};
+}
+
+function compareTables(A,B,mode='fill',precision='0'){
+ check(['fill','compare'].includes(mode)&&['0','1','2','3','4','exact'].includes(precision),'missing');
+ const fill=mode==='fill';
+ const rows=[];
+ const keyed=(arr,f)=>{
+   let m=new Map();
+   for(const o of arr){const k=f(o);if(k===null)continue;if(!m.has(k))m.set(k,[]);m.get(k).push(o)}
+   return m
+ };
+ const seq=o=>o.ident?JSON.stringify([o.section,o.ident]):null;
+ const long=o=>o.ident&&o.v.desc&&o.v.u?JSON.stringify([o.ident,o.v.desc,o.v.u]):null;
+ const a=keyed(A.list,seq),b=keyed(B.list,seq),l=keyed(A.list,long),r=keyed(B.list,long);
+ const paired=new Map(),used=new Set();
+ for(const x of A.list){
+    const k=seq(x);
+    if(k!==null&&a.get(k).length===1&&b.get(k)?.length===1){
+       const y=b.get(k)[0];paired.set(x,{y,how:'number'});used.add(y)
+    }
+ }
+ // A moved section may be suggested when the complete (id, description, unit)
+ // tuple is unique in both sheets. An uncertain pairing always requires review.
+ for(const x of A.list){
+    if(paired.has(x)||!x.ident||a.get(seq(x))?.length!==1)continue;
+    const k=long(x);
+    if(k===null||l.get(k)?.length!==1||r.get(k)?.length!==1)continue;
+    const y=r.get(k)[0];
+    if(used.has(y)||b.get(seq(y))?.length!==1)continue;
+    paired.set(x,{y,how:'moved'});used.add(y)
+ }
+ const value=(o,k)=>!o||!o.cols.includes(k)||o.marks('unsafe').includes(k)||o.marks('error').includes(k)||o.marks('missing').includes(k)?null:money.parse(o.v[k],k==='p'||k==='amount');
+ const addRow=(x,y,how)=>{
+    const flags=[],dif=new Set(),details=[];
+    let calc=null,qtydiff=null;
+    const add=(kind,txt,k,ex,rank=2)=>{
+       if(k)dif.add(k);
+       if(!flags.some(o=>o.txt===txt))flags.push({kind,txt,k,rank});
+       if(ex)details.push({kind,k,ex})
+    };
+    const val=y||x, name=val.v.desc||x?.v.desc||'未填項目';
+    const duplicate=!!val.ident&&(a.get(seq(val))?.length>1||b.get(seq(val))?.length>1);
+    if(!x||!y){
+       if(!val.ident)add('manual','缺項次','id','項次空白，無法確認兩邊是否指同一項。',3);
+       else if(duplicate)add('manual','同區重號','id','同區同號不只一列。核對全部同號列，不猜測對應關係。',3);
+       else add('shape',!x?'只在右表':'只在左表','id',!x?'左表沒有唯一對應列，可能新增、改號或移區。':'右表沒有唯一對應列，可能漏列、改號或移區。',3)
+    }else{
+       if(how==='moved')add('manual','章節不同','id','同項次、說明和單位只有這一對，章節有差異，請核對所屬工區。',3);
+       if(x.v.id!==y.v.id)add('shape','項次格式','id','項次外觀有變動，已按去除空白、全半形及末尾標點後的值比對。');
+       if(x.v.desc!==y.v.desc)add('shape','項目變動','desc','項次相同，說明文字不同。請先確認品項和規格。',3);
+       if(x.v.u!==y.v.u)add('shape','單位變動','u','請核對計價單位及換算關係。',3);
+       if(A.cols.includes('code')&&B.cols.includes('code')&&x.v.code!==y.v.code)add('shape','編碼／備註變動','code','只比較兩邊的文字，未查核官方編碼。');
+       for(let k of ['q',...(!fill?['p','amount']:[])]){
+          if(!x.cols.includes(k)||!y.cols.includes(k))continue;
+          const left=value(x,k),right=value(y,k);
+          if(left&&right){
+             const delta=money.sub(right,left);
+             if(delta.n!==0n){
+               if(k==='q')qtydiff=delta;
+               add('shape',labels[k]+'變動',k,'右表減左表為 '+money.fmt(delta,true)+'。',k==='q'?3:2)
+             }
+          }else if(k!=='q'&&x.v[k]!==y.v[k]){
+             add('shape',labels[k]+'內容變動',k,'欄位內容不同，有一邊未能轉成數字。')
+          }
+       }
+    }
+    for(const [side,o] of [['左',x],['右',y]]){
+       if(!o)continue;
+       if(o.hidden)add('manual','含隱藏列',null,side+'表第 '+o.n+' 列隱藏，仍有讀取。');
+       for(const [kind,title] of [['missing','公式無結果'],['error','儲存格錯誤'],['unsafe','特殊格式']]){
+          const ks=o.marks(kind);
+          if(ks.length){
+             const loc=ks.map(h=>o.addr(h)).join('、');ks.forEach(k=>dif.add(k));
+             add('manual',title,ks[0],side+'表 '+loc+' '+(kind==='missing'?'無儲存的公式結果，請重算後另存。':kind==='unsafe'?'可能是日期、百分比、布林值或特殊顯示格式，請人工核對原表。':'有試算表錯誤值或無法辨識的格式。'),3)
+          }
+       }
+       for(const k of ['desc','u'])if(!o.v[k])add('manual','缺'+(k==='desc'?'項目':'單位'),k,side+'表 '+o.addr(k)+' 是空的。');
+       let q=value(o,'q');
+       if(!q&&!o.marks('unsafe').includes('q')&&!o.marks('error').includes('q')&&!o.marks('missing').includes('q'))add('manual',o.v.q?'數量非數字':'缺數量','q',side+'表 '+o.addr('q')+' 沒有可比較的數量。',3);
+       if(q&&q.n<=0n)add('manual','數量非正值','q',side+'表 '+o.addr('q')+' 值為 '+money.fmt(q)+'，請核對。');
+       if(!fill){
+          for(const k of ['p','amount'])if(o.cols.includes(k)&&o.v[k]&&!value(o,k))add('manual',labels[k]+'待辨識',k,side+'表 '+o.addr(k)+' 未能轉成數字。')
+       }
+    }
+    if(y&&fill){
+       const q=value(y,'q'),p=value(y,'p'),amt=value(y,'amount');
+       for(const [k,v] of [['p',p],['amount',amt]]){
+         if(!v&&!['unsafe','error','missing'].some(z=>y.marks(z).includes(k))){
+            const empty=!y.v[k]||/^[-–—]+$/.test(y.v[k]);
+            add(empty?'gap':'manual',empty?'缺'+labels[k]:labels[k]+'非數字',k,'右表 '+y.addr(k)+(empty?' 未見金額。若這列不需填價，請在原表確認。':' 不能直接用於運算。'),3)
+         }
+       }
+       if(p&&p.n<=0n)add('manual',p.n===0n?'單價為零':'負單價','p','零與負數照值計算，另請確認是否有意這樣填。');
+       if(q&&p){
+          const exact=money.mul(q,p),rounded=money.round(exact,precision),delta=amt?money.sub(amt,rounded):null;
+          calc={q,p,exact,rounded,amt,delta};
+          if(delta&&delta.n!==0n)add('math','複價不符','amount','請檢查 '+y.addr('amount')+' 的公式、取位方式和引用範圍。',3)
+       }
+    }
+    rows.push({x,y,how,name,calc,qtydiff,flags,dif,details,rank:flags.reduce((v,d)=>Math.max(d.rank,v),0),i:rows.length})
+ };
+ for(const x of A.list){
+    const n=paired.get(x);addRow(x,n?.y,n?.how||'left')
+ }
+ for(const y of B.list)if(!used.has(y))addRow(null,y,'right');
+ const counts={all:rows.length,shape:0,manual:0,gap:0,math:0,clean:0,flag:0,paired:paired.size,outside:A.outside.length+B.outside.length};
+ for(const row of rows){
+   counts[row.flags.length?'flag':'clean']++;
+   for(const v of new Set(row.flags.map(f=>f.kind)))counts[v]++
+ }
+ check(counts.all===A.list.length+B.list.length-counts.paired&&counts.clean+counts.flag===counts.all,'bad');
+ return {A,B,rows,counts,mode,precision}
+}
+
+const fictive = [
+  ['環河工作室｜閱讀區整修　虛構原稿','環河工作室｜閱讀區整修　虛構填價稿'],
+  ['項次\t項目及說明\t單位\t數量\t單價\t複價\t編碼(備註)'],
+  ['壹\t一樓閱讀區'],
+  ['1\t既有櫃體拆除\t座\t3\t\t\tRA-01','1\t既有櫃體拆除\t座\t3\t2,600\t7,800\tRA-01'],
+  ['2\t防滑面磚鋪貼\tm²\t42.6\t\t\tRA-02','2\t防滑面磚鋪貼\tm²\t42.6\t1,850\t78,010\tRA-02'],
+  ['3\t踢腳板收邊\tm\t28.5\t\t\tRA-03','3\t踢腳板收邊\tm\t25.8\t220\t5,676\tRA-03'],
+  ['4\t閱讀長凳\t座\t2\t\t\tRA-04','4\t閱讀長凳\t座\t2\t6,400\t12,800\tRA-04'],
+  ['貳\t二樓長廊'],
+  ['1\t舊燈拆除\t盞\t8\t\t\tRB-01','1\t舊燈拆除\t盞\t8\t350\t2,800\tRB-01'],
+  ['2\t軌道燈具安裝\t盞\t8\t\t\tRB-02','2\t軌道燈具安裝\t盞\t8\t\t\tRB-02'],
+  ['3\t吸音壁板\tm²\t18.25\t\t\tRB-03','3\t吸音壁板\tm²\t18.25\t1,200\t21,900\tRB-03'],
+  ['4\t木作展示櫃\t座\t2\t\t\tRB-04','4\t木作展示櫃\t組\t2\t13,500\t27,000\tRB-04'],
+  ['5\t完工清潔\t式\t1\t\t\tRB-05','5\t完工清潔\t式\t1\t3,000\t3,000\tRB-05']
+];
+const exampleText=side=>fictive.map(row=>row[side]??row[0]).join('\n');
+
+const $=s=>document.getElementById(s);
+const el=(k,cl,txt)=>{const n=document.createElement(k);if(cl)n.className=cl;if(txt!==undefined)n.textContent=String(txt);return n};
+const button=(txt,fn,cl='')=>{const n=el('button',cl,txt);n.type='button';n.onclick=fn;return n};
+const icon=key=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),u=document.createElementNS(s.namespaceURI,'use');s.setAttribute('class','ico');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');u.setAttribute('href','#'+key);s.append(u);return s};
+const put=(id,txt)=>{$(id).textContent=txt};
+const orig=["\u003c!doctype html>\n\u003chtml lang=\"zh-Hant-TW\">\n\u003chead>\n\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'\">\n\u003cmeta name=\"referrer\" content=\"no-referrer\">\n\u003ctitle>標單對照簿｜工程詳細價目表比對、漏填與複價檢查 · RowReceipt\u003c/title>\n\u003cmeta name=\"description\" content=\"在本機對照兩張工程價目表，找出改過的數量、漏填的價格、複價差額與同區重號。讀取 XLSX 或從 Excel 貼上，自選工作表與欄位，列印核對紀錄。\">\n\u003cstyle>*{box-sizing:border-box} [hidden]{display:none!important}\n:root{--ink:#152c2a;--muted:#536660;--line:#d7dfda;--soft:#f0f4f0;--mint:#dff2e9;--sea:#0b594c;--rust:#ad3a1e;--gold:#935208;--white:#fff;--navy:#143932;--round:12px;color-scheme:light}\nbody{margin:0;color:var(--ink);font:15px/1.6 system-ui,\"Microsoft JhengHei\",sans-serif;font-variant-numeric:tabular-nums;background:#f4f5f1}\ninput,button,select,textarea{font:inherit;color:inherit}\ninput,textarea,select{border:1px solid #bccbc5;border-radius:7px;padding:8px 11px;background:#fff;max-width:100%;min-width:0}\ninput,textarea{width:100%}input[type=radio],input[type=checkbox]{width:auto;accent-color:var(--sea)}\ninput::placeholder,textarea::placeholder{color:#697873;opacity:1}\ntextarea{resize:vertical;display:block}button,.btn{border-radius:8px;color:var(--navy);background:#fff;border:1px solid #b7c9c2;padding:8px 14px;font-size:14px;font-weight:650;min-height:40px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;vertical-align:middle;text-decoration:none;touch-action:manipulation}\nbutton.quiet{background:transparent;border-color:transparent;padding:7px 9px}\nbutton.plain{border:0;padding:5px;color:var(--sea);background:none;text-decoration:underline;text-underline-offset:5px}\na{color:var(--sea)}\nbutton:hover:not(:disabled),.btn:hover{background:#e6f1ea;border-color:#8dae9e}\nbutton:active:not(:disabled){transform:translateY(1px)}\nbutton:disabled{opacity:.5;cursor:default}\nbutton.prime{background:var(--sea);border-color:var(--sea);color:#fff;box-shadow:0 1px 2px #142c2610}\nbutton.prime:hover:not(:disabled){background:#093f37;border-color:#093f37}\nbutton:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #337eae;outline-offset:3px}\n.defs{position:absolute;width:0;height:0;overflow:hidden}.ico{display:inline-block;vertical-align:middle;width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round}\n.jump{position:absolute;left:12px;top:-180px;padding:10px;background:#fff}.jump:focus{top:8px;z-index:60}\nh1,h2,h3,p{margin:0}h1{font-size:clamp(25px,2.6vw,34px);letter-spacing:.015em;line-height:1.25;overflow-wrap:anywhere}h2{font-size:21px;line-height:1.34}h3{font-size:17px;line-height:1.45}small{font-size:13px;color:var(--muted);font-weight:500}\n.wrap{width:min(100% - 76px,1260px);margin-inline:auto}\n.line,.identity,.tools,.mast,.eyebrow,.privacy,.selectline,.find,.cardhead,.fine,footer,.after,.dialogHead,.base,.entry,.canopy,.tally{display:flex;align-items:center}\n.line,.mast,.find,.cardhead,.fine,footer,.after,.dialogHead,.canopy,.tally{justify-content:space-between;gap:16px}\n.tools{gap:9px;flex-wrap:wrap}\n.appHead{background:#fff;border-bottom:1px solid var(--line)}\n.line{min-height:77px;padding-block:11px}\n.identity{gap:10px;white-space:nowrap}\n.identity b{display:block;font-size:21px;letter-spacing:.065em;line-height:1.32}\n.brand{color:var(--muted);font-size:10px;letter-spacing:.115em;font-weight:720}\n.mast{margin:25px 0 17px;align-items:flex-end}\n.mast .tools{justify-content:flex-end;flex-shrink:0}\n.eyebrow{gap:11px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:7px;font-weight:600}\n.example{background:#fbe6bd;color:#764004;padding:1px 8px;border-radius:4px;letter-spacing:.04em}\n.privacy{gap:4px}.privacy .ico{width:14px;height:14px}\n.selectline{gap:7px;font-size:14px;color:var(--muted)}\n.selectline select{font-weight:600;color:var(--ink)}\n.pair{display:grid;grid-template-columns:1fr auto 1fr auto;background:#fff;border:1px solid var(--line);padding:10px 14px;align-items:center;gap:18px;border-radius:var(--round)}\n.pair>div{display:flex;align-items:center;gap:10px;min-width:0;padding:4px 2px;font-weight:650}\n.pair>div span{overflow-wrap:anywhere}\n.pair .arr{color:#758c80}\n.pair small{white-space:nowrap}\n.symbol{display:inline-grid;place-content:center;background:#eef3ef;border:1px solid #cbd9d0;border-radius:6px;width:30px;height:30px;font-size:14px;flex-shrink:0}\n.symbol.dark{background:var(--navy);color:#fff;border-color:var(--navy)}\n#sources{font-size:13px;text-decoration:underline;text-underline-offset:4px}\n#caution,.alert{color:#714109;background:#fff3d5;border-radius:8px;padding:9px 13px;margin-top:10px;font-size:14px;overflow-wrap:anywhere}\n#bar{margin:22px 0 15px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}\n.tally{justify-content:flex-start;gap:13px}#totals{font-size:19px}\n#totals b{font-size:26px;color:var(--rust);letter-spacing:-.02em;margin-right:6px}#totals small{margin-left:9px}\n#meter{width:108px;height:7px;display:flex;gap:2px;border-radius:15px;overflow:hidden}\n#meter span{background:#bdcac4;border-radius:2px;flex-grow:1}#meter .wait{background:#c3593d}#meter .done{background:#13816a}\n#filters{display:flex;align-items:center;flex-wrap:wrap;gap:5px}\n#filters button{background:transparent;border-color:transparent;font-size:14px;gap:6px;padding:6px 10px;min-height:37px}\n#filters button:hover{background:#e8ede9}\n#filters button[aria-pressed=\"true\"]{background:var(--navy);color:#fff}\n#filters button span{font-size:13px;opacity:.88;font-weight:500}\n.desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(410px,.86fr);align-items:start;gap:18px}\n.panel{background:white;border:1px solid var(--line);border-radius:14px;box-shadow:0 3px 9px #17352b04;outline:0;scroll-margin-top:10px;min-width:0}\n.find{padding:14px 16px;border-bottom:1px solid var(--line)}\n.find label{flex:1;max-width:365px;position:relative}\n.find .ico{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:#566b62}\n.find input{font-size:14px;line-height:22px;padding:7px 12px 7px 37px;border-color:#ccd7d1;background:#f7f9f6}\n#nshow,.canopy{font-size:13px;color:var(--muted);white-space:nowrap}\n#results{min-height:190px}\n.row{display:grid;text-align:left;width:100%;border:none;border-bottom:1px solid #e3e9e4;border-radius:0;grid-template-columns:64px minmax(0,1fr) minmax(96px,auto) 18px;align-items:center;font-size:15px;gap:13px;padding:15px 18px 15px 18px;position:relative}\n.row[aria-pressed=\"true\"]{background:#e5f2eb;box-shadow:inset 4px 0 var(--sea)}\n.row:hover:not(:disabled){border-color:#c4d8cd}\n.row:focus-visible{outline-offset:-4px}\n.row .ico{width:16px;height:16px}\n.num{font-family:ui-monospace,Consolas,monospace;font-weight:bold;color:var(--muted);font-size:14px;overflow-wrap:anywhere}\n.row[aria-pressed=true] .num{color:var(--sea)}\n.row b,.row small,.xfile,.prose,.entrySource{overflow-wrap:anywhere}\n.row b{display:block;font-size:16px;font-weight:680}\n.row small{display:block;margin-top:2px;color:var(--muted)}\n.badge{display:inline-flex;align-items:center;justify-content:center;justify-self:end;gap:3px;font-size:13px;padding:4px 9px;line-height:1.45;font-weight:700;border-radius:6px;overflow-wrap:anywhere}\n.badge.math{background:#ffdfd7;color:#913013}\n.badge.shape{background:#e4edf9;color:#23558d}\n.badge.gap{background:#ffeed0;color:#8d4b0f}\n.badge.manual{background:#efe8fa;color:#694393}\n.badge.clean{background:#eef2ef;color:#496159}\n.badge.ok{color:var(--sea);background:#d4efe1}\n.canopy{padding:7px 13px;gap:6px}\n.blank{padding:35px 25px;text-align:center;max-width:670px;margin:25px auto}\n.blank p{margin:10px 0 22px;color:var(--muted)}\n.blank .tools{justify-content:center}\n#detail{padding:20px 22px}\n#detail h2{overflow-wrap:anywhere;color:var(--navy);font-size:22px;margin:5px 0 0}\n.cardhead{align-items:flex-start;margin-bottom:13px}\n.cap{font-size:13px;color:var(--muted);font-weight:650;letter-spacing:.015em;overflow-wrap:anywhere}\n.return{font-size:14px;display:none;white-space:nowrap}\n#detailContent{overflow-wrap:anywhere}\n.amount{background:#123f37;color:#fff;border-radius:10px;padding:15px 18px;position:relative;overflow:hidden;margin-bottom:14px}\n.amount::after{content:\"\";position:absolute;inset:0 0 0 51%;background:repeating-linear-gradient(120deg,transparent 0 10px,#ebedd408 10px 11px);pointer-events:none}\n.amount .sub{font-weight:500;color:#c7e8db;margin:0 0 3px;font-size:13px}\n.amount .big{font-size:clamp(20px,2vw,28px);font-weight:680;line-height:1.3;letter-spacing:.01em}\n.amount strong{color:#ffdf9b}\n.amount .calc{font-size:14px;color:#e4f6ec;margin-top:5px}\n.remarks{margin-bottom:14px;border:1px solid #d4e0d9;background:#f5f8f6;padding:10px;border-radius:8px}\n.remarks li,.analysisLine{font-size:14px;color:#3c544e;line-height:1.58;margin-top:5px}\n.remarks ul{margin:6px 0 0;padding-inline-start:19px}\n.remarks .badge{margin:2px}\n.diff{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}\n.diff th,.diff td{text-align:left;vertical-align:top;line-height:1.45;border-bottom:1px solid #e2e8e4;padding:8px 7px;overflow-wrap:anywhere}\n.diff thead th{background:#f3f6f3;color:var(--muted);font-size:13px}\n.diff tr th:first-child{width:23%}\n.diff tbody th{font-weight:570;color:var(--muted)}\n.diff .changed{font-weight:bold;background:#fff2df;color:#83381b}\n.diff td small{font-size:11px;vertical-align:middle;color:#4e675e;background:#edf2ed;border-radius:4px;margin-left:6px;padding:1px 4px;display:inline-block}\n.footnote{margin-top:14px}\n.footnote>label{display:flex;gap:10px;justify-content:space-between;align-items:center;font-size:14px;font-weight:650;margin-bottom:6px}\n.footnote small{font-size:12px;text-align:right}\n.footnote textarea{font-size:14px;min-height:46px;line-height:1.4}\n.footnote .tools{justify-content:space-between;margin-top:11px}\n#mark[aria-pressed=true]{background:var(--mint);border-color:#9fc3b0;color:var(--sea)}\n.fine{margin:9px 2px 23px;font-size:13px;color:var(--muted)}\n.fine button{min-width:max-content}\n.after{border-top:1px solid #d9e0dc;padding:17px 2px}\n.after h2{font-size:17px;margin-bottom:3px}.after p{font-size:14px;color:var(--muted)}\n.after a{white-space:nowrap}\nfooter{padding:19px 0 30px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}\nfooter button{flex-shrink:0}\ndialog{border:0;border-radius:16px;box-shadow:0 30px 80px #172b2930;max-width:min(96vw,690px);width:calc(100% - 24px);max-height:92vh;max-height:92dvh;color:var(--ink);padding:0;overflow:auto;overscroll-behavior:contain}\ndialog[open]{display:flex;flex-direction:column}\ndialog::backdrop{background:#12262288;backdrop-filter:blur(2px)}\ndialog .dialogHead,dialog .base{padding:14px 21px;flex:none;background:white;z-index:2}\ndialog .dialogHead{border-bottom:1px solid var(--line)}\n.x{padding:0;min-width:38px;min-height:38px;border-color:var(--line)}\n.pad{padding:20px 22px;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}\n.base{justify-content:flex-end;gap:10px;border-top:1px solid var(--line)}\n#importer{max-width:min(96vw,980px)}\n.tabs{display:inline-flex;gap:2px;background:var(--soft);padding:4px;border-radius:9px}\n.tabs button{background:none;border-color:transparent;min-height:38px}\n.tabs button[aria-pressed=true]{background:#fff;box-shadow:0 2px 5px #17362e1a;color:var(--sea)}\n.sub,.helptext{font-size:14px;color:var(--muted);margin-top:9px}\n.entry{margin:15px 0;gap:11px}\n.entry label{flex-shrink:0;font-weight:600}\n.entry input{max-width:480px}\n#uploads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;align-items:start}\n.src{padding:16px;background:#f7f9f7;border:1px solid #d5dfd8;border-radius:10px;min-width:0;position:relative}\n.src h3{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:12px}\n.src h3 small{color:var(--muted);font-size:13px;font-weight:500}\n.src.pick{border-color:var(--sea);background:#ecf7f1}\n.src .pickBtn{width:100%;border:1.5px dashed #659783;min-height:66px;font-weight:600;margin-bottom:10px;color:var(--sea)}\n.src .textlab{font-weight:600;font-size:14px;display:block;margin:8px 0 6px}\n.src textarea{font-size:14px;white-space:pre;font-family:ui-monospace,monospace}\n.src .error{margin-top:8px}\n.src input[type=file]{display:none}\n.optionsRow{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:7px 10px;margin-top:7px}\n.optionsRow label{font-size:14px;max-width:120px;overflow-wrap:anywhere;color:var(--muted)}\n.optionsRow select{font-size:14px;min-width:0;width:100%;contain:paint;text-overflow:ellipsis}\n.src h3 .symbol{width:auto;min-width:43px;padding:0 6px;white-space:nowrap}\n.src h3{column-gap:8px}\n.entrySource{font-size:14px;overflow-wrap:anywhere;margin-bottom:10px}\n.entrySource b{display:block;line-height:1.45;margin:4px 0}\n.src details{margin-top:10px}\n.src details[open]{padding-bottom:8px}\n.src .hint{padding:9px 0;font-size:13px;color:var(--muted);overflow-wrap:anywhere}\n.src footer{padding:7px 0 0;margin-top:9px}\nsummary{font-size:14px;font-weight:650;cursor:pointer;color:var(--sea);padding:5px 0}\n#exampleRows{margin-top:10px}\n#copySample{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}\n#copySample textarea{font-size:13px;white-space:pre;display:block}\n#copySample button{margin-top:9px}\n.error{padding:10px;background:#ffebe4;color:#842c13;border-left:3px solid #b73a13;font-size:14px;overflow-wrap:anywhere}\n.prose p,.radio{margin:9px 0;line-height:1.72;display:block}\n.prose h3{margin:21px 0 8px;color:var(--navy)}\n.prose h3:first-child{margin-top:0}\n.prose li{padding-bottom:5px}\n#rangeBody .scroll{max-height:300px;overflow:auto}\n#rangeBody .diff th:first-child{width:14%}\n#rangeBody .diff th:nth-child(2){width:24%}\n#reportSummary{padding:9px 12px;background:var(--soft);border-radius:8px;color:var(--navy);font-size:14px}\n#status{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:3;padding:11px 18px;background:#123a32;color:white;border-radius:8px;max-width:92vw;min-width:min(280px,90vw);text-align:center;box-shadow:0 5px 28px #0003;pointer-events:none}\n#paper{display:none}\n.makeText{border-top:1px solid var(--line);padding:17px 19px;background:#f2f7f4;border-radius:0 0 14px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}\n.makeText strong{font-size:15px;color:var(--sea)}\n.makeText p,#questions .mini{font-size:13px;line-height:1.6;color:var(--muted);margin:3px 0 0}\n#questions .pad>p:first-child{margin-top:0}\n#textDraft{background:#f5f8f6;font-size:15px;line-height:1.68;min-height:142px;max-height:50vh;margin:9px 0;overflow-wrap:anywhere}\n#askCount{margin-right:auto;font-weight:650;flex-shrink:0}\n@media(max-width:1080px){\n .wrap{width:calc(100% - 38px)}\n #bar{gap:9px}\n .row{grid-template-columns:47px minmax(0,1fr) minmax(90px,auto) 15px;gap:8px;padding:14px}\n .row b{font-size:15px}\n .pair{gap:9px}\n .pair .ico{width:14px}\n .mast{align-items:center}\n .mast .tools{flex-shrink:1}\n #detail{padding:16px}\n}\n@media(max-width:883px){\n .wrap{max-width:722px}\n .desk{display:block}\n #detail{margin-top:15px}\n .return{display:block}\n .mast{align-items:flex-start;flex-direction:column;gap:13px;margin:22px 0 15px}\n .row{grid-template-columns:65px minmax(0,1fr) minmax(90px,auto) 17px}\n .mast .tools{justify-content:flex-start}\n .pair{grid-template-columns:1fr 1fr}\n .pair .arr{display:none}\n #sources{grid-column:1/-1;justify-self:start;min-height:28px;padding:1px}\n .pair>div{gap:7px}\n .fine{flex-wrap:wrap}\n .tools{gap:6px}\n .tally{justify-content:space-between;width:100%}\n #bar{margin:19px 0 12px}\n #filters button{padding:5px 9px}\n}\n@media(max-width:686px){\n #uploads,#copySample{grid-template-columns:minmax(0,1fr)}\n .wrap{width:calc(100% - 28px)}\n .line{min-height:65px;gap:9px}\n .appHead .tools{justify-content:flex-end}\n .appHead .quiet{font-size:13px;padding:6px}\n .appHead .prime{padding:7px 10px}\n .appHead .ico{display:none}\n .identity{gap:7px}.identity b{font-size:19px}\n .identity svg{width:30px;height:34px}.brand{font-size:9px}\n .pair{grid-template-columns:1fr;gap:1px;padding:10px 12px}\n .pair>div{justify-content:flex-start}\n .symbol{width:26px;height:26px}\n .pair small{margin-left:auto}\n #sources{margin:3px 0}\n .pad{padding:14px}\n .src{padding:14px}\n dialog .dialogHead,dialog .base{padding:11px 16px}\n .find{padding:11px 12px;gap:10px}\n .find label{max-width:none}\n .find input,input,select,textarea,.src textarea,.footnote textarea{font-size:16px}\n #filters{gap:2px}\n .selectline{font-size:14px;gap:6px}.selectline select{font-size:14px;padding:7px 4px}\n .mast .tools button{padding-inline:9px}\n .row{grid-template-columns:42px minmax(0,1fr) minmax(76px,auto);padding:13px 12px;gap:8px}\n .row>.ico{display:none}.row .num{font-size:12px}.badge{font-size:12px;padding:3px 6px}\n .fine,footer,.after{display:block}\n .fine button{display:block}.after a{margin-top:9px}\n #detail{padding:16px}\n #detail h2{font-size:20px}\n .footnote .tools button{padding:8px 10px}\n .diff th,.diff td{font-size:14px;padding:8px 5px}\n .diff td small{margin-left:4px}\n .return{font-size:13px}\n .canopy{padding:6px 9px}\n .after{margin-top:16px}\n}\n@media(max-width:524px){\n .appHead .tools{display:grid;grid-template-columns:auto auto;gap:1px 4px}\n .appHead .prime{grid-column:1/-1;grid-row:1;min-height:37px}\n .appHead .quiet{min-height:28px;padding:3px 4px}\n .line{padding:7px 0 4px}\n .eyebrow{gap:7px;font-size:12px}\n .mast{margin:17px 0 12px}\n .mast .tools{gap:6px}\n #report .ico{display:none}\n #filters button{font-size:13px;gap:4px;padding-inline:8px}\n #totals{font-size:17px}\n #meter{max-width:25%}\n}\n@media(max-width:524px){\n.makeText{padding:12px 13px;gap:9px}\n.makeText strong{font-size:14px}.makeText p{display:none}\n#askButton{font-size:13px;padding:8px 10px}\n#textDraft{font-size:16px}\n}\n@media(max-width:371px){\n .wrap{width:calc(100% - 20px)}\n .row{grid-template-columns:34px minmax(0,1fr) minmax(71px,auto);gap:6px;padding-inline:9px}\n .selectline{gap:3px}\n #clear{min-height:32px}\n #detail{padding:12px}\n .footnote .tools button{padding-inline:7px;font-size:13px}\n #filters button{padding-inline:6px}\n .identity b{font-size:18px}\n .diff td small{margin-left:0}\n .pad{padding:12px}.src{padding:11px}\n}\n@page{size:A4 portrait;margin:14mm 13mm 15mm}\n@media print{\n html,body{background:#fff!important;font-size:10pt;color:#162d26}\n body>*{display:none!important}\n #paper{display:block!important;overflow-wrap:anywhere}\n #paper h1{font-size:18pt;padding-bottom:3mm;border-bottom:1.4pt solid #143e36}\n #paper h2{font-size:13pt;margin:5mm 0 2mm;break-after:avoid}\n #paper h3{font-size:11pt;margin:4mm 0 1mm;break-after:avoid}\n #paper p{margin:1.2mm 0;line-height:1.45}\n #paper .mini{font-size:9pt;color:#2c413a}\n #paper .cover{padding:2mm 0;border-bottom:.7pt solid #9aafa3}\n #paper section{padding:2.7mm 0;border-bottom:.8pt solid #9aafa3;break-inside:avoid}\n #paper section.long{break-inside:auto}\n #paper table{width:100%;border-collapse:collapse;font-size:9pt;table-layout:fixed}\n #paper th,#paper td{text-align:left;border:.6pt solid #b7c6bc;padding:1.2mm 1.9mm;vertical-align:top;line-height:1.45}\n #paper tr{break-inside:avoid}\n #paper th{width:21%}\n #paper .total{font-size:11pt;font-weight:650}\n #paper .small{font-size:9pt;line-height:1.4}\n}\n\u003c/style>\n\u003c/head>\n\u003cbody>\n\u003csvg aria-hidden=\"true\" class=\"defs\" xmlns=\"http://www.w3.org/2000/svg\">\u003cdefs>\n\u003csymbol id=\"papers\" viewBox=\"0 0 24 24\">\u003cpath d=\"M8 3h9l4 4v13H8zM17 3v5h4M4 6v16h13M11 12h7M11 16h5\"/>\u003c/symbol>\n\u003csymbol id=\"plus\" viewBox=\"0 0 24 24\">\u003cpath d=\"M12 4v16M4 12h16\"/>\u003c/symbol>\n\u003csymbol id=\"down\" viewBox=\"0 0 24 24\">\u003cpath d=\"M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5\"/>\u003c/symbol>\n\u003csymbol id=\"print\" viewBox=\"0 0 24 24\">\u003cpath d=\"M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1\"/>\u003c/symbol>\n\u003csymbol id=\"lock\" viewBox=\"0 0 24 24\">\u003crect x=\"5\" y=\"10\" width=\"14\" height=\"11\" rx=\"2\"/>\u003cpath d=\"M8 10V7a4 4 0 0 1 8 0v3M12 14v3\"/>\u003c/symbol>\n\u003csymbol id=\"arrow\" viewBox=\"0 0 24 24\">\u003cpath d=\"M4 12h16m-6-6 6 6-6 6\"/>\u003c/symbol>\n\u003csymbol id=\"check\" viewBox=\"0 0 24 24\">\u003cpath d=\"m4 12 5 6L20 6\"/>\u003c/symbol>\n\u003csymbol id=\"cross\" viewBox=\"0 0 24 24\">\u003cpath d=\"m6 6 12 12M18 6 6 18\"/>\u003c/symbol>\n\u003csymbol id=\"glass\" viewBox=\"0 0 24 24\">\u003ccircle cx=\"10\" cy=\"10\" r=\"6.5\"/>\u003cpath d=\"m15 15 6 6\"/>\u003c/symbol>\n\u003csymbol id=\"info\" viewBox=\"0 0 24 24\">\u003ccircle cx=\"12\" cy=\"12\" r=\"9\"/>\u003cpath d=\"M12 16v-5M12 7.5v.3\"/>\u003c/symbol>\n\u003csymbol id=\"list\" viewBox=\"0 0 24 24\">\u003cpath d=\"M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5\"/>\u003c/symbol>\n\u003c/defs>\u003c/svg>\n\u003ca class=\"jump\" href=\"#records\">跳到工項\u003c/a>\n\u003cheader class=\"appHead\">\u003cdiv class=\"wrap line\">\n\u003cdiv class=\"identity\">\n\u003csvg role=\"img\" aria-label=\"標單對照簿\" viewBox=\"0 0 42 46\" width=\"39\" height=\"43\">\u003crect x=\"1\" y=\"4\" width=\"29\" height=\"40\" rx=\"4\" fill=\"#84a99c\"/>\u003crect x=\"9\" y=\"2\" width=\"31\" height=\"38\" rx=\"4\" fill=\"#07584a\" stroke=\"#fafaf7\" stroke-width=\"2\"/>\u003cpath d=\"M15 12h18M15 18h13\" stroke=\"#d3efdf\" stroke-width=\"2\"/>\u003cpath d=\"m16 27 5 5 11-11\" stroke=\"#f7d38a\" stroke-width=\"3\" fill=\"none\"/>\u003c/svg>\n\u003cdiv>\u003cb>標單對照簿\u003c/b>\u003cdiv class=\"brand\">ROWRECEIPT　/　工程文件\u003c/div>\u003c/div>\u003c/div>\n\u003cdiv class=\"tools\">\u003cbutton data-act=\"help\" class=\"quiet\">\u003csvg aria-hidden=\"true\" class=\"ico\" viewBox=\"0 0 24 24\">\u003cuse href=\"#info\">\u003c/use>\u003c/svg>說明\u003c/button>\u003cbutton id=\"save\" class=\"quiet\">\u003csvg aria-hidden=\"true\" class=\"ico\" viewBox=\"0 0 24 24\">\u003cuse href=\"#down\">\u003c/use>\u003c/svg>存離線版\u003c/button>\u003cbutton data-act=\"open\" class=\"prime\">\u003csvg aria-hidden=\"true\" class=\"ico\" viewBox=\"0 0 24 24\">\u003cuse href=\"#plus\">\u003c/use>\u003c/svg>開啟兩張表\u003c/button>\u003c/div>\n\u003c/div>\u003c/header>\n\u003cnoscript>請在有支援 JavaScript 的瀏覽器中開啟這個工具。檔案只會在本機讀取。\u003c/noscript>\n\u003cmain class=\"wrap\" id=\"main\">\n\u003csection id=\"vacant\" hidden>\u003cdiv class=\"blank\">\u003cdiv class=\"cap\">已清除資料\u003c/div>\u003ch1>開始新一輪核對\u003c/h1>\u003cp>從資料夾選兩份 XLSX，或把試算表連同欄名貼上。\u003c/p>\u003cdiv class=\"tools\">\u003cbutton class=\"prime\" data-act=\"open\">開啟兩張表\u003c/button>\u003cbutton data-act=\"demo\">重看練習\u003c/button>\u003c/div>\u003c/div>\u003c/section>\n\u003cdiv id=\"board\">\n\u003cdiv class=\"mast\">\n\u003cdiv>\u003cdiv class=\"eyebrow\">\u003cspan class=\"example\" id=\"example\">虛構範例\u003c/span>\u003cspan id=\"smallmode\">填價核對\u003c/span>\u003cspan class=\"privacy\">\u003csvg aria-hidden=\"true\" class=\"ico\" viewBox=\"0 0 24 24\">\u003cuse href=\"#lock\">\u003c/use>\u003c/svg> 檔案留在這部裝置\u003c/span>\u003c/div>\n\u003ch1 id=\"caseTitle\">閱讀區整修\u003c/h1>\u003c/div>\n\u003cdiv class=\"tools\">\n\u003clabel class=\"selectline\" id=\"precisionLabel\">複價取位\u003cselect id=\"precision\" aria-label=\"每列試算複價取位\">\u003coption value=\"0\">四捨五入至元\u003c/option>\u003coption value=\"1\">至小數 1 位\u003c/option>\u003coption value=\"2\">至小數 2 位\u003c/option>\u003coption value=\"3\">至小數 3 位\u003c/option>\u003coption value=\"4\">至小數 4 位\u003c/option>\u003coption value=\"exact\">不取位\u003c/option>\u003c/select>\u003c/label>\n\u003cbutton id=\"report\">\u003csvg aria-hidden=\"true\" class=\"ico\" viewBox=\"0 0 24 24\">\u003cuse href=\"#print\">\u003c/use>\u003c/svg>核對單\u003c/button>\n\u003cbutton id=\"clear\" class=\"quiet\">清除\u003c/button>\u003c/div>\n\u003c/div>\n\u003cdiv class=\"pair\">\n\u003cdiv>\u003cb class=\"symbol\">左\u003c/b>\u003cspan id=\"leftTitle\">\u003c/span>\u003csmall id=\"leftRows\">\u003c/small>\u003c/div>\n\u003cdiv class=\"arr\" aria-hidden=\"true\">\u003csvg aria-hidden=\"true\" class=\"ico\" viewBox=\"0 0 24 24\">\u003cuse href=\"#arrow\">\u003c/use>\u003c/svg>\u003c/div>\n\u003cdiv>\u003cb class=\"symbol dark\">右\u003c/b>\u003cspan id=\"rightTitle\">\u003c/span>\u003csmall id=\"rightRows\">\u003c/small>\u003c/div>\n\u003cbutton class=\"quiet\" id=\"sources\">範圍與表外列\u003c/button>\n\u003c/div>\n\u003cdiv id=\"caution\" hidden>\u003c/div>\n\u003cdiv id=\"bar\">\n\u003cdiv class=\"tally\">\u003ch2 id=\"totals\">\u003c/h2>\u003cdiv id=\"meter\">\u003c/div>\u003c/div>\n\u003cdiv id=\"filters\" role=\"group\" aria-label=\"篩選工項\">\u003c/div>\n\u003c/div>\n\u003cdiv class=\"desk\">\n\u003csection id=\"records\" class=\"panel\" tabindex=\"-1\" aria-label=\"工項清單\">\n\u003cdiv class=\"find\">\u003clabel>\u003csvg aria-hidden=\"true\" class=\"ico\" viewBox=\"0 0 24 24\">\u003cuse href=\"#glass\">\u003c/use>\u003c/svg>\u003cinput id=\"query\" type=\"search\" autocomplete=\"off\" maxlength=\"160\" placeholder=\"找工區、項次或工作內容\" aria-label=\"搜尋工區、項次、項目或編碼\">\u003c/label>\u003cspan id=\"nshow\" aria-live=\"polite\">\u003c/span>\u003c/div>\n\u003cdiv id=\"results\">\u003c/div>\n\u003cdiv class=\"canopy\">\u003cbutton id=\"prev\" class=\"quiet\">‹ 上一頁\u003c/button>\u003cspan id=\"page\">\u003c/span>\u003cbutton id=\"next\" class=\"quiet\">下一頁 ›\u003c/button>\u003c/div>\n\u003cdiv class=\"makeText\" id=\"makeText\">\u003cdiv>\u003cstrong>和同事一起核對\u003c/strong>\u003cp>僅列格位與提醒，省去逐項打字。\u003c/p>\u003c/div>\u003cbutton id=\"askButton\">整理文字清單\u003c/button>\u003c/div>\n\u003c/section>\n\u003csection id=\"detail\" class=\"panel\" tabindex=\"-1\" aria-label=\"單筆對照\">\n\u003cdiv class=\"cardhead\">\u003cdiv class=\"heading\">\u003cspan class=\"cap\" id=\"where\">\u003c/span>\u003ch2 id=\"item\">\u003c/h2>\u003c/div>\u003ca href=\"#records\" class=\"return\">回清單 ↑\u003c/a>\u003c/div>\n\u003cdiv id=\"detailContent\">\u003c/div>\n\u003cdiv class=\"footnote\" id=\"review\">\n\u003clabel for=\"memo\">複核備註 \u003csmall>只在本頁保留，會印在核對單上\u003c/small>\u003c/label>\n\u003ctextarea rows=\"2\" id=\"memo\" placeholder=\"待確認的事項或已核對的依據\" autocomplete=\"off\" maxlength=\"260\" spellcheck=\"false\">\u003c/textarea>\n\u003cdiv class=\"tools\">\u003cbutton id=\"mark\">\u003csvg aria-hidden=\"true\" class=\"ico\" viewBox=\"0 0 24 24\">\u003cuse href=\"#check\">\u003c/use>\u003c/svg>\u003cspan id=\"markText\">標記已看\u003c/span>\u003c/button>\u003cbutton id=\"forward\" class=\"prime\">下一筆待看 \u003csvg aria-hidden=\"true\" class=\"ico\" viewBox=\"0 0 24 24\">\u003cuse href=\"#arrow\">\u003c/use>\u003c/svg>\u003c/button>\u003c/div>\n\u003c/div>\n\u003c/section>\n\u003c/div>\n\u003cdiv class=\"fine\">\n \u003cspan id=\"tailInfo\">\u003c/span>\u003cbutton id=\"goDemo\" class=\"plain\" data-act=\"demo\">重看虛構範例\u003c/button>\n\u003c/div>\n\u003c/div>\n\u003csection class=\"after\">\u003cdiv>\u003ch2>現場文件也要交？\u003c/h2>\u003cp>用補拍簿找缺照，整理照片表。兩邊的檔案互不共用。\u003c/p>\u003c/div>\u003ca class=\"btn\" href=\"https://a88132100.github.io/RowReceipt/bupai/\" target=\"_blank\" rel=\"noopener noreferrer\">試用補拍簿 ↗\u003c/a>\u003c/section>\n\u003c/main>\n\u003cfooter class=\"wrap\">\n\u003cdiv>\u003cb>RowReceipt\u003c/b> 與 OpenAI Codex 協作開發　·　免費版 1.0\u003cbr>只協助找出可能的差異。請依原表與專案規則人工複核。本工具不代送件、提供估價建議或認證標單。\u003c/div>\n\u003cbutton data-act=\"help\" class=\"plain\">使用限制與詢問客製\u003c/button>\n\u003c/footer>\n\n\u003cdialog id=\"importer\" aria-labelledby=\"importTitle\">\n\u003cdiv class=\"dialogHead\">\u003ch2 id=\"importTitle\">開啟兩張表\u003c/h2>\u003cbutton data-dismiss class=\"x\" aria-label=\"關閉\">\u003csvg aria-hidden=\"true\" class=\"ico\" viewBox=\"0 0 24 24\">\u003cuse href=\"#cross\">\u003c/use>\u003c/svg>\u003c/button>\u003c/div>\n\u003cdiv class=\"pad\">\n\u003cdiv class=\"tabs\" role=\"group\" aria-label=\"核對方式\">\u003cbutton id=\"pickFill\">填價核對\u003c/button>\u003cbutton id=\"pickCompare\">兩版比對\u003c/button>\u003c/div>\n\u003cp id=\"prompt\" class=\"sub\">\u003c/p>\n\u003cdiv class=\"entry\">\u003clabel for=\"caseName\">核對單名稱\u003c/label>\u003cinput type=\"text\" maxlength=\"65\" id=\"caseName\" placeholder=\"例如 1 樓工程第二次填價\" autocomplete=\"off\">\u003c/div>\n\u003cdiv id=\"uploads\">\u003c/div>\n\u003cp class=\"helptext\">每側最多 120 筆明細，XLSX 每份上限 12 MB。只比對選定的工作表，欄名須在同一列。貼上請從試算表複製，連同欄名和章節。貼上模式以第一列為起點，無法知道原表列號、公式與隱藏狀態。\u003c/p>\n\u003cdetails id=\"exampleRows\">\u003csummary>看可貼上的範例和欄位\u003c/summary>\u003cp>到 Excel 複製資料格，或把以下兩組範例分別貼到左、右兩邊。可改數字再試。\u003c/p>\u003cdiv id=\"copySample\">\u003c/div>\u003c/details>\n\u003cdiv id=\"err\" class=\"error\" role=\"alert\" hidden>\u003c/div>\n\u003c/div>\n\u003cdiv class=\"base\">\u003cbutton data-dismiss>取消\u003c/button>\u003cbutton id=\"begin\" class=\"prime\">核對兩張表 \u003csvg aria-hidden=\"true\" class=\"ico\" viewBox=\"0 0 24 24\">\u003cuse href=\"#arrow\">\u003c/use>\u003c/svg>\u003c/button>\u003c/div>\n\u003c/dialog>\n\n\u003cdialog id=\"explain\" aria-labelledby=\"why\">\n\u003cdiv class=\"dialogHead\">\u003ch2 id=\"why\">使用說明\u003c/h2>\u003cbutton data-dismiss class=\"x\" aria-label=\"關閉說明\">\u003csvg aria-hidden=\"true\" class=\"ico\" viewBox=\"0 0 24 24\">\u003cuse href=\"#cross\">\u003c/use>\u003c/svg>\u003c/button>\u003c/div>\n\u003cdiv class=\"pad prose\">\n\u003ch3>從原表找到工項\u003c/h3>\n\u003cp>按「開啟兩張表」。左側放原表，右側放要看的版本。可從同一個 XLSX 選不同工作表。貼上時請連欄名一起複製，以 Tab 分欄。請確認表頭位置、欄位及工作表。只有一列表頭才能自動辨識，若名稱不同可手動改選。\u003c/p>\n\u003ch3>選哪一種方式？\u003c/h3>\n\u003cp>\u003cb>填價核對\u003c/b> 會檢查項次、項目、單位、數量與兩邊都有的編碼或備註。右表另查漏填，依右表數量乘右表單價逐列檢查複價。預設四捨五入至元，負數遇半也向遠離零取位。可改至小數 1 至 4 位，或不取位。差額一律為右表減試算值。零和負數照值計算，另提醒確認。沒有檢查左側價格或合計。\u003c/p>\n\u003cp>\u003cb>兩版比對\u003c/b> 檢查兩邊都有的欄位，含可選的單價和複價。比較原始值，數字不取位，不檢查漏價或乘積。兩種方式都不會改寫原檔。\u003c/p>\n\u003ch3>同一張表有兩個第 1 項？\u003c/h3>\n\u003cp>先以章節及項次配對。章節從「壹、一、(一)」這類沒有數量和價格的標題列推定。項次忽略空白、英文字母大小寫、全半形和尾端的句點或頓號，原值不同仍提醒。說明等文字合併連續空白。若章節改動，但項次、說明、單位的組合在兩邊各出現一次，會暫列一起請你確認。同區重號不自行配對。既未比較排列順序，也無法推斷兩份相同文字是否真是同一項。\u003c/p>\n\u003ch3>哪些一定要回原表看？\u003c/h3>\n\u003cp>核對後請看「範圍與表外列」。表頭之前不比對，章節、小計等另列，格式不規則時可能分錯。合併格只讀左上角。隱藏資料列也讀取。頁面不會重算原檔的公式、展開外部資料或還原自訂顯示格式。公式只取上次儲存的數值，可能已過時。請先在試算表軟體重算並另存。數字以檔案裡的原值為準。含四捨五入、百分比、日期、前導零、混合幣別、合計或分攤時，請再看原表。數量、單價採十進位處理，不做幣別或單位轉換。\u003c/p>\n\u003cp>每側最多 120 筆明細。每檔 XLSX 上限 12 MB，每張表上限 6,500 個有值列、150 欄、87,000 個儲存格。壓縮內部的檔案太大亦會拒讀。請使用未加密、無巨集 XLSX 或貼上。無法產生或匯入 PCCES XML，也不核定任何標單。\u003c/p>\n\u003ch3>資料與備註留在哪裡？\u003c/h3>\n\u003cp>核對在瀏覽器本機完成。網頁沒有分析追蹤，不主動傳送選取的檔案，也不儲存進度。內容只保留到換表、清除或離開。備註與檔名會出現在列印預覽，送給別人之前請先檢查。選「存離線版」可取回一份不含你資料的工具，在電腦離線開啟。建議用新版桌面 Chrome 或 Edge 開啟。若在其他瀏覽器離線讀檔失敗，可從試算表貼上。\u003c/p>\n\u003ch3>客製與回報\u003c/h3>\n\u003cp>若有多層標單、特殊欄位或大量比對需求，可以在 GitHub 用選項描述範圍，另行洽談估價。公開表單會顯示你的帳號及所選項目。請勿上傳檔案、真實數字、個資、聯絡方式或未公開標案。送出詢問不會成立訂單。\u003c/p>\n\u003ca class=\"btn\" href=\"https://github.com/a88132100/RowReceipt/issues/new?template=data-check.yml\" target=\"_blank\" rel=\"noopener noreferrer\">開啟公開詢問表 ↗\u003c/a>\n\u003c/div>\n\u003cdiv class=\"base\">\u003cbutton class=\"prime\" data-dismiss>了解\u003c/button>\u003c/div>\n\u003c/dialog>\n\u003cdialog id=\"ranges\" aria-labelledby=\"rangesTitle\">\u003cdiv class=\"dialogHead\">\u003ch2 id=\"rangesTitle\">範圍與表外列\u003c/h2>\u003cbutton data-dismiss class=\"x\" aria-label=\"關閉範圍\">\u003csvg aria-hidden=\"true\" class=\"ico\" viewBox=\"0 0 24 24\">\u003cuse href=\"#cross\">\u003c/use>\u003c/svg>\u003c/button>\u003c/div>\u003cdiv class=\"pad prose\" id=\"rangeBody\">\u003c/div>\u003cdiv class=\"base\">\u003cbutton data-dismiss>關閉\u003c/button>\u003c/div>\u003c/dialog>\n\u003cdialog id=\"confirm\" aria-labelledby=\"askTitle\">\u003cdiv class=\"dialogHead\">\u003ch2 id=\"askTitle\">清除本頁？\u003c/h2>\u003c/div>\u003cdiv class=\"pad\">\u003cp id=\"askMsg\">\u003c/p>\u003c/div>\u003cdiv class=\"base\">\u003cbutton data-dismiss>取消\u003c/button>\u003cbutton class=\"prime\" id=\"agree\">繼續\u003c/button>\u003c/div>\u003c/dialog>\n\u003cdialog id=\"questions\" aria-labelledby=\"textTitle\">\n\u003cdiv class=\"dialogHead\">\u003ch2 id=\"textTitle\">整理待確認清單\u003c/h2>\u003cbutton data-dismiss class=\"x\" aria-label=\"關閉清單\">\u003csvg aria-hidden=\"true\" class=\"ico\" viewBox=\"0 0 24 24\">\u003cuse href=\"#cross\">\u003c/use>\u003c/svg>\u003c/button>\u003c/div>\n\u003cdiv class=\"pad\">\n\u003cp>只列左右表的格位與提醒，不帶案名、檔名、項目文字、金額和個人備註。範圍包括所有頁，不受搜尋影響。\u003c/p>\n\u003clabel class=\"radio\">\u003cinput type=\"checkbox\" id=\"onlyUnread\"> 略過已看的工項\u003c/label>\n\u003ctextarea id=\"textDraft\" rows=\"9\" aria-label=\"待確認清單文字\" readonly autocomplete=\"off\" spellcheck=\"false\">\u003c/textarea>\n\u003cp id=\"textEmpty\" hidden>目前沒有待看的工項。取消勾選即可列出已看的提醒。\u003c/p>\n\u003cp class=\"mini\">可自行複製給負責核對的人。請確認格位和內容適合分享，工具不會代你傳送。\u003c/p>\u003c/div>\n\u003cdiv class=\"base\">\u003cspan id=\"askCount\" aria-live=\"polite\">\u003c/span>\u003cbutton data-dismiss>關閉\u003c/button>\u003cbutton class=\"prime\" id=\"chooseText\">選取全文\u003c/button>\u003c/div>\n\u003c/dialog>\n\u003cdialog id=\"printSheet\" aria-labelledby=\"printTitle\">\u003cdiv class=\"dialogHead\">\u003ch2 id=\"printTitle\">列印核對單\u003c/h2>\u003cbutton data-dismiss class=\"x\" aria-label=\"關閉列印\">\u003csvg aria-hidden=\"true\" class=\"ico\" viewBox=\"0 0 24 24\">\u003cuse href=\"#cross\">\u003c/use>\u003c/svg>\u003c/button>\u003c/div>\n\u003cdiv class=\"pad\">\u003cp>核對單會列出檔名、來源位置與備註，包含已看的工項。螢幕的搜尋與篩選不影響列印。請確認要帶出的內容。\u003c/p>\n\u003clabel class=\"radio\">\u003cinput type=\"radio\" name=\"scope\" value=\"flag\" checked> 只列有提醒的工項\u003c/label>\n\u003clabel class=\"radio\">\u003cinput type=\"radio\" name=\"scope\" value=\"all\"> 列出全部明細\u003c/label>\n\u003clabel class=\"radio\">\u003cinput type=\"checkbox\" id=\"includeExtra\"> 附上表外列清冊\u003c/label>\n\u003cdiv id=\"reportSummary\">\u003c/div>\u003c/div>\n\u003cdiv class=\"base\">\u003cbutton data-dismiss>取消\u003c/button>\u003cbutton class=\"prime\" id=\"actualPrint\">\u003csvg aria-hidden=\"true\" class=\"ico\" viewBox=\"0 0 24 24\">\u003cuse href=\"#print\">\u003c/use>\u003c/svg>列印或存 PDF\u003c/button>\u003c/div>\u003c/dialog>\n\u003cdiv role=\"status\" id=\"status\" hidden>\u003c/div>\n\u003cdiv id=\"paper\">\u003c/div>\n\u003cscript>","\u003c/script>\n\u003c/body>\u003c/html>\n"].join(document.currentScript.textContent);
+const mapping={fill:'填價核對',compare:'兩版比對'};
+const outsideNames={header:'重複表頭',section:'疑似章節',summary:'合計或說明',other:'選定欄空白'};
+const short=(s,n=48)=>s.length>n?s.slice(0,n-1)+'…':s;
+const moneyLabel=(p)=>p==='0'?'四捨五入至元':p==='exact'?'不取位':'四捨五入至小數 '+p+' 位';
+const rawValue=(o,k)=>!o?'無對應列':!o.cols.includes(k)?'未選欄':o.marks('missing').includes(k)?'無快取結果':o.v[k]||'空白';
+const which=(o)=>o?'第 '+o.n+' 列':'無對應';
+const scope=(row)=>[row.x?.scope,row.y?.scope].filter((v,i,a)=>v&&a.indexOf(v)===i).join(' → ')||'未分區';
+const rowId=(r)=>{const a=r.x?.v.id,b=r.y?.v.id;return a&&b&&a!==b?a+' → '+b:a||b||'空項次'};
+let state=null,filter='flag',selected=-1,page=0,marked=new Set(),memos=new Map(),found=[];
+let seq=0,toastClock,uploading=[],draftmode='fill',jump=null;
+const perPage=8;
+function toast(txt){
+ clearTimeout(toastClock);put('status',txt);$('status').hidden=false;
+ toastClock=setTimeout(()=>{$('status').hidden=true;put('status','')},3000)
+}
+function modal(id){
+ const n=$(id);if(!n.open)n.showModal();
+ const pane=n.querySelector('.pad');if(pane)pane.scrollTop=0;
+}
+function ask(head,body,fn){
+ put('askTitle',head);put('askMsg',body);jump=fn;modal('confirm')
+}
+function clearPrint(){ $('paper').replaceChildren() }
+function install(result,names,title,sample=false){
+ clearPrint();scrubText();state={...result,names,title,sample};
+ marked=new Set();memos=new Map();$('query').value='';filter=result.counts.flag?'flag':'all';selected=-1;page=0;
+ $('vacant').hidden=true;$('board').hidden=false;
+ $('example').hidden=!sample;$('goDemo').hidden=sample;
+ put('caseTitle',title);put('smallmode',mapping[state.mode]);
+ $('precisionLabel').hidden=state.mode!=='fill';$('precision').value=state.precision;
+ for(const [index,key,table]of [[0,'left',result.A],[1,'right',result.B]]){
+   put(key+'Title',names[index]);put(key+'Rows',table.list.length+' 筆明細')
+ }
+ const flags=[];
+ for(const [side,tab]of [['左',state.A],['右',state.B]]){
+   if(tab.formula)flags.push(side+'表 '+tab.formula+' 列有公式');
+   if(tab.manual)flags.push(side+'表設定手動重算');
+   if(tab.hidden)flags.push(side+'表 '+tab.hidden+' 列隱藏');
+   if(tab.colsHidden)flags.push(side+'表含隱藏欄');
+   if(tab.merged)flags.push(side+'表有合併格');
+   if(tab.external)flags.push(side+'表含外部參照')
+ }
+ if(state.A.formula||state.B.formula)flags.push('公式僅採最後儲存值，請先重算再另存');
+ if(state.A.hidden||state.B.hidden||state.A.colsHidden||state.B.colsHidden)flags.push('隱藏資料也納入判讀');
+ if(state.A.merged||state.B.merged)flags.push('合併格只讀左上角');
+ if(!sample&&(state.A.origin==='text'||state.B.origin==='text'))flags.push('貼上資料以選取範圍的左上角當 A1，無法還原原檔位置');
+ state.caveats=flags;
+ put('caution',flags.join('。'));$('caution').hidden=!flags.length;
+ const common=fields.filter(k=>result.A.cols.includes(k)&&result.B.cols.includes(k)&&(state.mode==='compare'||!['p','amount'].includes(k)));
+ const missing=fields.filter(k=>!common.includes(k)&&(state.mode==='compare'||!['p','amount'].includes(k)));
+ state.missing=missing;
+ put('tailInfo','明細配對 '+result.counts.paired+' 筆，未列入明細的資料有 '+result.counts.outside+' 列。'+(missing.length?'未比較 '+missing.map(k=>labels[k]).join('、')+'。':'')+(state.mode==='fill'?'複價只用右表數量和單價逐列試算。':'價格欄只比對原值。')+'同筆可有多種提醒。');
+ $('memo').value='';
+ paint()
+}
+function progress(){
+ $('makeText').hidden=!state.counts.flag;
+ let c=state.counts,seen=state.rows.filter(r=>r.flags.length&&marked.has(r.i)).length,total=c.flag-seen;
+ $('totals').replaceChildren(el('b','',total),document.createTextNode('筆待看'),el('small','',seen+' / '+c.flag+' 已看'));
+ const n=$('meter');n.replaceChildren();n.setAttribute('aria-hidden','true');
+ if(c.all<=20)for(let i=0;i<c.all;i++)n.append(el('span',i<total?'wait':i<c.flag?'done':''));
+ else for(const [a,k]of [[total,'wait'],[seen,'done'],[c.clean,'']])if(a){let s=el('span',k);s.style.flexGrow=String(a);n.append(s)}
+ const data=[['flag','有提醒',c.flag],['shape','表格差異',c.shape],...(state.mode==='fill'?[['gap','缺價格',c.gap],['math','複價不符',c.math]]:[]),['manual','需判讀',c.manual],['all','全部',c.all]];
+ $('filters').replaceChildren();
+ for(let [k,name,v]of data){
+  if(k==='manual'&&!v)continue;
+  let b=button(name,()=>{filter=k;page=0;selected=-1;paint();$('filters').querySelector('[aria-pressed=true]')?.focus({preventScroll:true})});
+  b.append(el('span','',v));b.dataset.key=k;b.setAttribute('aria-pressed',String(k===filter));$('filters').append(b);
+ }
+}
+function rowButton(r){
+ const on=selected===r.i;
+ const b=button('',()=>{selected=r.i;showList();showDetail();if(matchMedia('(max-width:883px)').matches){$('detail').focus({preventScroll:true});$('detail').scrollIntoView({block:'start'})}else $('results').querySelector('[aria-pressed=true]')?.focus({preventScroll:true})},'row');
+ b.dataset.row=String(r.i);b.setAttribute('aria-pressed',String(on));
+ const id=el('span','num',r.y?'右 '+r.y.n:'左 '+r.x.n);
+ const wrap=el('span');wrap.append(el('b','',short(r.name,42)),el('small','','項次 '+short(rowId(r),18)+'　·　'+short(scope(r))));
+ const f=r.flags.find(a=>a.kind===filter)||r.flags[0];
+ let badge=el('span','badge '+(f?f.kind:'clean'),(f?f.txt:'未見差異')+(r.flags.length>1?' +'+(r.flags.length-1):''));
+ if(marked.has(r.i)){badge.prepend(icon('check'));badge.setAttribute('aria-label','已看 '+badge.textContent);badge.title='已看'}
+ b.append(id,wrap,badge,icon('arrow'));
+ return b
+}
+function showList(){
+ let data=$('results');data.replaceChildren();
+ if(!found.length){
+   let box=el('div','blank');box.append(el('h3','',!state.counts.flag&&!$('query').value?'沒有找到需要提醒的列':'這個範圍沒有符合的工項'),el('p','','可以改看全部工項或清除搜尋。'),button('查看全部',()=>{$('query').value='';filter='all';paint()}));
+   data.append(box)
+ }
+ found.slice(page*perPage,(page+1)*perPage).forEach(r=>data.append(rowButton(r)));
+ put('nshow',found.length+' 筆');
+ $('prev').disabled=page===0;$('next').disabled=found.length<=(page+1)*perPage;
+ put('page',found.length?'第 '+(page+1)+' / '+Math.ceil(found.length/perPage)+' 頁':'無工項');
+}
+function paint(){
+ progress();
+ const term=fold($('query').value);
+ found=state.rows.filter(r=>(filter==='all'||(filter==='flag'&&r.flags.length)||r.flags.some(t=>t.kind===filter))&&(!term||fold([scope(r),rowId(r),r.name,r.x?.v.desc,r.x?.v.code,r.y?.v.code].join('|')).includes(term)));
+ if(page*perPage>=found.length)page=0;
+ if(!found.slice(page*perPage,(page+1)*perPage).some(r=>r.i===selected))selected=found[page*perPage]?.i??-1;
+ showList();showDetail();
+}
+function calcLine(calc){
+ return money.fmt(calc.q)+' × '+money.fmt(calc.p)+' = '+money.fmt(calc.exact)+(money.sub(calc.exact,calc.rounded).n?' → '+money.fmt(calc.rounded):'')
+}
+function detailTable(row){
+ const t=el('table','diff'),head=el('thead'),tr=el('tr');
+ tr.append(el('th','','欄位'),el('th','','左表 · '+which(row.x)),el('th','','右表 · '+which(row.y)));head.append(tr);t.append(head);
+ const body=el('tbody');
+ for(let k of fields){
+   if(!state.A.cols.includes(k)&&!state.B.cols.includes(k))continue;
+   let line=el('tr'),th=el('th','',labels[k]);th.scope='row';line.append(th);
+   for(let o of [row.x,row.y]){
+     const v=el('td',row.dif.has(k)&&o?.cols.includes(k)?'changed':'',rawValue(o,k));
+     if(o?.cols.includes(k))v.append(' ',el('small','',o.addr(k)+(o.hasF(k)?' ƒ':'')));
+     line.append(v)
+   }
+   body.append(line)
+ }
+ t.append(body);return t
+}
+function showDetail(){
+ let body=$('detailContent');body.replaceChildren();
+ const row=state.rows[selected];$('review').hidden=!row;
+ if(!row){put('where','逐列複核');put('item','請從清單選擇工項');$('memo').value='';return}
+ put('where',scope(row)+'　/　項次 '+rowId(row));
+ put('item',row.name);
+ if(row.calc&&(!row.calc.delta||row.calc.delta.n)){
+   let box=el('div','amount'),calc=row.calc,delta=calc.delta;
+   box.append(el('p','sub','右表 '+row.y.addr('amount')+'　/　'+moneyLabel(state.precision)));
+   let big=el('p','big',delta?(delta.n<0n?'填入值比試算少 ':'填入值比試算多 '):'依右表試算 ');
+   big.append(el('strong','',money.fmt(delta?(delta.n<0n?money.neg(delta):delta):calc.rounded)));
+   box.append(big,el('div','calc',(calc.amt?'表內 '+money.fmt(calc.amt)+'　／　':'')+calcLine(calc)));body.append(box)
+ }
+ const notes=el('div','remarks');
+ row.flags.forEach(f=>notes.append(el('span','badge '+f.kind,f.txt)));
+ const ul=el('ul');
+ for(let d of row.details)ul.append(el('li','',d.ex));
+ if(row.calc&&row.calc.delta?.n===0n)ul.append(el('li','','右表逐列試算相符　'+calcLine(row.calc)));
+ if(!row.flags.length)notes.append(el('b','','已選欄位未見差異'));
+ if(!row.flags.length&&state.mode==='compare')ul.append(el('li','','請另核對原始公式和表格位置。'));
+ if(ul.childNodes.length)notes.append(ul);body.append(notes,detailTable(row));
+ if(row.x?.formula||row.y?.formula)body.append(el('p','analysisLine','ƒ 表示公式欄。僅使用上次儲存結果，未重新計算公式。'));
+ $('memo').value=memos.get(selected)||'';
+ updateMarks()
+}
+function updateMarks(){
+ const row=state.rows[selected];if(!row)return;
+ const yes=marked.has(row.i);
+ $('mark').setAttribute('aria-pressed',String(yes));
+ put('markText',yes?'已看，取消標記':'標記已看');
+ $('forward').disabled=!state.rows.some(r=>r.i!==row.i&&r.flags.length&&!marked.has(r.i))
+}
+function goPage(shift){
+ page+=shift;paint();$('records').focus({preventScroll:true});$('records').scrollIntoView({block:'start'})
+}
+function nextPending(){
+ const rows=state.rows.slice(selected+1).concat(state.rows.slice(0,selected));
+ const next=rows.find(r=>r.flags.length&&!marked.has(r.i));
+ if(!next)return;
+ filter='flag';$('query').value='';selected=next.i;
+ page=Math.floor(state.rows.filter(t=>t.flags.length&&t.i<selected).length/perPage);
+ paint();$('detail').focus({preventScroll:true});$('detail').scrollIntoView({block:'nearest'});
+ toast('已切回全部有提醒的工項')
+}
+
+const errors={
+ reading:'瀏覽器無法讀取本機檔案。請確認檔案仍在本機，改貼儲存格或用新版 Chrome、Edge 重試。',bad:'檔案結構不完整或內容格式無法閱讀。請重存為一般 XLSX 或改用貼上。',browser:'瀏覽器無法解壓此工作簿。請改用新版瀏覽器或貼上。',size:'請選取小於或等於 12 MB 的非空白檔。',format:'僅接受未加密且無巨集的 XLSX。請核對原檔，或從試算表貼上。',suffix:'檔名須為 .xlsx。舊版 XLS、ODS 及 CSV 可先用試算表開啟，再複製表格貼上。',big:'這份資料超過瀏覽器的讀取上限。請縮小範圍，連同欄名貼上。',sheets:'找不到可讀取的工作表，或數量超過 80 張。',hidden:'請選可見的工作表。',address:'欄列位置不明，請改用貼上。',order:'儲存格位置重複或沒有按欄列排序，請另存後重試。',tab:'請連欄名及資料，從試算表複製完整儲存格後再貼上。欄位之間要有 Tab。',quotes:'引號沒有正確配對。請重新從試算表複製一塊連續的範圍。',empty:'沒有可讀的工項。請核對表頭、工作表和資料範圍。',header:'請指定一列欄名。',ambiguous:'似乎有重複欄名。請展開欄位設定，手動選擇正確的欄位。',missing:'必要欄位還沒選完，請檢查表頭與欄位。',duplicate:'同一欄不能用兩次，請重新對應。',moved:'後方有另一列表頭，欄位位置或意義不同。請分段貼上，不要把兩張表混在一起。',count:'單張工作表最多 '+LIMIT+' 筆明細。請分工區貼上核對，系統不會截掉超出的列。',cell:'個別工項或章節文字過長，請分段整理。',pending:'工作表讀取中，請稍候。',need:'請先選取工作表或貼上有欄名的資料。'
+};
+const issue=e=>errors[e?.codeName]||errors.bad;
+const sideLabel=i=>i===0?'左表':'右表';
+const refLabel=i=>i===0?(draftmode==='fill'?'原表':'第一版'):(draftmode==='fill'?'已填價格':'第二版');
+function showError(id,s=''){
+ const n=typeof id==='string'?$(id):id;
+ n.textContent=s;n.hidden=!s
+}
+function appendOption(s,v,t,disabled=false){
+ const a=el('option','',t);a.value=String(v);a.disabled=disabled;s.append(a);
+}
+function hintAt(u,s,err=false){
+ u.hint.textContent=s;u.hint.className=err?'error':'hint';u.hint.hidden=!s
+}
+function inputSelect(target,id,name){
+ const l=el('label','',name),sel=el('select');l.htmlFor=id;sel.id=id;target.append(l,sel);return sel
+}
+function resetSource(u,full=true){
+ u.request++;u.busy=false;u.cfg=null;u.sheet=null;u.name='';u.book=null;
+ if(full){u.input.value='';u.text.value=''}
+ u.sheetBox.replaceChildren();u.info.replaceChildren();u.config.replaceChildren();
+ u.info.hidden=true;u.raw.hidden=false;u.hint.hidden=true;u.hint.textContent='';
+}
+function updateMapping(u){
+ const sheet=u.sheet,cfg=u.cfg,required=draftmode==='fill'&&u.i===1?6:4;
+ if(!sheet||!cfg)return;
+ const proposed=cfg.map;
+ const header=sheet.rows[cfg.at],n=Math.max(...sheet.rows.slice(0,90).map(r=>r.c.length),header.c.length,1);
+ const missing=fields.slice(0,required).filter(k=>!(k in proposed));
+ const view=el('details');view.open=missing.length>0||cfg.dups.length>0;
+ const title=el('summary','','表頭第 '+header.n+' 列　·　檢查欄位');
+ const grid=el('div','optionsRow');
+ const setHeader=inputSelect(grid,'head'+u.i,'欄名所在列');
+ for(let ix=0;ix<Math.min(sheet.rows.length,80);ix++){
+    const r=sheet.rows[ix];appendOption(setHeader,ix,'第 '+r.n+' 列 '+short(r.c.filter(Boolean).join(' / '),59));
+ }
+ setHeader.value=String(cfg.at);
+ setHeader.onchange=()=>{
+   const at=+setHeader.value,h=probeHeader(sheet.rows[at]);
+   u.cfg={at,map:h.index,dups:[...h.ambiguous]};showError('err');updateMapping(u);
+   const det=u.config.querySelector('details');det.open=true;det.querySelector('select').focus()
+ };
+ const mapping=el('div','optionsRow');
+ function explain(){
+   const names=fields.filter(k=>k in cfg.map).map(k=>colName(cfg.map[k])+' '+labels[k]).join('　');
+   const dup=cfg.dups.map(k=>labels[k]);
+   if(dup.length)hintAt(u,'重複欄名：'+dup.join('、')+'。請逐欄確認。',true);
+   else if(fields.slice(0,required).some(k=>!(k in cfg.map)))hintAt(u,'請補選所有帶「必填」的欄位。',true);
+   else if(new Set(Object.values(cfg.map)).size!==Object.keys(cfg.map).length)hintAt(u,errors.duplicate,true);
+   else hintAt(u,names)
+ }
+ for(let [i,k] of fields.entries()){
+   const s=inputSelect(mapping,'pick'+u.i+'-'+k,labels[k]+(i<required?'（必填）':''));
+   appendOption(s,-1,i<required?'請選擇':'略過此欄');
+   const rep=draftmode==='fill'&&u.i===0&&['p','amount'].includes(k);
+   if(rep){s.disabled=true;s.title='填價核對不比較左表價格';s.options[0].textContent='左表不比價';delete cfg.map[k];cfg.dups=cfg.dups.filter(a=>a!==k)}
+   for(let j=0;j<n;j++)appendOption(s,j,colName(j)+' · '+short(clean(String(header.c[j]||'未命名')),56));
+   s.value=String(cfg.map[k]??-1);
+   if(cfg.dups.includes(k)){appendOption(s,-2,'重複欄名，請確認',true);s.value='-2';delete cfg.map[k]}
+   s.onchange=()=>{
+     if(+s.value<0)delete cfg.map[k];else cfg.map[k]=+s.value;
+     cfg.dups=cfg.dups.filter(a=>a!==k);showError('err');explain()
+   }
+ }
+ view.append(title,grid,mapping);u.config.replaceChildren(view);explain()
+}
+function picked(u,sheet,title){
+ u.sheet=sheet;u.name=title;u.cfg=null;
+ u.info.replaceChildren(el('b','',title),el('small','',sheet.rows.length+' 列有資料，含表頭與非明細。'));
+ u.info.hidden=false;u.raw.hidden=true;
+ const reset=button('換資料',()=>{resetSource(u);showError('err');u.browse.focus()},'plain');
+ u.info.append(' ',reset);
+ u.cfg=locateHeader(sheet);updateMapping(u)
+}
+function readPaste(u){
+ try{showError('err');const sheet=pasteSheet(u.text.value);
+   picked(u,sheet,sideLabel(u.i)+'貼上範圍');u.text.value=''
+ }catch(e){hintAt(u,issue(e),true)}
+}
+async function readFile(u,file){
+ if(!file)return;
+ showError('err');resetSource(u);
+ const tick=++u.request,version=seq;
+ const live=()=>version===seq&&tick===u.request&&$('importer').open;
+ u.busy=true;u.raw.hidden=true;
+ hintAt(u,'正在讀取工作表…');
+ try{
+   const b=await openBook(file);
+   if(!live())return;
+   u.book=b;
+   const index=b.sheets.findIndex(d=>!d.hidden);check(index>=0,'hidden');
+   const select=inputSelect(u.sheetBox,'tab'+u.i,'工作表');
+   b.sheets.forEach((r,j)=>appendOption(select,j,r.name+(r.hidden?'（隱藏）':''),r.hidden));
+   select.value=String(index);
+   async function showTab(){
+     if(!live())return;
+     select.disabled=true;u.busy=true;u.sheet=null;u.cfg=null;
+     u.config.replaceChildren();u.info.replaceChildren();u.info.hidden=true;
+     showError('err');hintAt(u,'正在讀取所選工作表…');
+     try{
+       const idx=+select.value;
+       const sh=await b.sheet(idx);
+       if(!live())return;
+       picked(u,sh,clean(file.name)+' / '+sh.name)
+     }catch(e){
+       if(live()){
+         u.sheet=null;u.cfg=null;u.info.hidden=false;
+         u.info.replaceChildren(el('b','',clean(file.name)),button('換資料',()=>{resetSource(u);showError('err')},'plain'));
+         hintAt(u,issue(e),true)
+       }
+     }finally{if(live()){u.busy=false;select.disabled=false}}
+   }
+   select.onchange=showTab;await showTab()
+ }catch(e){
+   if(live()){resetSource(u);hintAt(u,issue(e),true)}
+ }finally{if(live())u.busy=false}
+}
+function buildSource(i){
+ const card=el('section','src'),header=el('h3'),title=el('span','',refLabel(i));
+ header.append(el('b','symbol'+(i?' dark':''),sideLabel(i)),title,el('small','','XLSX 或貼上'));
+ const raw=el('div'),browse=button('選擇檔案或拖放到這裡',()=>input.click(),'pickBtn');
+ browse.prepend(icon('papers'));
+ const input=el('input');input.type='file';input.accept='.xlsx';
+ const lab=el('label','textlab','或貼上試算表範圍');
+ const text=el('textarea');text.id='paste'+i;lab.htmlFor=text.id;text.rows=4;text.placeholder='從欄名開始，整塊複製貼上';text.autocomplete='off';text.spellcheck=false;
+ const info=el('div','entrySource'),sheetBox=el('div','optionsRow'),config=el('div'),hint=el('div','hint');
+ info.hidden=true;hint.hidden=true;
+ const u={i,card,raw,header,title,browse,input,text,info,sheetBox,config,hint,request:0};
+ const read=button('讀取貼上內容',()=>readPaste(u),'plain');
+ raw.append(input,browse,lab,text,read);card.append(header,raw,info,sheetBox,config,hint);
+ input.onchange=()=>readFile(u,input.files[0]);
+ text.oninput=()=>{hintAt(u,'');showError('err')};
+ for(const t of ['dragenter','dragover'])card.addEventListener(t,e=>{e.preventDefault();card.classList.add('pick')});
+ card.ondragleave=()=>card.classList.remove('pick');
+ card.ondrop=e=>{e.preventDefault();card.classList.remove('pick');if(e.dataTransfer.files.length!==1){showError('err','請一次拖入這一側的一份檔案。');return}readFile(u,e.dataTransfer.files[0])};
+ return u
+}
+function setMethod(mode){
+ const prev=draftmode;draftmode=mode;
+ $('pickFill').setAttribute('aria-pressed',String(mode==='fill'));$('pickCompare').setAttribute('aria-pressed',String(mode==='compare'));
+ put('prompt',mode==='fill'?'比較兩邊工項，另查右表價格與複價試算。左表可以沒有價格。':'比較兩邊的項目、數量與已選價格欄。這個方式不把空白價格當漏填，也不檢查乘積。');
+ for(const u of uploading){
+   u.title.textContent=refLabel(u.i);
+   if(u.cfg&&prev!==mode){
+     if(mode==='compare'&&!u.i){
+       let h=probeHeader(u.sheet.rows[u.cfg.at]);
+       for(let k of ['p','amount'])if(k in h.index){
+         u.cfg.map[k]=h.index[k];if(h.ambiguous.has(k)&&!u.cfg.dups.includes(k))u.cfg.dups.push(k)
+       }
+     }
+     updateMapping(u)
+   }
+ }
+ showError('err')
+}
+function closeImport(){
+ seq++;
+ $('uploads').replaceChildren();uploading=[];$('caseName').value='';showError('err');$('exampleRows').open=false
+}
+function openImport(){
+ closeImport();uploading=[buildSource(0),buildSource(1)];
+ $('uploads').replaceChildren(...uploading.map(u=>u.card));
+ setMethod('fill');modal('importer')
+}
+function startComparison(){
+ let now=[];
+ for(const u of uploading){
+   try{
+    if(u.busy)stop('pending');
+    if(!u.sheet&&u.text.value.trim()){
+       readPaste(u);if(!u.sheet){showError('err',sideLabel(u.i)+'　'+u.hint.textContent);u.hint.scrollIntoView({block:'nearest'});return}
+    }
+    if(!u.sheet||!u.cfg)stop('need');
+    now.push(selectedRows(u.sheet,u.cfg,draftmode==='fill'&&u.i===1))
+   }catch(e){
+     const d=u.config.querySelector('details');if(d)d.open=true;
+     showError('err',sideLabel(u.i)+'　'+issue(e));$('err').scrollIntoView({block:'nearest'});return
+   }
+ }
+ const title=clean($('caseName').value)||'未命名核對單';
+ try{
+   const result=compareTables(now[0],now[1],draftmode,$('precision').value);
+   let names=uploading.map(u=>u.name);
+   function apply(){
+     $('importer').close();closeImport();install(result,names,title,false);
+     window.scrollTo({top:0});toast('已核對。請確認表外列與原始位置。')
+   }
+   if(marked.size||memos.size)ask('改用新資料？','換表會清除目前的已看標記和備註。',apply);else apply()
+ }catch(e){showError('err',issue(e))}
+}
+
+function rangeSummary(tab,j){
+ const names=tab.cols.map(k=>labels[k]).join('、');
+ return sideLabel(j)+'　'+state.names[j]+' · 欄名在第 '+tab.header+' 列 · 略過其前 '+tab.skip+' 列有值資料 · 明細 '+tab.list.length+' 筆 · 表外 '+tab.outside.length+' 列。讀取欄位為 '+names+'。'
+}
+function outsideTable(tab){
+ const table=el('table','diff'),body=el('tbody'),head=el('thead'),tr=el('tr');
+ for(let v of ['列','判讀','選定欄位內容'])tr.append(el('th','',v));
+ head.append(tr);table.append(head);
+ for(const o of tab.outside){
+   let r=el('tr');r.append(el('td','',o.n),el('td','',outsideNames[o.kind]+(o.hidden?' · 隱藏':'')),el('td','',fields.map(k=>o.v[k]).filter(Boolean).join(' ｜ ')||'—'));body.append(r);
+ }
+ table.append(body);return table
+}
+function showRanges(){
+ const block=$('rangeBody');block.replaceChildren(el('p','','以下列未列入明細，不檢查金額。若把工項分到表外，可補好項次、單位或數量後再讀取。'));
+ for(const [j,tab]of [state.A,state.B].entries()){
+   block.append(el('h3','',sideLabel(j)+' · '+tab.name),el('p','',rangeSummary(tab,j)));
+   if(tab.outside.length){
+     const panel=el('div','scroll');panel.tabIndex=0;panel.append(outsideTable(tab));block.append(panel)
+   }else block.append(el('p','','表頭後沒有另列的資料。'))
+ }
+ modal('ranges')
+}
+const reportText=()=>state.counts.paired+' 對明細　／　'+state.counts.flag+' 筆有提醒　／　其中 '+state.rows.filter(r=>r.flags.length&&marked.has(r.i)).length+' 筆已看';
+function preparePaper(active){
+ const dest=$('paper');dest.replaceChildren();
+ if(!state){dest.append(el('p','','目前沒有核對資料。'));return}
+ const all=active&&$('printSheet').querySelector('input[name=scope]:checked').value==='all';
+ const extra=active&&$('includeExtra').checked;
+ let report=state.rows.filter(r=>all||r.flags.length);
+ dest.append(el('h1','',state.title+'　·　核對單'+(state.sample?'（虛構範例）':'')));
+ const top=el('div','cover');
+ let now=new Date(),date=now.getFullYear()+'/'+String(now.getMonth()+1).padStart(2,'0')+'/'+String(now.getDate()).padStart(2,'0');
+ top.append(el('p','',date+'　'+mapping[state.mode]+'　·　'+(all?'全部明細':'僅列有提醒的工項')+'　·　本單列出 '+report.length+' 筆'),el('p','total',reportText()));
+ for(const [j,t] of [state.A,state.B].entries())top.append(el('p','mini',rangeSummary(t,j)));
+ if(state.caveats.length)top.append(el('p','small',state.caveats.join('。')+'。'));
+ if(state.missing.length)top.append(el('p','mini','未比較 '+state.missing.map(k=>labels[k]).join('、')+'。'));
+ top.append(el('p','mini',state.mode==='fill'?'右表數量 × 單價，逐列'+moneyLabel(state.precision)+'。差額為右表複價減試算值。左表價格不比對。':'比較選定欄位原值，不驗算乘積，空白價格不另提醒。'));
+ top.append(el('p','mini','章節及小計等表外列不計入。公式只讀儲存值，ƒ 為公式欄。已看僅為閱讀標記，未改寫檔案。請人工確認原表、配對、數量、單位、取位與合計。'));
+ dest.append(top);
+ if(!report.length)dest.append(el('p','','所選明細沒有提醒。未檢查合計、欄外資料、表頭之前及原始公式。'));
+ for(let row of report){
+   const sec=el('section');
+   sec.append(el('h3','',scope(row)+'　/　項次 '+rowId(row)+'　'+row.name));
+   sec.append(el('p','total',(marked.has(row.i)?'已看':'未標記')+'　'+(row.flags.map(f=>f.txt).join('、')||'已選欄位未見差異')));
+   const table=detailTable(row);
+   for(let tr of table.querySelectorAll('tbody tr')){
+     const k=fields.find(z=>labels[z]===tr.cells[0].textContent);
+     if(!row.dif.has(k)&&!['q','p','amount','u','desc'].includes(k)&&!all&&row.x&&row.y)tr.remove();
+   }
+   sec.append(table);
+   if(row.calc)sec.append(el('p','','右表試算　'+calcLine(row.calc)+(row.calc.delta?'　／　差額 '+money.fmt(row.calc.delta,true):'')));
+   if(row.details.length)sec.append(el('p','small',row.details.map(t=>t.ex).join(' ')));
+   sec.append(el('p','','複核備註　'+(memos.get(row.i)||'________________________________________')));
+   if(sec.textContent.length>530)sec.classList.add('long');
+   dest.append(sec)
+ }
+ if(extra){
+   for(let [j,t] of [state.A,state.B].entries()){
+     if(t.outside.length)dest.append(el('h2','',sideLabel(j)+'表外列 · '+state.names[j]),outsideTable(t));
+   }
+ }
+ dest.append(el('p','mini','標單對照簿 1.0 · RowReceipt 與 OpenAI Codex 協作。此為工作清單，供人工核對。'))
+}
+function showPrint(){
+ const s=$('printSheet');s.querySelector('input[value=flag]').checked=state.counts.flag>0;
+ s.querySelector('input[value=all]').checked=!state.counts.flag;
+ $('includeExtra').checked=false;put('reportSummary',reportText());modal('printSheet')
+}
+let printing=false,ending;
+window.addEventListener('beforeprint',()=>{if(!printing)preparePaper(false)});
+window.addEventListener('afterprint',()=>{printing=false;clearPrint()});
+function doPrint(){
+ preparePaper(true);$('printSheet').close();printing=true;
+ clearTimeout(ending);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   if(!printing||!state)return;
+   try{window.print()}catch{toast('請使用瀏覽器的列印功能。')}
+   ending=setTimeout(()=>{printing=false;clearPrint()},180000)
+ }))
+}
+
+// Construct text from positions and predefined labels only. Never include file
+// names, item names, notes or raw cell text, even if a column is mis-mapped.
+function buildQuestions(){
+ const selectedOnly=$('onlyUnread').checked;
+ const ask=state.rows.filter(r=>r.flags.length&&(!selectedOnly||!marked.has(r.i)));
+ const out=$('textDraft'),empty=!ask.length;
+ const label=(side,o,cols)=>{
+    if(!o)return '';
+    const loc=[...cols].filter(k=>o.cols.includes(k)).sort((a,b)=>fields.indexOf(a)-fields.indexOf(b)).map(k=>o.addr(k));
+    return side+'表'+(loc.length?' '+loc.join('、'):'第 '+o.n+' 列')
+ };
+ const data=[];
+ if(!empty){
+    data.push((state.sample?'【練習範例】':'')+'想請你協助確認以下 '+ask.length+' 筆，請以原表為準。');
+    if([state.A,state.B].some(a=>a.origin==='text'))data.push('貼上內容的座標從選取範圍左上角 A1 起算。');
+    if(state.mode==='fill')data.push('複價依右表數量乘單價，逐列'+moneyLabel(state.precision)+'。');
+    for(const [i,r]of ask.entries()){
+       const kinds=r.flags.map(f=>f.txt);
+       const both=r.flags.some(f=>f.kind==='shape'||f.kind==='manual'&&!['負單價','單價為零','單價非數字','複價非數字'].includes(f.txt));
+       const cols=new Set(r.dif);
+       if(kinds.includes('複價不符'))for(const k of ['q','p','amount'])cols.add(k);
+       const addresses=[both?label('左',r.x,cols):'',label('右',r.y,cols)].filter(Boolean).join(' ／ ');
+       data.push(String(i+1)+'. '+(addresses||label('左',r.x,cols))+'　'+kinds.join('、'));
+    }
+ }
+ out.value=data.join('\n');out.hidden=empty;$('textEmpty').hidden=!empty;$('chooseText').disabled=empty;
+ put('askCount',ask.length+' 筆')
+}
+function showQuestions(){
+ const unmarked=state.rows.some(r=>r.flags.length&&!marked.has(r.i));
+ $('onlyUnread').checked=unmarked;buildQuestions();modal('questions')
+}
+function scrubText(){$('textDraft').value='';put('askCount','')}
+
+function fresh(){
+ scrubText();
+ closeImport();printing=false;clearPrint();state=null;filter='flag';selected=-1;page=0;marked.clear();memos.clear();found=[];jump=null;
+ $('board').hidden=true;$('vacant').hidden=false;
+ for(const id of ['results','filters','meter','detailContent','caution','caseTitle','leftTitle','rightTitle','where','item','rangeBody','reportSummary','nshow','tailInfo','totals','smallmode','page','leftRows','rightRows','status'])$(id).replaceChildren();
+ for(const id of ['query','memo','caseName'])$(id).value='';
+ $('status').hidden=true;$('precision').value='0';$('vacant').querySelector('button').focus();
+}
+function tryDemo(){
+ const scopes=[0,1].map((i)=>{
+   const tab=pasteSheet(exampleText(i));tab.origin='demo';tab.name='詳細價目表';
+   const cfg=locateHeader(tab);if(!i){delete cfg.map.p;delete cfg.map.amount}
+   return selectedRows(tab,cfg,!!i)
+ });
+ install(compareTables(...scopes,'fill','0'),['閱讀區原表','整修填價版'],'閱讀區整修',true)
+}
+function offline(){
+ const url=URL.createObjectURL(new Blob([orig],{type:'text/html;charset=utf-8'}));
+ const link=el('a');link.href=url;link.download='標單對照簿-本機版.html';document.body.append(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),120000);
+ toast('已要求下載空白工具，裡面只有練習範例。')
+}
+function init(){
+ for(const b of document.querySelectorAll('[data-dismiss]'))b.onclick=()=>b.closest('dialog').close();
+ for(const b of document.querySelectorAll('[data-act]'))b.onclick=()=>{
+   if(b.dataset.act==='open')openImport();
+   if(b.dataset.act==='help')modal('explain');
+   if(b.dataset.act==='demo'){
+     if(!state)tryDemo();
+     else ask('切換到練習資料？','現有資料、備註與標記都會清除。',()=>{fresh();tryDemo();window.scrollTo({top:0})})
+   }
+ };
+ $('importer').addEventListener('close',()=>{if(!$('importer').open)closeImport()});
+ $('confirm').addEventListener('close',()=>{if(!$('confirm').open)jump=null});
+ $('agree').onclick=()=>{const fn=jump;jump=null;$('confirm').close();if(fn)fn()};
+ $('ranges').addEventListener('close',()=>$('rangeBody').replaceChildren());
+ $('clear').onclick=()=>ask('清除核對資料？','清除這一頁的檔案內容、備註及已看標記。已下載或列印的文件不受影響。',fresh);
+ $('save').onclick=offline;
+ $('askButton').onclick=showQuestions;
+ $('onlyUnread').onchange=buildQuestions;
+ $('chooseText').onclick=()=>{const out=$('textDraft');out.focus();out.select();out.setSelectionRange(0,out.value.length)};
+ $('questions').addEventListener('close',()=>{if(!$('questions').open)scrubText()});
+ $('pickFill').onclick=()=>setMethod('fill');$('pickCompare').onclick=()=>setMethod('compare');
+ $('begin').onclick=startComparison;
+ $('prev').onclick=()=>goPage(-1);$('next').onclick=()=>goPage(1);
+ $('sources').onclick=showRanges;
+ $('query').oninput=()=>{page=0;selected=-1;paint()};
+ $('precision').onchange=()=>{
+    const old=state.precision,now=$('precision').value;
+    if(old===now)return;
+    const apply=()=>{
+      const out=compareTables(state.A,state.B,'fill',now);
+      state={...state,...out};
+      marked.clear();$('precision').value=now;clearPrint();paint();
+      toast('已重新計算複價，請重看原先的備註。')
+    };
+    if(memos.size||marked.size){$('precision').value=old;ask('重新計算每列複價？','原備註會保留，已看標記會清除。請重新核對。',apply)}else apply()
+ };
+ $('memo').oninput=()=>{const value=clean($('memo').value);if(value)memos.set(selected,value);else memos.delete(selected)};
+ $('mark').onclick=()=>{
+    if(selected===-1)return;
+    if(marked.has(selected))marked.delete(selected);else marked.add(selected);
+    progress();showList();updateMarks()
+ };
+ $('forward').onclick=nextPending;$('report').onclick=showPrint;$('actualPrint').onclick=doPrint;
+ for(let i of [0,1]){
+    const wrap=el('div'),ta=el('textarea');ta.value=exampleText(i);ta.readOnly=true;ta.rows=4;
+    ta.setAttribute('aria-label',sideLabel(i)+'練習資料');
+    const insert=button('填入'+sideLabel(i)+'練習資料',()=>{
+      const u=uploading[i];
+      function run(){resetSource(u);u.text.value=exampleText(i);readPaste(u)}
+      if(u.busy||u.sheet||u.text.value.trim())ask('改用練習範例？','這會替換'+sideLabel(i)+'的暫存資料。',run);else run()
+    },'quiet');
+    wrap.append(ta,insert);$('copySample').append(wrap)
+ }
+ window.addEventListener('dragover',e=>e.preventDefault());window.addEventListener('drop',e=>e.preventDefault());
+ window.addEventListener('pagehide',()=>{if(state&&!state.sample||memos.size||uploading.length){for(const d of document.querySelectorAll('dialog[open]'))d.close();fresh()}});
+ tryDemo()
+}
+init();
+
+})();
+</script>
+</body></html>

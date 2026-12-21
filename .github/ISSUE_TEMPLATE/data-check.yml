@@ -32,6 +32,7 @@ body:
         - "Branch orders and warehouse stock · 一籃到店分店叫貨及分倉庫存"
         - "Ticket and stub serials · 對號再印雙聯票券"
         - "Panel quotes and dated rates · 裁板報價與費率"
+        - "Construction quantities and price checks · 工程標單填價與比對"
         - "Other RowReceipt use · 其他相關用途"
     validations:
       required: true
