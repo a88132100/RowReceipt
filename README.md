@@ -34,7 +34,7 @@
 
 [字卡便當](https://a88132100.github.io/RowReceipt/cuebento/) · [12 款逐句試聽，選三句帶走](https://a88132100.github.io/RowReceipt/cuebento/listen/) · [CueBento offline test kit](media/cuebento/)　把 3 句 SRT 或 WebVTT 做成透明動畫字卡與獨立音效。[30 秒示範](https://a88132100.github.io/RowReceipt/cuebento/Demo.mp4)
 
-[開蓋快報](https://a88132100.github.io/RowReceipt/steam-pop/) · [Steam Pop](https://a88132100.github.io/RowReceipt/steam-pop/#en)　輸入店名和消息，搭配原創小籠包開蓋動畫，做成五秒直式公告或單張海報。可直接在本機匯出，免登入。 [夜市有戲 · 免費原素材與使用說明](media/night-market/) · [Watch the 26-second reel](https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/night-market/Preview.mp4)
+[開蓋快報](https://a88132100.github.io/RowReceipt/steam-pop/) · [Steam Pop](https://a88132100.github.io/RowReceipt/steam-pop/#en)　輸入店名和消息，搭配原創小籠包開蓋動畫，做成五秒直式公告或單張海報。可直接在本機匯出，免登入。 [逐款試聽與時間碼換算](https://a88132100.github.io/RowReceipt/steam-pop/edit/) · [夜市有戲 · 免費原素材與使用說明](media/night-market/) · [Watch the 26-second reel](https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/night-market/Preview.mp4)
 
 [退訂核對](https://a88132100.github.io/RowReceipt/opt-out/#tw) · [退订核对](https://a88132100.github.io/RowReceipt/opt-out/#cn) · [Opt-out check](https://a88132100.github.io/RowReceipt/opt-out/#en) Use two exports to find three rows to exclude for just two overlapping addresses. [Test the example offline](cli/opt-out/).
 

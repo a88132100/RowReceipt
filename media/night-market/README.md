@@ -12,6 +12,16 @@
 - 文字和所選檔案都在本機處理，重整就會清除。請先儲存成品。想離線使用，可下載 [單檔 HTML](https://raw.githubusercontent.com/a88132100/RowReceipt/main/docs/steam-pop/index.html)，再用瀏覽器開啟。
 - 內建小籠包可獨立使用。如果你已有其他款，展開「換素材」，從解壓後的 `05_WebP` 選一個動圖，再從 `04_WAV` 選同名音效。這樣就不用自己處理去背和聲音對位。
 
+## 找到竹蓋響的那一格
+
+[試聽 12 款與試算剪點](https://a88132100.github.io/RowReceipt/steam-pop/edit/) · [English cue desk](https://a88132100.github.io/RowReceipt/steam-pop/edit/#en)
+
+1. 選小籠包，播放兩秒示範，點「竹蓋輕叩」。
+2. 把聲音對在第 5 秒，選每秒 30 格，入點會是 00:04:21。把體驗包的影片放在 4 秒又 21 格，維持原速。
+3. 改試第 0.1 秒，依照提示在專案中剪掉前 6 格。如果影片和 WAV 同用，請保持入點一致並將影片靜音。
+
+預覽來自下方的公開示範片。波形是每段各自正規化的峰值，供定位用，不宜比較音量。聲音標記來自原始合成的起音時間。範例從 0 格起算，整數格率，非跳格時間碼。
+
 ## 下載原素材
 
 [下載小籠包 ZIP，約 19 MB](https://github.com/a88132100/RowReceipt/releases/download/editor-samples-2026.12/Steamer.zip)　·　[試看 12 款動作和音效，26 秒](https://raw.githubusercontent.com/a88132100/RowReceipt/main/media/night-market/Preview.mp4)
@@ -57,6 +67,8 @@
 RowReceipt 與 OpenAI Codex 協作。以程式在 Blender 建立 3D 造型、材質、燈光與動畫，音效以數位合成製作。
 
 ## English
+
+[Find a sound and calculate the clip start](https://a88132100.github.io/RowReceipt/steam-pop/edit/#en). At 30 fps, start the dumpling at 00:04:21 for a bamboo tap at 00:05:00. The preview is from the public reel. Its audio markers come from the original sound design.
 
 [Steam Pop](https://a88132100.github.io/RowReceipt/steam-pop/#en) turns the included dumpling into a five-second shop announcement. Try the four presets, type your own text and choose a 9:16 story or a 4:5 feed post. Save the selected frame as a PNG or render the full clip as an MP4 in recent desktop Chrome or Edge. Your edits stay in the tab and disappear on refresh. Video export depends on local H.264 support. Turn sound off if your browser lacks AAC. If you own other clips from the set, load a WebP and the matching WAV from your unzipped folders.
 
