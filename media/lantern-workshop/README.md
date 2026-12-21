@@ -4,6 +4,32 @@
 
 山雀小茶所是虛構的茶會。試著在同一關從不同的菱形下剪。剪法符合對稱規則，就能打開燈花。最後的圖案會受到下剪位置影響。想看三種剪法串在一起，從選關開啟第 6 盞「巷尾」。
 
+## 想讓同桌的人一起玩？
+
+[合桌點燈](https://a88132100.github.io/RowReceipt/lantern-workshop/table/)　·　[投影模式](https://a88132100.github.io/RowReceipt/lantern-workshop/table/?mode=cast)　·　[印黑白 A4 線索卡、燈板和主持稿](https://a88132100.github.io/RowReceipt/lantern-workshop/table/lantern-table.pdf)
+
+![合桌點燈第一回合，四張線索一起找六盞燈裡的唯一解](../../docs/lantern-workshop/table/table.jpg)
+
+四人各念一句，找一盞燈。五到八人把部分卡片分給兩人一起看。一個人也可以直接看畫面上的全部線索。
+
+| 現場條件 | 每桌準備 |
+|---|---|
+| 完全不印 | 共用一支手機，直接看螢幕上的四張卡 |
+| 共用投影 | 把第 1 頁剪成四張卡，主持人投影一份燈板 |
+| 不用網路 | 單面印第 1、2 頁，或事前按「存離線版」，用電腦瀏覽器打開下載的網頁 |
+
+第 3 頁含答案，主持人自己留一份即可。每回合聽 A 到 D 的線索再作答，少聽任何一張都會剩兩盞可以選。投影可按 1 到 6 再按 Enter，或連選同一盞兩次。60 秒計時可暫停，時間到仍可回答。各桌沒有連線、排名或資料回傳。線上開啟和掃碼需要網路。
+
+《合桌點燈》的三回合都免費，無須購買。《燈花工房》活動版用來製作另一款遊戲《一剪燈花》的賀卡活動，無法替《合桌點燈》換標誌或出新題。
+
+[Lantern Table in English](https://a88132100.github.io/RowReceipt/lantern-workshop/table/?lang=en) · [Project the board](https://a88132100.github.io/RowReceipt/lantern-workshop/table/?mode=cast&lang=en) · [Bilingual print kit](https://a88132100.github.io/RowReceipt/lantern-workshop/table/lantern-table.pdf)
+
+Read one clue from each card. Can your table agree on the only lantern that fits? Seat four to eight. Share one screen, or print page 1 for each table and use a projector. For an entirely paper game, print pages 1 and 2 single-sided. Keep the answer key on page 3 with the host. Devices work independently. All three rounds are free. The paid Workshop edition is for **A Snip of Light**, a separate greeting card game.
+
+由 RowReceipt 與 OpenAI Codex 協作。網頁背景沿用原作的 OpenAI 生成插圖。已驗算三回合共 48 種持卡組合，測試電腦 Chrome、Edge、Firefox 與 Windows WebKit 的模擬觸控及不同畫面。WebKit 測試環境沒有音效功能，可靜音玩。紙本以兩種解析度檢查方碼，仍請在活動前用實際印表機、手機和投影設備試一次。
+
+Made with OpenAI Codex and a background from our game generated with OpenAI. Tested with simulated touch on desktop engines. Our Windows WebKit test ran without sound. QR checks used rendered pages. Please test your printout and event equipment ahead of time.
+
 ## 從桌牌到賀卡
 
 1. 用手機掃 [桌牌](../../docs/lantern-workshop/Tea-sign.png)，或用瀏覽器開啟[同一個遊戲](https://a88132100.github.io/RowReceipt/tea-night/)。

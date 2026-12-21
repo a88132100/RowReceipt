@@ -14,6 +14,8 @@
 
 [補拍簿](https://a88132100.github.io/RowReceipt/bupai/)　先列要拍的地方，再找漏拍的施工前、中、後照片。免費整理三個點位，下載可編輯 Word 和補拍單。照片在本機處理。[兩支手機分拍，怎麼交回同一案？](https://a88132100.github.io/RowReceipt/bupai/relay/) · [兩份 Word 有沒有貼到同一張原圖？免費查重圖](https://a88132100.github.io/RowReceipt/bupai/repeat/) · [48 張還少哪兩張？34 秒示範與照片判讀練習](https://a88132100.github.io/RowReceipt/bupai/48/) · [輸出樣本](media/bupai/) · [工作版 NT$249，批次收圖與 100 點位](https://portaly.cc/wunbai__0407/product/2od8fjKlWMVKai52D49n)
 
+[合桌點燈](https://a88132100.github.io/RowReceipt/lantern-workshop/table/) · [Lantern Table](https://a88132100.github.io/RowReceipt/lantern-workshop/table/?lang=en) · [黑白線索卡和主持稿](https://a88132100.github.io/RowReceipt/lantern-workshop/table/lantern-table.pdf)　每桌 4–8 人。聽完四句話，找出六盞燈裡唯一符合的那盞。可用手機、投影或全紙本。三回合免費，與剪紙賀卡分開。
+
 [一剪燈花](https://a88132100.github.io/RowReceipt/snip-light/?lang=zh) · [晚茶會剪一盞燈、寫張賀卡](https://a88132100.github.io/RowReceipt/lantern-workshop/#zh) · [Lantern Workshop](https://a88132100.github.io/RowReceipt/lantern-workshop/#en)　掃桌牌進入虛構活動，玩一關就能下載窗花賀卡。[26 秒示範與檢查紀錄](media/lantern-workshop/) · [單一主辦活動版授權（NT$249）](https://portaly.cc/wunbai__0407/product/01rNHBal561xWadc6nus)
 
 [遊戲授權與試剪第六關](https://a88132100.github.io/RowReceipt/snip-light/press/zh.html) · [A Snip of Light for publishers](https://a88132100.github.io/RowReceipt/snip-light/press/)　含中英操作、實際畫面與審閱圖檔。網頁發行需另議非獨家授權。
