@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; script-src 'sha256-uBnhIDquylgX99fP5dc7co8HCI7rWeyu5f1LyowPRec='; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#133f3a">
+<title>板價簿｜裁板報價單 Excel 範本，按日期查價與留底</title>
+<meta name="description" content="白樺夾板 20 片，只換一天報價日，為什麼總額多了 480 元？試算板材、工費和開機費，下載無巨集 XLSX 與兩張 A4。">
+<link rel="canonical" href="https://a88132100.github.io/RowReceipt/cut-quote/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23163f39'/%3E%3Cpath fill='%23ffcb79' d='M5 21l16-10 14 7-16 10z'/%3E%3Cpath fill='none' stroke='white' stroke-width='2' d='M5 25l14 7 16-10'/%3E%3C/svg%3E">
+<meta property="og:title" content="20 片板，隔一天差 480 元？｜板價簿">
+<meta property="og:type" content="website"><meta property="og:locale" content="zh_TW">
+<meta property="og:url" content="https://a88132100.github.io/RowReceipt/cut-quote/">
+<meta property="og:image" content="https://a88132100.github.io/RowReceipt/cut-quote/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="虛構裁板案例，12 月 20 日試算 4,873 元，隔日同規格改報 5,353 元">
+<meta property="og:description" content="可改件數、試錯單。另附 6 列報價單 XLSX、客戶版和內部留底 PDF，免費下載。">
+<meta name="twitter:card" content="summary_large_image">
+<style>:root{--paper:#f7f6ef;--snow:#fffefb;--ink:#123932;--teal:#006756;--slate:#475f59;--line:#c8d5cf;--yellow:#fac05d;--wood:#ffe2ae;--head:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;color:var(--ink);background:var(--paper);font:16px/1.65 var(--head);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,p,dl,dd{margin:0}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+button,input{color:inherit;font:inherit}
+button,a.button{touch-action:manipulation;cursor:pointer}
+button{border:none;background:none;padding:0;line-height:1.4}
+button:disabled{opacity:.4;cursor:default}
+button:hover:not(:disabled),a:hover{text-decoration:underline;text-underline-offset:4px}
+a.button:hover{text-decoration:none;box-shadow:0 0 0 3px #488e8050}
+:focus-visible{outline:3px solid #be4d14;outline-offset:4px}
+.bill :focus-visible{outline-color:white}
+svg{flex-shrink:0;vertical-align:middle}
+.icon{width:20px;height:20px}
+.skip{position:absolute;left:-200vw;background:#fff;padding:14px;z-index:3}
+.skip:focus{left:10px;top:10px}
+.wrap{width:min(1072px,90%);margin:auto}
+header{border-bottom:1px solid var(--line)}
+.nav,.logo,nav,.button,.intro,.firstrow,.step,.qline,.workpiece,.lines,.total,.receipt,.fold,.trybad,footer .wrap,footer .wrap>div{display:flex;align-items:center}
+.logo{font-size:21px;font-weight:900;text-decoration:none;gap:9px;letter-spacing:.05em}
+.logo svg{width:39px;height:40px}
+.nav{min-height:75px;gap:42px}
+nav{margin-left:auto;gap:32px;font-size:15px}
+nav a{text-decoration:none}
+a.button{min-height:52px;padding:0 23px;display:inline-flex;border-radius:9px;color:white;background:var(--teal);gap:10px;font-weight:700;text-decoration:none;justify-content:center}
+a.sm{min-height:42px;padding:0 16px;font-size:15px}
+a.outline{background:transparent;color:var(--teal);border:1.5px solid currentColor}
+.intro{padding:clamp(38px,4.7vw,68px) 0 31px;justify-content:space-between;gap:20px}
+.kicker{font-size:13px;letter-spacing:.14em;font-weight:800;color:var(--teal)}
+h1,h2{font-weight:850;line-height:1.29;letter-spacing:-.025em}
+h1{font-size:clamp(36px,4.5vw,56px);margin:12px 0 15px}
+em{font:inherit;color:var(--teal);box-shadow:inset 0 -.22em #f4ca75}
+.sub{font-size:17px;color:var(--slate)}
+.sticker{flex-shrink:0;border:2px solid #1d7461;border-radius:50%;color:var(--teal);width:99px;height:99px;display:grid;align-content:center;justify-items:center;font:800 32px/1.18 Arial,sans-serif;transform:rotate(9deg);outline:1px solid var(--teal);outline-offset:-6px;margin:0 20px 0 0}
+.sticker span{font:700 12px/1.5 var(--head)}
+.demo{display:grid;grid-template-columns:1fr 1fr;border-radius:20px;overflow:hidden;background:var(--snow);box-shadow:0 13px 38px #2d403812,0 3px 9px #2d403805;border:1px solid var(--line)}
+.selects,.bill{padding:30px 35px;min-width:0}
+.firstrow,.qline,.workpiece,.receipt,.lines,.total,footer .wrap{justify-content:space-between}
+.firstrow h2,.qline label{font-size:17px;font-weight:800}
+.plain{font-size:14px;display:flex;align-items:center;gap:6px;color:var(--teal);min-height:36px}
+.plain svg{width:16px}
+.dates{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.dates button{padding:9px 12px;border:1px solid var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;gap:.8em;min-height:55px}
+.dates b{font:700 21px/1.3 Arial,var(--head)}
+.dates span{font-size:14px}
+.dates button[aria-pressed=true]{color:#164e42;background:#e0f3e7;border-color:#116e59;box-shadow:inset 0 0 0 1.5px #116e59}
+.phoneResult{display:none}.intro h1>span{display:inline-block}.workpiece{padding:3px 0;gap:17px}
+.workpiece svg{width:61%;height:auto}
+.rate{flex:1;text-align:left}
+.rate span{display:block;font-size:15px;font-weight:800}
+.rate small{display:block;font-size:14px;color:var(--slate);margin-top:12px}
+.rate b{font-size:clamp(19px,2vw,25px);color:var(--teal);line-height:1.4}
+.qline{margin-top:10px;gap:10px}
+.step{border-radius:9px;overflow:hidden;border:1px solid #96ada5}
+.step button,.step input{height:43px;text-align:center}
+.step button{background:#eef4ee;width:46px;color:var(--teal)}
+.step button:hover:not(:disabled){background:#d9eade}
+.step input{width:85px;font-weight:700;border:0;border-inline:1px solid var(--line);border-radius:0}
+.step :focus-visible{outline-offset:-4px}
+.step input[aria-invalid=true]{box-shadow:inset 0 0 0 2px #b14728}
+#countnote,p.small,.fileinfo{color:var(--slate);font-size:14px}
+#countnote{margin-top:10px}
+.bill{background:#153f39;color:var(--snow);display:flex;flex-direction:column}
+.receipt{padding:3px 0 20px;color:#cde3da;font-size:15px;border-bottom:1px dashed #60817a;gap:8px}
+#dlabel{font:600 16px/1.6 Arial}
+#quote{flex:1;display:flex;flex-direction:column}
+.lines{padding:16px 0;gap:8px;border-bottom:1px solid #315951}
+.lines b,.lines div span{display:block}
+.lines b{font-size:16px}
+.lines div span{font-size:15px;line-height:1.5;color:#c9dbd5}
+.lines strong{font:600 22px/1.3 Arial}
+.lines:first-child strong,.lines:first-child b,#totalnote{color:#ffd188}
+.lines:nth-child(3){border:0}
+.total{margin-top:auto;padding:18px 0 3px;border-top:1px dashed #6e968a;gap:10px;flex-wrap:wrap}
+.total strong{font:700 clamp(31px,3.9vw,46px)/1.3 Arial;letter-spacing:-.025em;display:flex;align-items:baseline;gap:9px}
+.total small{font-size:18px;letter-spacing:0}
+#totalnote{font-size:15px;margin-top:3px}
+#hold{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:14px;padding:30px 0}
+#hold h3{font-size:24px;line-height:1.4}
+#hold p{color:#effbf6;line-height:1.85}
+#hold button{background:#fff;border-radius:7px;color:var(--ink);padding:0 17px;min-height:43px;font-weight:700}
+.sign{color:#ffce80;font-size:16px;display:flex;align-items:center;gap:8px}
+.fold{margin:19px 0;align-items:flex-start;gap:11px;font-size:15px;color:var(--slate)}
+.fold svg{color:var(--teal);vertical-align:-4px}
+.trybad{gap:9px;flex-wrap:wrap;font-size:15px}
+.trybad span{font-weight:700;margin-right:4px}
+.trybad button{min-height:42px;border:1px solid #99b1a7;border-radius:23px;padding:0 17px;background:var(--paper)}
+.trybad button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.block{margin:65px 0 0;border-top:1px solid var(--line);padding-top:50px}
+.block h2{font-size:clamp(26px,3vw,35px);margin:12px 0 17px;line-height:1.37}
+.block p:not(.kicker){margin:13px 0;line-height:1.85;color:#364e48}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:66px;align-items:center}
+.split .button{margin-top:10px}
+.fileinfo{display:block;margin-top:10px}
+.papers{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:25px;background:#e4eae2;border-radius:16px;padding:35px 25px;border:1px solid #d6ddd5}
+.paper{text-decoration:none;font-size:14px;display:block;text-align:center}
+.paper img{width:100%;height:auto;display:block;box-shadow:0 5px 11px #13393521,0 2px 3px #13393518}
+.paper b{display:block;font-size:16px;margin-top:18px}
+.paper svg{height:16px;width:16px;vertical-align:-1px}
+.paper span{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+.questions{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:0 36px;align-items:start}
+details{border-top:1px solid var(--line)}
+summary{padding:16px 0;cursor:pointer;font-weight:bold;display:flex;align-items:center;gap:15px;line-height:1.55}
+summary::before{content:attr(data-n);color:var(--teal);font:600 14px/1.6 Arial}
+summary::after{content:"+";margin-left:auto;font:500 22px/1.3 Arial}
+summary::-webkit-details-marker{display:none}
+details[open] summary::after{content:"−"}
+details div{padding:0 12px 20px 32px;font-size:15px;color:#38524c}
+details div b{color:var(--teal)}
+.spec{border:1px solid var(--line);padding:29px;border-radius:16px;background:var(--snow)}
+.spec h3{font-size:18px;margin-bottom:17px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:12px 18px;font-size:15px}
+dt{font-weight:700}
+footer{padding:26px 0 36px;border-top:1px solid var(--line);margin-top:60px;font-size:14px;color:#415651}
+footer .wrap,footer .wrap>div{gap:18px;flex-wrap:wrap}
+@media(max-width:960px){.selects,.bill{padding:22px}.dates button{gap:6px;padding:8px}.workpiece svg{width:55%}.sticker{margin:0 12px 0 0}.split{gap:28px}.papers{padding:25px 16px;gap:13px}.spec{padding:20px}.nav{gap:26px}}
+@media(max-width:790px){.wrap{width:min(620px,92%)}.sticker,nav{display:none}.nav{min-height:66px;justify-content:space-between;gap:8px}.intro{padding:26px 0 20px}.phoneResult{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:3px 10px;background:#f8f3e4;border-radius:8px;padding:7px 13px}.phoneResult span{font-size:14px;color:#463e2b}.phoneResult b{font-size:19px;font-variant-numeric:tabular-nums}.phoneResult small{font-size:13px;font-weight:600}.intro h1>span{display:block}.demo,.split,.questions{grid-template-columns:1fr}.selects,.bill{padding:23px 25px}.workpiece svg{max-width:295px}.workpiece{justify-content:flex-start;gap:8%}.dates button{gap:15px}.lines{padding:12px 0}.total strong{font-size:38px}.block{margin-top:40px;padding-top:35px}.trybad{gap:7px}.trybad span{width:100%}.trybad button{font-size:14px;padding:0 11px}.rate b{font-size:24px}.papers{padding:25px}.sub{font-size:16px}}
+@media(max-width:510px){.wrap{width:calc(100% - 32px)}.dates button{flex-direction:column;gap:2px}.selects,.bill{padding:15px 18px 20px}.step input{width:67px}.step button{width:40px}.firstrow h2,.qline label{font-size:16px}.rate span,#countnote{font-size:13px}.rate b{font-size:21px}.workpiece{gap:17px;margin:9px 0}.workpiece svg{width:57%}.rate small{margin-top:7px}.intro h1{font-size:clamp(27px,8.7vw,37px);margin:8px 0 10px}.lines strong{font-size:21px}.lines div span{font-size:14px}.total strong{font-size:31px}.trybad button{font-size:13px;padding:0 10px}.papers{padding:17px 14px}.paper b{font-size:15px}.paper span{font-size:13px}.logo{font-size:18px;gap:6px}.logo svg{width:32px}.kicker{font-size:12px}.qline{margin-top:5px}.button.sm{font-size:14px;padding:0 10px}.block h2{text-wrap:balance}.total{padding-top:12px}.fold{font-size:14px}.nav .button svg{width:18px}}
+@media(max-width:360px){.step input{width:57px}.step button{width:37px}.trybad{gap:5px}.trybad button{padding:0 7px}.total strong{font-size:27px}.rate b{font-size:18px}.selects,.bill{padding-inline:13px}.receipt{font-size:14px}.workpiece{gap:8px}.qline{gap:6px}.qline label{font-size:15px}}
+@media(prefers-reduced-motion:no-preference){.paper img{transition:transform .18s ease-out}.paper:hover img{transform:translateY(-6px)}}
+@media print{header,.skip,.plain,.step button,.trybad,.fold,.spec,.button,#sheets,#ten,#ask,footer{display:none!important}body{print-color-adjust:exact;-webkit-print-color-adjust:exact}.demo{display:block;break-inside:avoid}.workpiece svg{width:200px}.bill::after{content:"本頁為示範，正式報價請使用下載的範本";margin-top:12px;color:#fff}}</style>
+</head>
+<body>
+<a class="skip" href="#demo">跳到試算</a>
+<header><div class="wrap nav"><a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#153f39"/><path fill="#ffcb79" d="m5 20 16-10 14 7-16 10z"/><path d="m5 25 14 7 16-10" stroke="#fff" stroke-width="2" fill="none"/></svg>板價簿</a><nav aria-label="段落"><a href="#sheets">看兩張單</a><a href="#ten">十題驗算</a><a href="#ask">詢問用法</a></nav><a class="button sm" href="https://github.com/a88132100/RowReceipt/releases/download/platebook-demo-v1/Platebook-1.0.xlsx"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-6-6 6 6 6-6M4 15v5h16v-5"/></svg> 下載 XLSX</a></div></header>
+<main class="wrap" id="top">
+<section class="intro" aria-labelledby="title">
+<div>
+<p class="kicker">ROWRECEIPT　／　裁板報價練習</p>
+<h1 id="title">同樣 20 片板，<span>隔天多了 <em>480</em> 元？</span></h1>
+<p class="sub">12 月 21 日白樺夾板換價。切換報價日，看哪一行變了，試著把它改回去。</p>
+</div>
+<div class="sticker" aria-hidden="true">A4<span>報價＋留底</span></div>
+</section>
+<noscript><style>.demo,.fold,.trybad{display:none}</style>互動試算需開啟 JavaScript。你仍可下載下方的範本及兩張 PDF。</noscript>
+<section id="demo" aria-label="虛構試算" class="demo">
+<div class="selects">
+<div class="firstrow"><h2>報價日</h2><button id="reset" class="plain"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5v6h6M4 10a8 8 0 1 1 1 7"/></svg> 還原範例</button></div>
+<div class="dates" role="group" aria-label="切換報價日，年份為 2026 年">
+<button id="old" aria-pressed="true"><b>12 / 20</b><span>調價前</span></button>
+<button id="new" aria-pressed="false"><b>12 / 21</b><span>調價後</span></button></div>
+<div class="phoneResult" aria-hidden="true"><span>整單未稅</span><b id="above">NT$ 4,873</b></div><div class="workpiece">
+<svg viewBox="0 0 310 178" role="img" aria-label="白樺夾板一片，寬五百毫米、高四百毫米，面積零點二平方公尺">
+<defs><clipPath id="inside"><path d="M24 90 180 19 282 72 124 149Z"/></clipPath>
+<linearGradient id="topdesk" x1="0%" y1="0%" x2="90%" y2="96%"><stop stop-color="#FFE6B8"/><stop offset="1" stop-color="#efb263"/></linearGradient></defs>
+<path fill="#e5e9df" d="M31 105 188 33 288 90 130 164Z"/>
+<path fill="#d78945" stroke="#7D4B28" stroke-linejoin="round" stroke-width="1.7" d="M24 90v10l100 59 158-77V72L128 132Z"/>
+<path fill="#f0b969" stroke="#7D4B28" stroke-width="1.5" d="M24 90v10l100 59v-10z"/>
+<path stroke="#6c4323" fill="none" stroke-width="1.6" d="M25 95l99 59 158-77"/>
+<path fill="url(#topdesk)" stroke="#7D4B28" stroke-linejoin="round" stroke-width="1.9" d="M24 90 180 19 282 72 124 149Z"/>
+<g clip-path="url(#inside)" opacity=".62" fill="none" stroke-linecap="round" stroke="#be7b36" stroke-width="1.1">
+<path d="M6 99Q80 82 118 54T241 15M10 108Q78 74 108 70T184 32L217 24M20 96Q79 80 137 47T207 25M8 118Q50 110 102 83T200 51Q237 45 250 18M0 130Q139 69 176 67T259 16M39 149Q98 129 152 100T250 58Q288 55 324 31M12 145Q96 110 131 102T242 49L313 21M43 163Q127 112 213 84C248 68 261 73 308 52M58 164Q99 141 155 120T236 95Q269 76 308 68M109 160Q135 137 185 125T275 84"/>
+<path d="M59 83q12-7 23-9M228 66q16-10 48-20M119 147q17-10 31-14M38 123q48-26 66-30M143 52q20-18 81-20M102 86q-28 7-66 27M120 123q33-16 55-21M157 136q27-15 62-24"/>
+<ellipse transform="rotate(-17 96 89)" cx="96" cy="89" rx="25" ry="4"/><ellipse transform="rotate(-17 96 89)" cx="96" cy="89" rx="14" ry="1.8"/>
+<ellipse transform="rotate(-14 202 57)" cx="202" cy="57" rx="16" ry="3"/>
+</g>
+<g transform="translate(160 83) rotate(-25)"><rect x="-40" y="-11" width="80" height="22" rx="4" fill="#fff5df" stroke="#b3814c"/><text text-anchor="middle" font-size="14" y="5" font-weight="700" fill="#523417">0.2 m²</text></g>
+<g fill="none" stroke="#3e6860" stroke-width="1.8"><path d="M12 79 168 8M9 74l6 10m150-81 6 10M193 8l102 51m-105-45 6-12m96 64 6-12"/></g>
+<g fill="#123932" font-size="17" stroke="#fffefb" stroke-width="8" paint-order="stroke" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold"><text transform="translate(90 48)rotate(-24.5)">500 mm</text><text transform="translate(241 38)rotate(27)">400 mm</text></g>
+</svg>
+<div class="rate"><span>白樺夾板 9 mm</span><small>每平方公尺</small><b id="unit">600 元</b></div></div>
+<div class="qline"><label for="quantity">第一列件數</label><div class="step"><button id="dec" aria-label="減少一片"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16"/></svg></button><input id="quantity" inputmode="numeric" value="20" maxlength="6" aria-describedby="countnote" type="text" autocomplete="off" spellcheck="false"><button id="inc" aria-label="增加一片"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div></div>
+<p id="countnote">可填 1 到 9,999 的整數，另外兩列固定不變。</p>
+</div>
+<div id="bill" class="bill" aria-live="polite" aria-atomic="true">
+<div class="receipt"><span id="dlabel">2026 / 12 / 20</span><span>示範客戶甲</span></div>
+<div id="quote">
+<div class="lines"><div><b>白樺夾板 9 mm</b><span id="eq">145 × 20 ＋ 300</span></div><strong id="m1">3,200</strong></div>
+<div class="lines"><div><b>灰卡板 3 mm</b><span>61.50 × 12 ＋ 120</span></div><strong>858</strong></div>
+<div class="lines"><div><b>霧面板 5 mm</b><span>61.52 × 10 ＋ 200</span></div><strong>815</strong></div>
+<div class="total"><span>未稅合計</span><strong><small>NT$</small><span id="amount">4,873</span></strong></div>
+<p id="totalnote">如果隔天報價，這張單會多 480 元。</p>
+</div>
+<div id="hold" hidden><span class="sign"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8v8m6-8v8M2 12a10 10 0 1 1 20 0 10 10 0 1 1-20 0"/></svg>暫停出單</span><h3 id="stop"></h3><p id="repair"></p><button id="fix">修正再試算</button></div>
+</div>
+</section>
+<div class="fold"><span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h14v20H5ZM8 6h8M8 10h1m3 0h1m3 0h.1M8 14h1m3 0h1m3 0v4M8 18h1m3 0h1"/></svg></span><p id="why">每片 0.2 m² × 600 元，另加每片工費 25 元。每種規格收一次開機費，小計四捨五入到元。</p></div>
+<div class="trybad" role="group" aria-label="模擬報價單異常">
+<span>試著填錯</span><button aria-pressed="false" data-bad="empty">漏填費率</button><button data-bad="twice" aria-pressed="false">兩段價格重疊</button><button data-bad="dup" aria-pressed="false">同規格貼兩次</button></div>
+<section id="sheets" class="split block">
+<div>
+<p class="kicker">01　／　把兩張紙分開</p>
+<h2>一張給客戶，<wbr>一張自己留。</h2>
+<p>先另存一份，再從「開單」改日期、件數和客戶。往後調價時，替舊費率填上最後一天，在新列填新費率。</p>
+<p>確認金額，只把「報價單」單獨存為 PDF 交給客戶。另將「留底」匯成 PDF 保存。整本檔案有其他客戶資料，而且公式仍會重算。</p>
+<a class="button" href="https://github.com/a88132100/RowReceipt/releases/download/platebook-demo-v1/Platebook-1.0.xlsx"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-6-6 6 6 6-6M4 15v5h16v-5"/></svg> 下載板價簿試用版</a>
+<small class="fileinfo">免費 XLSX　約 24 KB　無巨集</small>
+</div>
+<div class="papers">
+<a class="paper" href="customer.pdf" target="_blank" rel="noopener noreferrer"><img src="customer.png" loading="lazy" alt="對外報價單，含折算後的單價、費用、有效期限及簽名處" width="497" height="702"><b>給客戶　<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4h7v7M20 4 9 15M10 5H4v15h15v-6"/></svg></b><span>看直式 PDF</span></a>
+<a class="paper" href="internal.pdf" target="_blank" rel="noopener noreferrer"><img src="internal.png" loading="lazy" alt="留底另列每段費率的起訖日和每平方公尺單價" width="702" height="497"><b>內部留底　<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4h7v7M20 4 9 15M10 5H4v15h15v-6"/></svg></b><span>看橫式 PDF</span></a>
+</div>
+</section>
+<section class="block" id="ten">
+<p class="kicker">02　／　拿副本核對</p>
+<h2>十個改動，<wbr>試算表會怎麼算？</h2>
+<p>每次從原始範例開始，做一個改動。按題目看預期結果，對照報價單的 H18。</p>
+<div class="questions"><details><summary data-n="01">「開單」H7 改成 2026/12/21</summary><div><b>5,353 元</b>。白樺夾板每片多 24 元，20 片多 480 元，另兩列不變。</div></details>
+<details><summary data-n="02">「開單」E14 從 20 改成 1</summary><div><b>2,118 元</b>。只剩一片仍要開機。第一列 145 元加 300 元，另兩列共 1,673 元。</div></details>
+<details><summary data-n="03">清空「牌價」F8</summary><div><b>不出金額</b>。材料費尚未填寫。「開單」F14 應顯示「費率未填齊」。</div></details>
+<details><summary data-n="04">「牌價」F8 改成 0</summary><div><b>2,473 元</b>。確認材料免收，工費和開機費仍計入。第一列是 25 × 20 ＋ 300。</div></details>
+<details><summary data-n="05">「牌價」D9 改成 2026/12/20</summary><div><b>不出金額</b>。舊價及新價在同一天都有效。檢查兩段日期，避免重疊。</div></details>
+<details><summary data-n="06">「牌價」E8 改成 2026/12/19</summary><div><b>不出金額</b>。12 月 20 日落在兩段之間，這一天查不到該料號的牌價。</div></details>
+<details><summary data-n="07">把「開單」B14:E14 的值貼到 B18:E18</summary><div><b>不出金額</b>。同料號與同尺寸分兩列會重收開機費。先核對件數，再併回同一列。</div></details>
+<details><summary data-n="08">清空「開單」D14</summary><div><b>不出金額</b>。高度空著就無法算矩形面積。補上 400 毫米會回到原價。</div></details>
+<details><summary data-n="09">「開單」C7 改選 K2</summary><div><b>4,873 元</b>。本例各客戶共用牌價。金額不變，對外頁客戶名稱要換為「示範客戶乙」。</div></details>
+<details><summary data-n="10">「開單」B17:E17 填入 M4、200、500、2</summary><div><b>5,113 元</b>。淺木板每片 0.1 m²，材料 90 元、加工 30 元。共兩片且這列免開機費。</div></details></div></section>
+<section class="block split" id="ask">
+<div><p class="kicker">03　／　怎麼套用</p><h2>你是按片計費，<wbr>還是整批有低消？</h2>
+<p>範例按矩形面積計價，另收每件工費及每列開機費。可詢問操作方式，也可談付費客製，例如改成整單開機費或加入最低承作金額。</p>
+<a class="button outline" href="https://github.com/a88132100/RowReceipt/issues/new?template=data-check.yml" target="_blank" rel="noopener noreferrer">在 GitHub 詢問 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4h7v7M20 4 9 15M10 5H4v15h15v-6"/></svg></a>
+<p class="small">需登入。請選「裁板報價與費率」。帳號和選項會公開，請勿附檔、填真實報價、客戶或聯絡資料。詢問免費，客製範圍和費用另議。</p>
+</div>
+<div class="spec"><h3>先看適用範圍</h3><dl>
+<dt>試算頁</dt><dd>只改虛構第一列件數、日期和錯誤狀態。可重設，不會更動下載的檔案。</dd>
+<dt>活頁簿</dt><dd>6 個品項列、6 個料號、16 段牌價、8 個客戶代碼。自行編號與留底。</dd>
+<dt>另計</dt><dd>稅金、運費、耗損、階梯價與最低承作金額都未計入。</dd>
+<dt>實測</dt><dd>WPS 表格與另一試算表引擎各 60 案。WPS 匯出兩份 A4。尚未在 Microsoft Excel 和實體印表機實測。</dd>
+</dl></div>
+</section></main>
+<footer><div class="wrap"><span>RowReceipt 與 OpenAI Codex 協作。<wbr>客戶、日期和費率皆為虛構。</span><div><a href="../bupai/relay/">施工照交接</a><a href="https://github.com/a88132100/RowReceipt" rel="noopener noreferrer">其他範例</a></div></div></footer>
+<script>'use strict';
+const byId=id=>document.getElementById(id),q=byId('quantity'),num=n=>n.toLocaleString('en-US');
+const opts=[...document.querySelectorAll('[data-bad]')];
+let after=false,failure='';
+const reasons={
+ count:['請填 1 到 9,999 的整數','件數不能留白、為零或帶小數。點下方按鈕會還原為 20 片。'],
+ empty:['少了一個材料單價','空白代表還不知道。請向報價人確認後，補上當天的單價。確定這一項免收才填 0。'],
+ twice:['這兩段牌價重疊了一天','原價如果沿用到 12 月 21 日，新舊兩筆就會撞期。請將舊價最後一天改為 12 月 20 日。'],
+ dup:['同一規格出現兩次','先刪除多貼的列。若是分批填寫，請合成一列並加總件數。這份範例每列收一次開機費，拆開會重收。']
+};
+const t=(id,s)=>byId(id).textContent=s;
+function quantity(){
+ const val=q.value.trim().replace(/[０-９]/g,x=>String(x.charCodeAt(0)-65296))
+ return /^\d{1,4}$/.test(val)&&Number(val)>0?Number(val):null
+}
+function show(){
+ const n=quantity(),key=n===null?'count':failure;
+ const price=after?720:600,each=price/5+25;
+ byId('old').setAttribute('aria-pressed',String(!after));
+ byId('new').setAttribute('aria-pressed',String(after));
+ q.setAttribute('aria-invalid',String(n==null));
+ byId('inc').disabled=n==null||n>=9999;byId('dec').disabled=n==null||n<=1;
+ for(const b of opts)b.setAttribute('aria-pressed',String(b.dataset.bad===failure));
+ t('dlabel','2026 / 12 / '+(after?'21':'20'));
+ byId('quote').hidden=!!key;byId('hold').hidden=!key;
+ t('unit',failure==='empty'?'未填':failure==='twice'?'重疊':price+' 元');
+ if(key){
+  const [why,repair]=reasons[key];t('above','暫停出單');t('stop',why);t('repair',repair);
+  t('why','工作簿會先停在「開單」，待問題排除後再顯示報價。');
+  t('fix',n===null?'還原成 20 片':'修正再試算');
+  t('eq','');t('m1','');t('amount','');t('totalnote','');return;
+ }
+ const m1=n*each+300,total=m1+858+815,delta=24*n;
+ t('eq',each+' × '+num(n)+' ＋ 300');t('m1',num(m1));t('amount',num(total));t('above','NT$ '+num(total));
+ t('totalnote',after?'和前一天比，這張單多了 '+num(delta)+' 元。':'如果隔天報價，這張單會多 '+num(delta)+' 元。');
+ t('why','每片 0.2 m² × '+price+' 元，另加每片工費 25 元。每種規格收一次開機費，小計四捨五入到元。')
+}
+byId('old').onclick=()=>{after=false;show()};
+byId('new').onclick=()=>{after=true;show()};
+for(const b of opts)b.onclick=()=>{
+ failure=failure===b.dataset.bad?'':b.dataset.bad;show()
+ if(window.innerWidth<=790&&byId('bill').getBoundingClientRect().top<0)byId('bill').scrollIntoView({block:'nearest'})
+}
+q.addEventListener('input',show);q.addEventListener('change',()=>{const v=quantity();if(v!==null)q.value=String(v);show()});
+for(const [id,step] of [['dec',-1],['inc',1]])byId(id).onclick=()=>{const n=quantity();if(n==null)return;q.value=String(Math.min(9999,Math.max(1,n+step)));show()};
+byId('fix').onclick=()=>{if(quantity()==null)q.value='20';failure='';show();byId(after?'new':'old').focus({preventScroll:true})};
+byId('reset').onclick=()=>{after=false;failure='';q.value='20';show()};
+show()
+</script></body></html>

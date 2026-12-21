@@ -31,6 +31,7 @@ body:
         - "Break down mixed gift boxes by flavor · 裝盒日禮盒備貨與口味核對"
         - "Branch orders and warehouse stock · 一籃到店分店叫貨及分倉庫存"
         - "Ticket and stub serials · 對號再印雙聯票券"
+        - "Panel quotes and dated rates · 裁板報價與費率"
         - "Other RowReceipt use · 其他相關用途"
     validations:
       required: true
