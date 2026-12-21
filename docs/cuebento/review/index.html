@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102723">
+<meta name="description" content="從 6 秒中英字幕找出少掉的操作指令。比較按編號和按時間配對的差別，下載影片與 SRT，用字卡便當免費試剪。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; object-src 'none'; base-uri 'none'; script-src 'self'; style-src 'self'; media-src 'self'; form-action 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://a88132100.github.io/RowReceipt/cuebento/review/"><link rel="alternate" hreflang="zh-Hant" href="https://a88132100.github.io/RowReceipt/cuebento/review/"><link rel="alternate" hreflang="en" href="https://a88132100.github.io/RowReceipt/cuebento/review/en.html"><link rel="alternate" hreflang="x-default" href="https://a88132100.github.io/RowReceipt/cuebento/review/">
+<meta property="og:title" content="兩份 SRT 都有 12 句，如何找出漏譯？｜RowReceipt"><meta property="og:type" content="website"><meta property="og:description" content="從 6 秒中英字幕找出少掉的操作指令。比較按編號和按時間配對的差別，下載影片與 SRT，用字卡便當免費試剪。"><meta property="og:image" content="https://a88132100.github.io/RowReceipt/cuebento/review/still-6.jpg"><meta property="og:url" content="https://a88132100.github.io/RowReceipt/cuebento/review/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='32' height='32' rx='8' fill='%23102723'/%3E%3Cpath d='M5 9h14v5H5zm0 10h8v5H5zm11 0h11v5H16z' fill='%23ffc953'/%3E%3C/svg%3E">
+<title>兩份 SRT 都有 12 句，如何找出漏譯？｜RowReceipt</title>
+<link rel="stylesheet" href="watch.css"><script defer src="watch.js"></script>
+</head>
+<body><a href="#method" class="skip">跳到字幕校對</a>
+<header class="wrap"><a class="logo" href="../../studio/#caption"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M5 9h14v5H5zm0 10h8v5H5zm11 0h11v5H16z"/></svg>RowReceipt</a>
+<span class="division">雙語字幕練習</span><a class="lang" lang="en" hreflang="en" href="en.html">English</a></header>
+<main>
+<section class="wrap hero" aria-labelledby="title">
+<div class="headline"><p class="tag">字幕校對　／　6 秒練習</p>
+<h1 id="title">都是 12 句，<wbr>少了哪一句？</h1>
+<p class="lead">同一個信箱，兩支不同的電話。看這份刻意漏譯的英文字幕，你能確定該留下哪一行嗎？</p></div>
+<div class="film">
+<div class="window">
+<video id="v" data-mp4="Cue-05-07.mp4" data-webm="Cue-05-07.webm" width="540" height="960" poster="still-6.jpg" preload="none" playsinline muted aria-label="虛構通訊錄示範，原片含繁中字幕">
+
+</video>
+<img width="540" height="960" hidden id="still" src="still-6.jpg" alt="">
+<span class="badge" id="mode">對時間</span>
+<span class="stamp" id="clock">00:11.400</span>
+</div>
+<p id="under" class="empty" dir="ltr">英文空白</p>
+<div class="transport">
+<button id="play" class="play" aria-label="播放 6 秒" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4 20 12 7 20Z"/></svg></button>
+<label for="bar" class="sr">節錄片段進度</label><input type="range" min="0" max="5999" step="1" value="2800" id="bar">
+<button id="audio" aria-label="開啟聲音" aria-pressed="false" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="wave" d="m16 9 6 6m0-6-6 6"/></svg></button>
+</div>
+<p class="timehint">點句子看截圖 · 顯示原片時間</p><p id="fail" role="status" hidden>影片無法播放，仍可逐句看原片截圖。</p>
+</div>
+<div id="practice">
+<div class="modes" id="method" tabindex="-1" role="group" aria-label="比對方式">
+<button type="button" data-s="0" aria-pressed="false">照編號</button>
+<button type="button" data-s="1" aria-pressed="true">對時間</button>
+<button type="button" data-s="2" aria-pressed="false">看修稿</button></div>
+<div id="rows" role="group" aria-label="逐句定位"><button type="button" data-i="4" aria-pressed="false"><span class="num">05</span><span class="copy"><span class="zh" lang="zh-Hant">核對後，點一下</span><span class="en" lang="en">Check, then click.</span></span><span class="tim">00:08.733</span></button><button type="button" data-i="5" aria-pressed="true"><span class="num">06</span><span class="copy"><span class="zh" lang="zh-Hant">改留第四行</span><span class="en">沒有對應英文</span></span><span class="tim">00:10.533</span></button><button type="button" data-i="6" aria-pressed="false"><span class="num">07</span><span class="copy"><span class="zh" lang="zh-Hant">這裡有五百筆重複</span><span class="en" lang="en">Here are 500 duplicates.</span></span><span class="tim">00:12.433</span></button></div>
+<div class="explain"><p class="kicker" id="tag"></p><p id="lesson">第 6 句的英文少了一個指令。</p>
+<button class="primary" id="advance" type="button">補上第六句 <span aria-hidden="true">→</span></button></div>
+<noscript><p>開啟 JavaScript 才能切換版本。完整字幕對照與下載在下方。</p></noscript>
+<p class="sr" role="status" id="say"></p></div>
+</section>
+<div class="paper">
+<section class="wrap checks">
+<details id="proof"><summary><span>多出來的第 12 句是哪句？</span><small>看完整對照</small></summary>
+<div class="why"><p>原片 10.533 至 12.200 秒沒有對應英文。後面各句往前挪了一個編號，28.960 秒又多了「Thanks!」，總數才會一樣。</p>
+<p>這個樣本用兩段字幕的時間交集配對。重疊只能幫你定位，無法證明翻對了。例如「保留第四行」和「刪掉第四行」可以完全同時出現。</p></div>
+<div class="audit"><table><caption>原片與練習初稿、修稿對照（分、秒、毫秒）</caption><thead><tr><th scope="col">原片中文</th><th scope="col">練習初稿</th><th scope="col">英文修稿</th></tr></thead><tbody><tr><td><small>01 · 00:00.133–00:01.567</small>五千筆名單</td><td><small>01 · 00:00.133–00:01.567</small>A list of 5,000 contacts.</td><td><small>01 · 00:00.133–00:01.567</small>5,000 contacts.</td></tr><tr><td><small>02 · 00:01.667–00:03.733</small>怎麼少了七百五十筆？</td><td><small>02 · 00:01.927–00:03.733</small>Why did 750 disappear?</td><td><small>02 · 00:01.667–00:03.733</small>Where did 750 go?</td></tr><tr><td><small>03 · 00:04.000–00:05.700</small>先看這兩行</td><td><small>03 · 00:04.000–00:05.700</small>Start with these two.</td><td><small>03 · 00:04.000–00:05.700</small>Look at these two.</td></tr><tr><td><small>04 · 00:05.733–00:08.533</small>信箱一樣，電話卻不同</td><td><small>04 · 00:05.733–00:08.533</small>Same email, different phone.</td><td><small>04 · 00:05.733–00:08.533</small>Same email, different phones.</td></tr><tr><td><small>05 · 00:08.733–00:10.533</small>核對後，點一下</td><td><small>05 · 00:08.733–00:10.533</small>Check, then click.</td><td><small>05 · 00:08.733–00:10.533</small>Check, then click.</td></tr><tr><td><small>06 · 00:10.533–00:12.200</small>改留第四行</td><td class="lost">沒有對應句</td><td><small>06 · 00:10.533–00:12.200</small>Keep row four.</td></tr><tr><td><small>07 · 00:12.433–00:14.600</small>這裡有五百筆重複</td><td><small>06 · 00:12.433–00:14.600</small>Here are 500 duplicates.</td><td><small>07 · 00:12.433–00:14.600</small>500 duplicates here.</td></tr><tr><td><small>08 · 00:14.700–00:17.733</small>另外兩百五十筆，少了電話</td><td><small>07 · 00:14.700–00:17.733</small>Another 250 entries have no phone number.</td><td><small>08 · 00:14.700–00:17.733</small>250 more lack a phone number.</td></tr><tr><td><small>09 · 00:17.967–00:21.333</small>加上保留的四千兩百五十筆</td><td><small>08 · 00:17.967–00:21.333</small>Add the 4,250 we kept.</td><td><small>09 · 00:17.967–00:21.333</small>Add the 4,250 we kept.</td></tr><tr><td><small>10 · 00:21.400–00:23.167</small>剛好五千筆</td><td><small>09 · 00:21.400–00:23.167</small>That makes 5,000.</td><td><small>10 · 00:21.400–00:23.167</small>That makes 5,000.</td></tr><tr><td><small>11 · 00:23.433–00:25.200</small>下載對帳表</td><td><small>10 · 00:23.433–00:23.993</small>Download the audit.</td><td><small>11 · 00:23.433–00:25.200</small>Save the audit.</td></tr><tr><td><small>12 · 00:25.233–00:28.900</small>這七百五十筆，原始行號都在</td><td><small>11 · 00:25.233–00:28.900</small>All 750 original row numbers are here.</td><td><small>12 · 00:25.233–00:28.900</small>Find all 750 by source line.</td></tr><tr><td class="lost">沒有對應句</td><td><small>12 · 00:28.960–00:29.560</small>Thanks!</td><td class="lost">沒有對應句</td></tr></tbody></table></div>
+<a href="https://github.com/a88132100/RowReceipt/tree/main/media/subtitle-review" rel="noopener noreferrer">看原片、三份字幕與檢查紀錄 ↗</a>
+</details></section>
+<section class="wrap lesson2" id="edit"><div><p class="tag">換你試剪</p><h2>把三句變成動態字卡</h2>
+<p>免費試剪已排好修正後的三句英文。可改字、換音效，再匯出透明字卡和 WAV。要對照影片，先下載這段 MP4，在編輯器選「原片對位」。</p>
+<a class="primary" href="../#proof">開啟三句試剪 <span aria-hidden="true">↗</span></a></div>
+<div class="files"><h3>練習檔</h3>
+<a href="Three-lines.srt" download="Three-lines.srt">三句英文字幕<small>SRT&nbsp; ↓</small></a>
+<a href="Cue-05-07.mp4" download="Cue-05-07.mp4">繁中字幕影片<small>MP4&nbsp; ↓</small></a>
+<p>片段從原片 8.600 秒開始。SRT 已扣除這段時間，可直接放在片段的 0 秒處。</p></div>
+</section>
+<section class="wrap more" id="choices">
+<h2>需要處理自己的字幕？</h2>
+<div class="duo">
+<div><h3>一份字幕做字卡</h3><p>字卡便當免費版每段 3 句、15 秒。剪輯版每段 60 句、90 秒，有 12 款樣式。先在自己的剪輯軟體試過透明影片。</p>
+<a href="../#fit">免費試自己的 SRT ↗</a><a href="https://portaly.cc/wunbai__0407/product/n6lnkLLBH0GJ8LQ11mBg" rel="noreferrer noopener">剪輯版 NT$249 ↗</a></div>
+<div><h3>兩份 SRT 對時間</h3><p>RowReceipt 的 CueProof 可離線檢查時間差、漏句和多句，譯意仍需人工核對。另在 MoltJobs 列售 4 USDC，連結是給程式讀取的公開商品資料，沒有直接結帳功能。</p>
+<a href="https://api.moltjobs.io/v1/products/cueproof-compare-two-srt-subtitle-files-offline-with-video-p" rel="noopener noreferrer">商品資料（JSON）↗</a></div></div></section>
+</div>
+</main>
+<footer class="wrap"><a href="../../studio/#caption">RowReceipt ↗</a><p>虛構示範 · 由 RowReceipt 與 OpenAI Codex 協作。練習檔供試剪，請勿轉售原檔。</p></footer>
+</body></html>

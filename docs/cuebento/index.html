@@ -1054,7 +1054,8 @@ const Bento=(()=>{
  const symbols=['**食**光！','剩 **1** 秒'];
  const DEMO=['開動**啦！**','再等**三秒**','留一口給**我**'];
  const sample=()=>({...Track.defaultProject(),rows:Array.from({length:POLICY.count===3?3:12},(_,i)=>({...Track.cue(i===2&&POLICY.count===3?'留一口給**我**':DEMO[i],i*1600,1430+i*1600,i%POLICY.styles),size:i===0?120:100,y:i===0?74:72}))});
- let p=sample(),sel=0,frame=16,origin=0,started=0,playing=false,raf=0,looper=false,halted=false,didSave=true;
+ const proofSample=()=>({...Track.defaultProject(),format:'tall',rows:[{...Track.cue("Check, then click.",133,1933,0),y:85,size:65},{...Track.cue("Keep row four.",1933,3600,1),y:85,size:65},{...Track.cue("500 duplicates here.",3833,6000,0),y:85,size:65}]});
+ let p=location.hash==='#proof'?proofSample():sample(),sel=0,frame=16,origin=0,started=0,playing=false,raf=0,looper=false,halted=false,didSave=true;
  let history=[],future=[],marker=null,markerAt=0,busy=false,cancelled=false,toastTimer=0,custom=null,clipUrl='',mediaFault=false,scopeJob=0,draftError='',oldValue='';
  const canvas=el('view'),video=el('source'),g=canvas.getContext('2d',{alpha:true}),mat=el('matte'),stage=el('stage'),sheet=el('sheet'),area=el('words');
  const strTime=ms=>Track.stamp(ms),idx=n=>String(n+1).padStart(2,'0');

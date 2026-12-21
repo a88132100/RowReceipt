@@ -1,5 +1,7 @@
 # Two SRTs, 12 cues each, one missing line
 
+[Try the six-second alignment exercise](https://a88132100.github.io/RowReceipt/cuebento/review/en.html) · [繁中互動示範](https://a88132100.github.io/RowReceipt/cuebento/review/)
+
 [Mandarin video](../RowReceipt-zh.mp4) · [Source SRT](../RowReceipt-zh.srt) · [Final English captions](../RowReceipt-en.srt)
 
 **What if every frame has subtitles?** [Check a merged cue that drops an instruction](merge/). A second example shows how even the right row numbers can lead to the wrong deletion.
