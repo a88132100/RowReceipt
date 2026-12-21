@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#072e2c">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; font-src data: 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>A Snip of Light Daily · 一剪燈花｜每日一燈</title>
+<meta name="description" content="A free daily paper-cutting puzzle. Follow the folds, snip the gold diamonds in the right order, and save your own lantern. One puzzle worldwide at midnight UTC. 每天一道剪紙解謎，剪出今天的燈花。">
+<link rel="canonical" href="https://a88132100.github.io/RowReceipt/snip-light/daily/">
+<meta property="og:title" content="A Snip of Light Daily · 一剪燈花">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://a88132100.github.io/RowReceipt/snip-light/daily/">
+<meta property="og:description" content="One sheet. A few folds. A new lantern each day.">
+<meta property="og:image" content="https://a88132100.github.io/RowReceipt/snip-light/daily/daily.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../press/Icon-512.png">
+<link rel="stylesheet" href="daily.css?v=fd94f55850">
+<script defer src="paper.js?v=8869cdbb25"></script>
+<script defer src="play.js?v=dc5b845ecc"></script>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="mast"><span id="badge" aria-hidden="true"></span><div><strong id="series">DAILY LANTERN</strong><time id="date"></time></div></div>
+  <nav aria-label="Options" id="nav"><button id="sound"></button><button id="lang">繁中</button><button id="how">How to play</button></nav>
+</header>
+<main>
+  <div id="art">
+    <div id="sheet">
+      <canvas id="paper" width="1080" height="1080" aria-hidden="true"></canvas>
+      <canvas id="guide" width="900" height="900" aria-hidden="true"></canvas>
+      <div id="grid" role="group" aria-describedby="key"></div>
+    </div>
+    <canvas hidden id="lantern" width="1100" height="1100" role="img"></canvas>
+    <span class="sr" id="key"></span>
+  </div>
+  <section id="story" aria-labelledby="title">
+    <div id="eyebrow"><i></i><span id="issue"></span><i></i></div>
+    <h1 id="title">A Snip of Light</h1>
+    <div id="game">
+      <p id="goal"></p>
+      <ol id="folds"></ol>
+      <h2 id="fold"></h2>
+      <div id="note" role="status" aria-atomic="true"></div>
+      <div class="tools">
+        <button id="undo"></button>
+        <button id="snip" class="primary"></button>
+        <button id="hint"></button>
+      </div>
+    </div>
+    <div id="won" hidden>
+      <h2 id="lit" tabindex="-1"></h2>
+      <p id="score"></p><p id="history"></p>
+      <div class="tools">
+        <button id="share" class="primary"></button>
+        <button id="save"></button>
+      </div>
+      <p id="msg" role="status"></p>
+      <textarea id="result" readonly hidden rows="4"></textarea>
+      <div class="links">
+        <button id="replay"></button><a id="more" href="../">24 free puzzles</a>
+      </div>
+      <a id="host" href="../../lantern-workshop/"></a>
+    </div>
+    <button hidden id="today"></button>
+    <noscript>This puzzle needs JavaScript. 這道剪紙題需要 JavaScript。</noscript>
+  </section>
+</main>
+<footer><button id="about">RowReceipt · Credits</button><span id="clock"></span></footer>
+</div>
+<dialog id="info" aria-labelledby="head"><div class="inside">
+  <div class="bar"><h2 id="head"></h2><button id="dismiss" autofocus>×</button></div>
+  <div id="copy"></div>
+  <button id="resume" class="primary"></button>
+</div></dialog>
+</body>
+</html>
