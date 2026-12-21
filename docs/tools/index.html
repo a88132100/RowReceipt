@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BrjXivGoPKXMlCdh2R/ujcSxMOEO2RhXvdgpp12dgxI='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WFKVu7IjG6iECcXhqqtcdL2lJnhRo+CWw74okmc2IMU='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23074f42'/%3E%3Cpath d='M10 8h20v23l-4-3-3 3-3-3-3 3-3-3-4 3Z' fill='white'/%3E%3Cpath d='M14 17l5 5 7-8' stroke='%23074f42' fill='none' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="canonical" href="https://a88132100.github.io/RowReceipt/tools/">
@@ -106,7 +106,15 @@ footer{border-top:1px solid var(--line);padding:23px 0 38px}
 @media(max-width:480px){.brand{font-size:18px;gap:7px}.brand svg{width:30px;height:30px}nav{gap:0;font-size:13px}nav button{padding-inline:6px;min-width:41px}.desk{gap:14px}.panel>p{margin-top:-6px;font-size:14px}.menu button{gap:5px}.menu b{font-size:14px}.menu .ico{display:none}.controls{margin:15px 0 8px}.controls strong{font-size:14px}.picks button{padding:5px 8px;font-size:14px;min-width:42px}.picks{gap:4px}.calc h2{font-size:19px;margin-top:13px}.calc>p{font-size:14px}.serial{font-size:12px;padding-bottom:11px}.barcode{height:16px;width:67px}.steps{row-gap:5px}th,td{padding:6px 3px;font-size:14px}.cookie{width:22px;height:22px}th span.v{gap:6px}thead th{font-size:13px}.tip{font-size:13.5px;padding:10px 11px}.action{margin-top:16px;gap:7px}.action .go{width:100%;justify-content:center}.action small{text-align:center}.matches td:nth-child(2){font-size:13px}.matches td:last-child{font-size:14px}.end{gap:7px 17px}}
 @media(max-width:365px){.ticket{padding-inline:13px}h1{font-size:25px}th,td{font-size:13px;padding:6px 2px}.menu b{font-size:13px}.picks button{min-width:41px;padding-inline:7px}.picks{gap:3px}.controls strong{font-size:13px}.calc h2{font-size:18px}.brand{font-size:17px}nav button{min-width:38px}.cookie{width:18px;height:18px}.matches td:nth-child(2){font-size:12px}}
 @media(forced-colors:active){button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-5px}.ticket{border:1px solid CanvasText}}
-@media print{body{background:white}.panel,.practice,nav,.action,footer,.skip,.ticket::after,.brand span,.picks button[aria-pressed=false]{display:none}.desk{display:block}.ticket{border:0;filter:none;padding:0}.picks button[aria-pressed=true]{color:black;background:white}}</style>
+@media print{body{background:white}.panel,.practice,nav,.action,footer,.skip,.ticket::after,.brand span,.picks button[aria-pressed=false]{display:none}.desk{display:block}.ticket{border:0;filter:none;padding:0}.picks button[aria-pressed=true]{color:black;background:white}}.job-jump{display:inline-block;color:var(--pine);text-underline-offset:4px}
+.field{scroll-margin-top:12px}
+.field p{font-size:14px;color:var(--sub);margin:5px 0 0}
+.field .shelf{row-gap:0}
+.field .shelf a{min-width:0;min-height:48px;padding:15px 0}
+.field .ico{flex-shrink:0}
+.field .shelf a:nth-child(n+3){border-top:1px dashed #cdd8cd}
+@media(hover:hover){.field .shelf a:hover .ico{color:var(--fire)}}
+</style>
 </head>
 <body>
 <a class="skip" href="#sheet" data-t="skip">跳至試算</a>
@@ -127,7 +135,7 @@ footer{border-top:1px solid var(--line);padding:23px 0 38px}
 <div class="desk">
 <div class="panel">
 <h1 data-t="heading">今天要核對什麼？</h1>
-<p data-t="sub">三款免費工具，免登入就能用範例試算。</p>
+<p><span data-t="sub">用範例試算，不必登入。</span> <a class="job-jump" href="#cases" data-t="jobJump">查報價、叫貨或票券 ↓</a></p>
 <div class="menu" role="group" id="menu" aria-label="選擇工作">
 <button aria-pressed="true" aria-controls="box" data-view="box"><svg aria-hidden="true" class="ico"><use href="#gift"/></svg><span><b data-t="b">禮盒備貨</b><small data-t="b2">按口味算出還得烤幾顆</small></span></button><button aria-pressed="false" aria-controls="opt" data-view="opt"><svg aria-hidden="true" class="ico"><use href="#mail"/></svg><span><b data-t="o">退訂核對</b><small data-t="o2">用退訂表找出要排除的行</small></span></button><button aria-pressed="false" aria-controls="csv" data-view="csv"><svg aria-hidden="true" class="ico"><use href="#stack"/></svg><span><b data-t="c">名單去重</b><small data-t="c2">依 Email 整理一張聯絡表</small></span></button>
 </div>
@@ -172,6 +180,16 @@ footer{border-top:1px solid var(--line);padding:23px 0 38px}
 </div>
 <noscript><p>請啟用 JavaScript 試算，或直接開啟 <a href="https://a88132100.github.io/RowReceipt/boxday/">裝盒日</a>　<a href="https://a88132100.github.io/RowReceipt/opt-out/">退訂核對</a>　<a href="https://a88132100.github.io/RowReceipt/">名單去重</a></p></noscript>
 </div>
+<section class="practice field" aria-labelledby="job-label" id="cases" tabindex="-1">
+<h2 data-t="caseHead" id="job-label">報價、叫貨與印前核對</h2>
+<p data-t="caseHint">用虛構資料練習，四個範例都是繁體中文。</p>
+<div class="shelf">
+<a href="https://a88132100.github.io/RowReceipt/boq-review/" target="_blank" rel="noreferrer noopener"><span><b data-t="qA">標單對照簿 · 核對兩版工項</b><small data-t="qAd">複價算對了，數量卻改了。從九筆工項找出四處提醒。</small></span><svg aria-hidden="true" class="ico"><use href="#arrow"/></svg></a>
+<a href="https://a88132100.github.io/RowReceipt/cut-quote/" target="_blank" rel="noreferrer noopener"><span><b data-t="qB">板價簿 · 按報價日查價</b><small data-t="qBd">切換兩個日期，看同樣 20 片板為什麼差了 480 元。附 Excel 範本。</small></span><svg aria-hidden="true" class="ico"><use href="#arrow"/></svg></a>
+<a href="https://a88132100.github.io/RowReceipt/branch-basket/" target="_blank" rel="noreferrer noopener"><span><b data-t="qC">一籃到店 · 分店叫貨</b><small data-t="qCd">兩間店都要最後一箱檸檬塔。換一家先送單，看看庫存留給誰。</small></span><svg aria-hidden="true" class="ico"><use href="#arrow"/></svg></a>
+<a href="https://a88132100.github.io/RowReceipt/ticket-proof/" target="_blank" rel="noreferrer noopener"><span><b data-t="qD">對號再印 · 雙聯票券查錯</b><small data-t="qDd">正聯沒漏號，票根還是可能配錯。拿範例 PDF 逐格核對。</small></span><svg aria-hidden="true" class="ico"><use href="#arrow"/></svg></a>
+</div>
+</section>
 <section class="practice" aria-labelledby="extra">
 <h2 id="extra" data-t="practice">再試兩個訂單小練習</h2>
 <div class="shelf">
@@ -217,9 +235,64 @@ footer{border-top:1px solid var(--line);padding:23px 0 38px}
   "What needs checking?"
  ],
  "sub": [
-  "三款免費工具，免登入就能用範例試算。",
-  "三款免费工具，无需登录就能用示例试算。",
-  "Try a worked example. All three free tools run in your browser without an account."
+  "用範例試算，不必登入。",
+  "用示例试算，不用登录。",
+  "Try an example without signing in."
+ ],
+ "jobJump": [
+  "查報價、叫貨或票券 ↓",
+  "查报价、调货或票券 ↓",
+  "Check a quote, a stock request or tickets ↓"
+ ],
+ "caseHead": [
+  "報價、叫貨與印前核對",
+  "报价、调货与印前检查",
+  "Quotes, inventory and print checks"
+ ],
+ "caseHint": [
+  "用虛構資料練習，四個範例都是繁體中文。",
+  "用虚构数据练习，四个示例均为繁体中文。",
+  "These four demos use fictional records. Each demo opens in Traditional Chinese."
+ ],
+ "qA": [
+  "標單對照簿 · 核對兩版工項",
+  "标单对照簿 · 核对两版工程清单",
+  "Compare two bills of quantities"
+ ],
+ "qAd": [
+  "複價算對了，數量卻改了。從九筆工項找出四處提醒。",
+  "总价算对了，数量却改了。从九条明细找到四处提示。",
+  "Spot four flags in nine line items, including a changed quantity with a correct line total."
+ ],
+ "qB": [
+  "板價簿 · 按報價日查價",
+  "板价簿 · 按报价日期查价",
+  "Price a cutting job by date"
+ ],
+ "qBd": [
+  "切換兩個日期，看同樣 20 片板為什麼差了 480 元。附 Excel 範本。",
+  "切换两个日期，看同样 20 块板为什么差了 480 元。附 Excel 模板。",
+  "Switch dates to see why the same 20 boards cost NT$480 more. Includes an Excel template."
+ ],
+ "qC": [
+  "一籃到店 · 分店叫貨",
+  "一篮到店 · 分店调货",
+  "Allocate the last box to a store"
+ ],
+ "qCd": [
+  "兩間店都要最後一箱檸檬塔。換一家先送單，看看庫存留給誰。",
+  "两家店都要最后一箱柠檬挞。换一家先下单，看看库存留给谁。",
+  "Two stores want the last box of lemon tarts. Send each order first and compare the stock holds."
+ ],
+ "qD": [
+  "對號再印 · 雙聯票券查錯",
+  "对号再印 · 双联票据校对",
+  "Match ticket numbers to stubs"
+ ],
+ "qDd": [
+  "正聯沒漏號，票根還是可能配錯。拿範例 PDF 逐格核對。",
+  "正联没漏号，票根还是可能配错。用示例 PDF 逐格核对。",
+  "A complete sequence can hide a mismatched stub. Check the sample PDF one cell at a time."
  ],
  "choose": [
   "選擇工作",
@@ -632,7 +705,7 @@ footer{border-top:1px solid var(--line);padding:23px 0 38px}
   }
   function route(){
     const [code,pane]=location.hash.slice(1).split('/');
-    if(code==='sheet'){draw();return;}
+    if(code==='sheet'||code==='cases'){draw();return;}
     lang=langs.includes(code)?langs.indexOf(code):0;
     tab=tabs.includes(pane)?tabs.indexOf(pane):0;
     draw();
